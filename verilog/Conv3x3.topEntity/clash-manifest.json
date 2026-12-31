@@ -1,0 +1,138 @@
+{
+    "components": [
+        "conv3x3"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "conv3x3.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "conv3x3.v",
+            "sha256": "dfda78ab1b57855ba568c23d06ae76d879b690330a114ad0b3131300d76541e9"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "193e160585de405930df4516b758d96a5dbece735909be52819a648f344bdccf",
+    "top_component": {
+        "name": "conv3x3",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "point_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "first_pass",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "last_pass",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "pixels",
+                "type_name": "[197:0]",
+                "width": 198
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "weight_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "weights",
+                "type_name": "[23:0]",
+                "width": 24
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "sum_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "sum_point",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "sum",
+                "type_name": "signed [26:0]",
+                "width": 27
+            }
+        ]
+    },
+    "version": "unstable"
+}

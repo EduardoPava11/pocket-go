@@ -1,0 +1,18 @@
+23 small memories noted
+step 1 of 3, reading the circuit (try 1)
+Logic utilization (in ALMs) : N/A
+Total registers : 18306
+Total block memory bits : 1,478,013
+Total DSP Blocks : 66
+step 2 of 3, placing it on the chip
+step 3 of 3, measuring its speed
+Logic utilization (in ALMs) : 12,345 / 18,480 ( 67 % )
+Total registers : 16870
+Total RAM Blocks : 249 / 308 ( 81 % )
+Total DSP Blocks : 66 / 66 ( 100 % )
+clk can run at 79.74 MHz, needs 74.25: FAST ENOUGH
+clk can run at 80.19 MHz, needs 74.25: FAST ENOUGH
+clk_fast can run at 159.08 MHz, needs 148.5: FAST ENOUGH
+clk_fast can run at 165.45 MHz, needs 148.5: FAST ENOUGH
+no signal too late or too early, on a slow or a fast chip, at 0 and 85 degrees
+sh compile.sh pocket_core  0.15s user 0.10s system 0% cpu 14:46.70 total

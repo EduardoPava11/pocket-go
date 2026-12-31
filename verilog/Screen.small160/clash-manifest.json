@@ -1,0 +1,159 @@
+{
+    "components": [
+        "screen160"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "screen160.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "screen160.v",
+            "sha256": "03641d7e4ca64e8f632db63b3f307fd24d8afd9bdc8c4cd4224bf244d1afa25b"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "f928e29f37ebcfd872d740bc9fd61621aa316d372467710d02c2a13d9259b8c1",
+    "top_component": {
+        "name": "screen160",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "put",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "spot",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "stone",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "cursor",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "last",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "white_next",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "by_black",
+                "type_name": "[11:0]",
+                "width": 12
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "by_white",
+                "type_name": "[11:0]",
+                "width": 12
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "wins",
+                "type_name": "[6:0]",
+                "width": 7
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "shade",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "seen",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "frame",
+                "type_name": "",
+                "width": 1
+            }
+        ]
+    },
+    "version": "unstable"
+}

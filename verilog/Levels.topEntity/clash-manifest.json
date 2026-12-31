@@ -1,0 +1,124 @@
+{
+    "components": [
+        "levels"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "levels.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "levels.v",
+            "sha256": "4eb182bfbd804f6ce0b9ccce8aa2a68f376fc1c3785883e15d52b91f7788e308"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "6ae1021dd8a12f2860accb3c53bdf201581def5cec20d5cbc8c9ae2779650321",
+    "top_component": {
+        "name": "levels",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "level",
+                "type_name": "[3:0]",
+                "width": 4
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "start",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "allowed",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "spot",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "liking",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "found",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "best",
+                "type_name": "[8:0]",
+                "width": 9
+            }
+        ]
+    },
+    "version": "unstable"
+}

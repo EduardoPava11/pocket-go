@@ -1,0 +1,35 @@
+# The whole machine with its memory reader, on the Pocket's chip, to learn its speed. Its wires go nowhere yet: virtual pins.
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CEBA4F23C8
+set_global_assignment -name TOP_LEVEL_ENTITY pocket_system
+set_global_assignment -name SDC_FILE pocket_system.sdc
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 1
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+set_instance_assignment -name VIRTUAL_PIN ON -to rst
+set_instance_assignment -name VIRTUAL_PIN ON -to rst_fast
+set_instance_assignment -name VIRTUAL_PIN ON -to go
+set_instance_assignment -name VIRTUAL_PIN ON -to poke_valid
+set_instance_assignment -name VIRTUAL_PIN ON -to poke_pic[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to poke_bank[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to poke_row[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to poke_value[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to fill_valid
+set_instance_assignment -name VIRTUAL_PIN ON -to fill_addr[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to fill_data[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to play
+set_instance_assignment -name VIRTUAL_PIN ON -to tape_len[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_dq_in[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to write_valid
+set_instance_assignment -name VIRTUAL_PIN ON -to write_pic[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to write_bank[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to write_row[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to write_value[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to done
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_a[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_ba[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_ras_n
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_cas_n
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_we_n
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_dq_out[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to dram_dq_drive

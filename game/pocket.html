@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go on the Pocket</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0d1211;color:#d7e6cf;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;display:grid;place-items:center;padding:16px;user-select:none;-webkit-user-select:none}
+main{display:grid;grid-template-columns:200px auto 200px;gap:clamp(16px,3vw,48px);align-items:center;justify-content:center}
+canvas{display:block;width:min(800px,calc(100vw - 480px),calc((100vh - 32px)*10/9));aspect-ratio:10/9;background:#88c070;border-radius:4px;outline:14px solid #1b2422}
+.side{display:flex;flex-direction:column;gap:30px;align-self:stretch;justify-content:space-between;padding:6px 0}
+.row{display:flex;align-items:center;gap:12px}.right .row{flex-direction:row-reverse;text-align:right}
+button{font:600 17px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#d7e6cf;background:#26312e;border:0;width:54px;height:54px;border-radius:50%;cursor:pointer;flex:none;touch-action:none;box-shadow:0 3px 0 #050807}
+button.long{border-radius:12px;width:78px;height:44px}button.pill{border-radius:20px;width:78px;height:34px;font-size:14px}
+button.on{background:#88c070;color:#081820;transform:translateY(3px);box-shadow:none}
+.pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px)}.pad button{border-radius:8px;box-shadow:none}.pad button.on{transform:none}
+.pad i{background:#26312e;grid-area:2/2}
+.four{display:flex;flex-direction:column;gap:14px}
+small{font-size:14px;color:#9fb39a}
+#out{position:fixed;inset:0;display:none;place-items:center;background:#0d1211e6;font-size:20px;text-align:center;padding:24px}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr}canvas{grid-column:1/-1;grid-row:1;width:min(800px,calc(100vw - 48px));margin:14px auto}.side{padding:0 8px}}
+</style></head><body><main>
+<div class="side left">
+ <div class="row"><button class="long" data-k="l">L</button><small>one move back, hold to run</small></div>
+ <div><div class="pad"><button data-k="up" style="grid-area:1/2" aria-label="up">&#9650;</button><button data-k="left" style="grid-area:2/1" aria-label="left">&#9664;</button><i></i><button data-k="right" style="grid-area:2/3" aria-label="right">&#9654;</button><button data-k="down" style="grid-area:3/2" aria-label="down">&#9660;</button></div><small>arrow keys</small></div>
+ <div class="row"><button class="pill" data-k="select">Select</button><small>S key: jump to its next idea</small></div>
+</div>
+<canvas id="c" width="800" height="720" aria-label="The Pocket's screen"></canvas>
+<div class="side right">
+ <div class="row"><button class="long" data-k="r">R</button><small>one move forward, hold to run</small></div>
+ <div class="four">
+  <div class="row"><button data-k="a">A</button><small>play a stone</small></div>
+  <div class="row"><button data-k="b">B</button><small>to the newest move</small></div>
+  <div class="row"><button data-k="x">X</button><small>hold: whose land</small></div>
+  <div class="row"><button data-k="y">Y</button><small>hold: its five ideas</small></div></div>
+ <div class="row"><button class="pill" data-k="start">Start</button><small>Return key: pass, new game</small></div>
+</div></main><div id="out">The game program has stopped. Start it again with: sh pocket.sh</div>
+<script>
+const KEY={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",a:"a",b:"b",x:"x",y:"y",l:"l",r:"r",s:"select",Enter:"start"},held=new Set(),B={};
+document.querySelectorAll("button").forEach(b=>B[b.dataset.k]=b);
+let last=Promise.resolve();                                     // the buttons travel one after the other, never out of order
+const send=()=>{const s=JSON.stringify([...held]);last=last.then(()=>fetch("/keys",{method:"POST",headers:{"Content-Type":"application/json"},body:s})).catch(()=>{})};
+const set=(k,on)=>{if(on===held.has(k))return;on?held.add(k):held.delete(k);B[k].classList.toggle("on",on);send()};
+addEventListener("keydown",e=>{const k=KEY[e.key.length===1?e.key.toLowerCase():e.key];if(!k||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();if(!e.repeat)set(k,true)});
+addEventListener("keyup",e=>{const k=KEY[e.key.length===1?e.key.toLowerCase():e.key];if(k)set(k,false)});
+addEventListener("blur",()=>[...held].forEach(k=>set(k,false)));
+for(const k in B){const b=B[k];b.tabIndex=-1;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(k,true)};b.onpointerup=b.onpointercancel=()=>set(k,false)}
+// the glass: 800 x 720 pixels, two bits each, four shades of a Game Boy
+const N=144000,g=document.getElementById("c").getContext("2d"),img=g.createImageData(800,720),px=new Uint32Array(img.data.buffer),SHADE=[0xffd0f8e0,0xff70c088,0xff566834,0xff201808];
+const draw=b=>{for(let i=0,j=0;i<N;i++){const v=b[i];px[j++]=SHADE[v&3];px[j++]=SHADE[v>>2&3];px[j++]=SHADE[v>>4&3];px[j++]=SHADE[v>>6]}g.putImageData(img,0,0)};
+(async()=>{try{const r=(await fetch("/screen")).body.getReader(),b=new Uint8Array(N);let n=0;
+  for(;;){const{done,value}=await r.read();if(done)break;for(let o=0;o<value.length;){const m=Math.min(N-n,value.length-o);b.set(value.subarray(o,o+m),n);n+=m;o+=m;if(n===N){n=0;draw(b)}}}}catch{}
+  document.getElementById("out").style.display="grid"})();
+</script></body></html>

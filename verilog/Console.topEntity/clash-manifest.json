@@ -1,0 +1,342 @@
+{
+    "components": [
+        "Console_topEntity_ram_1",
+        "Console_topEntity_ram_0",
+        "Console_topEntity_ram",
+        "console"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 6734,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "console.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "Console_topEntity_ram_1.v",
+            "sha256": "2cbc6ea9d4678143134bce0c1c6a193f4863d1dc28c79b2a723d5e5e5ee0c130"
+        },
+        {
+            "name": "Console_topEntity_ram_0.v",
+            "sha256": "453bcd1be97b5d2c9dd56a6f59d482b21c07a5b9ef5de7cd18496403ac3a0c8c"
+        },
+        {
+            "name": "Console_topEntity_ram.v",
+            "sha256": "6d80402b455249636db7f141555e1d1dee231292cec7bb91b06e5aa88e6db66f"
+        },
+        {
+            "name": "console.v",
+            "sha256": "599c07fb82830351a9dbbeba99a758e776c58eb87b1a8ab8b882dda202d8b369"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "930c4aaec4593441fa5211f0a4fca6aca5431fc5ac305faefaa15774a5351bb7",
+    "top_component": {
+        "name": "console",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "buttons",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "frame",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "answer",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "answer_bank",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "answer_row",
+                "type_name": "[14:0]",
+                "width": 15
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "answer_value",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "look_done",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "show",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "show_bank",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "show_row",
+                "type_name": "[14:0]",
+                "width": 15
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "show_value",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "show_picture",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "look",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "cursor",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "last",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "white_next",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "thinking",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "by_black",
+                "type_name": "[19:0]",
+                "width": 20
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "by_white",
+                "type_name": "[19:0]",
+                "width": 20
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "moves",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "viewing",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "words_on",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "chosen",
+                "type_name": "[3:0]",
+                "width": 4
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "words",
+                "type_name": "[319:0]",
+                "width": 320
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "put",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "spot",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "point",
+                "type_name": "[5:0]",
+                "width": 6
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "past",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "past_move",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "past_chance",
+                "type_name": "[6:0]",
+                "width": 7
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "board",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "total",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "quiet",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "known",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "you_white",
+                "type_name": "",
+                "width": 1
+            }
+        ]
+    },
+    "version": "unstable"
+}

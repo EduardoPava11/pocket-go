@@ -1,0 +1,15 @@
+dist-newstyle/
+.ghc.environment.*
+dist-game/
+downloads/
+design/draft/people.npz
+# made by the tools on this Mac, too big for GitHub, and the tape holds KataGo's own numbers: python3 tools/katago.py tape test/data19
+test/data19/net_tape.bin
+test/data19/net_writes.bin
+# Quartus works here; its result is kept in quartus/core.log
+quartus/work/
+# the first, smaller board, set aside
+old9/
+__pycache__/
+.DS_Store
+.venv/

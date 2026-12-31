@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go, on a handheld</title>
+<style>
+*{box-sizing:border-box}
+:root{--shell:#cdc9be;--edge:#a9a598;--ink:#4a4c55;--dark:#23272b;--berry:#8e2a58;--berry2:#6f5a86}
+body{margin:0;min-height:100vh;background:#1b2024;color:#dfe5dc;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}
+nav{display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;padding:12px 16px 0;font-size:14px;color:#a7b0a8;align-items:center}
+nav span{display:inline-flex;border:1px solid #3c454a;border-radius:8px;overflow:hidden}
+nav button{font:inherit;color:inherit;background:none;border:0;padding:7px 13px;cursor:pointer}nav button[aria-pressed=true]{background:#dfe5dc;color:#1b2024}nav em{font-style:normal;color:#e0f8d0}nav em:empty{display:none}
+main{flex:1;display:grid;grid-template-columns:minmax(150px,210px) auto minmax(150px,210px);gap:clamp(14px,2.2vw,36px);align-items:center;justify-content:center;padding:22px 16px 16px}
+.say{display:flex;flex-direction:column;gap:18px}.say.l{text-align:right}.say p{margin:0;font-size:14px;color:#a7b0a8;min-height:38px}.say b{display:block;color:#dfe5dc;font-size:14px;font-weight:600}.say span.now{color:#e0f8d0}
+/* the body, measured in u. Upright: the screen is 82 u wide. Lying down: the screen comes first and the rest is laid round it */
+.body{position:relative;background:var(--shell);box-shadow:inset 0 0 0 1px #fff5,inset 0 -5px 0 var(--edge),0 18px 40px #0008}
+.body>*{position:absolute}
+.glass{background:var(--dark)}canvas{display:block;width:100%;height:100%;background:#88c070}
+.body button{border:0;padding:0;cursor:pointer;touch-action:none;color:#f1ece4;font:600 calc(4.2*var(--u))/1 -apple-system,BlinkMacSystemFont,sans-serif}
+.body .bump{background:var(--edge);color:var(--ink);width:calc(23*var(--u));height:calc(7*var(--u));top:calc(-4.6*var(--u));z-index:-1;border-radius:calc(3*var(--u)) calc(3*var(--u)) 0 0;font-size:calc(3*var(--u));padding-bottom:calc(2*var(--u))}
+.body{z-index:0}.body .bump.on{top:calc(-3.6*var(--u));background:#8f8b7e}
+.pad{width:calc(27*var(--u));height:calc(27*var(--u))}.pad>*{position:absolute;background:var(--dark);width:calc(9.2*var(--u));height:calc(9.2*var(--u));color:#6b7278!important;font-size:calc(3.4*var(--u))!important}
+.pad .u{left:33%;top:0;border-radius:calc(1.4*var(--u)) calc(1.4*var(--u)) 0 0}.pad .d{left:33%;bottom:0;border-radius:0 0 calc(1.4*var(--u)) calc(1.4*var(--u))}.pad .w{left:0;top:33%;border-radius:calc(1.4*var(--u)) 0 0 calc(1.4*var(--u))}.pad .e{right:0;top:33%;border-radius:0 calc(1.4*var(--u)) calc(1.4*var(--u)) 0}.pad i{left:33%;top:33%}
+.pad button.on{background:#4a5257;color:#e0f8d0!important}
+.four{width:calc(31*var(--u));height:calc(31*var(--u))}.four button{position:absolute;width:calc(11.4*var(--u));height:calc(11.4*var(--u));border-radius:50%;background:var(--berry);box-shadow:0 calc(.8*var(--u)) 0 #0004}
+.four .x,.four .y{background:var(--berry2)}.four .x{left:31.6%;top:0}.four .b{left:31.6%;bottom:0}.four .y{left:0;top:31.6%}.four .a{right:0;top:31.6%}
+.four button.on{transform:translateY(calc(.8*var(--u)));box-shadow:none;filter:brightness(1.25)}
+.body .pill{width:calc(13*var(--u));height:calc(4.6*var(--u));border-radius:calc(2.3*var(--u));background:#77756d;color:#f1ece4;font-size:calc(2.5*var(--u))}.body .pill.on{background:var(--dark)}
+.up{--u:max(3.2px,min(calc((100vh - 118px)/139),calc((100vw - 460px)/92)))}
+.up .body{width:calc(92*var(--u));height:calc(134*var(--u));border-radius:calc(4*var(--u)) calc(4*var(--u)) calc(15*var(--u)) calc(4*var(--u));margin-top:calc(4*var(--u))}
+.up .glass{left:calc(2.5*var(--u));top:calc(2.5*var(--u));width:calc(87*var(--u));height:calc(78.8*var(--u));padding:calc(2.5*var(--u));border-radius:calc(2.4*var(--u))}
+.up .pad{left:calc(6*var(--u));top:calc(88*var(--u))}.up .four{right:calc(5*var(--u));top:calc(86*var(--u))}
+.up .select{left:calc(30.5*var(--u));bottom:calc(6*var(--u))}.up .start{left:calc(48*var(--u));bottom:calc(6*var(--u))}
+.up .bump.l{left:calc(5*var(--u))}.up .bump.r{right:calc(5*var(--u))}
+.flat{--w:min(800px,calc(100vw - 440px),calc((100vh - 130px)*10/9));--u:clamp(3.4px,calc(var(--w)/150),5.2px)}
+.flat .body{width:calc(var(--w) + 84*var(--u));height:calc(var(--w)*.9 + 9*var(--u));border-radius:calc(12*var(--u));margin-top:calc(4*var(--u))}
+.flat .glass{left:calc(39.5*var(--u));top:calc(2*var(--u));width:calc(var(--w) + 5*var(--u));height:calc(var(--w)*.9 + 5*var(--u));padding:calc(2.5*var(--u));border-radius:calc(2.4*var(--u))}
+.flat .pad{left:calc(6.5*var(--u));top:22%}.flat .four{right:calc(4.5*var(--u));top:20%}
+.flat .select{left:calc(13.5*var(--u));bottom:18%}.flat .start{right:calc(13.5*var(--u));bottom:18%}
+.flat .bump.l{left:calc(14*var(--u))}.flat .bump.r{right:calc(14*var(--u))}
+.flat .say{display:none}main.flat{grid-template-columns:auto}
+@media(min-width:1660px){.flat .say{display:flex}main.flat{grid-template-columns:170px auto 170px}.flat{--w:min(800px,calc(100vw - 860px),calc((100vh - 130px)*10/9))}}
+@media(max-width:860px){main{grid-template-columns:1fr 1fr;align-items:start}.body{grid-column:1/-1;grid-row:1;justify-self:center}.say.l{text-align:left}.up{--u:min(calc((100vw - 24px)/92),calc((100vh - 90px)/139))}}
+</style></head><body>
+<nav><span id="what"><button data-v="design" aria-pressed="true">The new design</button><button data-v="verilog" aria-pressed="false">The Verilog</button></span><span id="size"><button data-v="hand" aria-pressed="true">Handheld</button><button data-v="big" aria-pressed="false">Big screen</button><button id="true" data-v="real" aria-pressed="false">Real size</button></span><em id="note" aria-live="polite"></em></nav>
+<main id="m" class="up">
+<div class="say l"><p><b>L</b><span id="t-l"></span></p><p><b>Pad, arrow keys</b><span id="t-pad"></span></p><p><b>Select, S key</b><span id="t-select"></span></p></div>
+<div class="body">
+ <button class="bump l" data-k="l">L</button><button class="bump r" data-k="r">R</button>
+ <div class="glass"><canvas id="c" width="800" height="720" aria-label="The Pocket's screen"></canvas></div>
+ <div class="pad"><i></i><button class="u" data-k="up" aria-label="up">&#9650;</button><button class="w" data-k="left" aria-label="left">&#9664;</button><button class="e" data-k="right" aria-label="right">&#9654;</button><button class="d" data-k="down" aria-label="down">&#9660;</button></div>
+ <div class="four"><button class="x" data-k="x">X</button><button class="y" data-k="y">Y</button><button class="a" data-k="a">A</button><button class="b" data-k="b">B</button></div>
+ <button class="pill select" data-k="select">SELECT</button><button class="pill start" data-k="start">START</button>
+</div>
+<div class="say r"><p><b>R</b><span id="t-r"></span></p><p><b>A</b><span id="t-a"></span></p><p><b>B</b><span id="t-b"></span></p><p><b>X</b><span id="t-x"></span></p><p><b>Y</b><span id="t-y"></span></p><p><b>Start, Return key</b><span id="t-start"></span></p></div>
+</main>
+<script>
+"use strict";
+const N=19,P=361,PASS=-1,NONE=-1;
+/* ---------------------------------------------------------------- the rules: stones, captures, ko, no suicide */
+const beside=Array.from({length:P},(_,i)=>{const x=i%N,y=i/N|0;return [x&&i-1,x<18&&i+1,y&&i-N,y<18&&i+N].filter((v,k)=>[x>0,x<18,y>0,y<18][k])});
+function group(g,i){const c=g[i],s=[i],seen=new Set(s),free=new Set();for(let k=0;k<s.length;k++)for(const j of beside[s[k]])if(g[j]===0)free.add(j);else if(g[j]===c&&!seen.has(j)){seen.add(j);s.push(j)}return{s,free}}
+function put(b,c,m){                                                    // the board after the move, or null if it is not allowed
+  if(m===PASS)return{g:b.g,ko:NONE,took:b.took,last:PASS};
+  if(b.g[m]||m===b.ko)return null;
+  const g=b.g.slice(),took=[...b.took];g[m]=c;let gone=[];
+  for(const j of beside[m])if(g[j]===3-c){const q=group(g,j);if(!q.free.size){q.s.forEach(k=>g[k]=0);gone.push(...q.s)}}
+  const own=group(g,m);if(!own.free.size)return null;took[c]+=gone.length;
+  return{g,took,last:m,ko:gone.length===1&&own.s.length===1&&own.free.size===1?gone[0]:NONE}}
+/* stones given to Black at the start, where KataGo's own program puts them: the corners, the sides, the centre. White then moves first, for half a point */
+const GIVEN=n=>{const c=[72,288,60,300];return n<2?[]:n<5?c.slice(0,n):[...c,...[174,186,66,294].slice(0,(n-4>>1)*2),...(n&1?[180]:[])]},stand=n=>{const g=new Uint8Array(P);for(const i of GIVEN(n))g[i]=1;return g};
+/* ---------------------------------------------------------------- a game is a tree: every board knows where it came from and every way on. Nothing is thrown away */
+class Game{
+  constructor(o){Object.assign(this,{name:"",you:1,level:1,given:0,opened:0,cur:0,ended:false,nodes:[{p:-1,c:o?.given?1:2,m:PASS}],marks:[],...o});this.id=Game.count=(Game.count||0)+1;this.boards=[{g:stand(this.given),ko:NONE,took:[0,0,0],last:NONE}];this.seen=[];
+    this.nodes.forEach((n,i)=>{n.k=[];if(n.next===undefined)n.next=NONE;if(i){this.nodes[n.p].k.push(i);if(this.nodes[n.p].next===NONE)this.nodes[n.p].next=i}})}
+  board(i=this.cur){const w=[];let k=i;while(!this.boards[k]){w.push(k);k=this.nodes[k].p}while(w.length){k=w.pop();this.boards[k]=put(this.boards[this.nodes[k].p],this.nodes[k].c,this.nodes[k].m)}return this.boards[i]}
+  mover(i=this.cur){return 3-this.nodes[i].c}
+  depth(i=this.cur){let d=0;while(this.nodes[i].p>=0){i=this.nodes[i].p;d++}return d}
+  path(i=this.cur){const w=[];while(i>0){w.push(i);i=this.nodes[i].p}return w.reverse()}
+  line(){const w=[0,...this.path()];let i=this.cur;while(this.nodes[i].next!==NONE){i=this.nodes[i].next;w.push(i)}return w}
+  over(i=this.cur){const n=this.nodes[i];return i>0&&n.p>0&&n.m===PASS&&this.nodes[n.p].m===PASS}
+  add(m){const n=this.nodes[this.cur],old=n.k.find(k=>this.nodes[k].m===m);if(old!==undefined){n.next=old;this.cur=old;return false}
+    const b=put(this.board(),this.mover(),m);if(!b)return null;const i=this.nodes.length;this.nodes.push({p:this.cur,c:this.mover(),m,k:[],next:NONE});this.boards[i]=b;n.k.push(i);n.next=i;this.cur=i;return true}
+  cost(i){const n=this.nodes[i],a=this.nodes[n.p];if(!a||a.lead===undefined||n.lead===undefined)return null;return(n.c===1?1:-1)*(a.lead-n.lead)}
+  dearest(){return this.line().filter(i=>i&&this.nodes[i].c===this.you&&this.cost(i)>0).sort((a,b)=>this.cost(b)-this.cost(a)).slice(0,3)}     // the three stones that cost you most
+  save(){return{name:this.name,you:this.you,level:this.level,given:this.given,opened:this.opened,cur:this.cur,ended:this.ended,marks:this.marks,nodes:this.nodes.map(n=>({p:n.p,c:n.c,m:n.m,next:n.next,lead:n.lead,win:n.win}))}}}
+/* ---------------------------------------------------------------- the network: one question at a time, the board on the screen first */
+/* two games are kept: one with you as Black, one with you as White. A mistake you have not mended outlives its game, as a short game of its own: the 12 newest */
+let book=[null,null,null],spare=[],now=null,open=1,level=1,side=1,given=0,asking=false,wrong=0;
+const games=()=>book.filter(Boolean);
+const seen=()=>now.seen[now.cur];
+async function wonder(){
+  if(asking||!now||wrong>5)return;const g=now;let i=g.cur;
+  if(g.seen[i]){i=g.line().find(k=>g.nodes[k].lead===undefined);if(i===undefined){if(g.over()&&!g.ended)finish(g);return}}
+  asking=true;
+  try{const r=await fetch("/look",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({moves:g.path(i).map(k=>[g.nodes[k].c,g.nodes[k].m]),next:g.mover(i),given:g.given})});if(!r.ok)throw 0;const a=await r.json();g.seen[i]=a;g.nodes[i].lead=a.lead;g.nodes[i].win=a.win;wrong=0}catch{wrong++}
+  asking=false;answer();dirty=true;save()}
+/* how weak the computer plays: to how much it likes each move it adds some chance, more on the lower levels. A move that stands out is still played */
+const CHANCE=[0,3,2.4,1.95,1.7,1.58,1.45,1.3,1.2,0],LIKE=["","FOR YOUR FIRST GAMES","IT IS BELOW 20 KYU",...["20 KYU","15 KYU","10 KYU","5 KYU","1 DAN","6 DAN"].map(s=>"IT PLAYS LIKE "+s),"IT IS ABOVE 9 DAN"];   // measured in whole games: match.py, fit.py
+function choose(a){if(a.passes||!a.order.length)return PASS;let most=-1e9,m=PASS;a.order.forEach((q,k)=>{const v=a.like[k]-CHANCE[now.level]*Math.log(-Math.log(Math.random()||1e-9));if(v>most){most=v;m=q}});return m}
+function answer(){                                                      // the computer moves, but only straight after a new stone of yours
+  if(!now||!now.due||place!=="board"||now.due!==now.cur||!seen())return;now.due=0;const a=seen();if(now.over())return;
+  const m=choose(a);
+  now.add(m);if(m!==PASS)hand=m;else{notice=90}bowl=false;save()}
+const result=g=>{const a=g.seen[g.cur];if(!a)return null;const st=c=>g.path().filter(k=>g.nodes[k].c===c&&g.nodes[k].m!==PASS).length;return a.points-st(1)-g.given+st(2)-(g.given?.5:6.5)};
+/* a win on the highest open level opens the next one, unless Black stones were given to you */
+function finish(g){const v=result(g);if(v===null)return;g.ended=true;g.name=(v>0)===(g.you===1)?"WON":"LOST";if(g.name==="WON"&&g.level===open&&open<9&&!(g.given&&g.you===1))g.opened=level=++open;g.marks=g.dearest().map(i=>({at:g.nodes[i].p,was:i,done:false}));dirty=true;save()}
+/* ---------------------------------------------------------------- where you are */
+let place="board",hand=180,bowl=false,flash=0,notice=0,row=0,page=0,which=1,sure=false,walked=false,tick=0,dirty=true,ask=null;
+const NAMES=["up","down","left","right","a","b","x","y","l","r","select","start"],held=new Set(),old=new Set(),runs={},used=new Set();
+const waiting=()=>[...games(),...spare].flatMap(g=>g.marks.filter(m=>!m.done).map(m=>({g,m})));
+const shown=()=>place==="board"?now:row===0?book[which]:row===4?waiting()[page]?.g:sure?book[side]:null;                    // the game whose board is on the screen. A new game shows its first board
+const hold=k=>held.has(k);
+const ways=()=>now.nodes[now.cur].k.filter(k=>now.nodes[k].m!==PASS);
+/* the lights: points that the held button shows. While they are on, the pad goes from light to light */
+function lights(){
+  if(place!=="board")return[];
+  if(hold("y"))return(seen()?.order||[]).slice(0,5);
+  if(hold("x"))return tight().map(t=>t.at);
+  return[]}
+function tight(){                                                       // groups with one, two or three free points, or lost in a ladder
+  const g=now.board().g,done=new Set(),out=[],lost=new Set(seen()?.caught||[]);
+  for(let i=0;i<P;i++)if(g[i]&&!done.has(i)){const q=group(g,i);q.s.forEach(k=>done.add(k));const n=q.free.size,dead=q.s.some(k=>lost.has(k));if(n<4||dead){const mx=q.s.reduce((a,k)=>a+k%N,0)/q.s.length,my=q.s.reduce((a,k)=>a+(k/N|0),0)/q.s.length;
+    out.push({at:q.s.reduce((a,k)=>Math.hypot(k%N-mx,(k/N|0)-my)<Math.hypot(a%N-mx,(a/N|0)-my)?k:a),n,dead,s:q.s})}}
+  return out}
+function toward(list,dx,dy){                                            // the nearest light in that direction
+  const x=hand%N,y=hand/N|0;let best=null,far=1e9;for(const i of list){const u=i%N-x,v=(i/N|0)-y,along=u*dx+v*dy,off=Math.abs(u*dy-v*dx);if(along<=0)continue;const d=along+off*(off>along?4:1);if(d<far){far=d;best=i}}if(best!==null)hand=best}
+const goTo=i=>{now.cur=i;now.due=0;bowl=false;const n=now.nodes[i];hand=n.next!==NONE&&now.nodes[n.next].m!==PASS?now.nodes[n.next].m:n.m!==PASS?n.m:hand;if(i&&n.next===NONE&&n.c===now.you&&!now.over())now.due=i;begins()};
+const begins=()=>{now.first=now.nodes.length<2&&now.mover(0)!==now.you};                 // at the end of a line, after your own stone, the computer answers; and it begins when you are White
+function back(big){if(!now.cur)return;const w=marks();let i=now.nodes[now.cur].p;if(big)while(i>0&&!w.has(i))i=now.nodes[i].p;let child=now.cur;while(now.nodes[child].p!==i)child=now.nodes[child].p;now.nodes[i].next=child;goTo(i)}
+function on(big){const w=marks();let first=true;do{const n=now.nodes[now.cur];if(n.next===NONE)return;const way=first&&!bowl&&n.k.find(k=>now.nodes[k].m===hand);if(way)n.next=way;first=false;goTo(n.next)}while(big&&!w.has(now.cur)&&now.nodes[now.cur].next!==NONE)}
+const marks=()=>new Set(now.line().filter(i=>now.nodes[i].k.length>1||now.marks.some(m=>m.at===i)));
+function play(m){if(now.over()||(now.due&&now.due===now.cur))return;const c=now.mover(),r=now.add(m);if(r===null){flash=24;return}if(r&&c===now.you)now.due=now.cur;hand=m!==PASS?m:hand;bowl=false;
+  if(r&&ask&&now.nodes[now.cur].p===ask.m.at)ask.mine=now.cur;save()}
+/* one press goes to the next point where a stone can stand, over all the taken ones */
+function free(i,dx,dy){if(!dx&&!dy)return NONE;const g=now.board().g;let x=i%N+dx,y=(i/N|0)+dy;for(;x>=0&&y>=0&&x<N&&y<N;x+=dx,y+=dy)if(!g[y*N+x])return y*N+x;return NONE}
+function pad(dx,dy,fresh){
+  if(place==="menu"){sure=false;if(dy)do row=(row+dy+5)%5;while(!alive(row));else if(dx)turn(dx);return}
+  const l=lights();if(hold("x")||hold("y")){if(l.length)toward(l,dx,dy);return}
+  if(bowl){if(dx<0)bowl=false;return}
+  let x=hand%N,y=hand/N|0;const on=(v,d)=>v+d<0||v+d>18?0:d;
+  if(hold("b")&&(on(x,dx)||dy)){x=Math.min(18,Math.max(0,x+dx*6));y=Math.min(18,Math.max(0,y+dy*6));hand=y*N+x;return}
+  const to=dx&&dy&&!(on(x,dx)&&on(y,dy))?free(hand,on(x,dx),on(y,dy)):free(hand,dx,dy);                       // aslant along an edge slides on
+  if(to!==NONE)hand=to;else if(dx>0&&!dy&&fresh)bowl=true}
+/* the places of this game, newest first: each stone further than three points from those before it, because the pad reaches the near ones */
+function places(){const w=[];for(const i of now.path().reverse()){const m=now.nodes[i].m;if(m!==PASS&&w.every(q=>Math.max(Math.abs(q%N-m%N),Math.abs((q/N|0)-(m/N|0)))>3))w.push(m)}return w}
+function before(){const w=places();if(w.length)hand=w[(w.indexOf(hand)+1)%w.length]}                 // from the newest stone to the place before it, and so on; from anywhere else, to the newest stone
+const alive=i=>i===0?games().length>0:i===4?waiting().length>0:true;                 // a line of the menu with nothing behind it is drawn faint, and the pad goes over it, as over a taken point
+function turn(d){const n=waiting().length;if(row===0){if(book[3-which])which=3-which}else if(row===1)side=3-side;else if(row===2)level=Math.min(open,Math.max(1,level+d));else if(row===3){given=Math.min(9,Math.max(0,given+d));if(given===1)given=d>0?2:0}else if(n)page=(page+d+n)%n}
+/* a new game takes the place of the last one of that colour. What you have not mended yet stays */
+function putAway(g){for(const m of g.marks.filter(m=>!m.done).reverse()){const w=[0,...g.path(m.at),m.was],nodes=w.map((i,k)=>{const n=g.nodes[i];return{p:k-1,c:n.c,m:n.m,lead:n.lead,win:n.win}});spare.unshift(new Game({name:g.name,you:g.you,level:g.level,given:g.given,ended:true,cur:w.length-2,nodes,marks:[{at:w.length-2,was:w.length-1,done:false}]}))}spare=spare.filter(q=>q.marks.some(m=>!m.done)).slice(0,12)}
+function menu(){place="menu";sure=walked=false;page=0;which=now&&book[now.you]===now?now.you:book[1]?1:2;row=waiting().length&&now&&(ask||now.over())?4:games().length?0:1}
+function enter(){
+  if(row===0){const g=book[which];if(!g)return;if(g!==now||walked){now=g;ask=null;goTo(g.cur)}place="board";return}
+  if(row<4){const g=book[side];if(g&&!g.ended&&g.nodes.length>2&&!sure){sure=true;return}if(g)putAway(g);now=book[side]=new Game({you:side,level,given});hand=180;bowl=sure=false;ask=null;place="board";now.due=0;begins();return save()}
+  {const q=waiting()[page];if(!q)return;now=q.g;ask={m:q.m,mine:0};now.nodes[q.m.at].next=q.m.was;goTo(q.m.at);place="board"}}
+/* ---------------------------------------------------------------- the buttons, sixty times a second. Held, they run: the first step at once, then after 17 frames, then every 4 */
+function frame(){
+  if(real)return relay();
+  tick++;if(flash)flash--,dirty=true;if(notice)notice--,dirty=true;
+  const hit=k=>held.has(k)&&!old.has(k),go=k=>{runs[k]=held.has(k)?(runs[k]===17?14:(runs[k]??-1)+1):-1;return runs[k]===0||runs[k]===17};
+  const u=go("up"),d=go("down"),l=go("left"),r=go("right"),bk=go("l"),fw=go("r");
+  if(u||d||l||r){for(const k of"abxy")if(hold(k))used.add(k);pad(l?-1:r?1:0,u?-1:d?1:0,hit("right"));dirty=true}
+  if(bk||fw){if(hold("b"))used.add("b");const g=shown();if(place==="board"){bk?back(hold("b")):on(hold("b"))}else if(g&&row===0){walked=true;const w=g.line(),k=w.indexOf(g.cur);g.cur=w[Math.min(w.length-1,Math.max(0,k+(bk?-1:1)))]}dirty=true}
+  if(hit("a")){dirty=true;if(place==="menu")enter();else if(bowl)play(PASS);else{const w=ways().find(k=>now.nodes[k].m===hand);if(w)on(false);else play(hand)}}
+  if(!held.has("b")&&old.has("b")){dirty=true;if(!used.has("b")){if(place==="menu"){if(sure)sure=false;else if(now)place="board"}else if(bowl)bowl=false;else before()}used.delete("b")}
+  if(hit("select")&&place==="board"){const w=ways();if(w.length>1){const k=w.findIndex(i=>now.nodes[i].m===hand);hand=now.nodes[w[(k+1)%w.length]].m;dirty=true}}
+  if(hit("start")){if(place==="menu"&&now)place="board";else menu();dirty=true}
+  if(now&&place==="board"&&now.first&&seen()){now.first=false;now.due=0;now.add(choose(seen()));hand=now.nodes[now.cur].m;dirty=true}
+  for(const k of NAMES)if(held.has(k)!==old.has(k)){held.has(k)?old.add(k):old.delete(k);dirty=true}
+  if(place==="board"&&!bk&&!fw&&!hold("l")&&!hold("r")){answer();wonder()}
+  if(ask&&ask.mine&&now.nodes[ask.mine].lead!==undefined&&!ask.m.done&&now.seen[ask.m.at]?.order.slice(0,5).includes(now.nodes[ask.mine].m)){ask.m.done=true;save()}
+  if(now?.due&&tick%6===0)dirty=true;
+  if(dirty){dirty=false;draw();tell()}}
+/* ---------------------------------------------------------------- the screen: 800 x 720 in four shades, drawn as the circuit draws it */
+const W=800,H=720,pix=new Uint8Array(W*H),cv=document.getElementById("c"),cx=cv.getContext("2d"),full=typeof OffscreenCanvas==="function"?new OffscreenCanvas(W,H).getContext("2d"):null,img=cx.createImageData(W,H),out=new Uint32Array(img.data.buffer),SHADE=[0xffd0f8e0,0xff70c088,0xff566834,0xff201808];
+const dot=(x,y,s)=>{if(x>=0&&x<W&&y>=0&&y<H)pix[y*W+x]=s},box=(x,y,w,h,s)=>{for(let j=Math.max(0,y);j<Math.min(H,y+h);j++)pix.fill(s,j*W+Math.max(0,x),j*W+Math.min(W,x+w))};
+const FONT={"0":".###.#...##..###.#.###..##...#.###.","1":"..#...##....#....#....#....#...###.","2":".###.#...#....#...#...#...#...#####","3":"#####...#...#.....#.....##...#.###.","4":"...#...##..#.#.#..#.#####...#....#.","5":"######....####.....#....##...#.###.","6":"..##..#...#....####.#...##...#.###.","7":"#####....#...#...#...#....#....#...","8":".###.#...##...#.###.#...##...#.###.","9":".###.#...##...#.####....#...#..##..",".":"..........................##...##..","A":".###.#...##...#######...##...##...#","B":"####.#...##...#####.#...##...#####.","C":".###.#...##....#....#....#...#.###.","E":"######....#....####.#....#....#####","I":".###...#....#....#....#....#...###.","K":"#...##..#.#.#..##...#.#..#..#.#...#","L":"#....#....#....#....#....#....#####","N":"#...###..##.#.##..###...##...##...#","O":".###.#...##...##...##...##...#.###.","P":"####.#...##...#####.#....#....#....","R":"####.#...##...#####.#.#..#..#.#...#","S":".#####....#.....###.....#....#####.","T":"#####..#....#....#....#....#....#..","U":"#...##...##...##...##...##...#.###.","W":"#...##...##...##.#.##.#.##.#.#.#.#.","Y":"#...##...#.#.#...#....#....#....#..","G":".###.#...##....#.####...##...#.####","-":"...............#####...............","D":"####.#...##...##...##...##...#####.","F":"######....#....####.#....#....#....","H":"#...##...##...#######...##...##...#","J":"..###...#....#....#....#.#..#..##..","M":"#...###.###.#.##.#.##...##...##...#","Q":".###.#...##...##...##.#.##..#..##.#","V":"#...##...##...##...##...#.#.#...#..","X":"#...##...#.#.#...#...#.#.#...##...#","Z":"#####....#...#...#...#...#....#####","+":".......#....#..#####..#....#.......","?":".###.#...#....#...#...#.........#.."};
+const text=(s,x,y,z,shade)=>{for(const ch of String(s)){const f=FONT[ch];if(f)for(let i=0;i<35;i++)if(f[i]==="#")box(x+i%5*z,y+(i/5|0)*z,z,z,shade);x+=6*z}};
+const FORM={};function form(n){if(FORM[n])return FORM[n];const m=n>>1,f=new Uint8Array(n*n),inn=(r,x,y)=>4*(x*x+y*y)<=r*r;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=i-m,y=j-m;f[j*n+i]=!inn(n-1,x,y)?0:!inn(n-4,x,y)?1:inn(n-9,x,y)&&!inn(n-6,x-3,y-3)?3:2}return FORM[n]=f}
+function stone(px,py,n,c){const f=form(n),m=n>>1;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const v=c===1?f[j*n+i]:f[(n-1-j)*n+n-1-i];if(v)dot(px-m+i,py-m+j,c===1?(v===3?2:3):v===1?3:v===3?1:0)}}
+function goban(b,x0,y0,q,extra={}){                                    // a board anywhere, any size
+  const h=q>>1,at=i=>[x0+(i%N)*q+h,y0+(i/N|0)*q+h],e=q*18;
+  for(let k=0;k<N;k++){box(x0+h,y0+h+k*q,e+1,1,2);box(x0+h+k*q,y0+h,1,e+1,2)}
+  for(const t of[0,18]){box(x0+h-1,y0+h+t*q-1,e+3,3,2);box(x0+h+t*q-1,y0+h-1,3,e+3,2)}
+  for(const a of[3,9,15])for(const c of[3,9,15]){const[u,v]=at(c*N+a);for(let j=-4;j<5;j++)for(let i=-4;i<5;i++)if(Math.abs(i)+Math.abs(j)<=(q>30?5:3))dot(u+i,v+j,2)}
+  for(let i=0;i<P;i++)if(b.g[i])stone(...at(i),q-(q&1?0:1),b.g[i]);
+  if(b.last>=0){const[u,v]=at(b.last),r=q>30?6:4;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.abs(i)+Math.abs(j)<=r+1)dot(u+i,v+j,b.g[b.last]===1?0:3)}
+  return at}
+const corners=(u,v,r,n)=>{for(const sx of[-1,1])for(const sy of[-1,1]){box(sx<0?u-r:u+r-n+1,sy<0?v-r:v+r-3,n,4,3);box(sx<0?u-r:u+r-3,sy<0?v-r:v+r-n+1,4,n,3)}};
+const disc=(u,v,r,s)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+r)dot(u+i,v+j,s)};
+const mid=(s,u,v,z,shade)=>text(s,u-(String(s).length*6*z-z)/2|0,v-(7*z>>1),z,shade);
+function draw(){
+  pix.fill(1);place==="board"&&now?drawBoard():drawMenu();show()}
+function show(){                                                        // the 800 x 720 picture, then onto as many of this Mac's own pixels as there is room for, so no thin line gets lost
+  for(let i=0;i<out.length;i++)out[i]=SHADE[pix[i]];if(!full)return cx.putImageData(img,0,0);
+  full.putImageData(img,0,0);const w=Math.max(80,Math.round(cv.clientWidth*devicePixelRatio)),h=Math.round(w*.9);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cx.imageSmoothingEnabled=w%W!==0;cx.imageSmoothingQuality="high";cx.drawImage(full.canvas,0,0,w,h)}
+function drawBoard(){
+  const b=now.board(),a=seen(),at=goban(b,8,8,37),n=now.nodes[now.cur],w=ways(),over=now.over();
+  if(hold("x")||over){                                                 // the board as it is: whose land, and which groups are short of breath
+    const t=over?[]:tight(),mine=new Set(t.map(q=>q.at));
+    if(a)for(let i=0;i<P;i++){const v=+a.land[i];if(v&&v!==b.g[i]&&!mine.has(i)){const[u,z]=at(i);box(u-6,z-6,13,13,3);if(v===2)box(u-5,z-5,11,11,0)}}
+    for(const q of t){const c=b.g[q.at],[u,v]=at(q.at),s=c===1?0:3;box(u-10,v-11,21,23,c===1?3:0);mid(q.dead?"X":q.n,u,v,3,s)}}
+  else if(hold("y")&&a)a.order.slice(0,5).forEach((i,k)=>{const[u,v]=at(i);disc(u,v,15,2);mid(k+1,u,v,3,0)});
+  else if(w.length>1||(ask&&now.cur===ask.m.at))w.forEach((k,j)=>{const m=now.nodes[k],[u,v]=at(m.m);stone(u,v,31,m.c);mid(j+1,u,v,3,m.c===1?0:3)});           // a fork: every way on, as a small stone with its number
+  if(!bowl&&!over&&!(flash&4)){const[u,v]=at(hand);corners(u,v,18,9)}
+  // the strip: both bowls, and the game so far
+  const y=now.you,mover=now.mover(),X=716;stone(X+39,26,37,1);stone(X+39,693,37,2);
+  const wait=now.due===now.cur&&now.due>0,bar=v=>{for(let i=0;i<37;i++)if(!wait||((i+(tick>>1))&8))box(X+21+i,v,1,5,3)};if(!over)bar(mover===1?49:666);
+  const pass=!over&&(bowl||notice>0),who=bowl?mover:3-mover;for(const c of[1,2])pass&&who===c?text("PASS",X+4,c===1?62:637,3,3):mid(b.took[c],X+39,c===1?75:646,4,3);if(bowl&&!over&&!(flash&4))corners(X+39,mover===1?26:693,22,11);
+  if(ask&&ask.mine&&now.path().includes(ask.mine)||ask&&now.cur===ask.m.at){drawCosts(X);return}
+  if(over){drawEnd(X);return}
+  const line=now.line(),z=line.length<=128?4:line.length<=256?2:1,here=line.indexOf(now.cur),mk=marks();let win=.5;box(X+11,99,58,514,2);box(X+12,100,56,512,1);for(let k=0;k<512;k+=8)box(X+40,100+k,1,4,2);
+  line.forEach((i,k)=>{if(now.nodes[i].win!==undefined)win=now.nodes[i].win;const cut=Math.round(56*win),u=k>here;box(X+12,100+k*z,cut,z,u?2:3);box(X+12+cut,100+k*z,56-cut,z,u?1:0)});
+  line.forEach((i,k)=>{if(!mk.has(i))return;const v=100+k*z+(z>>1),dear=now.marks.find(m=>m.at===i);if(now.nodes[i].k.length>1){box(X+1,v-1,9,3,3);box(X+1,v-5,3,9,3)}if(dear)for(let j=0;j<8;j++)box(X+70+j,v-j,1,2*j+1,3)})}      // left a fork, right one of your three dearest stones
+const signed=v=>{const s=(-v).toFixed(1);return v<=0.04?"0.0":s.length>4?s.slice(0,3):s};
+function drawCosts(X){const w=now.nodes[ask.m.at].k;w.slice(0,5).forEach((k,j)=>{const c=now.cost(k),v=112+j*92,on=now.path().includes(k)||now.nodes[ask.m.at].next===k;stone(X+20,v+10,31,now.nodes[k].c);mid(j+1,X+20,v+10,3,now.nodes[k].c===1?0:3);text(c===null?"...":signed(c),X+4,v+34,3,3);if(on)box(X+4,v+60,70,4,3)});if(ask.m.done)text("GOOD",X+4,584,3,3)}
+function drawEnd(X){const v=result(now);if(v===null)return;stone(X+39,150,37,v>0?1:2);text("WINS",X+4,184,3,3);text(Math.abs(v)<10?` ${Math.abs(v)}`:Math.abs(v)<100?Math.abs(v):Math.floor(Math.abs(v)),X+4,214,3,3);if(now.ended){if(now.opened){text("OPEN",X+4,300,3,3);text(`LV ${now.opened}`,X+4,330,3,3)}const n=now.marks.filter(m=>!m.done).length;if(n){text(`${n} TO`,X+4,416,3,3);text("FIX",X+4,446,3,3);text("B+L",X+4,490,3,2)}}}
+/* the menu: the board stays, and always shows the game the line is about */
+const ROWS=["CONTINUE","NEW GAME","LEVEL","HANDICAP","MISTAKES"],COLOUR=["","BLACK","WHITE"];
+function drawMenu(){
+  const q=waiting(),g=shown(),empty={g:stand(given),last:NONE},fix=row===4&&q[page],at=goban(fix?{...g.board(fix.m.at),last:NONE}:g?g.board():empty,16,72,25);
+  if(fix){const n=g.nodes[fix.m.was],[u,v]=at(n.m);stone(u,v,21,n.c);corners(u,v,16,8)}                                   // the dear stone itself, in the corners that always mean: here
+  const val=[games().length?COLOUR[which]:"",COLOUR[side],"",given?`${given} STONES`:"EVEN",q.length?`${page+1} OF ${q.length}`:""],more=[[book[1]&&which===2,book[2]&&which===1],[1,1],[0,0],[given>0,given<9],[q.length>1,q.length>1]];
+  ROWS.forEach((r,i)=>{const y=84+i*96,me=i===row,x=me&&(more[i][0]||more[i][1])?580:556;if(me)stone(526,y+14,37,g?g.you:side);text(r,556,y,4,alive(i)?3:2);text(val[i],x,y+38,4,me?3:2);      // the stone beside the line is yours, in the colour you play
+    if(me){const yy=y+52,e=x+val[i].length*24+4;for(let j=0;j<10;j++){if(more[i][0])box(558+j,yy-j,2,2*j+1,3);if(more[i][1])box(e+10-j,yy-j,2,2*j+1,3)}}
+    if(i===2)for(let k=1;k<10;k++){const u=567+(k-1)*24,v=y+53,s=me?3:2;if(k===level)mid(k,u,v,3,s);else k<=open?disc(u,v,6,s):box(u-1,v-1,4,4,2);if(k===level&&me)corners(u,v,17,7)}});      // the nine levels: open ones are full, closed ones only a dot, yours is the number
+  const cap=fix?["THIS STONE COST",`${Math.max(0,g.cost(fix.m.was)).toFixed(1)} POINTS`]:sure?["THIS GAME GOES","A AGAIN TO START"]:g?[(g.name?`YOU ${g.name} `:"")+`MOVE ${g.depth()}${g.name?"":` OF ${g.line().length-1}`}`,`LEVEL ${g.level}  ${g.given?g.given+" STONES":"EVEN"}`]:row===2?[LIKE[level],level<open?"":open>8?"EVERY LEVEL IS OPEN":given&&side===1?`NO STONES TO OPEN ${open+1}`:`WIN TO OPEN ${open+1}`]:[given?side===1?`YOU GET ${given} STONES`:`YOU GIVE ${given} STONES`:"YOU ARE "+COLOUR[side],(given?"WHITE":"BLACK")+" STARTS"];
+  text(cap[0],28,576,4,3);text(cap[1],28,614,4,3);text(row&&row<4?"A START":"A GO IN",556,576,4,2);if(sure||now)text(sure?"B KEEP":"B BACK",556,614,4,2)}
+/* ---------------------------------------------------------------- the page around the screen: what each button does at this moment */
+function tell(){
+  const m=place==="menu",b=hold("b"),x=hold("x"),y=hold("y"),t={pad:m?"up, down: choose. left, right: change it":b?"six points at a time":x?"from tight group to tight group":y?"from idea to idea":bowl?"left: back to the board":"to the next free point; hold to run",
+   l:b&&!m?"back to the last fork or mistake":"one move back, hold to run",r:b&&!m?"on to the next fork or mistake":ways&&now&&!m&&ways().length>1?"follow the way under the cursor":"one move on, hold to run",
+   a:m?(row&&row<4?(sure?"start; the old game goes":"start the game"):"go in"):bowl?"pass":"play a stone here",b:m?(sure?"keep the old game":now?"back to the game":""):b?"bigger steps":"tap: to the place before. hold: bigger steps",x:m?"":x?"free points, ladders, land":"hold: the board as it is",y:m?"":y?"its five ideas":"hold: what the computer would do",select:!m&&now&&ways().length>1?"to the next way":"only at a fork",start:m?"back":"menu"};
+  if(real)Object.assign(t,{pad:"one point; hold to run",l:"one move back, hold to run",r:"one move on, hold to run",a:"play a stone",b:"to the newest move",x:"hold: whose land",y:"hold: its five ideas",select:"to its next idea",start:"pass, new game"});
+  for(const k in t){const e=document.getElementById("t-"+k);if(e.textContent!==t[k])e.textContent=t[k];e.className=(k==="pad"&&(b||x||y))||(b&&"lr".includes(k))||(hold(k))?"now":""}}
+/* ---------------------------------------------------------------- keys, touch, memory */
+const KEY={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",a:"a",b:"b",x:"x",y:"y",l:"l",r:"r",s:"select",Enter:"start"},B={};document.querySelectorAll("button[data-k]").forEach(b=>B[b.dataset.k]=b);
+const tapped=new Set(),set=(k,v)=>{B[k].classList.toggle("on",v);if(v){held.add(k);tapped.add(k)}else if(tapped.has(k)&&!old.has(k))setTimeout(()=>set(k,false),17);else{held.delete(k);tapped.delete(k)}};
+const name=e=>KEY[e.key.length===1?e.key.toLowerCase():e.key];
+addEventListener("keydown",e=>{const k=name(e);if(!k||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();if(!e.repeat)set(k,true)});addEventListener("keyup",e=>{const k=name(e);if(k)set(k,false)});addEventListener("blur",()=>[...held].forEach(k=>set(k,false)));
+for(const k in B){const b=B[k];b.tabIndex=-1;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(k,true)};b.onpointerup=b.onpointercancel=()=>set(k,false)}
+/* a real controller: its buttons by where they sit, as on the Pocket. Below is B, right is A, left is Y, above is X */
+const SPOT={0:"b",1:"a",2:"y",3:"x",4:"l",5:"r",8:"select",9:"start",12:"up",13:"down",14:"left",15:"right"};let was=new Set();
+function controller(){const on=new Set();for(const g of navigator.getGamepads?.()||[]){if(!g)continue;for(const i in SPOT)if(g.buttons[i]?.pressed)on.add(SPOT[i]);const[x=0,y=0]=g.axes;if(x<-.5)on.add("left");if(x>.5)on.add("right");if(y<-.5)on.add("up");if(y>.5)on.add("down")}
+  for(const k of on)if(!was.has(k))set(k,true);for(const k of was)if(!on.has(k))set(k,false);was=on}
+/* the Verilog: this page sends it the buttons and shows the picture the circuit draws, nothing else */
+let real=false,sent="",wire=null,queue=Promise.resolve();const note=t=>document.getElementById("note").textContent=t;
+function relay(){const s=JSON.stringify([...held]);if(s!==sent){sent=s;queue=queue.then(()=>fetch("/circuit/keys",{method:"POST",headers:{"Content-Type":"application/json"},body:s})).catch(()=>{})}for(const k of NAMES)held.has(k)?old.add(k):old.delete(k)}
+async function verilog(on){
+  if(on===real)return;real=on;wire?.abort();sent="";tell();if(!on){note("");dirty=true;return}
+  note("Starting the circuit");const mine=wire=new AbortController(),b=new Uint8Array(W*H/4);let n=0;
+  try{const r=(await fetch("/circuit/screen",{signal:mine.signal})).body.getReader();for(;;){const{done,value}=await r.read();if(done)break;for(let o=0;o<value.length;){const m=Math.min(b.length-n,value.length-o);b.set(value.subarray(o,o+m),n);n+=m;o+=m;
+    if(n===b.length){n=0;if(wire!==mine)return;note("");for(let i=0,j=0;i<b.length;i++){const v=b[i];pix[j++]=v&3;pix[j++]=v>>2&3;pix[j++]=v>>4&3;pix[j++]=v>>6}show()}}}}catch{}
+  if(wire===mine&&real)note("The circuit has stopped. Choose the new design, then the Verilog again")}
+let mm=0;async function measure(){try{const d=await(await fetch("/screens")).json(),q=d.find(q=>q.w===screen.width&&q.h===screen.height)||d[0];mm=q.w/q.mm}catch{mm=0}document.getElementById("true").hidden=!mm}       // a sleeping screen has no size: asked again when the page comes to the front
+function size(v){const m=document.getElementById("m");m.className=v==="big"?"flat":"up";m.style.setProperty("--u",v==="real"?`${66.08/82*mm}px`:"");if(v!=="real")m.style.removeProperty("--u");again()}
+const again=()=>{real?show():dirty=true};addEventListener("resize",again);
+function choice(id,f){const all=[...document.querySelectorAll(`#${id} button`)];all.forEach(b=>{b.onclick=()=>{all.forEach(q=>q.setAttribute("aria-pressed",q===b));b.blur();f(b.dataset.v)}})}
+choice("what",v=>verilog(v==="verilog"));choice("size",size);
+addEventListener("pagehide",()=>{if(now)save()});                       // switched off: whatever was on the board is kept
+const all=()=>[book[1],book[2],...spare],kept=()=>JSON.stringify({open,level,side,given,now:all().indexOf(now),book:[1,2].map(c=>book[c]?.save()??null),spare:spare.map(g=>g.save())});
+function save(){try{localStorage.setItem("go-two",kept())}catch{}}
+function older(d){                                                     // games kept by the draft before this one: the newest of each colour stays, and what was not mended in the others. The old list itself is left alone
+  const w=d.games.filter(g=>g.name!=="EXAMPLE").map(g=>new Game(g)),first=w.indexOf(w.find((g,i)=>i===d.now));if(first>0)w.unshift(...w.splice(first,1));open=level=d.level;side=d.side;
+  for(const g of w){if(g.ended&&g.name==="WON")open=Math.max(open,Math.min(9,g.level+1));open=Math.max(open,g.level);if(!book[g.you])book[g.you]=g}for(const g of w.filter(g=>book[g.you]!==g).reverse())putAway(g);now=w[0]||null}
+(async()=>{let d=null,o=null;try{d=JSON.parse(localStorage.getItem("go-two"));o=JSON.parse(localStorage.getItem("go-draft"))}catch{}
+  if(d){({open,level,side,given}=d);d.book.forEach((g,i)=>book[i+1]=g&&new Game(g));spare=d.spare.map(g=>new Game(g));now=all()[d.now]||null}
+  else if(o&&o.games.length)older(o);
+  if(!games().length&&!spare.length&&!d){const g=new Game(await(await fetch("/example")).json());g.marks=g.dearest().map(i=>({at:g.nodes[i].p,was:i,done:false}));putAway(g)}                                    // before your first game: three mistakes from an example
+  if(now)goTo(now.cur);else menu();
+  await measure();addEventListener("focus",measure);
+  setInterval(()=>{controller();frame()},1000/60)})();
+</script></body></html>

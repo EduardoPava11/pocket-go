@@ -1,0 +1,255 @@
+{
+    "components": [
+        "Net_topEntity_ram",
+        "Net_topEntity_ram_4",
+        "Net_topEntity_ram_3",
+        "Net_topEntity_ram_1",
+        "Net_topEntity_ram_2",
+        "Net_topEntity_ram_5",
+        "Net_topEntity_ram_6",
+        "Net_topEntity_ram_0",
+        "net"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "net.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "Net_topEntity_ram.v",
+            "sha256": "1d4b1787c1411184effaedcb8f116c48aaa4a57a01c17b157dd61dd3d572217d"
+        },
+        {
+            "name": "Net_topEntity_ram_4.v",
+            "sha256": "8ca50dca7a280506d70236f4b9415bf8017ce5511784e0208c2e21bfe71c37aa"
+        },
+        {
+            "name": "Net_topEntity_ram_3.v",
+            "sha256": "e155225259dbca700df2c0b692258d0b83a6f3521b99a8f74d3c077b1f8bdf5f"
+        },
+        {
+            "name": "Net_topEntity_ram_1.v",
+            "sha256": "c08db2172bd2b955460bc5455d6a57ed290396f99576ab0740eceb123e6df1b4"
+        },
+        {
+            "name": "Net_topEntity_ram_2.v",
+            "sha256": "dab3f785f244ff19a7e163a681a5836033b17396816ab63a27105236715cd826"
+        },
+        {
+            "name": "Net_topEntity_ram_5.v",
+            "sha256": "901943f20c0f41ead7e4d73803d9f548070efcc559c306518e1fca84683b6eb0"
+        },
+        {
+            "name": "Net_topEntity_ram_6.v",
+            "sha256": "376d951b67c2ecb86e0075343ae22dbb1772f63d8b0484a4c16de12275f00265"
+        },
+        {
+            "name": "Net_topEntity_ram_0.v",
+            "sha256": "1597d3a2ffe1efa132227d59ae2dba3b484d1beb4ac44d3027ff3aa6fc53130d"
+        },
+        {
+            "name": "net.v",
+            "sha256": "a8a90776a5a5e4327078cad286ca38865f6b1dce03aa00fd4b6f77e522c4a788"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "344887ab78074ebe67ba5a2f3d590ea91a6c010bb62eb805408b26c3802a1c76",
+    "top_component": {
+        "name": "net",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "go",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_pic",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_bank",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_row",
+                "type_name": "[14:0]",
+                "width": 15
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_value",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tape_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tape",
+                "type_name": "[47:0]",
+                "width": 48
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "order_full",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "back_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "back",
+                "type_name": "[31:0]",
+                "width": 32
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "pull",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_pic",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_bank",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_row",
+                "type_name": "[14:0]",
+                "width": 15
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_value",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "done",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "order_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "order",
+                "type_name": "[32:0]",
+                "width": 33
+            }
+        ]
+    },
+    "version": "unstable"
+}

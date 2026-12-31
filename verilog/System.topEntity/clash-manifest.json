@@ -1,0 +1,333 @@
+{
+    "components": [
+        "System_topEntity_ram",
+        "System_topEntity_ram_4",
+        "System_topEntity_ram_3",
+        "System_topEntity_ram_1",
+        "System_topEntity_ram_2",
+        "System_topEntity_trueDualPortBlockRamWrapper",
+        "System_topEntity_trueDualPortBlockRamWrapper_0",
+        "System_topEntity_trueDualPortBlockRamWrapper_1",
+        "System_topEntity_trueDualPortBlockRamWrapper_2",
+        "System_topEntity_ram_5",
+        "System_topEntity_ram_6",
+        "System_topEntity_ram_0",
+        "pocket_system"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 6734,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "pocket_system.sdc",
+            "sha256": "b1fe729e2d05ba0567e97f1e7e954b6fddb4e7924571b621cba2440136edc2eb"
+        },
+        {
+            "name": "System_topEntity_ram.v",
+            "sha256": "614ebcb7ace576b3b0930e710f1ef4bd52e4ef4422f2372e049fca99497a3b77"
+        },
+        {
+            "name": "System_topEntity_ram_4.v",
+            "sha256": "4d7d2fc6b80004dfd3ac69702db4b40258cfc09cc32131aba0d6468a13d1485f"
+        },
+        {
+            "name": "System_topEntity_ram_3.v",
+            "sha256": "a19ce4d7ffa178a8aba40e380c5bb7db75dbc9fce0d80100f4430e76f401e5b4"
+        },
+        {
+            "name": "System_topEntity_ram_1.v",
+            "sha256": "9a8fa96e08a0dccfed2172dfd9fb9fe96bbe6cdb0a70ac90a8490b386cb77b22"
+        },
+        {
+            "name": "System_topEntity_ram_2.v",
+            "sha256": "8ff2a1cb135aa5f17328ddff6ebf8b81605144c334b9e40aa4c6bc145e596347"
+        },
+        {
+            "name": "System_topEntity_trueDualPortBlockRamWrapper.v",
+            "sha256": "4c1309a2c1129c0110850ed9bfbc529ed4d4d05a5a3729498b26f0e60f07a0cf"
+        },
+        {
+            "name": "System_topEntity_trueDualPortBlockRamWrapper_0.v",
+            "sha256": "1489b45a2711e6d2639c257e89f4105c5530fa194e5e1a8ac4559c99b19be3b0"
+        },
+        {
+            "name": "System_topEntity_trueDualPortBlockRamWrapper_1.v",
+            "sha256": "fbd11c8bd4b191fdbfa2676b1e3caf3ae62467abe9d5a6f80833999ff75c0567"
+        },
+        {
+            "name": "System_topEntity_trueDualPortBlockRamWrapper_2.v",
+            "sha256": "18ca52fb5c024825d1c3c9a14c779b109829f0fc97a71ad865b4d584447ee868"
+        },
+        {
+            "name": "System_topEntity_ram_5.v",
+            "sha256": "a7bc33409aad747d530b14bb053563d3ed595c05d6dfa872e6540bced0735b44"
+        },
+        {
+            "name": "System_topEntity_ram_6.v",
+            "sha256": "158401e489ce5410f1dced10846bc34629edd4983e8dccef2de8c069b0a67ba6"
+        },
+        {
+            "name": "System_topEntity_ram_0.v",
+            "sha256": "92bde4b7a73be3cce7f130e15483926022d3a4d102606c517429d27a0cf00e6c"
+        },
+        {
+            "name": "pocket_system.v",
+            "sha256": "4346e8d07f2147bc952342e746403bf5cffd61f5e3ff76e3ba6781e347c6c186"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "13878806a7cb3121dfbeda9362c4ca1aec28fe74b40c5be001797e166de2df59",
+    "top_component": {
+        "name": "pocket_system",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Fast",
+                "is_clock": true,
+                "name": "clk_fast",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Fast",
+                "is_clock": false,
+                "name": "rst_fast",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "go",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_pic",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_bank",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_row",
+                "type_name": "[14:0]",
+                "width": 15
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "poke_value",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "fill_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "fill_addr",
+                "type_name": "[23:0]",
+                "width": 24
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "fill_data",
+                "type_name": "[31:0]",
+                "width": 32
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "play",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tape_len",
+                "type_name": "[24:0]",
+                "width": 25
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "dram_dq_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_pic",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_bank",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_row",
+                "type_name": "[14:0]",
+                "width": 15
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_value",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "done",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_a",
+                "type_name": "[12:0]",
+                "width": 13
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_ba",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_ras_n",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_cas_n",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_we_n",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_dq_out",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_dq_drive",
+                "type_name": "",
+                "width": 1
+            }
+        ]
+    },
+    "version": "unstable"
+}

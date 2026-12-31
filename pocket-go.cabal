@@ -1,0 +1,33 @@
+cabal-version:      2.4
+name:               pocket-go
+version:            0.1.0
+synopsis:           KataGo's network as a circuit for the Analogue Pocket
+build-type:         Simple
+
+common circuit
+  default-language:   GHC2021
+  default-extensions: DataKinds, DerivingStrategies, DeriveAnyClass, LambdaCase, NoStarIsType,
+                      TypeFamilies, ViewPatterns, NoImplicitPrelude, TemplateHaskell
+  ghc-options:        -Wall -Wcompat -fexpose-all-unfoldings -fno-worker-wrapper
+                      -fplugin GHC.TypeLits.Extra.Solver
+                      -fplugin GHC.TypeLits.Normalise
+                      -fplugin GHC.TypeLits.KnownNat.Solver
+  build-depends:      base, clash-prelude >=1.10.4 && <1.11,
+                      ghc-typelits-extra, ghc-typelits-knownnat, ghc-typelits-natnormalise
+
+library
+  import:          circuit
+  hs-source-dirs:  src
+  exposed-modules: Board, Both, Console, Conv3x3, Core, Display, Levels, Net, Parts, Pictures, Screen, Sdram, Shapes, System, Umpire
+
+-- the Haskell to Verilog compiler, and GHCi for circuits
+executable clash
+  default-language: GHC2021
+  hs-source-dirs:   bin
+  main-is:          Clash.hs
+  build-depends:    base, clash-ghc >=1.10.4 && <1.11, pocket-go
+executable clashi
+  default-language: GHC2021
+  hs-source-dirs:   bin
+  main-is:          Clashi.hs
+  build-depends:    base, clash-ghc >=1.10.4 && <1.11, pocket-go

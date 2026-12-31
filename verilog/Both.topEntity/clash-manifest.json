@@ -1,0 +1,342 @@
+{
+    "components": [
+        "Both_topEntity_ram_0",
+        "Both_topEntity_ram_5",
+        "Both_topEntity_ram_4",
+        "Both_topEntity_ram_2",
+        "Both_topEntity_ram_3",
+        "Both_topEntity_ram",
+        "Both_topEntity_ram_7",
+        "Both_topEntity_ram_8",
+        "Both_topEntity_ram_1",
+        "Both_topEntity_ram_6",
+        "both"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "both.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "Both_topEntity_ram_0.v",
+            "sha256": "31db41c20f3b9fb1f267eead6512878b0d5ec9cf9fc3ab6d89e616ea0854697a"
+        },
+        {
+            "name": "Both_topEntity_ram_5.v",
+            "sha256": "a42e84df4184fb6e96b1ee818f72c99b18e4ef5b50756b20cd32e862fcb04791"
+        },
+        {
+            "name": "Both_topEntity_ram_4.v",
+            "sha256": "e9e378eac79ee3eb7b950a26598b88ed3465b3a149d5afd24590b2e66b047553"
+        },
+        {
+            "name": "Both_topEntity_ram_2.v",
+            "sha256": "25ac0865375fe363e735ca1463f666192b6ce4a73edfccc05ca4eb4bd9538b10"
+        },
+        {
+            "name": "Both_topEntity_ram_3.v",
+            "sha256": "f6b364410c3824d1ba4b59f5996b6b11e11fa9bc96780c3049bd6f90b289aeb2"
+        },
+        {
+            "name": "Both_topEntity_ram.v",
+            "sha256": "448f786bde7b66848eaa37c238b26bf96d8358b2c5808ed492d7c892a21646c4"
+        },
+        {
+            "name": "Both_topEntity_ram_7.v",
+            "sha256": "38e5eb8bd8e8cc0f70535fba1a6a6b6e6fc496e598e3f7223a16a46d2cda877a"
+        },
+        {
+            "name": "Both_topEntity_ram_8.v",
+            "sha256": "dc19d6decb656858b9b6bb2624fb91200a5f1b8e25d7b31f40e732533d547e50"
+        },
+        {
+            "name": "Both_topEntity_ram_1.v",
+            "sha256": "fb0c985e38c9a6d33992fcd097636288a241f6ead6db7fffa95b755fe6118672"
+        },
+        {
+            "name": "Both_topEntity_ram_6.v",
+            "sha256": "dcb9e68b91e6888262ca8a6986784fda6de0fa58d749c30affc14db47e571811"
+        },
+        {
+            "name": "both.v",
+            "sha256": "87b86d16636a37b4a431cd80e1bc43aecd8e25e2787c2ee7f55c6fe6fa1d5e39"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "d469cb47ab614fc13b94197f8d34be41550a88d6d377ff5a204264be35660cb4",
+    "top_component": {
+        "name": "both",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "what",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "pass",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "to_line",
+                "type_name": "[4:0]",
+                "width": 5
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "to_col",
+                "type_name": "[4:0]",
+                "width": 5
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "peek",
+                "type_name": "[4:0]",
+                "width": 5
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tape_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tape",
+                "type_name": "[47:0]",
+                "width": 48
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "order_full",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "back_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "back",
+                "type_name": "[31:0]",
+                "width": 32
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "order_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "order",
+                "type_name": "[32:0]",
+                "width": 33
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "pull",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "ready",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "refused",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "looking",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "waiting",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "white_next",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "black",
+                "type_name": "[18:0]",
+                "width": 19
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "white",
+                "type_name": "[18:0]",
+                "width": 19
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "allowed",
+                "type_name": "[18:0]",
+                "width": 19
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "ko",
+                "type_name": "[18:0]",
+                "width": 19
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_pic",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_bank",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_row",
+                "type_name": "[14:0]",
+                "width": 15
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "write_value",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "picked",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "pick_pass",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "pick_line",
+                "type_name": "[4:0]",
+                "width": 5
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "pick_col",
+                "type_name": "[4:0]",
+                "width": 5
+            }
+        ]
+    },
+    "version": "unstable"
+}
