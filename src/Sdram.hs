@@ -3,7 +3,8 @@
 --
 -- The tape lies at the start of the chip, the pictures in its last 32nd: a channel is half a row, 512 places.
 --
--- It runs at 148.5 MHz, twice the machine's speed: one tick is 6.734 ns. Waiting times are from the data sheet of
+-- It runs at 111.375 MHz, half again as fast as the machine: one tick is 8.979 ns. At 148.5 MHz the wires to the chip fail, on a slow or on a
+-- fast FPGA (pocket/pocket.sdc). The waiting times are still counted for 148.5 MHz, so that they are right at both speeds. They are from the data sheet of
 -- the same family (AS4C16M32MSA-6, Dec 2017): open 18 ns, close 18 ns, row open at least 48 ns, refresh 80 ns,
 -- after a write 15 ns, 8,192 refreshes in 64 ms. Answers come 3 ticks after they are asked for, 8 at a time.
 module Sdram where
@@ -11,7 +12,7 @@ module Sdram where
 import Clash.Prelude hiding (at)
 import Pictures (Backs, Order, Pair, Pairs)
 
-createDomain vIntelSystem{vName = "Fast", vPeriod = hzToPeriod 148_500_000}
+createDomain vIntelSystem{vName = "Fast", vPeriod = hzToPeriod 111_375_000}
 
 type Half    = BitVector 16
 type Address = Unsigned 25                       -- in halves of 16 bits: row 13, bank 2, column 10
@@ -47,7 +48,7 @@ tick r (play, len, store, popped, order) = (r'' { held = held r'' - (if popped t
   (r', pins, reads, stored, took)
     | rest r /= 0 = (r { rest = rest r - 1 }, quiet, Nothing', False, False)
     | otherwise   = act
-  lapse = timer r' == 1099
+  lapse = timer r' == 824
   -- where the tape goes on after the next eight. Worked out a tick ahead: two readings lie at least 8 ticks apart
   on    = at r + 8
   r''   = r' { timer = if lapse then 0 else timer r' + 1, due = due r' || lapse, onward = if on >= len then 0 else on }
@@ -106,11 +107,11 @@ reader
 reader play len store din full orders = (register quiet pins, word, stored, took, back)
  where
   (pins, reads, stored, took) = unbundle (mealy tick (R Start 29999 0 0 False False 0 0 False 0 0) (bundle (play, len, store, popped, orders)))
-  -- the wish is on the wires one tick later, the answer 3 ticks after that, and in our register one more
+  -- the wish is in the registers at the pins two ticks later, the answer 3 ticks after that, and in our register one more
   comes   = eight ForTape
   eight k = (\a n -> a || n /= 0) <$> arrives <*> left
    where
-    arrives = last (iterate d6 (register False) ((== k) <$> reads))
+    arrives = last (iterate d7 (register False) ((== k) <$> reads))
     left    = register (0 :: Unsigned 3) ((\a n -> if a then 7 else if n /= 0 then n - 1 else 0) <$> arrives <*> left)
   -- a channel's numbers leave two at a time
   comesP  = eight ForPicture

@@ -12,7 +12,14 @@
         "Fast": {
             "active_edge": "Rising",
             "init_behavior": "Defined",
-            "period": 6734,
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
             "reset_kind": "Asynchronous",
             "reset_polarity": "ActiveHigh"
         },
@@ -71,7 +78,7 @@
         20,
         20
     ],
-    "hash": "930c4aaec4593441fa5211f0a4fca6aca5431fc5ac305faefaa15774a5351bb7",
+    "hash": "321ce4389cd9c4fc874a8ea2a5d0c38d2f991015ab7457e8597043593241aa62",
     "top_component": {
         "name": "console",
         "ports_flat": [

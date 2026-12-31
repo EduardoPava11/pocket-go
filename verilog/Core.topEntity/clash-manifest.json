@@ -1,19 +1,19 @@
 {
     "components": [
-        "Core_topEntity_ram_1",
-        "Core_topEntity_ram_6",
-        "Core_topEntity_ram_5",
-        "Core_topEntity_ram_3",
-        "Core_topEntity_ram_4",
-        "Core_topEntity_trueDualPortBlockRamWrapper",
-        "Core_topEntity_ram_7",
-        "Core_topEntity_ram_0",
         "Core_topEntity_ram",
+        "Core_topEntity_ram_4",
+        "Core_topEntity_ram_3",
+        "Core_topEntity_ram_1",
+        "Core_topEntity_ram_2",
+        "Core_topEntity_trueDualPortBlockRamWrapper",
         "Core_topEntity_ram_8",
         "Core_topEntity_ram_9",
-        "Core_topEntity_ram_2",
+        "Core_topEntity_ram_0",
         "Core_topEntity_trueDualPortBlockRamWrapper_0",
         "Core_topEntity_trueDualPortBlockRamWrapper_1",
+        "Core_topEntity_ram_7",
+        "Core_topEntity_ram_6",
+        "Core_topEntity_ram_5",
         "Core_topEntity_trueDualPortBlockRamWrapper_2",
         "pocket_core"
     ],
@@ -24,7 +24,14 @@
         "Fast": {
             "active_edge": "Rising",
             "init_behavior": "Defined",
-            "period": 6734,
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
             "reset_kind": "Asynchronous",
             "reset_polarity": "ActiveHigh"
         },
@@ -60,43 +67,31 @@
     "files": [
         {
             "name": "pocket_core.sdc",
-            "sha256": "b1fe729e2d05ba0567e97f1e7e954b6fddb4e7924571b621cba2440136edc2eb"
+            "sha256": "04ada8ca8dd20eb646b5fe6a9ae4e933933bca50f62f6e7f46617a2f5d3bd5fd"
         },
         {
-            "name": "Core_topEntity_ram_1.v",
-            "sha256": "9d7c8833eb38310315ad79e5566afc3294d0851dec369f6881bb9a22c5c93a4f"
-        },
-        {
-            "name": "Core_topEntity_ram_6.v",
-            "sha256": "a86d82dba416cc9c700746fb8478ce5b25d848ac042a2da377016e0018ad5642"
-        },
-        {
-            "name": "Core_topEntity_ram_5.v",
-            "sha256": "bc81353731cf6808001b1a18e1026eac77768a6f16d89d67183f00141abdf6d0"
-        },
-        {
-            "name": "Core_topEntity_ram_3.v",
-            "sha256": "38448014f9d17ee05ee33878be00f7fb516df2314f2d39aab4fa8c469e1ec34b"
+            "name": "Core_topEntity_ram.v",
+            "sha256": "0084e51085885e8cf896b2b9ed65e5d87019989aee595da96a472c3fefc9f0ec"
         },
         {
             "name": "Core_topEntity_ram_4.v",
-            "sha256": "d3bf89a788f3d8932a95c4a7ca2f3c45c67fb96cbe2a5ce0c200efe94271637e"
+            "sha256": "5d9c6c0bf7c7220507fb02a38073a144c19942b130d78b44e507514c9ade5466"
+        },
+        {
+            "name": "Core_topEntity_ram_3.v",
+            "sha256": "e3915bba69e004966e63035183f4a4b7e73003230ea67959fe6fbed5f6fb893b"
+        },
+        {
+            "name": "Core_topEntity_ram_1.v",
+            "sha256": "26471611117943427b2733bbc62dbb4dc6a2b4555560460a974f6ce44a456237"
+        },
+        {
+            "name": "Core_topEntity_ram_2.v",
+            "sha256": "3e86e7c47df7999aaae479fcd43497b70d40dc416ed9a6c97725dd5b1c92ed94"
         },
         {
             "name": "Core_topEntity_trueDualPortBlockRamWrapper.v",
             "sha256": "7682ddc4ee08e01d7f06af28773c98bce158e8a6aab938104acabd89c02dbf1f"
-        },
-        {
-            "name": "Core_topEntity_ram_7.v",
-            "sha256": "0e6ca738f7ae7f6f4b3be886145dd8b78b803187e61dfacf47eeba985701d7f7"
-        },
-        {
-            "name": "Core_topEntity_ram_0.v",
-            "sha256": "0dbb79f8d237a31c7d6c85b051bd104d3b4052629ab85018beebe519e9ce43c6"
-        },
-        {
-            "name": "Core_topEntity_ram.v",
-            "sha256": "cc8a86d1e718ccddd207fa59489f94397f26370ff46ad22c2ea8cd5b469c6659"
         },
         {
             "name": "Core_topEntity_ram_8.v",
@@ -107,8 +102,8 @@
             "sha256": "2d93be1fe6abef488667feed3c6e9b97d2e2f13a8cfe3b84909a89623e1090d7"
         },
         {
-            "name": "Core_topEntity_ram_2.v",
-            "sha256": "700b112aaa7ba5818b3d011e85ae690e8c2188bf0b8079ba98a7974d84f387ec"
+            "name": "Core_topEntity_ram_0.v",
+            "sha256": "7437f78116aa9376afc0ccc3f0b96590bab682ad3075e3bf127652d5b051add7"
         },
         {
             "name": "Core_topEntity_trueDualPortBlockRamWrapper_0.v",
@@ -119,19 +114,31 @@
             "sha256": "b49cda5c99573231580f2a8739376845b5cf9c8a6e2a54500d8a5359aa32fe1d"
         },
         {
+            "name": "Core_topEntity_ram_7.v",
+            "sha256": "0e6ca738f7ae7f6f4b3be886145dd8b78b803187e61dfacf47eeba985701d7f7"
+        },
+        {
+            "name": "Core_topEntity_ram_6.v",
+            "sha256": "e79e2b7325da14a7fa1c8da7adf8ed0a6781c0759967f39f2f6b8b624369913e"
+        },
+        {
+            "name": "Core_topEntity_ram_5.v",
+            "sha256": "b2e7851ec7379b6c0fba17c0bed94650b88b9cb3e4beddff8d9f3d8f64c72dc5"
+        },
+        {
             "name": "Core_topEntity_trueDualPortBlockRamWrapper_2.v",
             "sha256": "ecbd2b3f9043bae0d73e03407b2255d612b9c686f213720f4100105095a09c9d"
         },
         {
             "name": "pocket_core.v",
-            "sha256": "aa4765456ee668bdbf733f476eb273fa2491c081bfe5add89e9265016caa14ca"
+            "sha256": "b5c024a642159f2b8ee372f70873db388404bfba7c13f96eab9f8a61f8aa3b72"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "45fc525e2d100c60b97079d31f93fdde9013e69ed8037e748ce6602b493cd7a6",
+    "hash": "9c551019e7a3f4e13a7e4421c154b5037f387afec0a8d304a5d105765ec701ad",
     "top_component": {
         "name": "pocket_core",
         "ports_flat": [
@@ -236,6 +243,20 @@
                 "name": "first",
                 "type_name": "",
                 "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "look_over",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "look_sum",
+                "type_name": "[31:0]",
+                "width": 32
             },
             {
                 "direction": "out",

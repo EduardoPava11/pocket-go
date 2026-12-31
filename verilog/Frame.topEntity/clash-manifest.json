@@ -1,0 +1,260 @@
+{
+    "components": [
+        "pocket_frame"
+    ],
+    "dependencies": {
+        "transitive": [
+            "Core.topEntity"
+        ]
+    },
+    "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "pocket_frame.sdc",
+            "sha256": "f508bb9c0bf54fbe69ae08c4e77465fd6e4e8893b132cf7839db7fefe5b6242e"
+        },
+        {
+            "name": "pocket_frame.v",
+            "sha256": "0e3c5c775f739176d5e145f6f8adb84733860b001ecf7211f2802b178425942c"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "418f4c2ad7ca54f098ac6475cb6a9e5d67c954fb1fa15b7f86e9177e53bbed61",
+    "top_component": {
+        "name": "pocket_frame",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Host",
+                "is_clock": true,
+                "name": "clk_host",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Fast",
+                "is_clock": true,
+                "name": "clk_fast",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "locked",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "bridge_wr",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "bridge_addr",
+                "type_name": "[31:0]",
+                "width": 32
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "bridge_wr_data",
+                "type_name": "[31:0]",
+                "width": 32
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "runs",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "complete",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "in_menu",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "keys",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tape_len",
+                "type_name": "[24:0]",
+                "width": 25
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tape_sum",
+                "type_name": "[31:0]",
+                "width": 32
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "dram_dq_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "ready",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "rgb",
+                "type_name": "[23:0]",
+                "width": 24
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "de",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "vs",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "hs",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_a",
+                "type_name": "[12:0]",
+                "width": 13
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_ba",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_ras_n",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_cas_n",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_we_n",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_dq_out",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "dram_dq_drive",
+                "type_name": "",
+                "width": 1
+            }
+        ]
+    },
+    "version": "unstable"
+}

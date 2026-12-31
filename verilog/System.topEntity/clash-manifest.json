@@ -21,7 +21,14 @@
         "Fast": {
             "active_edge": "Rising",
             "init_behavior": "Defined",
-            "period": 6734,
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
             "reset_kind": "Asynchronous",
             "reset_polarity": "ActiveHigh"
         },
@@ -57,7 +64,7 @@
     "files": [
         {
             "name": "pocket_system.sdc",
-            "sha256": "b1fe729e2d05ba0567e97f1e7e954b6fddb4e7924571b621cba2440136edc2eb"
+            "sha256": "04ada8ca8dd20eb646b5fe6a9ae4e933933bca50f62f6e7f46617a2f5d3bd5fd"
         },
         {
             "name": "System_topEntity_ram.v",
@@ -109,14 +116,14 @@
         },
         {
             "name": "pocket_system.v",
-            "sha256": "4346e8d07f2147bc952342e746403bf5cffd61f5e3ff76e3ba6781e347c6c186"
+            "sha256": "ee50977102b49161d97ac2894b2225eedb5e3541b379d370143a96ceb619f2b1"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "13878806a7cb3121dfbeda9362c4ca1aec28fe74b40c5be001797e166de2df59",
+    "hash": "4fbddf5455bc79bffd3ee82ff35c2926bfc5d11b01e0cbb1bafbafb3d084f6fc",
     "top_component": {
         "name": "pocket_system",
         "ports_flat": [

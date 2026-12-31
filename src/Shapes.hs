@@ -46,7 +46,18 @@ alphabet = map glyph
   , ".###.|#...#|#...#|#...#|#...#|#...#|.###.", "####.|#...#|#...#|####.|#....|#....|#....", "####.|#...#|#...#|####.|#.#..|#..#.|#...#", ".####|#....|#....|.###.|....#|....#|####."
   , "#####|..#..|..#..|..#..|..#..|..#..|..#..", "#...#|#...#|#...#|#...#|#...#|#...#|.###.", "#...#|#...#|#...#|#.#.#|#.#.#|#.#.#|.#.#.", "#...#|#...#|.#.#.|..#..|..#..|..#..|..#.."
   , ".....|.###.|#####|#####|#####|.###.|.....", ".....|.###.|#...#|#...#|#...#|.###.|.....", ".###.|#...#|#....|#.###|#...#|#...#|.####", ".....|.....|.....|#####|.....|.....|....." ]
- where glyph s = sum [ 2 ^ i | (i, c) <- zip [0 :: Int ..] (filter (/= '|') s), c == '#' ]
+
+glyph :: String -> Integer
+glyph s = sum [ 2 ^ i | (i, c) <- zip [0 :: Int ..] (filter (/= '|') s), c == '#' ]
+
+-- | A line of text as eight rows of dots, six dots a letter, left dot lowest. F and M are only needed here.
+sentence :: Int -> String -> [Integer]
+sentence n w = [ sum [ (d `div` 2 ^ (5 * row) `mod` 32) * 2 ^ (6 * i) | (i, d) <- zip [0 :: Int ..] dots ] | row <- [0 .. 7 :: Int] ]
+ where
+  dots = map one (take n (w ++ repeat ' '))
+  one 'F' = glyph "#####|#....|#....|####.|#....|#....|#...."
+  one 'M' = glyph "#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#"
+  one c   = alphabet !! fromIntegral (head (word [c]))
 
 -- | A word of at most four letters. * is a black stone, o a white one.
 word :: String -> [Integer]

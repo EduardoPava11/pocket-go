@@ -14,12 +14,14 @@ feed
   :: Clock Pocket -> Clock Fast -> Reset Pocket -> Reset Fast
   -> (Memory Pocket -> (Asks Pocket, a))
   -> Signal Pocket (Maybe (Unsigned 24, BitVector 32))      -- filling the memory, 32 bits at a time, as the Pocket hands them over.
-                                                            -- Not in the first 0.2 ms (the chip wakes up), and at most one in 8 ticks
+                                                            -- Not in the first 0.3 ms (the chip wakes up), and at most one in 12 ticks
   -> Signal Pocket Bool -> Signal Pocket Address            -- the memory is filled: play; and how long the tape is
   -> Signal Fast Half
-  -> (a, Signal Fast Pins)
-feed clk fast rst rstF eater fill play len din = (result, pins)
+  -> (a, Signal Fast Wires)
+feed clk fast rst rstF eater fill play len din = (result, atPins)
  where
+  -- one more register for every wire, right at its pin: nothing may stand between it and the memory chip
+  atPins = withClockResetEnable fast rstF enableGen (register (wires quiet) (wires <$> pins))
   ((pull, orders), result) = eater (Memory tape crowded back)
   (pins, words48, stored, took, backs) = withClockResetEnable fast rstF enableGen (reader playF lenF store din full order)
   -- the tape crosses to the machine
@@ -37,7 +39,8 @@ feed clk fast rst rstF eater fill play len din = (result, pins)
   lenF  = unsafeSynchronizer clk fast len                                       -- it never changes while playing
 
 -- | The memory chip's wires, as it names them.
-wires :: Pins -> (Unsigned 13, Unsigned 2, Bit, Bit, Bit, Half, Bool)
+type Wires = (Unsigned 13, Unsigned 2, Bit, Bit, Bit, Half, Bool)
+wires :: Pins -> Wires
 wires p = let (ras, cas, we) = code (cmd p) in (line p, bank p, ras, cas, we, dout p, drive p) 
  where
   code c = case c of { Nop -> (1, 1, 1); OpenRow -> (0, 1, 1); ReadCol -> (1, 0, 1); WriteCol -> (1, 0, 0); CloseAll -> (0, 1, 0); Refresh -> (0, 0, 1); Mode -> (0, 0, 0) }
@@ -48,7 +51,7 @@ topEntity
   -> Signal Pocket Bool -> Signal Pocket (Unsigned 24) -> Signal Pocket (BitVector 32) -> Signal Pocket Bool -> Signal Pocket Address
   -> Signal Fast Half
   -> ( Signal Pocket (Bool, Pic, Index Banks, Row, Value, Bool), Signal Fast (Unsigned 13, Unsigned 2, Bit, Bit, Bit, Half, Bool) )
-topEntity clk fast rst rstF go pv pp pb pr px fv fa fd play len din = (flat <$> w <*> d, wires <$> pins)
+topEntity clk fast rst rstF go pv pp pb pr px fv fa fd play len din = (flat <$> w <*> d, pins)
  where
   ((w, d), pins) = feed clk fast rst rstF (\m -> let (u, a, b) = withClockResetEnable clk rst enableGen (net go poke m) in (u, (a, b)))
                      ((\ok a x -> if ok then Just (a, x) else Nothing) <$> fv <*> fa <*> fd) play len din

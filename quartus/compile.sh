@@ -21,6 +21,6 @@ grep -hE "Logic utilization|Total registers|Total block memory|Total DSP|Total R
 echo "step 2 of 3, placing it on the chip";  q quartus_fit "$N" > "$N.fit.log" 2>&1 || { echo "step 2 failed ($?; 137 would mean out of memory):"; grep -E "^Error" "$N.fit.log" | head; exit 1; }
 echo "step 3 of 3, measuring its speed";     q quartus_sta "$N" > "$N.sta.log" 2>&1 || { grep -E "^Error" "$N.sta.log" | head; exit 1; }
 grep -E "Logic utilization|Total registers|Total RAM Blocks|Total DSP Blocks" "output_files/$N.fit.summary"
-awk -F';' '/MHz/ && $4 ~ /clk/{gsub(/ /,""); n=($4 ~ /fast/) ? 148.5 : 74.25; f=$2; sub(/MHz/,"",f); print $4 " can run at " f " MHz, needs " n ": " (f+0>=n ? "FAST ENOUGH" : "TOO SLOW")}' "output_files/$N.sta.rpt" | sort -u
+awk -F';' '/MHz/ && $4 ~ /clk/{gsub(/ /,""); n=($4 ~ /fast/) ? 111.375 : 74.25; f=$2; sub(/MHz/,"",f); print $4 " can run at " f " MHz, needs " n ": " (f+0>=n ? "FAST ENOUGH" : "TOO SLOW")}' "output_files/$N.sta.rpt" | sort -u
 # The top speed says nothing about signals that come too early, or about a chip that is cold: any slack below zero, in any of the four cases, is a fault.
 awk -F';' '/Summary +;$/{t=$2} /^; clk/ && NF==5 && $3+0<0{n=split(t,w," "); print "NOT GOOD: " w[1] " chip at " w[3] ", " tolower(w[5]) " of" $2 "is short by" $3 "ns"; b=1} END{if(!b) print "no signal too late or too early, on a slow or a fast chip, at 0 and 85 degrees"}' "output_files/$N.sta.rpt"

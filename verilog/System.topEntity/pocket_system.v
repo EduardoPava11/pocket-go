@@ -37,7 +37,6 @@ module pocket_system
     , output wire [15:0] dram_dq_out
     , output wire  dram_dq_drive
     );
-  reg [2:0] c$ras_cas_we_case_Pins;
   wire [37:0] c$app_arg;
   wire [14:0] r;
   wire signed [15:0] x;
@@ -217,6 +216,8 @@ module pocket_system
   reg [10:0] bin_ptr_flag_6 = {5'b00000,   5'b00000,   1'b1};
   reg [4:0] \$sasyncFIFOSynchronizer3_lvl11_s_ptr_2  = 5'b00000;
   reg [4:0] \$sasyncFIFOSynchronizer3_lvl11_c$s_ptr_inc_app_arg_2  = 5'b00000;
+  reg [34:0] pins = {13'd0,   2'd0,   1'b1,   1'b1,   1'b1,   16'b0000000000000000,   1'b0};
+  reg [2:0] c$ras_cas_we_case_Pins;
   reg [32:0] c$app_arg_32 = {1'b0,32'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
   wire [32:0] result_2;
   reg [15:0] a = 16'b0000000000000000;
@@ -230,7 +231,7 @@ module pocket_system
   wire [2:0] c$left_app_arg;
   wire  arrives;
   wire [2:0] c$left_case_False;
-  wire [5:0] c$arrives_app_arg;
+  wire [6:0] c$arrives_app_arg;
   wire  result_4;
   wire [48:0] result_5;
   wire [47:0] w;
@@ -239,7 +240,7 @@ module pocket_system
   wire  c$w_app_arg;
   wire [53:0] eta2;
   wire [47:0] a1_4;
-  reg [34:0] pins = {3'd0,   2'd0,   13'd0,   16'b0000000000000000,   1'b0};
+  reg [34:0] c$app_arg_33 = {3'd0,   2'd0,   13'd0,   16'b0000000000000000,   1'b0};
   wire signed [63:0] \a#_0 ;
   wire [1:0] reads;
   wire [8:0] step1;
@@ -252,7 +253,7 @@ module pocket_system
   wire [10:0] c$timer;
   wire  lapse;
   wire [6:0] held1;
-  wire [6:0] c$app_arg_33;
+  wire [6:0] c$app_arg_34;
   wire [24:0] result_6;
   wire [24:0] on;
   wire [150:0] \c$r'_pins_reads_stored_took_case_R ;
@@ -326,7 +327,7 @@ module pocket_system
   reg [2:0] left_0 = 3'd0;
   wire [2:0] c$left_app_arg_0;
   wire  arrives_0;
-  wire [5:0] c$arrives_app_arg_0;
+  wire [6:0] c$arrives_app_arg_0;
   wire  result_11;
   wire [2:0] c$left_case_False_0;
   wire  c$left_case_scrut_0;
@@ -341,8 +342,8 @@ module pocket_system
   wire [14:0] at;
   wire [2:0] k_0;
   wire [10:0] c$case_False;
-  wire  c$app_arg_34;
-  reg  c$app_arg_35;
+  wire  c$app_arg_35;
+  reg  c$app_arg_36;
   wire [10:0] result_12;
   reg [140:0] s = {4'd0,   {1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   2'd0,   2'd0,
           15'd0,   4'd0},   {9'd0,   9'd0,   11'd0,   6'd0,   6'd0},   9'd0,
@@ -356,8 +357,8 @@ module pocket_system
   wire [140:0] c$case_False_0;
   wire [140:0] c$case_Ins;
   wire [140:0] c$case_Size;
-  wire [8:0] c$app_arg_36;
-  wire [3:0] c$app_arg_37;
+  wire [8:0] c$app_arg_37;
+  wire [3:0] c$app_arg_38;
   wire  c$case_Sees_0;
   reg  c$case_S;
   wire [140:0] c$case_False_1;
@@ -365,8 +366,8 @@ module pocket_system
   wire [8:0] c$point;
   wire [140:0] c$case_Size_0;
   wire [6:0] c$couple;
-  wire  c$app_arg_38;
-  wire [8:0] c$app_arg_39;
+  wire  c$app_arg_39;
+  wire [8:0] c$app_arg_40;
   reg  c$case_Ins_0;
   reg  c$case_S_0;
   wire [140:0] c$case_Sees_1;
@@ -390,7 +391,7 @@ module pocket_system
   wire [140:0] c$case_Just;
   wire [140:0] c$case_Sees_6;
   wire [140:0] result_14;
-  wire [8:0] c$app_arg_40;
+  wire [8:0] c$app_arg_41;
   wire [8:0] s_0;
   wire [8:0] s1;
   wire [3:0] pass1;
@@ -452,11 +453,11 @@ module pocket_system
   wire [4:0] front_11;
   wire [4:0] c$front_back_case_alt_9;
   wire [54:0] sees;
-  wire signed [15:0] c$app_arg_41;
+  wire signed [15:0] c$app_arg_42;
   wire [15:0] b1_1;
   wire [15:0] a1_8;
   wire [31:0] c$case_scrut_5;
-  wire signed [15:0] c$app_arg_42;
+  wire signed [15:0] c$app_arg_43;
   reg  s_1 = 1'b0;
   wire [15:0] b1_2;
   wire [15:0] a1_9;
@@ -469,13 +470,13 @@ module pocket_system
   wire  later;
   wire [8:0] p_0;
   wire [8:0] result_16;
-  wire [8:0] c$app_arg_43;
-  wire  c$app_arg_44;
+  wire [8:0] c$app_arg_44;
+  wire  c$app_arg_45;
   wire signed [63:0] \a#_1 ;
   wire  \c$a#_app_arg ;
   wire [8:0] \c$a#_app_arg_0 ;
   wire [8:0] result_17;
-  wire [8:0] c$app_arg_45;
+  wire [8:0] c$app_arg_46;
   wire  x_2;
   wire [31:0] a_1;
   wire [41:0] result_18;
@@ -485,19 +486,19 @@ module pocket_system
   wire  later_0;
   wire [8:0] p_1;
   wire [8:0] result_19;
-  wire [8:0] c$app_arg_46;
-  wire  c$app_arg_47;
+  wire [8:0] c$app_arg_47;
+  wire  c$app_arg_48;
   wire signed [63:0] \a#_2 ;
   wire  \c$a#_app_arg_1 ;
   wire [8:0] \c$a#_app_arg_2 ;
   wire [8:0] result_20;
-  wire [8:0] c$app_arg_48;
+  wire [8:0] c$app_arg_49;
   wire  x_3;
   wire  c$s_app_arg;
   wire [8:0] y;
   wire [1:0] c$case_Pump;
-  wire  c$app_arg_49;
   wire  c$app_arg_50;
+  wire  c$app_arg_51;
   wire [33:0] took;
   wire [33:0] result_21;
   wire [33:0] c$case_Pump_0;
@@ -522,7 +523,7 @@ module pocket_system
   wire [8:0] b1_4;
   wire [33:0] result_24;
   wire signed [15:0] b_9;
-  wire [25:0] c$app_arg_51;
+  wire [25:0] c$app_arg_52;
   wire  r_0;
   wire [8:0] at_0;
   wire signed [15:0] v;
@@ -530,13 +531,13 @@ module pocket_system
   wire [25:0] result_25;
   wire  c$case_scrut_9;
   wire [8:0] result_26;
-  wire [8:0] c$app_arg_52;
+  wire [8:0] c$app_arg_53;
   wire  \c$a#_app_arg_3 ;
   wire [8:0] p_2;
   wire [8:0] result_27;
-  wire [8:0] c$app_arg_53;
+  wire [8:0] c$app_arg_54;
   wire signed [15:0] a_2;
-  wire [25:0] c$app_arg_54;
+  wire [25:0] c$app_arg_55;
   wire  r_1;
   wire [8:0] at_1;
   wire signed [15:0] v_0;
@@ -544,11 +545,11 @@ module pocket_system
   wire [25:0] result_28;
   wire  c$case_scrut_10;
   wire [8:0] result_29;
-  wire [8:0] c$app_arg_55;
+  wire [8:0] c$app_arg_56;
   wire  \c$a#_app_arg_4 ;
   wire [8:0] p_3;
   wire [8:0] result_30;
-  wire [8:0] c$app_arg_56;
+  wire [8:0] c$app_arg_57;
   wire  sending;
   wire  c$sending_case_True;
   wire [11:0] c$sending_case_scrut;
@@ -580,8 +581,8 @@ module pocket_system
   reg [12:0] c$orders_sent_landed_waiting_numbers1_app_arg = {1'b0,12'bxxxxxxxxxxxx};
   wire [12:0] c$orders_sent_landed_waiting_numbers1_app_arg_0;
   wire [12:0] c$orders_sent_landed_waiting_numbers1_case_alt;
-  wire [8:0] c$app_arg_57;
-  reg [1:0] c$app_arg_58;
+  wire [8:0] c$app_arg_58;
+  reg [1:0] c$app_arg_59;
   wire [26:0] c$orders_sent_landed_waiting_numbers1_app_arg_1;
   wire signed [15:0] v_1;
   wire [8:0] at_2;
@@ -593,15 +594,15 @@ module pocket_system
   wire [52:0] result_31;
   wire [35:0] a1_18;
   wire signed [27:0] x_4;
-  wire signed [27:0] c$app_arg_59;
+  wire signed [27:0] c$app_arg_60;
   wire signed [27:0] c$case_False_8;
   reg signed [27:0] \r'  = 28'sd0;
-  wire signed [47:0] c$app_arg_60;
-  reg [191:0] c$app_arg_61 = {48'sd0,   48'sd0,   48'sd0,   48'sd0};
-  wire [191:0] c$app_arg_62;
-  wire [959:0] c$app_arg_63;
-  wire [19:0] c$app_arg_64;
+  wire signed [47:0] c$app_arg_61;
+  reg [191:0] c$app_arg_62 = {48'sd0,   48'sd0,   48'sd0,   48'sd0};
+  wire [191:0] c$app_arg_63;
+  wire [959:0] c$app_arg_64;
   wire [19:0] c$app_arg_65;
+  wire [19:0] c$app_arg_66;
   reg signed [47:0] p_4 = 48'sd0;
   wire [17:0] r_3;
   wire [27:0] result_32;
@@ -610,12 +611,12 @@ module pocket_system
   wire  b_10;
   wire signed [27:0] c$p_app_arg;
   wire signed [26:0] y_0;
-  wire [47:0] c$app_arg_66;
+  wire [47:0] c$app_arg_67;
   wire signed [15:0] v_2;
   wire signed [15:0] c$v_case_Ins;
   wire signed [15:0] c$v_case_True;
   reg [8:0] n_1 = 9'd0;
-  wire [147:0] c$app_arg_67;
+  wire [147:0] c$app_arg_68;
   wire [36:0] p_5;
   wire [36:0] c$p_case_alt;
   reg [9:0] c$orders_sent_landed_waiting_numbers1_case_S;
@@ -627,14 +628,14 @@ module pocket_system
   wire [11:0] c$case_Curve_0;
   wire [11:0] c$case_Size_1;
   wire [11:0] c$case_True_5;
-  wire [8:0] c$app_arg_68;
-  reg [1:0] c$app_arg_69;
+  wire [8:0] c$app_arg_69;
+  reg [1:0] c$app_arg_70;
   reg  c$case_Ins_1;
   wire [11:0] c$case_Ins_2;
   wire [11:0] c$case_Size_2;
   wire [11:0] c$case_True_6;
-  wire [8:0] c$app_arg_70;
-  reg [1:0] c$app_arg_71;
+  wire [8:0] c$app_arg_71;
+  reg [1:0] c$app_arg_72;
   reg [11:0] result_34;
   reg [26:0] channel = {3'd0,   15'd0,   9'd0};
   wire [26:0] nextCh;
@@ -815,9 +816,9 @@ module pocket_system
  8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0};
   wire [1583:0] c$held_app_arg;
   wire  swap;
-  wire [1583:0] c$app_arg_72;
+  wire [1583:0] c$app_arg_73;
   wire [1583:0] a1_20;
-  wire  c$app_arg_73;
+  wire  c$app_arg_74;
   reg [1583:0] shadow = {{8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0},   {8'sd0,   8'sd0,
                                                           8'sd0,   8'sd0,
                                                           8'sd0,   8'sd0},
@@ -935,7 +936,7 @@ module pocket_system
   wire [1781:0] result_37;
   wire [1781:0] c$x_case_Nothing;
   wire [8:0] f1;
-  wire [8:0] c$app_arg_74;
+  wire [8:0] c$app_arg_75;
   wire [2:0] cs4;
   wire [1:0] cs2;
   wire [0:0] cs1;
@@ -1312,9 +1313,9 @@ module pocket_system
   wire [8:0] result_38;
   wire [8:0] r_6;
   wire [11:0] x_7;
-  wire [77:0] c$app_arg_75;
+  wire [77:0] c$app_arg_76;
   wire [12:0] result_39;
-  wire [90:0] c$app_arg_76;
+  wire [90:0] c$app_arg_77;
   wire [12:0] tag;
   wire [11:0] x_8;
   wire [12:0] centre;
@@ -1322,7 +1323,7 @@ module pocket_system
   wire  b_11;
   wire  a_3;
   wire [1783:0] a1_23;
-  wire [285:0] c$app_arg_77;
+  wire [285:0] c$app_arg_78;
   wire [12:0] l;
   wire [12:0] c$l_case_alt;
   wire  b_12;
@@ -1369,7 +1370,7 @@ module pocket_system
  1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,
  1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0};
   wire [98:0] result_41;
-  wire [41:0] c$app_arg_78;
+  wire [41:0] c$app_arg_79;
   wire [6:0] c_1;
   reg [17:0] curved6 = {9'sd0,   9'sd0};
   wire [17:0] curved;
@@ -1382,15 +1383,15 @@ module pocket_system
   reg  ends = 1'b0;
   wire [28:0] i;
   wire  x_9;
-  wire [5:0] c$app_arg_79;
+  wire [5:0] c$app_arg_80;
   wire  l_0;
   wire  x_10;
-  wire [5:0] c$app_arg_80;
+  wire [5:0] c$app_arg_81;
   wire  first5;
   wire [7:0] x_11;
-  wire [55:0] c$app_arg_81;
+  wire [55:0] c$app_arg_82;
   wire [7:0] whose;
-  wire [5:0] c$app_arg_82;
+  wire [5:0] c$app_arg_83;
   wire  busy5;
   reg  c$case_Ins_3;
   reg  c$case_S_2;
@@ -1416,19 +1417,19 @@ module pocket_system
   wire [4:0] c$pull_app_arg_0;
   wire  b_15;
   wire signed [63:0] \a#_5 ;
-  wire [69:0] c$app_arg_83;
+  wire [69:0] c$app_arg_84;
   wire [9:0] address;
-  wire [9:0] c$app_arg_84;
+  wire [9:0] c$app_arg_85;
   reg  b_16;
   wire [32:0] back_12;
   wire [48:0] tape;
   wire [36:0] poke;
   wire [56:0] c$w_d_pins_app_arg;
-  wire [2:0] pins_cmd;
+  wire [2:0] c$app_arg_cmd;
   wire signed [63:0] result_selection_res;
   wire signed [63:0] c$tte_rhs;
-  wire [4:0] c$i_160;
-  wire [4:0] c$i_161;
+  wire [4:0] c$i_178;
+  wire [4:0] c$i_179;
   wire [5:0] c$tick_r_todo;
   wire [9:0] c$bv;
   wire [11:0] a1_projection_7;
@@ -1437,7 +1438,7 @@ module pocket_system
   wire [3:0] s_phase;
   wire [3:0] s_phase_0;
   wire [8:0] c$bv_0;
-  wire [0:0] c$i_353;
+  wire [0:0] c$i_371;
   wire [1:0] c$vecFlat;
   wire [3:0] s_phase_1;
   wire [1:0] s_source;
@@ -1491,7 +1492,7 @@ module pocket_system
   wire [8:0] r_fun_arg;
   wire [47:0] c$bv_14;
   wire signed [63:0] c$tte_rhs_5;
-  wire [0:0] c$i_481;
+  wire [0:0] c$i_499;
   wire [3:0] s_phase_3;
   wire [8:0] c$bv_15;
   wire [8:0] c$bv_16;
@@ -1507,12 +1508,12 @@ module pocket_system
   wire [593:0] c$vec_8;
   wire [1631:0] c$shadow_app_arg_sel_alt_t_0;
   wire [2:0] c$vec_11;
-  wire [8:0] c$i_4872;
+  wire [8:0] c$i_4890;
   wire [4:0] c$bv_21;
   wire [4:0] c$bv_22;
   wire [47:0] c$vec_13;
   wire [8:0] c$bv_23;
-  wire [0:0] c$i_4889;
+  wire [0:0] c$i_4907;
   wire [1:0] c$vecFlat_0;
   wire [3:0] s_phase_6;
   wire [692:0] c$inputs_app_arg_res;
@@ -1537,32 +1538,7 @@ module pocket_system
   wire [37:0] result_0;
   wire [34:0] result_1;
 
-  assign result = {c$app_arg,   {pins[29:17],
-                                 pins[31:30],   c$ras_cas_we_case_Pins[2:2],
-                                 c$ras_cas_we_case_Pins[1:1],
-                                 c$ras_cas_we_case_Pins[0:0],   pins[16:1],
-                                 pins[0:0]}};
-
-  assign pins_cmd = pins[34:32];
-
-  always @(*) begin
-    case(pins_cmd)
-      3'b000 : c$ras_cas_we_case_Pins = {1'b1,
-                                         1'b1,   1'b1}; // Nop
-      3'b001 : c$ras_cas_we_case_Pins = {1'b0,
-                                         1'b1,   1'b1}; // OpenRow
-      3'b010 : c$ras_cas_we_case_Pins = {1'b1,
-                                         1'b0,   1'b1}; // ReadCol
-      3'b011 : c$ras_cas_we_case_Pins = {1'b1,
-                                         1'b0,   1'b0}; // WriteCol
-      3'b100 : c$ras_cas_we_case_Pins = {1'b0,
-                                         1'b1,   1'b0}; // CloseAll
-      3'b101 : c$ras_cas_we_case_Pins = {1'b0,
-                                         1'b0,   1'b1}; // Refresh
-      default : c$ras_cas_we_case_Pins = {1'b0,
-                                          1'b0,   1'b0}; // Mode
-    endcase
-  end
+  assign result = {c$app_arg,   pins};
 
   assign c$app_arg = w_1[36:36] ? {1'b1,   p,
                                    k,   r,   x,   d} : {1'b0,   2'd0,   3'd0,
@@ -2336,6 +2312,39 @@ module pocket_system
   // register end
 
   // register begin
+  always @(posedge clk_fast or  posedge  rst_fast) begin : pins_register
+    if ( rst_fast) begin
+      pins <= {13'd0,   2'd0,   1'b1,   1'b1,   1'b1,   16'b0000000000000000,   1'b0};
+    end else begin
+      pins <= {c$app_arg_33[29:17],   c$app_arg_33[31:30],   c$ras_cas_we_case_Pins[2:2],
+   c$ras_cas_we_case_Pins[1:1],   c$ras_cas_we_case_Pins[0:0],
+   c$app_arg_33[16:1],   c$app_arg_33[0:0]};
+    end
+  end
+  // register end
+
+  assign c$app_arg_cmd = c$app_arg_33[34:32];
+
+  always @(*) begin
+    case(c$app_arg_cmd)
+      3'b000 : c$ras_cas_we_case_Pins = {1'b1,
+                                         1'b1,   1'b1}; // Nop
+      3'b001 : c$ras_cas_we_case_Pins = {1'b0,
+                                         1'b1,   1'b1}; // OpenRow
+      3'b010 : c$ras_cas_we_case_Pins = {1'b1,
+                                         1'b0,   1'b1}; // ReadCol
+      3'b011 : c$ras_cas_we_case_Pins = {1'b1,
+                                         1'b0,   1'b0}; // WriteCol
+      3'b100 : c$ras_cas_we_case_Pins = {1'b0,
+                                         1'b1,   1'b0}; // CloseAll
+      3'b101 : c$ras_cas_we_case_Pins = {1'b0,
+                                         1'b0,   1'b1}; // Refresh
+      default : c$ras_cas_we_case_Pins = {1'b0,
+                                          1'b0,   1'b0}; // Mode
+    endcase
+  end
+
+  // register begin
   always @(posedge clk_fast or  posedge  rst_fast) begin : c$app_arg_32_register
     if ( rst_fast) begin
       c$app_arg_32 <= {1'b0,32'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
@@ -2407,6 +2416,7 @@ module pocket_system
   wire  iterateI_ho1_2_res;
   wire  iterateI_ho1_3_res;
   wire  iterateI_ho1_4_res;
+  wire  iterateI_ho1_5_res;
   reg  c$bb_res_res = 1'b0;
   // register begin
   always @(posedge clk_fast or  posedge  rst_fast) begin : c$bb_res_res_register
@@ -2482,10 +2492,25 @@ module pocket_system
 
 
 
+  reg  c$bb_res_res_4 = 1'b0;
+  // register begin
+  always @(posedge clk_fast or  posedge  rst_fast) begin : c$bb_res_res_4_register
+    if ( rst_fast) begin
+      c$bb_res_res_4 <= 1'b0;
+    end else begin
+      c$bb_res_res_4 <= iterateI_ho1_4_res;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_5_res = c$bb_res_res_4;
+
+
+
   assign c$arrives_app_arg = {result_4,
                               iterateI_ho1_0_res,   iterateI_ho1_1_res,
                               iterateI_ho1_2_res,   iterateI_ho1_3_res,
-                              iterateI_ho1_4_res};
+                              iterateI_ho1_4_res,   iterateI_ho1_5_res};
 
 
 
@@ -2495,19 +2520,19 @@ module pocket_system
 
   assign result_5 = popped ? {1'b1,w} : {1'b0,48'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign c$i_160 = (rp[0+:5]);
+  assign c$i_178 = (rp[0+:5]);
 
-  assign c$i_161 = wr_din1[52:48];
+  assign c$i_179 = wr_din1[52:48];
 
   // asyncRam begin
   reg [47:0] RAM [0:32-1];
   always @(posedge clk_fast) begin : pocket_system_Ram
     if (c$w_app_arg  ) begin
-      RAM[($unsigned({{(64-5) {1'b0}},c$i_161}))] <= wr_din1[47:0];
+      RAM[($unsigned({{(64-5) {1'b0}},c$i_179}))] <= wr_din1[47:0];
     end
   end
 
-  assign w = RAM[($unsigned({{(64-5) {1'b0}},c$i_160}))];
+  assign w = RAM[($unsigned({{(64-5) {1'b0}},c$i_178}))];
   // asyncRam end
 
   assign wr_din1 = eta2[53:53] ? a1_3 : {{5 {1'bx}},
@@ -2523,11 +2548,11 @@ module pocket_system
   assign a1_4 = put[47:0];
 
   // register begin
-  always @(posedge clk_fast or  posedge  rst_fast) begin : pins_register
+  always @(posedge clk_fast or  posedge  rst_fast) begin : c$app_arg_33_register
     if ( rst_fast) begin
-      pins <= {3'd0,   2'd0,   13'd0,   16'b0000000000000000,   1'b0};
+      c$app_arg_33 <= {3'd0,   2'd0,   13'd0,   16'b0000000000000000,   1'b0};
     end else begin
-      pins <= \c$r'_pins_reads_stored_took_case_R [38:4];
+      c$app_arg_33 <= \c$r'_pins_reads_stored_took_case_R [38:4];
     end
   end
   // register end
@@ -2552,11 +2577,11 @@ module pocket_system
 
   assign c$timer = lapse ? 11'd0 : (\c$r'_pins_reads_stored_took_case_R [70:60] + 11'd1);
 
-  assign lapse = \c$r'_pins_reads_stored_took_case_R [70:60] == 11'd1099;
+  assign lapse = \c$r'_pins_reads_stored_took_case_R [70:60] == 11'd824;
 
   assign held1 = \c$r'_pins_reads_stored_took_case_R [77:71];
 
-  assign c$app_arg_33 = popped ? 7'd3 : 7'd0;
+  assign c$app_arg_34 = popped ? 7'd3 : 7'd0;
 
   assign result_6 = (on >= (tape_len)) ? 25'd0 : on;
 
@@ -3008,33 +3033,19 @@ module pocket_system
   wire  iterateI_ho1_2_res_0;
   wire  iterateI_ho1_3_res_0;
   wire  iterateI_ho1_4_res_0;
-  reg  c$bb_res_res_4 = 1'b0;
-  // register begin
-  always @(posedge clk_fast or  posedge  rst_fast) begin : c$bb_res_res_4_register
-    if ( rst_fast) begin
-      c$bb_res_res_4 <= 1'b0;
-    end else begin
-      c$bb_res_res_4 <= result_11;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_0 = c$bb_res_res_4;
-
-
-
+  wire  iterateI_ho1_5_res_0;
   reg  c$bb_res_res_5 = 1'b0;
   // register begin
   always @(posedge clk_fast or  posedge  rst_fast) begin : c$bb_res_res_5_register
     if ( rst_fast) begin
       c$bb_res_res_5 <= 1'b0;
     end else begin
-      c$bb_res_res_5 <= iterateI_ho1_0_res_0;
+      c$bb_res_res_5 <= result_11;
     end
   end
   // register end
 
-  assign iterateI_ho1_1_res_0 = c$bb_res_res_5;
+  assign iterateI_ho1_0_res_0 = c$bb_res_res_5;
 
 
 
@@ -3044,12 +3055,12 @@ module pocket_system
     if ( rst_fast) begin
       c$bb_res_res_6 <= 1'b0;
     end else begin
-      c$bb_res_res_6 <= iterateI_ho1_1_res_0;
+      c$bb_res_res_6 <= iterateI_ho1_0_res_0;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_0 = c$bb_res_res_6;
+  assign iterateI_ho1_1_res_0 = c$bb_res_res_6;
 
 
 
@@ -3059,12 +3070,12 @@ module pocket_system
     if ( rst_fast) begin
       c$bb_res_res_7 <= 1'b0;
     end else begin
-      c$bb_res_res_7 <= iterateI_ho1_2_res_0;
+      c$bb_res_res_7 <= iterateI_ho1_1_res_0;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_0 = c$bb_res_res_7;
+  assign iterateI_ho1_2_res_0 = c$bb_res_res_7;
 
 
 
@@ -3074,19 +3085,49 @@ module pocket_system
     if ( rst_fast) begin
       c$bb_res_res_8 <= 1'b0;
     end else begin
-      c$bb_res_res_8 <= iterateI_ho1_3_res_0;
+      c$bb_res_res_8 <= iterateI_ho1_2_res_0;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_0 = c$bb_res_res_8;
+  assign iterateI_ho1_3_res_0 = c$bb_res_res_8;
+
+
+
+  reg  c$bb_res_res_9 = 1'b0;
+  // register begin
+  always @(posedge clk_fast or  posedge  rst_fast) begin : c$bb_res_res_9_register
+    if ( rst_fast) begin
+      c$bb_res_res_9 <= 1'b0;
+    end else begin
+      c$bb_res_res_9 <= iterateI_ho1_3_res_0;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_4_res_0 = c$bb_res_res_9;
+
+
+
+  reg  c$bb_res_res_10 = 1'b0;
+  // register begin
+  always @(posedge clk_fast or  posedge  rst_fast) begin : c$bb_res_res_10_register
+    if ( rst_fast) begin
+      c$bb_res_res_10 <= 1'b0;
+    end else begin
+      c$bb_res_res_10 <= iterateI_ho1_4_res_0;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_5_res_0 = c$bb_res_res_10;
 
 
 
   assign c$arrives_app_arg_0 = {result_11,
                                 iterateI_ho1_0_res_0,   iterateI_ho1_1_res_0,
                                 iterateI_ho1_2_res_0,   iterateI_ho1_3_res_0,
-                                iterateI_ho1_4_res_0};
+                                iterateI_ho1_4_res_0,   iterateI_ho1_5_res_0};
 
 
 
@@ -3104,7 +3145,7 @@ module pocket_system
       c$tick_r <= {{4'b0000,2'bxx},   15'd29999,   25'd0,   25'd0,   1'b0,   1'b0,   7'd0,
    11'd0,   1'b0,   11'b00000000000,   9'd0};
     end else begin
-      c$tick_r <= {todo1,   rest1,   at1,   result_6,   fresh1,   ended1,   held1 - c$app_arg_33,
+      c$tick_r <= {todo1,   rest1,   at1,   result_6,   fresh1,   ended1,   held1 - c$app_arg_34,
    c$timer,   \c$r'_pins_reads_stored_took_case_R [59:59] | lapse,   home1,
    step1};
     end
@@ -3154,18 +3195,18 @@ module pocket_system
 
   assign c$case_False = (gotSet & (filled == 6'd32)) ? (owed - 11'd1) : owed;
 
-  assign c$app_arg_34 = word_0[48:48] ? 1'b1 : 1'b0;
+  assign c$app_arg_35 = word_0[48:48] ? 1'b1 : 1'b0;
 
   assign s_phase_0 = s[140:137];
 
   always @(*) begin
     case(s_phase_0)
-      4'b0101 : c$app_arg_35 = 1'b1; // Ratios
-      default : c$app_arg_35 = 1'b0;
+      4'b0101 : c$app_arg_36 = 1'b1; // Ratios
+      default : c$app_arg_36 = 1'b0;
     endcase
   end
 
-  assign result_12 = (c$app_arg_35 & (c$app_arg_34 & ((s[66:58] + 9'd1) == s[98:90]))) ? s[89:79] : c$case_False;
+  assign result_12 = (c$app_arg_36 & (c$app_arg_35 & ((s[66:58] + 9'd1) == s[98:90]))) ? s[89:79] : c$case_False;
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : s_register
@@ -3256,26 +3297,26 @@ module pocket_system
                                             s1,   s_0,   second1,   couple1,   c$point,
                                             out1,   pass1} : c$case_Ins;
 
-  assign c$case_Ins = (c$app_arg_37 != ins1[3:0]) ? {4'd7,
+  assign c$case_Ins = (c$app_arg_38 != ins1[3:0]) ? {4'd7,
                                                      ins1,   size1,   count1,   opening1,   used1,
                                                      s1,   s_0,   second1,   couple1,   9'd0,
-                                                     out1,   c$app_arg_37} : c$case_Size;
+                                                     out1,   c$app_arg_38} : c$case_Size;
 
-  assign c$case_Size = (c$app_arg_36 != size1[31:23]) ? {4'd7,
+  assign c$case_Size = (c$app_arg_37 != size1[31:23]) ? {4'd7,
                                                          ins1,   size1,   count1,   opening1,   used1,
                                                          s1,   s_0,   second1,   couple1,   9'd0,
-                                                         c$app_arg_36,   4'd0} : {phase2,   ins1,
+                                                         c$app_arg_37,   4'd0} : {phase2,   ins1,
                                                                                   size1,   9'd0,   opening1,   9'd0,
                                                                                   9'd0,   9'd0,   1'b0,   7'd0,   9'd0,
                                                                                   9'd0,   4'd0};
 
-  assign c$app_arg_36 = out1 + 9'd1;
+  assign c$app_arg_37 = out1 + 9'd1;
 
-  assign c$app_arg_37 = pass1 + 4'd1;
+  assign c$app_arg_38 = pass1 + 4'd1;
 
   assign c$bv_0 = s[12:4];
 
-  assign c$i_353 = (c$bv_0[0+:1]);
+  assign c$i_371 = (c$bv_0[0+:1]);
 
   assign c$vecFlat = sees[1:0];
 
@@ -3287,7 +3328,7 @@ module pocket_system
     assign vecArray[(2-1)-i_0] = c$vecFlat[i_0*1+:1];
   end
   endgenerate
-  assign c$case_Sees_0 = vecArray[($unsigned({{(64-1) {1'b0}},c$i_353}))];
+  assign c$case_Sees_0 = vecArray[($unsigned({{(64-1) {1'b0}},c$i_371}))];
   // index end
 
   assign s_phase_1 = s[140:137];
@@ -3308,19 +3349,19 @@ module pocket_system
 
   assign c$point = point1 + 9'd1;
 
-  assign c$case_Size_0 = (c$app_arg_39 < size1[40:32]) ? {4'd6,
+  assign c$case_Size_0 = (c$app_arg_40 < size1[40:32]) ? {4'd6,
                                                           ins1,   size1,   count1,   opening1,
-                                                          c$app_arg_39,   s1,   s_0,
-                                                          second1 | c$app_arg_38,   c$couple,   9'd0,
+                                                          c$app_arg_40,   s1,   s_0,
+                                                          second1 | c$app_arg_39,   c$couple,   9'd0,
                                                           out1,   pass1} : {phase2,   ins1,   size1,
                                                                             9'd0,   opening1,   9'd0,   9'd0,   9'd0,
                                                                             1'b0,   7'd0,   9'd0,   9'd0,   4'd0};
 
-  assign c$couple = c$app_arg_38 ? 7'd0 : (couple1 + 7'd1);
+  assign c$couple = c$app_arg_39 ? 7'd0 : (couple1 + 7'd1);
 
-  assign c$app_arg_38 = couple1 == 7'd98;
+  assign c$app_arg_39 = couple1 == 7'd98;
 
-  assign c$app_arg_39 = used1 + 9'd2;
+  assign c$app_arg_40 = used1 + 9'd2;
 
   assign s_source = s[130:129];
 
@@ -3427,15 +3468,15 @@ module pocket_system
                                                  opening1,   used1,   s1,   s_0,   second1,
                                                  couple1,   point1,   out1,   pass1};
 
-  assign result_14 = (c$app_arg_40 == c$next_counted_tupIn[12:4]) ? {c$next_counted_tupIn[3:0],
+  assign result_14 = (c$app_arg_41 == c$next_counted_tupIn[12:4]) ? {c$next_counted_tupIn[3:0],
                                                                      ins1,   size1,   9'd0,   opening1,   9'd0,
                                                                      9'd0,   9'd0,   1'b0,   7'd0,   9'd0,   9'd0,
                                                                      4'd0} : {phase1,   ins1,   size1,
-                                                                              c$app_arg_40,   opening1,   used1,   s1,
+                                                                              c$app_arg_41,   opening1,   used1,   s1,
                                                                               s_0,   second1,   couple1,   point1,
                                                                               out1,   pass1};
 
-  assign c$app_arg_40 = count1 + 9'd1;
+  assign c$app_arg_41 = count1 + 9'd1;
 
   assign s_0 = s[38:30] + c$s_case_Sees;
 
@@ -3635,11 +3676,11 @@ module pocket_system
   assign c$front_back_case_alt_9 = front_11;
 
   assign sees = {go,   word_0,   filled == 6'd33,
-                 (~ sending) & ((~ flag_3) & c$app_arg_50),
-                 c$app_arg_49 & c$word_case_scrut,
+                 (~ sending) & ((~ flag_3) & c$app_arg_51),
+                 c$app_arg_50 & c$word_case_scrut,
                  c$case_Pump};
 
-  assign c$app_arg_41 = s_1 ? ($signed(b1_1)) : ($signed(a1_8));
+  assign c$app_arg_42 = s_1 ? ($signed(b1_1)) : ($signed(a1_8));
 
   assign b1_1 = c$case_scrut_5[15:0];
 
@@ -3647,7 +3688,7 @@ module pocket_system
 
   assign c$case_scrut_5 = b_8;
 
-  assign c$app_arg_42 = s_1 ? ($signed(b1_2)) : ($signed(a1_9));
+  assign c$app_arg_43 = s_1 ? ($signed(b1_2)) : ($signed(a1_9));
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : s_1_register
@@ -3683,17 +3724,17 @@ module pocket_system
 
   assign a1_10 = back_12[31:0];
 
-  assign later = c$app_arg_44 == (1'b1);
+  assign later = c$app_arg_45 == (1'b1);
 
   assign c$bv_5 = (((word)));
 
   assign p_0 = ({{(9-8) {1'b0}},(((word)))}) << (64'sd1);
 
-  assign result_16 = later ? (9'd256 | c$app_arg_43) : (9'd0 | c$app_arg_43);
+  assign result_16 = later ? (9'd256 | c$app_arg_44) : (9'd0 | c$app_arg_44);
 
-  assign c$app_arg_43 = p_0 >> (64'sd1);
+  assign c$app_arg_44 = p_0 >> (64'sd1);
 
-  assign c$app_arg_44 = \c$a#_app_arg_0 [1];
+  assign c$app_arg_45 = \c$a#_app_arg_0 [1];
 
   assign c$dtt_rhs = \c$a#_app_arg  == (1'b1);
 
@@ -3704,9 +3745,9 @@ module pocket_system
 
   assign \c$a#_app_arg_0  = (s[38:30]);
 
-  assign result_17 = x_2 ? (9'd256 | c$app_arg_45) : (9'd0 | c$app_arg_45);
+  assign result_17 = x_2 ? (9'd256 | c$app_arg_46) : (9'd0 | c$app_arg_46);
 
-  assign c$app_arg_45 = c$orders_sent_landed_waiting_numbers1_case_S[8:0] >> (64'sd1);
+  assign c$app_arg_46 = c$orders_sent_landed_waiting_numbers1_case_S[8:0] >> (64'sd1);
 
   assign x_2 = c$orders_sent_landed_waiting_numbers1_case_S[9:9];
 
@@ -3728,17 +3769,17 @@ module pocket_system
 
   assign a1_11 = back_12[31:0];
 
-  assign later_0 = c$app_arg_47 == (1'b1);
+  assign later_0 = c$app_arg_48 == (1'b1);
 
   assign c$bv_6 = (((word)));
 
   assign p_1 = ({{(9-8) {1'b0}},(((word)))}) << (64'sd1);
 
-  assign result_19 = later_0 ? (9'd256 | c$app_arg_46) : (9'd0 | c$app_arg_46);
+  assign result_19 = later_0 ? (9'd256 | c$app_arg_47) : (9'd0 | c$app_arg_47);
 
-  assign c$app_arg_46 = p_1 >> (64'sd1);
+  assign c$app_arg_47 = p_1 >> (64'sd1);
 
-  assign c$app_arg_47 = \c$a#_app_arg_2 [1];
+  assign c$app_arg_48 = \c$a#_app_arg_2 [1];
 
   assign c$dtt_rhs_0 = \c$a#_app_arg_1  == (1'b1);
 
@@ -3749,9 +3790,9 @@ module pocket_system
 
   assign \c$a#_app_arg_2  = (s[38:30]);
 
-  assign result_20 = x_3 ? (9'd256 | c$app_arg_48) : (9'd0 | c$app_arg_48);
+  assign result_20 = x_3 ? (9'd256 | c$app_arg_49) : (9'd0 | c$app_arg_49);
 
-  assign c$app_arg_48 = c$orders_sent_landed_waiting_numbers1_case_S[8:0] >> (64'sd1);
+  assign c$app_arg_49 = c$orders_sent_landed_waiting_numbers1_case_S[8:0] >> (64'sd1);
 
   assign x_3 = c$orders_sent_landed_waiting_numbers1_case_S[9:9];
 
@@ -3782,9 +3823,9 @@ module pocket_system
   endgenerate
   // map end
 
-  assign c$app_arg_49 = back_12[32:32] ? 1'b1 : 1'b0;
+  assign c$app_arg_50 = back_12[32:32] ? 1'b1 : 1'b0;
 
-  assign c$app_arg_50 = result_33[11:11] ? 1'b1 : 1'b0;
+  assign c$app_arg_51 = result_33[11:11] ? 1'b1 : 1'b0;
 
   assign took = flag_3 ? {1'b0,33'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx} : result_21;
 
@@ -3845,9 +3886,9 @@ module pocket_system
     , .c$bindCsr (clk)
     , .c$bindCsr_0 (rst)
     , .eta2 (result_27)
-    , .eta3 (c$app_arg_51) );
+    , .eta3 (c$app_arg_52) );
 
-  assign c$app_arg_51 = c$orders_sent_landed_waiting_numbers1_app_arg_1[26:26] ? result_25 : {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
+  assign c$app_arg_52 = c$orders_sent_landed_waiting_numbers1_app_arg_1[26:26] ? result_25 : {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
 
   assign r_0 = c$orders_sent_landed_waiting_numbers1_app_arg_1[25:25];
 
@@ -3867,9 +3908,9 @@ module pocket_system
 
   assign c$case_scrut_9 = c$tte_rhs_3[0];
 
-  assign result_26 = r_0 ? (9'd256 | c$app_arg_52) : (9'd0 | c$app_arg_52);
+  assign result_26 = r_0 ? (9'd256 | c$app_arg_53) : (9'd0 | c$app_arg_53);
 
-  assign c$app_arg_52 = at_0 >> (64'sd1);
+  assign c$app_arg_53 = at_0 >> (64'sd1);
 
   assign c$bv_8 = ((at_0));
 
@@ -3879,18 +3920,18 @@ module pocket_system
 
   assign p_2 = ({{(9-8) {1'b0}},(\pump' [7:0] - 8'd1)}) << (64'sd1);
 
-  assign result_27 = \pump' [8:8] ? (9'd256 | c$app_arg_53) : (9'd0 | c$app_arg_53);
+  assign result_27 = \pump' [8:8] ? (9'd256 | c$app_arg_54) : (9'd0 | c$app_arg_54);
 
-  assign c$app_arg_53 = p_2 >> (64'sd1);
+  assign c$app_arg_54 = p_2 >> (64'sd1);
 
   System_topEntity_ram_6 System_topEntity_ram_6_a_2
     ( .result (a_2)
     , .c$bindCsr (clk)
     , .c$bindCsr_0 (rst)
     , .eta2 (result_30)
-    , .eta3 (c$app_arg_54) );
+    , .eta3 (c$app_arg_55) );
 
-  assign c$app_arg_54 = c$orders_sent_landed_waiting_numbers1_app_arg_1[26:26] ? result_28 : {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
+  assign c$app_arg_55 = c$orders_sent_landed_waiting_numbers1_app_arg_1[26:26] ? result_28 : {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
 
   assign r_1 = c$orders_sent_landed_waiting_numbers1_app_arg_1[25:25];
 
@@ -3910,9 +3951,9 @@ module pocket_system
 
   assign c$case_scrut_10 = c$tte_rhs_4[0];
 
-  assign result_29 = r_1 ? (9'd256 | c$app_arg_55) : (9'd0 | c$app_arg_55);
+  assign result_29 = r_1 ? (9'd256 | c$app_arg_56) : (9'd0 | c$app_arg_56);
 
-  assign c$app_arg_55 = at_1 >> (64'sd1);
+  assign c$app_arg_56 = at_1 >> (64'sd1);
 
   assign c$bv_10 = ((at_1));
 
@@ -3922,9 +3963,9 @@ module pocket_system
 
   assign p_3 = ({{(9-8) {1'b0}},(\pump' [7:0] - 8'd1)}) << (64'sd1);
 
-  assign result_30 = \pump' [8:8] ? (9'd256 | c$app_arg_56) : (9'd0 | c$app_arg_56);
+  assign result_30 = \pump' [8:8] ? (9'd256 | c$app_arg_57) : (9'd0 | c$app_arg_57);
 
-  assign c$app_arg_56 = p_3 >> (64'sd1);
+  assign c$app_arg_57 = p_3 >> (64'sd1);
 
   assign sending = pump[8:8] ? c$sending_case_True : c$sending_case_False;
 
@@ -4056,21 +4097,21 @@ module pocket_system
   assign c$orders_sent_landed_waiting_numbers1_app_arg_0 = written[52:52] ? c$orders_sent_landed_waiting_numbers1_case_alt : {1'b0,12'bxxxxxxxxxxxx};
 
   assign c$orders_sent_landed_waiting_numbers1_case_alt = (at_2 == 9'd360) ? {1'b1,{c$orders_sent_landed_waiting_numbers1_app_arg_2,
-                                                                                    {(c$app_arg_58),
-                                                                                     ((c$app_arg_57 << (64'sd2)) + (c$app_arg_57 << (64'sd1))) + n_0}}} : {1'b0,12'bxxxxxxxxxxxx};
+                                                                                    {(c$app_arg_59),
+                                                                                     ((c$app_arg_58 << (64'sd2)) + (c$app_arg_58 << (64'sd1))) + n_0}}} : {1'b0,12'bxxxxxxxxxxxx};
 
   assign c$bv_12 = s[72:67];
 
-  assign c$app_arg_57 = {{(9-6) {1'b0}},s[72:67]};
+  assign c$app_arg_58 = {{(9-6) {1'b0}},s[72:67]};
 
   assign s_target = s[128:127];
 
   always @(*) begin
     case(s_target)
-      2'b00 : c$app_arg_58 = 2'b00; // X
-      2'b01 : c$app_arg_58 = 2'b01; // M
-      2'b10 : c$app_arg_58 = 2'b10; // T
-      default : c$app_arg_58 = 2'b11; // V
+      2'b00 : c$app_arg_59 = 2'b00; // X
+      2'b01 : c$app_arg_59 = 2'b01; // M
+      2'b10 : c$app_arg_59 = 2'b10; // T
+      default : c$app_arg_59 = 2'b11; // V
     endcase
   end
 
@@ -4103,13 +4144,13 @@ module pocket_system
   // register end
 
   assign result_31 = p_5[36:36] ? {1'b1,{a1_18,
-                                         $signed(c$app_arg_59[0+:16])}} : {1'b0,52'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+                                         $signed(c$app_arg_60[0+:16])}} : {1'b0,52'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
   assign a1_18 = p_5[35:0];
 
   assign x_4 = \r'  + ($signed({{(28-16) {v_2[16-1]}},v_2}));
 
-  assign c$app_arg_59 = (28'sd32767 <= x_4) ? 28'sd32767 : c$case_False_8;
+  assign c$app_arg_60 = (28'sd32767 <= x_4) ? 28'sd32767 : c$case_False_8;
 
   assign c$case_False_8 = (-28'sd32768 <= x_4) ? x_4 : -28'sd32768;
 
@@ -4133,9 +4174,9 @@ module pocket_system
   wire signed [47:0] acc_0_5;
   wire signed [47:0] acc_1_0_0;
   wire signed [47:0] acc_1_1;
-  assign c$app_arg_60 = acc_2_0;
+  assign c$app_arg_61 = acc_2_0;
 
-  assign vec_0 = c$app_arg_61;
+  assign vec_0 = c$app_arg_62;
 
   assign acc_0_2 = $signed(vec_0[191:144]);
 
@@ -4160,16 +4201,16 @@ module pocket_system
 
 
   // register begin
-  always @(posedge clk or  posedge  rst) begin : c$app_arg_61_register
+  always @(posedge clk or  posedge  rst) begin : c$app_arg_62_register
     if ( rst) begin
-      c$app_arg_61 <= {48'sd0,   48'sd0,   48'sd0,   48'sd0};
+      c$app_arg_62 <= {48'sd0,   48'sd0,   48'sd0,   48'sd0};
     end else begin
-      c$app_arg_61 <= c$app_arg_62;
+      c$app_arg_62 <= c$app_arg_63;
     end
   end
   // register end
 
-  assign c$vec_6 = (c$app_arg_63);
+  assign c$vec_6 = (c$app_arg_64);
 
   // map begin
   genvar i_6;
@@ -4220,7 +4261,7 @@ module pocket_system
 
 
 
-    assign c$app_arg_62[vec_index_0*48+:48] = map_out_0;
+    assign c$app_arg_63[vec_index_0*48+:48] = map_out_0;
   end
   endgenerate
   // map end
@@ -4232,7 +4273,7 @@ module pocket_system
     localparam vec_index_1 = 19 - i_7;
     wire [5-1:0] map_index;
     wire  map_in_1;
-    assign map_in_1 = c$app_arg_64[vec_index_1*1+:1];
+    assign map_in_1 = c$app_arg_65[vec_index_1*1+:1];
     wire signed [47:0] map_out_1;
 
     assign map_index = i_7[0+:5];
@@ -4254,7 +4295,7 @@ module pocket_system
     assign result_45 = (~ map_in_1) ? 48'sd0 : result_46;
 
 
-    assign c$app_arg_63[vec_index_1*48+:48] = map_out_1;
+    assign c$app_arg_64[vec_index_1*48+:48] = map_out_1;
   end
   endgenerate
   // imap end
@@ -4263,7 +4304,7 @@ module pocket_system
   genvar i_8;
   generate
   for (i_8 = 0; i_8 < 20; i_8 = i_8 + 1) begin : reverse
-    assign c$app_arg_64[(20 - 1 - i_8)*1+:1] = c$app_arg_65[i_8*1+:1];
+    assign c$app_arg_65[(20 - 1 - i_8)*1+:1] = c$app_arg_66[i_8*1+:1];
   end
   endgenerate
   // reverse end
@@ -4281,7 +4322,7 @@ module pocket_system
     assign map_out_2 = map_in_2 == 1'b1;
 
 
-    assign c$app_arg_65[vec_index_2*1+:1] = map_out_2;
+    assign c$app_arg_66[vec_index_2*1+:1] = map_out_2;
   end
   endgenerate
   // map end
@@ -4291,7 +4332,7 @@ module pocket_system
     if ( rst) begin
       p_4 <= 48'sd0;
     end else begin
-      p_4 <= c$app_arg_60;
+      p_4 <= c$app_arg_61;
     end
   end
   // register end
@@ -4324,46 +4365,46 @@ module pocket_system
 
   wire signed [15:0] iterateI_ho1_0_res_1;
   wire signed [15:0] iterateI_ho1_1_res_1;
-  reg signed [15:0] c$bb_res_res_9 = 16'sd0;
+  reg signed [15:0] c$bb_res_res_11 = 16'sd0;
   // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_9_register
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_11_register
     if ( rst) begin
-      c$bb_res_res_9 <= 16'sd0;
+      c$bb_res_res_11 <= 16'sd0;
     end else begin
-      c$bb_res_res_9 <= c$v_case_Ins;
+      c$bb_res_res_11 <= c$v_case_Ins;
     end
   end
   // register end
 
-  assign iterateI_ho1_0_res_1 = c$bb_res_res_9;
+  assign iterateI_ho1_0_res_1 = c$bb_res_res_11;
 
 
 
-  reg signed [15:0] c$bb_res_res_10 = 16'sd0;
+  reg signed [15:0] c$bb_res_res_12 = 16'sd0;
   // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_10_register
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_12_register
     if ( rst) begin
-      c$bb_res_res_10 <= 16'sd0;
+      c$bb_res_res_12 <= 16'sd0;
     end else begin
-      c$bb_res_res_10 <= iterateI_ho1_0_res_1;
+      c$bb_res_res_12 <= iterateI_ho1_0_res_1;
     end
   end
   // register end
 
-  assign iterateI_ho1_1_res_1 = c$bb_res_res_10;
+  assign iterateI_ho1_1_res_1 = c$bb_res_res_12;
 
 
 
-  assign c$app_arg_66 = {c$v_case_Ins,
+  assign c$app_arg_67 = {c$v_case_Ins,
                          iterateI_ho1_0_res_1,   iterateI_ho1_1_res_1};
 
 
 
-  assign v_2 = $signed(c$app_arg_66[16-1:0]);
+  assign v_2 = $signed(c$app_arg_67[16-1:0]);
 
   assign c$v_case_Ins = i[23:23] ? c$v_case_True : 16'sd0;
 
-  assign c$i_481 = (n_1[0+:1]);
+  assign c$i_499 = (n_1[0+:1]);
 
   // index begin
   wire signed [15:0] vecArray_0 [0:2-1];
@@ -4373,7 +4414,7 @@ module pocket_system
     assign vecArray_0[(2-1)-i_10] = numbers[i_10*16+:16];
   end
   endgenerate
-  assign c$v_case_True = vecArray_0[($unsigned({{(64-1) {1'b0}},c$i_481}))];
+  assign c$v_case_True = vecArray_0[($unsigned({{(64-1) {1'b0}},c$i_499}))];
   // index end
 
   // register begin
@@ -4389,58 +4430,58 @@ module pocket_system
   wire [36:0] iterateI_ho1_0_res_2;
   wire [36:0] iterateI_ho1_1_res_2;
   wire [36:0] iterateI_ho1_2_res_1;
-  reg [36:0] c$bb_res_res_11 = {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_11_register
-    if ( rst) begin
-      c$bb_res_res_11 <= {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
-    end else begin
-      c$bb_res_res_11 <= c$p_case_alt;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_2 = c$bb_res_res_11;
-
-
-
-  reg [36:0] c$bb_res_res_12 = {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_12_register
-    if ( rst) begin
-      c$bb_res_res_12 <= {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
-    end else begin
-      c$bb_res_res_12 <= iterateI_ho1_0_res_2;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_2 = c$bb_res_res_12;
-
-
-
   reg [36:0] c$bb_res_res_13 = {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_13_register
     if ( rst) begin
       c$bb_res_res_13 <= {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_13 <= iterateI_ho1_1_res_2;
+      c$bb_res_res_13 <= c$p_case_alt;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_1 = c$bb_res_res_13;
+  assign iterateI_ho1_0_res_2 = c$bb_res_res_13;
 
 
 
-  assign c$app_arg_67 = {c$p_case_alt,
+  reg [36:0] c$bb_res_res_14 = {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_14_register
+    if ( rst) begin
+      c$bb_res_res_14 <= {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+    end else begin
+      c$bb_res_res_14 <= iterateI_ho1_0_res_2;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_1_res_2 = c$bb_res_res_14;
+
+
+
+  reg [36:0] c$bb_res_res_15 = {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_15_register
+    if ( rst) begin
+      c$bb_res_res_15 <= {1'b0,36'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+    end else begin
+      c$bb_res_res_15 <= iterateI_ho1_1_res_2;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_2_res_1 = c$bb_res_res_15;
+
+
+
+  assign c$app_arg_68 = {c$p_case_alt,
                          iterateI_ho1_0_res_2,   iterateI_ho1_1_res_2,
                          iterateI_ho1_2_res_1};
 
 
 
-  assign p_5 = c$app_arg_67[37-1:0];
+  assign p_5 = c$app_arg_68[37-1:0];
 
   assign c$p_case_alt = sums[36:36] ? {1'b1,{k_1,
                                              r_4 + ({{(15-9) {1'b0}},c$orders_sent_landed_waiting_numbers1_case_Just}),
@@ -4483,21 +4524,21 @@ module pocket_system
 
   assign c$case_Size_1 = (s[47:39] < s[107:99]) ? c$case_True_5 : result_34;
 
-  assign c$case_True_5 = ((s[47:39] - s[56:48]) < 9'd4) ? {1'b1,{(c$app_arg_69),
-                                                                 ((c$app_arg_68 << (64'sd2)) + (c$app_arg_68 << (64'sd1))) + s[47:39]}} : result_34;
+  assign c$case_True_5 = ((s[47:39] - s[56:48]) < 9'd4) ? {1'b1,{(c$app_arg_70),
+                                                                 ((c$app_arg_69 << (64'sd2)) + (c$app_arg_69 << (64'sd1))) + s[47:39]}} : result_34;
 
   assign c$bv_17 = s[78:73];
 
-  assign c$app_arg_68 = {{(9-6) {1'b0}},s[78:73]};
+  assign c$app_arg_69 = {{(9-6) {1'b0}},s[78:73]};
 
   assign s_source_0 = s[130:129];
 
   always @(*) begin
     case(s_source_0)
-      2'b00 : c$app_arg_69 = 2'b00; // X
-      2'b01 : c$app_arg_69 = 2'b01; // M
-      2'b10 : c$app_arg_69 = 2'b10; // T
-      default : c$app_arg_69 = 2'b11; // V
+      2'b00 : c$app_arg_70 = 2'b00; // X
+      2'b01 : c$app_arg_70 = 2'b01; // M
+      2'b10 : c$app_arg_70 = 2'b10; // T
+      default : c$app_arg_70 = 2'b11; // V
     endcase
   end
 
@@ -4514,21 +4555,21 @@ module pocket_system
 
   assign c$case_Size_2 = (s[47:39] < s[98:90]) ? c$case_True_6 : {1'b0,11'bxxxxxxxxxxx};
 
-  assign c$case_True_6 = ((s[47:39] - n_2) < 9'd4) ? {1'b1,{(c$app_arg_71),
-                                                            ((c$app_arg_70 << (64'sd2)) + (c$app_arg_70 << (64'sd1))) + s[47:39]}} : {1'b0,11'bxxxxxxxxxxx};
+  assign c$case_True_6 = ((s[47:39] - n_2) < 9'd4) ? {1'b1,{(c$app_arg_72),
+                                                            ((c$app_arg_71 << (64'sd2)) + (c$app_arg_71 << (64'sd1))) + s[47:39]}} : {1'b0,11'bxxxxxxxxxxx};
 
   assign c$bv_18 = s[72:67];
 
-  assign c$app_arg_70 = {{(9-6) {1'b0}},s[72:67]};
+  assign c$app_arg_71 = {{(9-6) {1'b0}},s[72:67]};
 
   assign s_target_0 = s[128:127];
 
   always @(*) begin
     case(s_target_0)
-      2'b00 : c$app_arg_71 = 2'b00; // X
-      2'b01 : c$app_arg_71 = 2'b01; // M
-      2'b10 : c$app_arg_71 = 2'b10; // T
-      default : c$app_arg_71 = 2'b11; // V
+      2'b00 : c$app_arg_72 = 2'b00; // X
+      2'b01 : c$app_arg_72 = 2'b01; // M
+      2'b10 : c$app_arg_72 = 2'b10; // T
+      default : c$app_arg_72 = 2'b11; // V
     endcase
   end
 
@@ -4840,7 +4881,7 @@ module pocket_system
     wire [152:0] map_in_7;
     assign map_in_7 = c$x_app_arg_2[vec_index_7*153+:153];
     wire [80:0] map_out_7;
-    wire [80:0] c$bb_res_res_14;
+    wire [80:0] c$bb_res_res_16;
     wire [152:0] c$vec_9;
     assign c$vec_9 = (map_in_7);
 
@@ -4852,7 +4893,7 @@ module pocket_system
       wire [50:0] map_in_6;
       assign map_in_6 = c$vec_9[vec_index_6*51+:51];
       wire signed [26:0] map_out_6;
-      wire [80:0] c$app_arg_88;
+      wire [80:0] c$app_arg_89;
     wire signed [26:0] result_47;
     assign map_out_6 = result_47;
 
@@ -4867,7 +4908,7 @@ module pocket_system
       assign map_out_5 = $signed({{(27-17) {map_in_5[17-1]}},map_in_5});
 
 
-      assign c$app_arg_88[vec_index_5*27+:27] = map_out_5;
+      assign c$app_arg_89[vec_index_5*27+:27] = map_out_5;
     end
 
     // map end
@@ -4880,7 +4921,7 @@ module pocket_system
     wire signed [26:0] acc_0_34;
     assign result_47 = acc_2_0_12;
 
-    assign vec_5 = c$app_arg_88;
+    assign vec_5 = c$app_arg_89;
 
     assign acc_0_32 = $signed(vec_5[80:54]);
 
@@ -4899,12 +4940,12 @@ module pocket_system
 
 
 
-      assign c$bb_res_res_14[vec_index_6*27+:27] = map_out_6;
+      assign c$bb_res_res_16[vec_index_6*27+:27] = map_out_6;
     end
 
     // map end
 
-    assign map_out_7 = c$bb_res_res_14;
+    assign map_out_7 = c$bb_res_res_16;
 
 
     assign c$x_app_arg_1[vec_index_7*81+:81] = map_out_7;
@@ -5095,11 +5136,11 @@ module pocket_system
 
   assign swap = centre[12:12] ? ((x_8[11:7] == 5'd0) & (x_8[6:2] == 5'd0)) : 1'b0;
 
-  assign c$app_arg_72 = c$shadow_app_arg[1584:1584] ? a1_20 : ({33 {({6 {({8 {1'bx}})}})}});
+  assign c$app_arg_73 = c$shadow_app_arg[1584:1584] ? a1_20 : ({33 {({6 {({8 {1'bx}})}})}});
 
   assign a1_20 = c$shadow_app_arg[1583:0];
 
-  assign c$app_arg_73 = c$shadow_app_arg[1584:1584] ? 1'b1 : 1'b0;
+  assign c$app_arg_74 = c$shadow_app_arg[1584:1584] ? 1'b1 : 1'b0;
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : shadow_register
@@ -5153,8 +5194,8 @@ module pocket_system
                                                             8'sd0,   8'sd0,
                                                             8'sd0,   8'sd0},
    {8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0,   8'sd0}};
-    end else if (c$app_arg_73) begin
-      shadow <= c$app_arg_72;
+    end else if (c$app_arg_74) begin
+      shadow <= c$app_arg_73;
     end
   end
   // register end
@@ -5247,7 +5288,7 @@ module pocket_system
     wire [368:0] map_in_9;
     assign map_in_9 = line[vec_index_12*369+:369];
     wire [80:0] map_out_9;
-    wire [80:0] c$app_arg_89;
+    wire [80:0] c$app_arg_90;
     wire [80:0] result_48;
     wire [53:0] c$vec_10;
     assign map_out_9 = result_48;
@@ -5264,7 +5305,7 @@ module pocket_system
       wire [5:0] map_in_8;
       assign map_in_8 = c$vec_10[vec_index_10*6+:6];
       wire signed [8:0] map_out_8;
-      wire signed [8:0] c$bb_res_res_15;
+      wire signed [8:0] c$bb_res_res_17;
     // index begin
     wire signed [8:0] vecArray_1 [0:41-1];
     genvar i_18;
@@ -5273,13 +5314,13 @@ module pocket_system
       assign vecArray_1[(41-1)-i_18] = map_in_9[i_18*9+:9];
     end
 
-    assign c$bb_res_res_15 = vecArray_1[($unsigned({{(64-6) {1'b0}},map_in_8}))];
+    assign c$bb_res_res_17 = vecArray_1[($unsigned({{(64-6) {1'b0}},map_in_8}))];
     // index end
 
-    assign map_out_8 = c$bb_res_res_15;
+    assign map_out_8 = c$bb_res_res_17;
 
 
-      assign c$app_arg_89[vec_index_10*9+:9] = map_out_8;
+      assign c$app_arg_90[vec_index_10*9+:9] = map_out_8;
     end
 
     // map end
@@ -5292,7 +5333,7 @@ module pocket_system
       wire  zipWith_in1_1;
       assign zipWith_in1_1 = f1[vec_index_11*1+:1];
       wire signed [8:0] zipWith_in2_1;
-      assign zipWith_in2_1 = c$app_arg_89[vec_index_11*9+:9];
+      assign zipWith_in2_1 = c$app_arg_90[vec_index_11*9+:9];
       wire signed [8:0] zip_out_1;
       wire signed [8:0] result_49;
     assign zip_out_1 = result_49;
@@ -5311,7 +5352,7 @@ module pocket_system
   endgenerate
   // map end
 
-  assign f1 = centre[12:12] ? (c$app_arg_74) : ({9 {1'b0}});
+  assign f1 = centre[12:12] ? (c$app_arg_75) : ({9 {1'b0}});
 
   assign c$vec_11 = {x_8[11:7] != 5'd0,   1'b1,
                      x_8[11:7] != 5'd18};
@@ -5324,7 +5365,7 @@ module pocket_system
     wire  map_in_11;
     assign map_in_11 = c$vec_11[vec_index_14*1+:1];
     wire [2:0] map_out_11;
-    wire [2:0] c$bb_res_res_16;
+    wire [2:0] c$bb_res_res_18;
     // map begin
     genvar i_22;
 
@@ -5336,15 +5377,15 @@ module pocket_system
       assign map_out_10 = map_in_11 & map_in_10;
 
 
-      assign c$bb_res_res_16[vec_index_13*1+:1] = map_out_10;
+      assign c$bb_res_res_18[vec_index_13*1+:1] = map_out_10;
     end
 
     // map end
 
-    assign map_out_11 = c$bb_res_res_16;
+    assign map_out_11 = c$bb_res_res_18;
 
 
-    assign c$app_arg_74[vec_index_14*3+:3] = map_out_11;
+    assign c$app_arg_75[vec_index_14*3+:3] = map_out_11;
   end
   endgenerate
   // map end
@@ -5754,7 +5795,7 @@ module pocket_system
 
   assign c$line_app_arg_0 = c$sums1_taken_app_arg_3[200:200] ? a1_24[197:0] : ({22 {9'sd0}});
 
-  assign c$i_4872 = wr_din[35:27];
+  assign c$i_4890 = wr_din[35:27];
 
   // blockRam begin
   reg signed [26:0] o_0_RAM [0:361-1];
@@ -5815,7 +5856,7 @@ module pocket_system
 
   always @(posedge clk) begin : o_0_blockRam
     if (c$o_app_arg) begin
-      o_0_RAM[($unsigned({{(64-9) {1'b0}},c$i_4872}))] <= $signed(wr_din[26:0]);
+      o_0_RAM[($unsigned({{(64-9) {1'b0}},c$i_4890}))] <= $signed(wr_din[26:0]);
     end
     o_0 <= o_0_RAM[($unsigned({{(64-9) {1'b0}},result_38}))];
   end
@@ -5841,48 +5882,18 @@ module pocket_system
   wire [12:0] iterateI_ho1_2_res_2;
   wire [12:0] iterateI_ho1_3_res_1;
   wire [12:0] iterateI_ho1_4_res_1;
-  reg [12:0] c$bb_res_res_17 = {1'b0,12'bxxxxxxxxxxxx};
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_17_register
-    if ( rst) begin
-      c$bb_res_res_17 <= {1'b0,12'bxxxxxxxxxxxx};
-    end else begin
-      c$bb_res_res_17 <= centre;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_3 = c$bb_res_res_17;
-
-
-
-  reg [12:0] c$bb_res_res_18 = {1'b0,12'bxxxxxxxxxxxx};
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_18_register
-    if ( rst) begin
-      c$bb_res_res_18 <= {1'b0,12'bxxxxxxxxxxxx};
-    end else begin
-      c$bb_res_res_18 <= iterateI_ho1_0_res_3;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_3 = c$bb_res_res_18;
-
-
-
   reg [12:0] c$bb_res_res_19 = {1'b0,12'bxxxxxxxxxxxx};
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_19_register
     if ( rst) begin
       c$bb_res_res_19 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_19 <= iterateI_ho1_1_res_3;
+      c$bb_res_res_19 <= centre;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_2 = c$bb_res_res_19;
+  assign iterateI_ho1_0_res_3 = c$bb_res_res_19;
 
 
 
@@ -5892,12 +5903,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_20 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_20 <= iterateI_ho1_2_res_2;
+      c$bb_res_res_20 <= iterateI_ho1_0_res_3;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_1 = c$bb_res_res_20;
+  assign iterateI_ho1_1_res_3 = c$bb_res_res_20;
 
 
 
@@ -5907,42 +5918,27 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_21 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_21 <= iterateI_ho1_3_res_1;
+      c$bb_res_res_21 <= iterateI_ho1_1_res_3;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_1 = c$bb_res_res_21;
+  assign iterateI_ho1_2_res_2 = c$bb_res_res_21;
 
 
 
-  assign c$app_arg_75 = {centre,
-                         iterateI_ho1_0_res_3,   iterateI_ho1_1_res_3,
-                         iterateI_ho1_2_res_2,   iterateI_ho1_3_res_1,
-                         iterateI_ho1_4_res_1};
-
-
-
-  assign result_39 = c$app_arg_75[13-1:0];
-
-  wire [12:0] iterateI_ho1_0_res_4;
-  wire [12:0] iterateI_ho1_1_res_4;
-  wire [12:0] iterateI_ho1_2_res_3;
-  wire [12:0] iterateI_ho1_3_res_2;
-  wire [12:0] iterateI_ho1_4_res_2;
-  wire [12:0] iterateI_ho1_5_res;
   reg [12:0] c$bb_res_res_22 = {1'b0,12'bxxxxxxxxxxxx};
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_22_register
     if ( rst) begin
       c$bb_res_res_22 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_22 <= centre;
+      c$bb_res_res_22 <= iterateI_ho1_2_res_2;
     end
   end
   // register end
 
-  assign iterateI_ho1_0_res_4 = c$bb_res_res_22;
+  assign iterateI_ho1_3_res_1 = c$bb_res_res_22;
 
 
 
@@ -5952,27 +5948,42 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_23 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_23 <= iterateI_ho1_0_res_4;
+      c$bb_res_res_23 <= iterateI_ho1_3_res_1;
     end
   end
   // register end
 
-  assign iterateI_ho1_1_res_4 = c$bb_res_res_23;
+  assign iterateI_ho1_4_res_1 = c$bb_res_res_23;
 
 
 
+  assign c$app_arg_76 = {centre,
+                         iterateI_ho1_0_res_3,   iterateI_ho1_1_res_3,
+                         iterateI_ho1_2_res_2,   iterateI_ho1_3_res_1,
+                         iterateI_ho1_4_res_1};
+
+
+
+  assign result_39 = c$app_arg_76[13-1:0];
+
+  wire [12:0] iterateI_ho1_0_res_4;
+  wire [12:0] iterateI_ho1_1_res_4;
+  wire [12:0] iterateI_ho1_2_res_3;
+  wire [12:0] iterateI_ho1_3_res_2;
+  wire [12:0] iterateI_ho1_4_res_2;
+  wire [12:0] iterateI_ho1_5_res_1;
   reg [12:0] c$bb_res_res_24 = {1'b0,12'bxxxxxxxxxxxx};
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_24_register
     if ( rst) begin
       c$bb_res_res_24 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_24 <= iterateI_ho1_1_res_4;
+      c$bb_res_res_24 <= centre;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_3 = c$bb_res_res_24;
+  assign iterateI_ho1_0_res_4 = c$bb_res_res_24;
 
 
 
@@ -5982,12 +5993,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_25 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_25 <= iterateI_ho1_2_res_3;
+      c$bb_res_res_25 <= iterateI_ho1_0_res_4;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_2 = c$bb_res_res_25;
+  assign iterateI_ho1_1_res_4 = c$bb_res_res_25;
 
 
 
@@ -5997,12 +6008,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_26 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_26 <= iterateI_ho1_3_res_2;
+      c$bb_res_res_26 <= iterateI_ho1_1_res_4;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_2 = c$bb_res_res_26;
+  assign iterateI_ho1_2_res_3 = c$bb_res_res_26;
 
 
 
@@ -6012,23 +6023,53 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_27 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_27 <= iterateI_ho1_4_res_2;
+      c$bb_res_res_27 <= iterateI_ho1_2_res_3;
     end
   end
   // register end
 
-  assign iterateI_ho1_5_res = c$bb_res_res_27;
+  assign iterateI_ho1_3_res_2 = c$bb_res_res_27;
 
 
 
-  assign c$app_arg_76 = {centre,
+  reg [12:0] c$bb_res_res_28 = {1'b0,12'bxxxxxxxxxxxx};
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_28_register
+    if ( rst) begin
+      c$bb_res_res_28 <= {1'b0,12'bxxxxxxxxxxxx};
+    end else begin
+      c$bb_res_res_28 <= iterateI_ho1_3_res_2;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_4_res_2 = c$bb_res_res_28;
+
+
+
+  reg [12:0] c$bb_res_res_29 = {1'b0,12'bxxxxxxxxxxxx};
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_29_register
+    if ( rst) begin
+      c$bb_res_res_29 <= {1'b0,12'bxxxxxxxxxxxx};
+    end else begin
+      c$bb_res_res_29 <= iterateI_ho1_4_res_2;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_5_res_1 = c$bb_res_res_29;
+
+
+
+  assign c$app_arg_77 = {centre,
                          iterateI_ho1_0_res_4,   iterateI_ho1_1_res_4,
                          iterateI_ho1_2_res_3,   iterateI_ho1_3_res_2,
-                         iterateI_ho1_4_res_2,   iterateI_ho1_5_res};
+                         iterateI_ho1_4_res_2,   iterateI_ho1_5_res_1};
 
 
 
-  assign tag = c$app_arg_76[13-1:0];
+  assign tag = c$app_arg_77[13-1:0];
 
   assign x_8 = centre[11:0];
 
@@ -6048,7 +6089,7 @@ module pocket_system
   wire [12:0] iterateI_ho1_2_res_4;
   wire [12:0] iterateI_ho1_3_res_3;
   wire [12:0] iterateI_ho1_4_res_3;
-  wire [12:0] iterateI_ho1_5_res_0;
+  wire [12:0] iterateI_ho1_5_res_2;
   wire [12:0] iterateI_ho1_6_res;
   wire [12:0] iterateI_ho1_7_res;
   wire [12:0] iterateI_ho1_8_res;
@@ -6064,48 +6105,18 @@ module pocket_system
   wire [12:0] iterateI_ho1_18_res;
   wire [12:0] iterateI_ho1_19_res;
   wire [12:0] iterateI_ho1_20_res;
-  reg [12:0] c$bb_res_res_28 = {1'b0,12'bxxxxxxxxxxxx};
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_28_register
-    if ( rst) begin
-      c$bb_res_res_28 <= {1'b0,12'bxxxxxxxxxxxx};
-    end else begin
-      c$bb_res_res_28 <= c$l_case_alt;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_5 = c$bb_res_res_28;
-
-
-
-  reg [12:0] c$bb_res_res_29 = {1'b0,12'bxxxxxxxxxxxx};
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_29_register
-    if ( rst) begin
-      c$bb_res_res_29 <= {1'b0,12'bxxxxxxxxxxxx};
-    end else begin
-      c$bb_res_res_29 <= iterateI_ho1_0_res_5;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_5 = c$bb_res_res_29;
-
-
-
   reg [12:0] c$bb_res_res_30 = {1'b0,12'bxxxxxxxxxxxx};
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_30_register
     if ( rst) begin
       c$bb_res_res_30 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_30 <= iterateI_ho1_1_res_5;
+      c$bb_res_res_30 <= c$l_case_alt;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_4 = c$bb_res_res_30;
+  assign iterateI_ho1_0_res_5 = c$bb_res_res_30;
 
 
 
@@ -6115,12 +6126,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_31 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_31 <= iterateI_ho1_2_res_4;
+      c$bb_res_res_31 <= iterateI_ho1_0_res_5;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_3 = c$bb_res_res_31;
+  assign iterateI_ho1_1_res_5 = c$bb_res_res_31;
 
 
 
@@ -6130,12 +6141,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_32 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_32 <= iterateI_ho1_3_res_3;
+      c$bb_res_res_32 <= iterateI_ho1_1_res_5;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_3 = c$bb_res_res_32;
+  assign iterateI_ho1_2_res_4 = c$bb_res_res_32;
 
 
 
@@ -6145,12 +6156,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_33 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_33 <= iterateI_ho1_4_res_3;
+      c$bb_res_res_33 <= iterateI_ho1_2_res_4;
     end
   end
   // register end
 
-  assign iterateI_ho1_5_res_0 = c$bb_res_res_33;
+  assign iterateI_ho1_3_res_3 = c$bb_res_res_33;
 
 
 
@@ -6160,12 +6171,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_34 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_34 <= iterateI_ho1_5_res_0;
+      c$bb_res_res_34 <= iterateI_ho1_3_res_3;
     end
   end
   // register end
 
-  assign iterateI_ho1_6_res = c$bb_res_res_34;
+  assign iterateI_ho1_4_res_3 = c$bb_res_res_34;
 
 
 
@@ -6175,12 +6186,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_35 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_35 <= iterateI_ho1_6_res;
+      c$bb_res_res_35 <= iterateI_ho1_4_res_3;
     end
   end
   // register end
 
-  assign iterateI_ho1_7_res = c$bb_res_res_35;
+  assign iterateI_ho1_5_res_2 = c$bb_res_res_35;
 
 
 
@@ -6190,12 +6201,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_36 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_36 <= iterateI_ho1_7_res;
+      c$bb_res_res_36 <= iterateI_ho1_5_res_2;
     end
   end
   // register end
 
-  assign iterateI_ho1_8_res = c$bb_res_res_36;
+  assign iterateI_ho1_6_res = c$bb_res_res_36;
 
 
 
@@ -6205,12 +6216,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_37 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_37 <= iterateI_ho1_8_res;
+      c$bb_res_res_37 <= iterateI_ho1_6_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_9_res = c$bb_res_res_37;
+  assign iterateI_ho1_7_res = c$bb_res_res_37;
 
 
 
@@ -6220,12 +6231,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_38 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_38 <= iterateI_ho1_9_res;
+      c$bb_res_res_38 <= iterateI_ho1_7_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_10_res = c$bb_res_res_38;
+  assign iterateI_ho1_8_res = c$bb_res_res_38;
 
 
 
@@ -6235,12 +6246,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_39 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_39 <= iterateI_ho1_10_res;
+      c$bb_res_res_39 <= iterateI_ho1_8_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_11_res = c$bb_res_res_39;
+  assign iterateI_ho1_9_res = c$bb_res_res_39;
 
 
 
@@ -6250,12 +6261,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_40 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_40 <= iterateI_ho1_11_res;
+      c$bb_res_res_40 <= iterateI_ho1_9_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_12_res = c$bb_res_res_40;
+  assign iterateI_ho1_10_res = c$bb_res_res_40;
 
 
 
@@ -6265,12 +6276,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_41 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_41 <= iterateI_ho1_12_res;
+      c$bb_res_res_41 <= iterateI_ho1_10_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_13_res = c$bb_res_res_41;
+  assign iterateI_ho1_11_res = c$bb_res_res_41;
 
 
 
@@ -6280,12 +6291,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_42 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_42 <= iterateI_ho1_13_res;
+      c$bb_res_res_42 <= iterateI_ho1_11_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_14_res = c$bb_res_res_42;
+  assign iterateI_ho1_12_res = c$bb_res_res_42;
 
 
 
@@ -6295,12 +6306,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_43 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_43 <= iterateI_ho1_14_res;
+      c$bb_res_res_43 <= iterateI_ho1_12_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_15_res = c$bb_res_res_43;
+  assign iterateI_ho1_13_res = c$bb_res_res_43;
 
 
 
@@ -6310,12 +6321,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_44 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_44 <= iterateI_ho1_15_res;
+      c$bb_res_res_44 <= iterateI_ho1_13_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_16_res = c$bb_res_res_44;
+  assign iterateI_ho1_14_res = c$bb_res_res_44;
 
 
 
@@ -6325,12 +6336,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_45 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_45 <= iterateI_ho1_16_res;
+      c$bb_res_res_45 <= iterateI_ho1_14_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_17_res = c$bb_res_res_45;
+  assign iterateI_ho1_15_res = c$bb_res_res_45;
 
 
 
@@ -6340,12 +6351,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_46 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_46 <= iterateI_ho1_17_res;
+      c$bb_res_res_46 <= iterateI_ho1_15_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_18_res = c$bb_res_res_46;
+  assign iterateI_ho1_16_res = c$bb_res_res_46;
 
 
 
@@ -6355,12 +6366,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_47 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_47 <= iterateI_ho1_18_res;
+      c$bb_res_res_47 <= iterateI_ho1_16_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_19_res = c$bb_res_res_47;
+  assign iterateI_ho1_17_res = c$bb_res_res_47;
 
 
 
@@ -6370,19 +6381,49 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_48 <= {1'b0,12'bxxxxxxxxxxxx};
     end else begin
-      c$bb_res_res_48 <= iterateI_ho1_19_res;
+      c$bb_res_res_48 <= iterateI_ho1_17_res;
     end
   end
   // register end
 
-  assign iterateI_ho1_20_res = c$bb_res_res_48;
+  assign iterateI_ho1_18_res = c$bb_res_res_48;
 
 
 
-  assign c$app_arg_77 = {c$l_case_alt,
+  reg [12:0] c$bb_res_res_49 = {1'b0,12'bxxxxxxxxxxxx};
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_49_register
+    if ( rst) begin
+      c$bb_res_res_49 <= {1'b0,12'bxxxxxxxxxxxx};
+    end else begin
+      c$bb_res_res_49 <= iterateI_ho1_18_res;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_19_res = c$bb_res_res_49;
+
+
+
+  reg [12:0] c$bb_res_res_50 = {1'b0,12'bxxxxxxxxxxxx};
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_50_register
+    if ( rst) begin
+      c$bb_res_res_50 <= {1'b0,12'bxxxxxxxxxxxx};
+    end else begin
+      c$bb_res_res_50 <= iterateI_ho1_19_res;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_20_res = c$bb_res_res_50;
+
+
+
+  assign c$app_arg_78 = {c$l_case_alt,
                          iterateI_ho1_0_res_5,   iterateI_ho1_1_res_5,
                          iterateI_ho1_2_res_4,   iterateI_ho1_3_res_3,
-                         iterateI_ho1_4_res_3,   iterateI_ho1_5_res_0,
+                         iterateI_ho1_4_res_3,   iterateI_ho1_5_res_2,
                          iterateI_ho1_6_res,   iterateI_ho1_7_res,
                          iterateI_ho1_8_res,   iterateI_ho1_9_res,
                          iterateI_ho1_10_res,   iterateI_ho1_11_res,
@@ -6394,7 +6435,7 @@ module pocket_system
 
 
 
-  assign l = c$app_arg_77[13-1:0];
+  assign l = c$app_arg_78[13-1:0];
 
   assign c$l_case_alt = c$sums1_taken_app_arg_3[200:200] ? {1'b1,{r_7,
                                                                   c,   a_4,   b_12}} : {1'b0,12'bxxxxxxxxxxxx};
@@ -6517,7 +6558,7 @@ module pocket_system
 
   assign c$bv_23 = s[12:4];
 
-  assign c$i_4889 = (c$bv_23[0+:1]);
+  assign c$i_4907 = (c$bv_23[0+:1]);
 
   assign c$vecFlat_0 = sees[1:0];
 
@@ -6529,7 +6570,7 @@ module pocket_system
     assign vecArray_3[(2-1)-i_28] = c$vecFlat_0[i_28*1+:1];
   end
   endgenerate
-  assign c$case_Sees_7 = vecArray_3[($unsigned({{(64-1) {1'b0}},c$i_4889}))];
+  assign c$case_Sees_7 = vecArray_3[($unsigned({{(64-1) {1'b0}},c$i_4907}))];
   // index end
 
   assign s_phase_6 = s[140:137];
@@ -6570,7 +6611,7 @@ module pocket_system
     wire [6:0] map_in_16;
     assign map_in_16 = c$inputs_app_arg_res[vec_index_20*7+:7];
     wire [17:0] map_out_16;
-    wire [17:0] c$bb_res_res_49;
+    wire [17:0] c$bb_res_res_51;
     wire [1:0] c$bb_res_res_res;
     // imap begin
     genvar i_30;
@@ -6597,18 +6638,18 @@ module pocket_system
       wire [0:0] map_in_15;
       assign map_in_15 = c$bb_res_res_res[vec_index_19*1+:1];
       wire signed [8:0] map_out_15;
-      wire [19:0] c$app_arg_90;
+      wire [19:0] c$app_arg_91;
     wire  c$case_scrut_13;
-    wire signed [8:0] c$app_arg_91;
+    wire signed [8:0] c$app_arg_92;
     wire  later_1;
-    wire [9:0] c$app_arg_92;
+    wire [9:0] c$app_arg_93;
     wire signed [8:0] result_50;
     wire [8:0] c$bv_24;
     wire [9:0] result_fun_arg;
     assign map_out_15 = result_50;
 
-    assign c$app_arg_90 = c$case_scrut_13 ? {1'b1,{address,
-                                                   c$app_arg_91}} : {1'b0,19'bxxxxxxxxxxxxxxxxxxx};
+    assign c$app_arg_91 = c$case_scrut_13 ? {1'b1,{address,
+                                                   c$app_arg_92}} : {1'b0,19'bxxxxxxxxxxxxxxxxxxx};
 
     // index begin
     wire  vecArray_4 [0:99-1];
@@ -6629,31 +6670,31 @@ module pocket_system
       assign vecArray_5[(2-1)-i_32] = curved6[i_32*9+:9];
     end
 
-    assign c$app_arg_91 = vecArray_5[($unsigned({{(64-1) {1'b0}},map_in_15}))];
+    assign c$app_arg_92 = vecArray_5[($unsigned({{(64-1) {1'b0}},map_in_15}))];
     // index end
 
     assign later_1 = s[132:132] & (s[3:0] != 4'd0);
 
-    assign c$app_arg_92 = later_1 ? 10'd361 : 10'd0;
+    assign c$app_arg_93 = later_1 ? 10'd361 : 10'd0;
 
     assign c$bv_24 = (((s[21:13])));
 
-    assign result_fun_arg = c$app_arg_92 + ({{(10-9) {1'b0}},(((s[21:13])))});
+    assign result_fun_arg = c$app_arg_93 + ({{(10-9) {1'b0}},(((s[21:13])))});
 
     System_topEntity_ram System_topEntity_ram_result_50
       ( .result (result_50)
       , .c$inputs_bindCsr (clk)
       , .c$inputs_bindCsr_0 (rst)
       , .eta2 (result_fun_arg)
-      , .eta3 (c$app_arg_90) );
+      , .eta3 (c$app_arg_91) );
 
 
-      assign c$bb_res_res_49[vec_index_19*9+:9] = map_out_15;
+      assign c$bb_res_res_51[vec_index_19*9+:9] = map_out_15;
     end
 
     // map end
 
-    assign map_out_16 = c$bb_res_res_49;
+    assign map_out_16 = c$bb_res_res_51;
 
 
     assign c$inputs_app_arg[vec_index_20*18+:18] = map_out_16;
@@ -6721,48 +6762,18 @@ module pocket_system
   wire [6:0] iterateI_ho1_4_res_4;
   assign iterateI_ho1_0_arg0 = s[28:22];
 
-  reg [6:0] c$bb_res_res_50 = 7'd0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_50_register
-    if ( rst) begin
-      c$bb_res_res_50 <= 7'd0;
-    end else begin
-      c$bb_res_res_50 <= iterateI_ho1_0_arg0;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_6 = c$bb_res_res_50;
-
-
-
-  reg [6:0] c$bb_res_res_51 = 7'd0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_51_register
-    if ( rst) begin
-      c$bb_res_res_51 <= 7'd0;
-    end else begin
-      c$bb_res_res_51 <= iterateI_ho1_0_res_6;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_6 = c$bb_res_res_51;
-
-
-
   reg [6:0] c$bb_res_res_52 = 7'd0;
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_52_register
     if ( rst) begin
       c$bb_res_res_52 <= 7'd0;
     end else begin
-      c$bb_res_res_52 <= iterateI_ho1_1_res_6;
+      c$bb_res_res_52 <= iterateI_ho1_0_arg0;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_5 = c$bb_res_res_52;
+  assign iterateI_ho1_0_res_6 = c$bb_res_res_52;
 
 
 
@@ -6772,12 +6783,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_53 <= 7'd0;
     end else begin
-      c$bb_res_res_53 <= iterateI_ho1_2_res_5;
+      c$bb_res_res_53 <= iterateI_ho1_0_res_6;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_4 = c$bb_res_res_53;
+  assign iterateI_ho1_1_res_6 = c$bb_res_res_53;
 
 
 
@@ -6787,23 +6798,53 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_54 <= 7'd0;
     end else begin
-      c$bb_res_res_54 <= iterateI_ho1_3_res_4;
+      c$bb_res_res_54 <= iterateI_ho1_1_res_6;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_4 = c$bb_res_res_54;
+  assign iterateI_ho1_2_res_5 = c$bb_res_res_54;
 
 
 
-  assign c$app_arg_78 = {s[28:22],
+  reg [6:0] c$bb_res_res_55 = 7'd0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_55_register
+    if ( rst) begin
+      c$bb_res_res_55 <= 7'd0;
+    end else begin
+      c$bb_res_res_55 <= iterateI_ho1_2_res_5;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_3_res_4 = c$bb_res_res_55;
+
+
+
+  reg [6:0] c$bb_res_res_56 = 7'd0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_56_register
+    if ( rst) begin
+      c$bb_res_res_56 <= 7'd0;
+    end else begin
+      c$bb_res_res_56 <= iterateI_ho1_3_res_4;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_4_res_4 = c$bb_res_res_56;
+
+
+
+  assign c$app_arg_79 = {s[28:22],
                          iterateI_ho1_0_res_6,   iterateI_ho1_1_res_6,
                          iterateI_ho1_2_res_5,   iterateI_ho1_3_res_4,
                          iterateI_ho1_4_res_4};
 
 
 
-  assign c_1 = c$app_arg_78[7-1:0];
+  assign c_1 = c$app_arg_79[7-1:0];
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : curved6_register
@@ -6850,14 +6891,14 @@ module pocket_system
     wire signed [47:0] t_8;
     wire [9:0] c$case_False_13;
     wire [9:0] result_52;
-    wire signed [47:0] c$app_arg_93;
-    reg [191:0] c$app_arg_94 = {48'sd0,   48'sd0,   48'sd0,   48'sd0};
-    wire [191:0] c$app_arg_95;
-    wire [959:0] c$app_arg_96;
-    wire [19:0] c$app_arg_97;
+    wire signed [47:0] c$app_arg_94;
+    reg [191:0] c$app_arg_95 = {48'sd0,   48'sd0,   48'sd0,   48'sd0};
+    wire [191:0] c$app_arg_96;
+    wire [959:0] c$app_arg_97;
     wire [19:0] c$app_arg_98;
+    wire [19:0] c$app_arg_99;
     reg signed [47:0] a_7 = 48'sd0;
-    wire [83:0] c$app_arg_99;
+    wire [83:0] c$app_arg_100;
     wire signed [27:0] o_3;
     wire [47:0] g;
     wire signed [15:0] c$a_app_arg;
@@ -6948,9 +6989,9 @@ module pocket_system
     wire signed [47:0] acc_0_39;
     wire signed [47:0] acc_1_0_13;
     wire signed [47:0] acc_1_1_14;
-    assign c$app_arg_93 = acc_2_0_15;
+    assign c$app_arg_94 = acc_2_0_15;
 
-    assign vec_6 = c$app_arg_94;
+    assign vec_6 = c$app_arg_95;
 
     assign acc_0_36 = $signed(vec_6[191:144]);
 
@@ -6975,16 +7016,16 @@ module pocket_system
 
 
     // register begin
-    always @(posedge clk or  posedge  rst) begin : c$app_arg_94_register
+    always @(posedge clk or  posedge  rst) begin : c$app_arg_95_register
       if ( rst) begin
-        c$app_arg_94 <= {48'sd0,   48'sd0,   48'sd0,   48'sd0};
+        c$app_arg_95 <= {48'sd0,   48'sd0,   48'sd0,   48'sd0};
       end else begin
-        c$app_arg_94 <= c$app_arg_95;
+        c$app_arg_95 <= c$app_arg_96;
       end
     end
     // register end
 
-    assign c$vec_14 = (c$app_arg_96);
+    assign c$vec_14 = (c$app_arg_97);
 
     // map begin
     genvar i_39;
@@ -7035,7 +7076,7 @@ module pocket_system
 
 
 
-      assign c$app_arg_95[vec_index_24*48+:48] = map_out_20;
+      assign c$app_arg_96[vec_index_24*48+:48] = map_out_20;
     end
 
     // map end
@@ -7047,7 +7088,7 @@ module pocket_system
       localparam vec_index_25 = 19 - i_40;
       wire [5-1:0] map_index_4;
       wire  map_in_21;
-      assign map_in_21 = c$app_arg_97[vec_index_25*1+:1];
+      assign map_in_21 = c$app_arg_98[vec_index_25*1+:1];
       wire signed [47:0] map_out_21;
 
       assign map_index_4 = i_40[0+:5];
@@ -7072,7 +7113,7 @@ module pocket_system
     assign result_54 = (~ map_in_21) ? 48'sd0 : result_55;
 
 
-      assign c$app_arg_96[vec_index_25*48+:48] = map_out_21;
+      assign c$app_arg_97[vec_index_25*48+:48] = map_out_21;
     end
 
     // imap end
@@ -7081,7 +7122,7 @@ module pocket_system
     genvar i_41;
 
     for (i_41 = 0; i_41 < 20; i_41 = i_41 + 1) begin : reverse_0
-      assign c$app_arg_97[(20 - 1 - i_41)*1+:1] = c$app_arg_98[i_41*1+:1];
+      assign c$app_arg_98[(20 - 1 - i_41)*1+:1] = c$app_arg_99[i_41*1+:1];
     end
 
     // reverse end
@@ -7099,7 +7140,7 @@ module pocket_system
       assign map_out_22 = map_in_22 == 1'b1;
 
 
-      assign c$app_arg_98[vec_index_26*1+:1] = map_out_22;
+      assign c$app_arg_99[vec_index_26*1+:1] = map_out_22;
     end
 
     // map end
@@ -7109,7 +7150,7 @@ module pocket_system
       if ( rst) begin
         a_7 <= 48'sd0;
       end else begin
-        a_7 <= c$app_arg_93;
+        a_7 <= c$app_arg_94;
       end
     end
     // register end
@@ -7119,42 +7160,42 @@ module pocket_system
     wire signed [27:0] iterateI_ho1_1_res_7;
     assign iterateI_ho1_0_arg0_0 = $signed(g[27:0]);
 
-    reg signed [27:0] c$bb_res_res_55 = 28'sd0;
+    reg signed [27:0] c$bb_res_res_57 = 28'sd0;
     // register begin
-    always @(posedge clk or  posedge  rst) begin : c$bb_res_res_55_register
+    always @(posedge clk or  posedge  rst) begin : c$bb_res_res_57_register
       if ( rst) begin
-        c$bb_res_res_55 <= 28'sd0;
+        c$bb_res_res_57 <= 28'sd0;
       end else begin
-        c$bb_res_res_55 <= iterateI_ho1_0_arg0_0;
+        c$bb_res_res_57 <= iterateI_ho1_0_arg0_0;
       end
     end
     // register end
 
-    assign iterateI_ho1_0_res_7 = c$bb_res_res_55;
+    assign iterateI_ho1_0_res_7 = c$bb_res_res_57;
 
 
 
-    reg signed [27:0] c$bb_res_res_56 = 28'sd0;
+    reg signed [27:0] c$bb_res_res_58 = 28'sd0;
     // register begin
-    always @(posedge clk or  posedge  rst) begin : c$bb_res_res_56_register
+    always @(posedge clk or  posedge  rst) begin : c$bb_res_res_58_register
       if ( rst) begin
-        c$bb_res_res_56 <= 28'sd0;
+        c$bb_res_res_58 <= 28'sd0;
       end else begin
-        c$bb_res_res_56 <= iterateI_ho1_0_res_7;
+        c$bb_res_res_58 <= iterateI_ho1_0_res_7;
       end
     end
     // register end
 
-    assign iterateI_ho1_1_res_7 = c$bb_res_res_56;
+    assign iterateI_ho1_1_res_7 = c$bb_res_res_58;
 
 
 
-    assign c$app_arg_99 = {$signed(g[27:0]),
-                           iterateI_ho1_0_res_7,   iterateI_ho1_1_res_7};
+    assign c$app_arg_100 = {$signed(g[27:0]),
+                            iterateI_ho1_0_res_7,   iterateI_ho1_1_res_7};
 
 
 
-    assign o_3 = $signed(c$app_arg_99[28-1:0]);
+    assign o_3 = $signed(c$app_arg_100[28-1:0]);
 
     assign c$bv_25 = (s[56:48] >> (64'sd1));
 
@@ -7383,7 +7424,7 @@ module pocket_system
 
   assign c$picked_case_False = v_3 ? b_14 : numbers;
 
-  assign numbers = {c$app_arg_42,   c$app_arg_41};
+  assign numbers = {c$app_arg_43,   c$app_arg_42};
 
   // imap begin
   genvar i_47;
@@ -7420,7 +7461,7 @@ module pocket_system
     wire [23:0] result_61;
     wire  c$case_scrut_14;
     wire signed [15:0] x_14;
-    wire [6:0] c$app_arg_100;
+    wire [6:0] c$app_arg_101;
     wire [14:0] \r'_1 ;
     wire signed [63:0] \b#_2 ;
     wire signed [63:0] \a#_9 ;
@@ -7506,7 +7547,7 @@ module pocket_system
 
     assign c$bv_41 = (\c$a#_app_arg_9  >> (64'sd1));
 
-    assign result_61 = c$case_scrut_14 ? {1'b1,{((c$app_arg_100 << (64'sd1)) + c$app_arg_100) + (c$bv_41[0+:7]),
+    assign result_61 = c$case_scrut_14 ? {1'b1,{((c$app_arg_101 << (64'sd1)) + c$app_arg_101) + (c$bv_41[0+:7]),
                                                 x_14}} : {1'b0,23'bxxxxxxxxxxxxxxxxxxxxxxx};
 
     assign c$tte_rhs_9 = (\a#_9  == \b#_2 ) ? 64'sd1 : 64'sd0;
@@ -7515,7 +7556,7 @@ module pocket_system
 
     assign x_14 = $signed(poke[15:0]);
 
-    assign c$app_arg_100 = \r'_1 [0+:7];
+    assign c$app_arg_101 = \r'_1 [0+:7];
 
     assign \r'_1  = poke[30:16];
 
@@ -7621,48 +7662,18 @@ module pocket_system
   wire  iterateI_ho1_2_res_6;
   wire  iterateI_ho1_3_res_5;
   wire  iterateI_ho1_4_res_5;
-  reg  c$bb_res_res_57 = 1'b0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_57_register
-    if ( rst) begin
-      c$bb_res_res_57 <= 1'b0;
-    end else begin
-      c$bb_res_res_57 <= x_9;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_8 = c$bb_res_res_57;
-
-
-
-  reg  c$bb_res_res_58 = 1'b0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_58_register
-    if ( rst) begin
-      c$bb_res_res_58 <= 1'b0;
-    end else begin
-      c$bb_res_res_58 <= iterateI_ho1_0_res_8;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_8 = c$bb_res_res_58;
-
-
-
   reg  c$bb_res_res_59 = 1'b0;
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_59_register
     if ( rst) begin
       c$bb_res_res_59 <= 1'b0;
     end else begin
-      c$bb_res_res_59 <= iterateI_ho1_1_res_8;
+      c$bb_res_res_59 <= x_9;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_6 = c$bb_res_res_59;
+  assign iterateI_ho1_0_res_8 = c$bb_res_res_59;
 
 
 
@@ -7672,12 +7683,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_60 <= 1'b0;
     end else begin
-      c$bb_res_res_60 <= iterateI_ho1_2_res_6;
+      c$bb_res_res_60 <= iterateI_ho1_0_res_8;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_5 = c$bb_res_res_60;
+  assign iterateI_ho1_1_res_8 = c$bb_res_res_60;
 
 
 
@@ -7687,43 +7698,27 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_61 <= 1'b0;
     end else begin
-      c$bb_res_res_61 <= iterateI_ho1_3_res_5;
+      c$bb_res_res_61 <= iterateI_ho1_1_res_8;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_5 = c$bb_res_res_61;
+  assign iterateI_ho1_2_res_6 = c$bb_res_res_61;
 
 
 
-  assign c$app_arg_79 = {x_9,
-                         iterateI_ho1_0_res_8,   iterateI_ho1_1_res_8,
-                         iterateI_ho1_2_res_6,   iterateI_ho1_3_res_5,
-                         iterateI_ho1_4_res_5};
-
-
-
-  assign l_0 = c$app_arg_79[1-1:0];
-
-  assign x_10 = s[21:13] == 9'd0;
-
-  wire  iterateI_ho1_0_res_9;
-  wire  iterateI_ho1_1_res_9;
-  wire  iterateI_ho1_2_res_7;
-  wire  iterateI_ho1_3_res_6;
-  wire  iterateI_ho1_4_res_6;
   reg  c$bb_res_res_62 = 1'b0;
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_62_register
     if ( rst) begin
       c$bb_res_res_62 <= 1'b0;
     end else begin
-      c$bb_res_res_62 <= x_10;
+      c$bb_res_res_62 <= iterateI_ho1_2_res_6;
     end
   end
   // register end
 
-  assign iterateI_ho1_0_res_9 = c$bb_res_res_62;
+  assign iterateI_ho1_3_res_5 = c$bb_res_res_62;
 
 
 
@@ -7733,27 +7728,43 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_63 <= 1'b0;
     end else begin
-      c$bb_res_res_63 <= iterateI_ho1_0_res_9;
+      c$bb_res_res_63 <= iterateI_ho1_3_res_5;
     end
   end
   // register end
 
-  assign iterateI_ho1_1_res_9 = c$bb_res_res_63;
+  assign iterateI_ho1_4_res_5 = c$bb_res_res_63;
 
 
 
+  assign c$app_arg_80 = {x_9,
+                         iterateI_ho1_0_res_8,   iterateI_ho1_1_res_8,
+                         iterateI_ho1_2_res_6,   iterateI_ho1_3_res_5,
+                         iterateI_ho1_4_res_5};
+
+
+
+  assign l_0 = c$app_arg_80[1-1:0];
+
+  assign x_10 = s[21:13] == 9'd0;
+
+  wire  iterateI_ho1_0_res_9;
+  wire  iterateI_ho1_1_res_9;
+  wire  iterateI_ho1_2_res_7;
+  wire  iterateI_ho1_3_res_6;
+  wire  iterateI_ho1_4_res_6;
   reg  c$bb_res_res_64 = 1'b0;
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_64_register
     if ( rst) begin
       c$bb_res_res_64 <= 1'b0;
     end else begin
-      c$bb_res_res_64 <= iterateI_ho1_1_res_9;
+      c$bb_res_res_64 <= x_10;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_7 = c$bb_res_res_64;
+  assign iterateI_ho1_0_res_9 = c$bb_res_res_64;
 
 
 
@@ -7763,12 +7774,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_65 <= 1'b0;
     end else begin
-      c$bb_res_res_65 <= iterateI_ho1_2_res_7;
+      c$bb_res_res_65 <= iterateI_ho1_0_res_9;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_6 = c$bb_res_res_65;
+  assign iterateI_ho1_1_res_9 = c$bb_res_res_65;
 
 
 
@@ -7778,23 +7789,53 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_66 <= 1'b0;
     end else begin
-      c$bb_res_res_66 <= iterateI_ho1_3_res_6;
+      c$bb_res_res_66 <= iterateI_ho1_1_res_9;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_6 = c$bb_res_res_66;
+  assign iterateI_ho1_2_res_7 = c$bb_res_res_66;
 
 
 
-  assign c$app_arg_80 = {x_10,
+  reg  c$bb_res_res_67 = 1'b0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_67_register
+    if ( rst) begin
+      c$bb_res_res_67 <= 1'b0;
+    end else begin
+      c$bb_res_res_67 <= iterateI_ho1_2_res_7;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_3_res_6 = c$bb_res_res_67;
+
+
+
+  reg  c$bb_res_res_68 = 1'b0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_68_register
+    if ( rst) begin
+      c$bb_res_res_68 <= 1'b0;
+    end else begin
+      c$bb_res_res_68 <= iterateI_ho1_3_res_6;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_4_res_6 = c$bb_res_res_68;
+
+
+
+  assign c$app_arg_81 = {x_10,
                          iterateI_ho1_0_res_9,   iterateI_ho1_1_res_9,
                          iterateI_ho1_2_res_7,   iterateI_ho1_3_res_6,
                          iterateI_ho1_4_res_6};
 
 
 
-  assign first5 = c$app_arg_80[1-1:0];
+  assign first5 = c$app_arg_81[1-1:0];
 
   assign c$bv_44 = (s[56:48] >> (64'sd1));
 
@@ -7805,49 +7846,19 @@ module pocket_system
   wire [7:0] iterateI_ho1_2_res_8;
   wire [7:0] iterateI_ho1_3_res_7;
   wire [7:0] iterateI_ho1_4_res_7;
-  wire [7:0] iterateI_ho1_5_res_1;
-  reg [7:0] c$bb_res_res_67 = 8'd0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_67_register
-    if ( rst) begin
-      c$bb_res_res_67 <= 8'd0;
-    end else begin
-      c$bb_res_res_67 <= x_11;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_10 = c$bb_res_res_67;
-
-
-
-  reg [7:0] c$bb_res_res_68 = 8'd0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_68_register
-    if ( rst) begin
-      c$bb_res_res_68 <= 8'd0;
-    end else begin
-      c$bb_res_res_68 <= iterateI_ho1_0_res_10;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_10 = c$bb_res_res_68;
-
-
-
+  wire [7:0] iterateI_ho1_5_res_3;
   reg [7:0] c$bb_res_res_69 = 8'd0;
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_69_register
     if ( rst) begin
       c$bb_res_res_69 <= 8'd0;
     end else begin
-      c$bb_res_res_69 <= iterateI_ho1_1_res_10;
+      c$bb_res_res_69 <= x_11;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_8 = c$bb_res_res_69;
+  assign iterateI_ho1_0_res_10 = c$bb_res_res_69;
 
 
 
@@ -7857,12 +7868,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_70 <= 8'd0;
     end else begin
-      c$bb_res_res_70 <= iterateI_ho1_2_res_8;
+      c$bb_res_res_70 <= iterateI_ho1_0_res_10;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_7 = c$bb_res_res_70;
+  assign iterateI_ho1_1_res_10 = c$bb_res_res_70;
 
 
 
@@ -7872,12 +7883,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_71 <= 8'd0;
     end else begin
-      c$bb_res_res_71 <= iterateI_ho1_3_res_7;
+      c$bb_res_res_71 <= iterateI_ho1_1_res_10;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_7 = c$bb_res_res_71;
+  assign iterateI_ho1_2_res_8 = c$bb_res_res_71;
 
 
 
@@ -7887,24 +7898,54 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_72 <= 8'd0;
     end else begin
-      c$bb_res_res_72 <= iterateI_ho1_4_res_7;
+      c$bb_res_res_72 <= iterateI_ho1_2_res_8;
     end
   end
   // register end
 
-  assign iterateI_ho1_5_res_1 = c$bb_res_res_72;
+  assign iterateI_ho1_3_res_7 = c$bb_res_res_72;
 
 
 
-  assign c$app_arg_81 = {x_11,
+  reg [7:0] c$bb_res_res_73 = 8'd0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_73_register
+    if ( rst) begin
+      c$bb_res_res_73 <= 8'd0;
+    end else begin
+      c$bb_res_res_73 <= iterateI_ho1_3_res_7;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_4_res_7 = c$bb_res_res_73;
+
+
+
+  reg [7:0] c$bb_res_res_74 = 8'd0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_74_register
+    if ( rst) begin
+      c$bb_res_res_74 <= 8'd0;
+    end else begin
+      c$bb_res_res_74 <= iterateI_ho1_4_res_7;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_5_res_3 = c$bb_res_res_74;
+
+
+
+  assign c$app_arg_82 = {x_11,
                          iterateI_ho1_0_res_10,
                          iterateI_ho1_1_res_10,   iterateI_ho1_2_res_8,
                          iterateI_ho1_3_res_7,   iterateI_ho1_4_res_7,
-                         iterateI_ho1_5_res_1};
+                         iterateI_ho1_5_res_3};
 
 
 
-  assign whose = c$app_arg_81[8-1:0];
+  assign whose = c$app_arg_82[8-1:0];
 
   wire  iterateI_ho1_0_arg0_1;
   wire  iterateI_ho1_0_res_11;
@@ -7914,48 +7955,18 @@ module pocket_system
   wire  iterateI_ho1_4_res_8;
   assign iterateI_ho1_0_arg0_1 = (c$case_S_2 & ((s[21:13] != 9'd0) | ((s[57:57] | c$case_Ins_3) | ((s[38:30] >= s[107:99]) | (s[38:30] >= (s[56:48] + 9'd2))))));
 
-  reg  c$bb_res_res_73 = 1'b0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_73_register
-    if ( rst) begin
-      c$bb_res_res_73 <= 1'b0;
-    end else begin
-      c$bb_res_res_73 <= iterateI_ho1_0_arg0_1;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_11 = c$bb_res_res_73;
-
-
-
-  reg  c$bb_res_res_74 = 1'b0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_74_register
-    if ( rst) begin
-      c$bb_res_res_74 <= 1'b0;
-    end else begin
-      c$bb_res_res_74 <= iterateI_ho1_0_res_11;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_11 = c$bb_res_res_74;
-
-
-
   reg  c$bb_res_res_75 = 1'b0;
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$bb_res_res_75_register
     if ( rst) begin
       c$bb_res_res_75 <= 1'b0;
     end else begin
-      c$bb_res_res_75 <= iterateI_ho1_1_res_11;
+      c$bb_res_res_75 <= iterateI_ho1_0_arg0_1;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_9 = c$bb_res_res_75;
+  assign iterateI_ho1_0_res_11 = c$bb_res_res_75;
 
 
 
@@ -7965,12 +7976,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_76 <= 1'b0;
     end else begin
-      c$bb_res_res_76 <= iterateI_ho1_2_res_9;
+      c$bb_res_res_76 <= iterateI_ho1_0_res_11;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_8 = c$bb_res_res_76;
+  assign iterateI_ho1_1_res_11 = c$bb_res_res_76;
 
 
 
@@ -7980,23 +7991,53 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_77 <= 1'b0;
     end else begin
-      c$bb_res_res_77 <= iterateI_ho1_3_res_8;
+      c$bb_res_res_77 <= iterateI_ho1_1_res_11;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_8 = c$bb_res_res_77;
+  assign iterateI_ho1_2_res_9 = c$bb_res_res_77;
 
 
 
-  assign c$app_arg_82 = {(c$case_S_2 & ((s[21:13] != 9'd0) | ((s[57:57] | c$case_Ins_3) | ((s[38:30] >= s[107:99]) | (s[38:30] >= (s[56:48] + 9'd2)))))),
+  reg  c$bb_res_res_78 = 1'b0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_78_register
+    if ( rst) begin
+      c$bb_res_res_78 <= 1'b0;
+    end else begin
+      c$bb_res_res_78 <= iterateI_ho1_2_res_9;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_3_res_8 = c$bb_res_res_78;
+
+
+
+  reg  c$bb_res_res_79 = 1'b0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_79_register
+    if ( rst) begin
+      c$bb_res_res_79 <= 1'b0;
+    end else begin
+      c$bb_res_res_79 <= iterateI_ho1_3_res_8;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_4_res_8 = c$bb_res_res_79;
+
+
+
+  assign c$app_arg_83 = {(c$case_S_2 & ((s[21:13] != 9'd0) | ((s[57:57] | c$case_Ins_3) | ((s[38:30] >= s[107:99]) | (s[38:30] >= (s[56:48] + 9'd2)))))),
                          iterateI_ho1_0_res_11,
                          iterateI_ho1_1_res_11,   iterateI_ho1_2_res_9,
                          iterateI_ho1_3_res_8,   iterateI_ho1_4_res_8};
 
 
 
-  assign busy5 = c$app_arg_82[1-1:0];
+  assign busy5 = c$app_arg_83[1-1:0];
 
   assign s_source_2 = s[130:129];
 
@@ -8203,38 +8244,8 @@ module pocket_system
   wire [9:0] iterateI_ho1_2_res_10;
   wire [9:0] iterateI_ho1_3_res_9;
   wire [9:0] iterateI_ho1_4_res_9;
-  wire [9:0] iterateI_ho1_5_res_2;
-  assign iterateI_ho1_0_arg0_2 = (c$app_arg_84 + ({{(10-9) {1'b0}},(((s[21:13])))}));
-
-  reg [9:0] c$bb_res_res_78 = 10'd0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_78_register
-    if ( rst) begin
-      c$bb_res_res_78 <= 10'd0;
-    end else begin
-      c$bb_res_res_78 <= iterateI_ho1_0_arg0_2;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_0_res_12 = c$bb_res_res_78;
-
-
-
-  reg [9:0] c$bb_res_res_79 = 10'd0;
-  // register begin
-  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_79_register
-    if ( rst) begin
-      c$bb_res_res_79 <= 10'd0;
-    end else begin
-      c$bb_res_res_79 <= iterateI_ho1_0_res_12;
-    end
-  end
-  // register end
-
-  assign iterateI_ho1_1_res_12 = c$bb_res_res_79;
-
-
+  wire [9:0] iterateI_ho1_5_res_4;
+  assign iterateI_ho1_0_arg0_2 = (c$app_arg_85 + ({{(10-9) {1'b0}},(((s[21:13])))}));
 
   reg [9:0] c$bb_res_res_80 = 10'd0;
   // register begin
@@ -8242,12 +8253,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_80 <= 10'd0;
     end else begin
-      c$bb_res_res_80 <= iterateI_ho1_1_res_12;
+      c$bb_res_res_80 <= iterateI_ho1_0_arg0_2;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_10 = c$bb_res_res_80;
+  assign iterateI_ho1_0_res_12 = c$bb_res_res_80;
 
 
 
@@ -8257,12 +8268,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_81 <= 10'd0;
     end else begin
-      c$bb_res_res_81 <= iterateI_ho1_2_res_10;
+      c$bb_res_res_81 <= iterateI_ho1_0_res_12;
     end
   end
   // register end
 
-  assign iterateI_ho1_3_res_9 = c$bb_res_res_81;
+  assign iterateI_ho1_1_res_12 = c$bb_res_res_81;
 
 
 
@@ -8272,12 +8283,12 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_82 <= 10'd0;
     end else begin
-      c$bb_res_res_82 <= iterateI_ho1_3_res_9;
+      c$bb_res_res_82 <= iterateI_ho1_1_res_12;
     end
   end
   // register end
 
-  assign iterateI_ho1_4_res_9 = c$bb_res_res_82;
+  assign iterateI_ho1_2_res_10 = c$bb_res_res_82;
 
 
 
@@ -8287,26 +8298,56 @@ module pocket_system
     if ( rst) begin
       c$bb_res_res_83 <= 10'd0;
     end else begin
-      c$bb_res_res_83 <= iterateI_ho1_4_res_9;
+      c$bb_res_res_83 <= iterateI_ho1_2_res_10;
     end
   end
   // register end
 
-  assign iterateI_ho1_5_res_2 = c$bb_res_res_83;
+  assign iterateI_ho1_3_res_9 = c$bb_res_res_83;
 
 
 
-  assign c$app_arg_83 = {(c$app_arg_84 + ({{(10-9) {1'b0}},(((s[21:13])))})),
+  reg [9:0] c$bb_res_res_84 = 10'd0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_84_register
+    if ( rst) begin
+      c$bb_res_res_84 <= 10'd0;
+    end else begin
+      c$bb_res_res_84 <= iterateI_ho1_3_res_9;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_4_res_9 = c$bb_res_res_84;
+
+
+
+  reg [9:0] c$bb_res_res_85 = 10'd0;
+  // register begin
+  always @(posedge clk or  posedge  rst) begin : c$bb_res_res_85_register
+    if ( rst) begin
+      c$bb_res_res_85 <= 10'd0;
+    end else begin
+      c$bb_res_res_85 <= iterateI_ho1_4_res_9;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_5_res_4 = c$bb_res_res_85;
+
+
+
+  assign c$app_arg_84 = {(c$app_arg_85 + ({{(10-9) {1'b0}},(((s[21:13])))})),
                          iterateI_ho1_0_res_12,
                          iterateI_ho1_1_res_12,
                          iterateI_ho1_2_res_10,   iterateI_ho1_3_res_9,
-                         iterateI_ho1_4_res_9,   iterateI_ho1_5_res_2};
+                         iterateI_ho1_4_res_9,   iterateI_ho1_5_res_4};
 
 
 
-  assign address = c$app_arg_83[10-1:0];
+  assign address = c$app_arg_84[10-1:0];
 
-  assign c$app_arg_84 = s[29:29] ? 10'd361 : 10'd0;
+  assign c$app_arg_85 = s[29:29] ? 10'd361 : 10'd0;
 
   assign s_phase_9 = s[140:137];
 
