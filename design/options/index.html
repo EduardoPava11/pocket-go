@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go on the whole screen</title>
+<meta name="claude:search" content="Three ways to use the whole 800 x 720 screen of a handheld for a 19 x 19 game of Go, with nothing beside the board. First it sorts everything the screen has to say by what it is in Go: a point, a player, a move, the match. Then it shows each option while you play and where the game forks, with pictures of one real game on coloured land. UI design options, mock-ups, game screens.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f1f1,#0e0e0e);--ink:light-dark(#0e0e0e,#f1f1f1);--soft:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#cfcfcf,#343434)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Helvetica Neue",sans-serif;overflow-x:clip}
+section{padding:clamp(28px,4vw,60px) max(4vw,16px)}section>*{max-width:1240px;margin-inline:auto}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 auto 12px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin-block:0 10px;text-wrap:balance}
+h3{font-weight:700;font-size:20px;line-height:1.25;margin:0 0 4px}
+p{margin:0 0 14px;max-width:66ch}section>p{margin-inline:auto;max-width:1240px}section>p>span{display:block;max-width:66ch}
+img{display:block;width:100%;height:auto}
+.night{background:#0e0e0e;color:#f1f1f1;--soft:#a8a8a8;--line:#343434}
+.day{background:#f1f1f1;color:#0e0e0e;--soft:#5a5a5a;--line:#cfcfcf}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,22px);margin-top:24px}
+.three a{color:inherit;text-decoration:none}.three b{display:block;font-weight:700;font-size:clamp(14px,1.8vw,20px);line-height:1.25;margin-top:10px}
+.three a:hover b,.three a:focus-visible b{text-decoration:underline}
+.kind{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:8px 32px;padding-block:26px;border-top:1px solid var(--line)}
+.kind>h3{font-size:22px}.kind>h3 small{display:block;font-weight:400;font-size:15px;color:var(--soft);line-height:1.4;margin-top:4px}
+.kind ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 28px}
+.kind li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;font-size:15.5px;line-height:1.45}
+.kind li b{display:block;font-weight:700}.kind li span{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin-top:20px}
+figure{margin:0}figcaption{font-size:15px;line-height:1.45;margin-top:8px;color:var(--soft)}
+.gain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(12px,2vw,26px);margin-top:18px}.gain p{margin:0;font-size:16px;line-height:1.5}
+@media(max-width:760px){.kind{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.two,.gain{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section>
+<h1>Nothing beside the board</h1>
+<p><span>Sorted by what it is in Go, almost everything the screen has to say lies on a point of the board. So the board takes the whole 800 x 720. What is left to choose is where the game's line and its forks go.</span></p>
+<div class="three">
+<a href="#one"><img src="pictures/1-back.png" width="800" height="720" alt="One board fills the screen; the moves that follow are numbered 1 to 9 on the stones, other ways carry the letters B and C"><b>1. One board</b></a>
+<a href="#line"><img src="pictures/2-back.png" width="800" height="720" alt="The board with a thin blue and amber line of the game under it, which splits in three at the fork"><b>2. The board and its line</b></a>
+<a href="#many"><img src="pictures/3-back.png" width="800" height="720" alt="Four small boards: the board of now and three ways on, with who leads in the middle"><b>3. A board for every way</b></a>
+</div>
+</section>
+
+<section class="day" id="sorted">
+<h2>What the screen has to say, and how Go already writes it</h2>
+<div class="kind"><h3>It lies on a point<small>all there is while you play</small></h3><ul>
+<li><img src="pictures/s-newest.png" alt=""><div><b>The newest stone</b> <span>A ring on it. Was a diamond.</span></div></li>
+<li><img src="pictures/s-hand.png" alt=""><div><b>The stone in your hand</b> <span>See-through, over the point. Was four corners.</span></div></li>
+<li><img src="pictures/s-land.png" alt=""><div><b>Who owns it, who has influence</b> <span>The colour. Stays as it is.</span></div></li>
+<li><img src="pictures/s-wish.png" alt=""><div><b>Where the model would play</b> <span>Black dots for Black, white for White, half and half where both want the point. The larger, the more. Was five grey discs, for one side only. Only while you hold Y.</span></div></li>
+</ul></div>
+<div class="kind"><h3>It belongs to a player<small>Black against White</small></h3><ul>
+<li><img src="pictures/s-hand.png" alt=""><div><b>Whose turn, and which side you are</b> <span>The colour of the stone in your hand says both. Was a bar in the strip, and your side was shown nowhere.</span></div></li>
+<li><img src="pictures/s-lead.png" alt=""><div><b>Who leads</b> <span>A stone and a number, the way a result is written: B+5. Only in the count. Was never shown in points.</span></div></li>
+</ul></div>
+<div class="kind"><h3>It belongs to a move<small>when you look back</small></h3><ul>
+<li><img src="pictures/s-order.png" alt=""><div><b>What came next</b> <span>Numbers on the stones, as in a printed game record.</span></div></li>
+<li><img src="pictures/s-way.png" alt=""><div><b>Another way you tried</b> <span>A letter, as in Go books. Was a mark beside a graph.</span></div></li>
+</ul></div>
+<div class="kind"><h3>It belongs to the match<small>before the first stone, after the last</small></h3><ul>
+<li><img src="pictures/match.png" alt=""><div><b>Your side, whom you play, stones given, your two games</b> <span>A page of its own. Was five words of four letters in the strip.</span></div></li>
+<li><img src="pictures/s-square.png" alt=""><div><b>Whose land in the end</b> <span>Every point is counted on the board itself.</span></div></li>
+</ul></div>
+</section>
+
+<section class="night" id="one">
+<h2>1. One board</h2>
+<p><span>The board is always the whole screen. Its points are a little wider than high, 40 by 37 pixels, close to a wooden board, which is not square either.</span></p>
+<div class="two">
+<figure><img src="pictures/1-play.png" width="800" height="720" alt="You play: the board alone, a see-through black stone over the point beside the newest stone"><figcaption>You play. The see-through stone is yours.</figcaption></figure>
+<figure><img src="pictures/1-back-b.png" width="800" height="720" alt="Looking back at the second way: numbers 1 to 9 on the moves of that way, the corner at the top right has turned from violet to orange"><figcaption>You look back, on the second way. The colours already show the land after move 9: the corner at the top right has gone to White.</figcaption></figure>
+</div>
+<div class="gain"><p><b>For it:</b> the largest points in every state, and nothing to learn that a Go book has not taught.</p><p><b>Against it:</b> you see one way at a time. Select goes to the next.</p></div>
+</section>
+
+<section class="day" id="line">
+<h2>2. The board and its line</h2>
+<p><span>The game runs under the board from left to right, as L and R go. Blue is Black's part, amber White's. At a fork the line splits, one line for each way.</span></p>
+<div class="two">
+<figure><img src="pictures/2-play.png" width="800" height="720" alt="You play: the board, and under it the line of the game so far"><figcaption>You play. The line ends at your next stone.</figcaption></figure>
+<figure><img src="pictures/2-back.png" width="800" height="720" alt="You look back: the line under the board splits into three, A, B and C"><figcaption>You look back. In A Black stays ahead; in B and C White takes over.</figcaption></figure>
+</div>
+<div class="gain"><p><b>For it:</b> the whole game at a glance, and the moment it turned.</p><p><b>Against it:</b> the points get 5% smaller, and the line is one more thing to read that is not the board.</p></div>
+</section>
+
+<section class="night" id="many">
+<h2>3. A board for every way</h2>
+<p><span>You play as in option 1. When you stop at a fork, the screen divides: the board of now, and every way on as a board of its own, with the land it leads to. A goes into the one you choose, and there the moves are numbered as in option 1.</span></p>
+<div class="two">
+<figure><img src="pictures/1-play.png" width="800" height="720" alt="You play: the board alone fills the screen"><figcaption>You play.</figcaption></figure>
+<figure><img src="pictures/3-back.png" width="800" height="720" alt="The screen divided into four boards. In the middle, Black leads by 8 now and by 9 in the first way; White leads by 21 and by 11 in the other two"><figcaption>You stop at the fork. A ring marks where each way began. In the middle, who leads: Black by 8 now, by 9 in the first way; White by 21 and by 11 in the others.</figcaption></figure>
+</div>
+<div class="gain"><p><b>For it:</b> you compare your ways in one look, by the land each one leads to.</p><p><b>Against it:</b> stones are half as large while it is divided, about 1.6 mm. More than three ways need a second page.</p></div>
+</section>
+
+<section class="day" id="same">
+<h2>The same in all three</h2>
+<div class="two">
+<figure><img src="pictures/1-ask.png" width="800" height="720" alt="Black, white and split dots of different sizes on the board"><figcaption>Hold Y: where the model would play, for Black and for White.</figcaption></figure>
+<figure><img src="pictures/count.png" width="800" height="720" alt="Small squares on every point of land, and a large black stone with plus 5 in the middle"><figcaption>Hold X, and at the end: the count. Stones with a square on them are lost.</figcaption></figure>
+<figure><img src="pictures/match.png" width="800" height="720" alt="Left half black, right half white, each with a board on top and two rows of numbered stones"><figcaption>Start: the match. Left your game as Black, right your game as White. Under each, the level you play against, and the stones given to Black.</figcaption></figure>
+<figure><img src="pictures/1-back.png" width="800" height="720" alt="Numbers 1 to 9 on see-through stones"><figcaption>Back at any board, the see-through stone has the colour that is next. Put it somewhere else and you have forked, as that side.</figcaption></figure>
+</div>
+</section>
+
+<section class="night">
+<h2>What these pictures are</h2>
+<p><span>Drawings made by a program, at the screen's own 800 x 720 pixels. They are not yet the circuit. The game and all colours, dots and points are real: the network's own numbers for these boards. In the first way the stones are the ones played in the game; in the other two the network played on for both sides.</span></p>
+</section>
+</body></html>

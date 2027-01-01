@@ -1,8 +1,12 @@
 {
     "components": [
+        "Console_topEntity_ram_2",
         "Console_topEntity_ram_1",
-        "Console_topEntity_ram_0",
+        "Console_topEntity_theWalker",
+        "Console_topEntity_ram_3",
+        "Console_topEntity_theRules",
         "Console_topEntity_ram",
+        "Console_topEntity_ram_0",
         "console"
     ],
     "dependencies": {
@@ -58,27 +62,43 @@
             "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
         },
         {
-            "name": "Console_topEntity_ram_1.v",
-            "sha256": "2cbc6ea9d4678143134bce0c1c6a193f4863d1dc28c79b2a723d5e5e5ee0c130"
+            "name": "Console_topEntity_ram_2.v",
+            "sha256": "6dd56da6bbb104339bbda0295d12d1645692b15d5dce32f564a5e8f388535fe2"
         },
         {
-            "name": "Console_topEntity_ram_0.v",
-            "sha256": "453bcd1be97b5d2c9dd56a6f59d482b21c07a5b9ef5de7cd18496403ac3a0c8c"
+            "name": "Console_topEntity_ram_1.v",
+            "sha256": "48acbd27872e0d04cb02bc93549862892f820033edd3dbcd327eee3018942b02"
+        },
+        {
+            "name": "Console_topEntity_theWalker.v",
+            "sha256": "74ca44f06c3fe813fc321a7f63d5035f79bd0e91342b5b240ffbf57f7de968cf"
+        },
+        {
+            "name": "Console_topEntity_ram_3.v",
+            "sha256": "6852e2bacff1813e1aaef15872ccd68ab3ec517fca9a02b7d8058e9cd7109c86"
+        },
+        {
+            "name": "Console_topEntity_theRules.v",
+            "sha256": "cd3bf0283e4aaa8c3f74c7e969efb8b9c0161fdb22253ea53b492440c04e972e"
         },
         {
             "name": "Console_topEntity_ram.v",
-            "sha256": "6d80402b455249636db7f141555e1d1dee231292cec7bb91b06e5aa88e6db66f"
+            "sha256": "c47da4afda52ddacd883a1ed7d3ad19e55c14fd013a42822ee70a41c994a4a1b"
+        },
+        {
+            "name": "Console_topEntity_ram_0.v",
+            "sha256": "2be2778cfa389a0124fdaa6f89186fe1c3e31415820f9250b26b24c5808d80d4"
         },
         {
             "name": "console.v",
-            "sha256": "599c07fb82830351a9dbbeba99a758e776c58eb87b1a8ab8b882dda202d8b369"
+            "sha256": "9c820205e4962dce2943b55e76088a7c9f9ff03f6a3a32f1c708791a5c667fe4"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "321ce4389cd9c4fc874a8ea2a5d0c38d2f991015ab7457e8597043593241aa62",
+    "hash": "16954405015f021d9475abb6113583aa56b407f8fd34c94ca26175b72144c2c8",
     "top_component": {
         "name": "console",
         "ports_flat": [
@@ -148,6 +168,20 @@
                 "width": 1
             },
             {
+                "direction": "in",
+                "is_clock": false,
+                "name": "showing",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "maze_dq_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
                 "direction": "out",
                 "is_clock": false,
                 "name": "show",
@@ -192,79 +226,9 @@
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "cursor",
-                "type_name": "[9:0]",
-                "width": 10
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "last",
-                "type_name": "[9:0]",
-                "width": 10
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "white_next",
-                "type_name": "",
-                "width": 1
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "thinking",
-                "type_name": "",
-                "width": 1
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "by_black",
-                "type_name": "[19:0]",
-                "width": 20
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "by_white",
-                "type_name": "[19:0]",
-                "width": 20
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "moves",
-                "type_name": "[8:0]",
-                "width": 9
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "viewing",
-                "type_name": "[8:0]",
-                "width": 9
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "words_on",
-                "type_name": "",
-                "width": 1
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "chosen",
-                "type_name": "[3:0]",
-                "width": 4
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "words",
-                "type_name": "[319:0]",
-                "width": 320
+                "name": "scene",
+                "type_name": "[21:0]",
+                "width": 22
             },
             {
                 "direction": "out",
@@ -277,71 +241,141 @@
                 "direction": "out",
                 "is_clock": false,
                 "name": "spot",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "place",
+                "type_name": "[19:0]",
+                "width": 20
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "land",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "point",
                 "type_name": "[8:0]",
                 "width": 9
             },
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "point",
+                "name": "levels",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "heard",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "source",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "turn",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "with_page",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_a",
                 "type_name": "[5:0]",
                 "width": 6
             },
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "past",
+                "name": "maze_dq_out",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_dq_drive",
                 "type_name": "",
                 "width": 1
             },
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "past_move",
-                "type_name": "[8:0]",
-                "width": 9
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "past_chance",
-                "type_name": "[6:0]",
-                "width": 7
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "board",
-                "type_name": "[8:0]",
-                "width": 9
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "total",
-                "type_name": "[8:0]",
-                "width": 9
-            },
-            {
-                "direction": "out",
-                "is_clock": false,
-                "name": "quiet",
+                "name": "maze_adv",
                 "type_name": "",
                 "width": 1
             },
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "known",
+                "name": "maze_ce0",
                 "type_name": "",
                 "width": 1
             },
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "you_white",
+                "name": "maze_ce1",
                 "type_name": "",
                 "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_oe",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_we",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "rests",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "open",
+                "type_name": "signed [19:0]",
+                "width": 20
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "still",
+                "type_name": "signed [19:0]",
+                "width": 20
             }
         ]
     },

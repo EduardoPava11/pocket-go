@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go on the whole screen</title>
+<meta name="claude:search" content="A 19 x 19 game of Go on a handheld screen of 800 x 720, as a screen you can press. The board takes the largest square. The left side shows where to go back: the 19 moves of the game that gave away the most points. The right side shows what this move brings: how many points it is worth, who leads, and how far each of your tries got. Shown on a real 10 kyu game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f1f1,#0e0e0e);--ink:light-dark(#0e0e0e,#f1f1f1);--soft:light-dark(#575757,#ababab);--line:light-dark(#c9c9c9,#3a3a3a);--key:light-dark(#fff,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Helvetica Neue",sans-serif;overflow-x:clip}
+section{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}section>*{max-width:1180px;margin-inline:auto}
+h1{font-weight:900;font-size:clamp(30px,4.6vw,48px);line-height:1.06;margin:0 auto 10px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(23px,2.6vw,30px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:62ch}ul{margin:0;padding-left:1.1em;max-width:60ch}li{margin-bottom:8px}
+.play{display:grid;grid-template-columns:minmax(0,800px) minmax(230px,1fr);gap:clamp(16px,2.6vw,36px);align-items:start;margin-top:22px}
+canvas{display:block;width:100%;height:auto;background:#0e0e0e;touch-action:manipulation}
+button{font:inherit;color:inherit;background:var(--key);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:7px 12px;cursor:pointer;text-align:left;line-height:1.3}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+.steps{display:grid;gap:8px;margin-bottom:22px}.steps b{font-weight:700}.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}.keys b{display:block;font-weight:700}.keys span{color:var(--soft);font-size:15px}
+.keys button:hover span{color:inherit}.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tries button{flex:1 1 90px;text-align:center}
+#say{font-size:18px;line-height:1.45;min-height:5.8em;margin:14px 0 0;max-width:none}#say b{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}.night{background:light-dark(#e3e3e3,#1a1a1a)}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr}#say{min-height:7.4em}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}section{padding-inline:12px}}
+</style></head><body>
+<section>
+<h1>The sides are for your next decision</h1>
+<p>The board takes the largest square, and its colours say whose land it is. The sides have no colour. On the left: where to go back. On the right: what this move brings. This is a drawing, on a real 10 kyu game, with the numbers of the network that is in the chip.</p>
+<div class="play">
+<div><canvas id="screen" width="800" height="720" role="img" aria-label="The game's screen"></canvas><p id="say" aria-live="polite"></p></div>
+<div>
+<div class="steps" id="steps"><button data-s="1"><b>1.</b> Your move, as Black</button><button data-s="2"><b>2.</b> You missed it</button><button data-s="3"><b>3.</b> Go back to it</button><button data-s="4"><b>4.</b> Try two more</button></div>
+<div class="keys" id="keys"><button data-k="l"><b>L</b><span>a move back</span></button><button data-k="r"><b>R</b><span>a move on</span></button><button data-k="u"><b>B and L</b><span>the stone above</span></button><button data-k="d"><b>B and R</b><span>the stone below</span></button></div>
+<div class="tries" id="tries"></div>
+</div></div>
+</section>
+<section class="night"><div class="two">
+<div><h2>Left: where to go back</h2><ul><li>A stone is a move of this game, the earliest on top. Black stones are Black's moves, white ones White's.</li><li>Its size and its number are the points it gave away. The 19 worst moves stay, so the column is full from move 19 to the end.</li><li>Go to a stone and you stand before that move, as the side that played it. Play a better one, and the stone leaves the column.</li></ul></div>
+<div><h2>Right: what this move brings</h2><ul><li>The column is as high as the best move is worth, with its points at the foot. One line of the board is two points. It is tall in a fight and sinks to nothing as the game ends.</li><li>On top of it is the stone in your hand, against it the other side's. The higher stone leads, by the number on it.</li><li>A, B and C are your tries at this board, standing where they have got to by now. Get one above the other side's stone and you are winning.</li></ul></div>
+</div></section>
+<section><h2>What it needs in the chip</h2>
+<p>The network already looks twice at the board in front of you, once for each side to move. Both sides of the screen come from the lead it gives: the difference between the two looks is what the move is worth, and the change from one board to the next is what was given away. The game drops these numbers today. Keeping them takes two numbers for each of the 1,024 boards it remembers, about 2 of the 43 memory blocks still free.</p>
+<p>None of this is built. Once the design is right, it gets written as a circuit, and the pictures will come from the Verilog.</p>
+</section>
+<script src="../draft/screen.js"></script><script src="game.js"></script><script src="sides.js"></script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),P=361,F=GAME.fork,bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const open=w=>{const o=new Int8Array(bytes(w.own).buffer),g=bytes(w.g),n=o.length/P;return Array.from({length:n},(_,k)=>({own:o.subarray(k*P,k*P+P),g:Array.from({length:P},(_,i)=>{const j=k*P+i;return g[j>>2]>>(j&3)*2&3}),both:w.both[k]}))};
+const main=open(GAME.game),WAYS={A:{moves:GAME.game.moves,boards:main}};
+for(const k of"BC")WAYS[k]={moves:GAME.game.moves.slice(0,F).concat(GAME[k].moves),boards:main.slice(0,F+1).concat(open(GAME[k]))};
+for(const w of Object.values(WAYS))w.boards=w.boards.map((q,n)=>({...q,c:1+n%2,last:n?w.moves[n-1]:-1}));
+/* way: the one we are on; n: the board; tip: how far each way has been played */
+let way="A",n=F,tip={A:F,B:F,C:F};
+const now=()=>WAYS[way].boards[n],played=k=>tip[k]>F,both=()=>WAYS[way].boards.slice(0,tip[way]+1).map(q=>q.both),leadAt=k=>{const q=WAYS[k].boards[tip[k]];return q.both[q.c-1]};
+const tries=()=>(n===F?[..."ABC"].filter(played):n<tip[way]?[way]:[]).map(k=>({name:k,at:WAYS[k].moves[n],lead:leadAt(k)}));
+const list=()=>Sides.worst(both());
+const cv=$("screen"),cx=cv.getContext("2d"),img=cx.createImageData(800,720),pix=new Uint32Array(img.data.buffer);
+const side=c=>c===1?"Black":"White",round=v=>Math.round(Math.abs(v));
+function words(){const q=now(),m=Sides.stake(q.both,q.c),w=side(m.c),o=side(3-m.c),e=list().find(e=>e.k===n&&n<tip[way]),t=tries(),behind=v=>round(v)?`${round(v)} ${v>0?"ahead":"behind"}`:"level";
+  let s=`<b>Move ${n+1}, ${w} to play.</b> The best move is worth ${round(m.worth)} point${round(m.worth)===1?"":"s"}`+(round(m.lead)?m.lead>0?` and puts ${w} ${round(m.lead)} ahead.`:`, and even then ${o} leads by ${round(m.lead)}.`:" and keeps it level.");
+  if(e&&Math.round(e.p)>1)s+=` The move played here gave away ${round(e.p)}.`;
+  if(t.length)s+=" "+t.map(t=>`${t.name} now stands ${behind(t.lead*(m.c===1?1:-1))}`).join(", ")+".";return s}
+function show(step){const l=list();pix.set(Sides.scene(now(),{list:l,here:n<tip[way]?n:-1,tries:tries()}));cx.putImageData(img,0,0);$("say").innerHTML=words();
+  for(const b of $("steps").children)b.setAttribute("aria-pressed",b.dataset.s===String(step));
+  const k=Object.fromEntries([...$("keys").children].map(b=>[b.dataset.k,b]));k.l.disabled=n===0;k.r.disabled=n>=WAYS[way].boards.length-1;k.u.disabled=!l.some(e=>e.k<n);k.d.disabled=n>=tip[way];
+  $("tries").innerHTML=n===F?[..."ABC"].map(x=>`<button data-w="${x}">${played(x)?`Follow ${x}`:`Play ${x}`}</button>`).join(""):""}
+const go=k=>{n=Math.max(0,Math.min(WAYS[way].boards.length-1,k));tip[way]=Math.max(tip[way],n);show()},follow=k=>{way=k;go(F+1)};
+const key={l:()=>go(n-1),r:()=>go(n+1),u:()=>{const e=list().filter(e=>e.k<n).pop();e&&go(e.k)},d:()=>{const e=list().find(e=>e.k>n);go(e?Math.min(e.k,tip[way]):tip[way])}};
+const STEPS={1:["A",F,{A:F,B:F,C:F}],2:["A",F+12,{A:F+12,B:F,C:F}],3:["A",F,{A:F+12,B:F,C:F}],4:["C",F,{A:F+12,B:F+2,C:F+3}]},step=s=>{way=STEPS[s][0];n=STEPS[s][1];tip={...STEPS[s][2]};show(s)};
+$("steps").onclick=e=>{const b=e.target.closest("button");b&&step(b.dataset.s)};$("keys").onclick=e=>{const b=e.target.closest("button");b&&key[b.dataset.k]()};$("tries").onclick=e=>{const b=e.target.closest("button");b&&follow(b.dataset.w)};
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*800/r.width,y=(e.clientY-r.top)*720/r.height;if(x<39){const q=list()[y/38|0];q&&go(q.k)}else for(const t of tries()){const u=58+t.at%19*38,v=18+(t.at/19|0)*38;if(Math.hypot(x-u,y-v)<20)return n===F?follow(t.name):go(n+1)}};
+addEventListener("keydown",e=>{const k={ArrowLeft:e.shiftKey?"u":"l",ArrowRight:e.shiftKey?"d":"r",ArrowUp:"u",ArrowDown:"d"}[e.key];if(k&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();key[k]()}else if(n===F&&/^[abc]$/i.test(e.key)&&!e.metaKey&&!e.ctrlKey)follow(e.key.toUpperCase())});
+step(1);
+</script>
+</body></html>

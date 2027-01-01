@@ -18,6 +18,7 @@ module pocket_frame
     , input wire [15:0] keys
     , input wire [24:0] tape_len
     , input wire [31:0] tape_sum
+    , input wire [15:0] maze_dq_in
     , input wire [15:0] dram_dq_in
 
       // Outputs
@@ -26,6 +27,14 @@ module pocket_frame
     , output wire  de
     , output wire  vs
     , output wire  hs
+    , output wire [5:0] maze_a
+    , output wire [15:0] maze_dq_out
+    , output wire  maze_dq_drive
+    , output wire  maze_adv
+    , output wire  maze_ce0
+    , output wire  maze_ce1
+    , output wire  maze_oe
+    , output wire  maze_we
     , output wire [12:0] dram_a
     , output wire [1:0] dram_ba
     , output wire  dram_ras_n
@@ -39,7 +48,7 @@ module pocket_frame
   reg [15:0] n = 16'd0;
   wire [15:0] c$n_app_arg;
   reg [1:0] phase = 2'd0;
-  wire [1:0] result_3;
+  wire [1:0] result_4;
   wire [1:0] c$phase_case_False;
   wire  c$phase_case_alt;
   wire  c$phase_app_arg;
@@ -47,7 +56,7 @@ module pocket_frame
   reg  topEntity_lvl_c$c_app_arg = 1'b0;
   reg  c$c_app_arg = 1'b0;
   reg [11:0] n_0 = 12'd0;
-  wire [11:0] result_4;
+  wire [11:0] result_5;
   wire [11:0] c$n_case_True;
   wire [11:0] c$n_case_True_0;
   wire [11:0] \$j ;
@@ -66,11 +75,8 @@ module pocket_frame
   wire [23:0] c$app_arg_1;
   wire  seen;
   reg [23:0] c$case_True;
-  wire [23:0] c$case_Fine;
+  wire [23:0] rgb_1;
   wire [23:0] c$case_default;
-  wire [23:0] c$case_False;
-  wire [23:0] c$case_False_0;
-  wire [1:0] shade;
   wire  c$app_arg_2;
   reg [107:0] l = 108'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
   wire signed [63:0] ds4;
@@ -91,12 +97,12 @@ module pocket_frame
   reg  old = 1'b0;
   wire  s;
   reg [1:0] c$place_picture_app_arg = 2'd0;
-  wire [1:0] result_5;
+  wire [1:0] result_6;
   wire [1:0] c$place_picture_case_False;
   reg  b_0 = 1'b0;
   wire  o;
   wire [31:0] s_0;
-  wire [71:0] pixels_sums_pins1;
+  wire [121:0] pixels_sums_mazePins_pins1;
   reg  c$app_arg_3 = 1'b1;
   reg  c$app_arg_4 = 1'b1;
   wire  rstF;
@@ -104,9 +110,9 @@ module pocket_frame
   reg  again = 1'b1;
   reg  c$topEntity_play = 1'b0;
   reg [15:0] topEntity_lvl_c$topEntity_buttons = 16'b0000000000000000;
-  reg [15:0] topEntity_lvl_c$pixels_sums_pins1_app_arg = 16'b0000000000000000;
-  reg [15:0] c$pixels_sums_pins1_app_arg = 16'b0000000000000000;
-  wire [15:0] c$pixels_sums_pins1_app_arg_0;
+  reg [15:0] topEntity_lvl_c$pixels_sums_mazePins_pins1_app_arg = 16'b0000000000000000;
+  reg [15:0] c$pixels_sums_mazePins_pins1_app_arg = 16'b0000000000000000;
+  wire [15:0] c$pixels_sums_mazePins_pins1_app_arg_0;
   reg  right = 1'b0;
   reg  alive = 1'b0;
   wire [23:0] n_1;
@@ -129,7 +135,7 @@ module pocket_frame
   wire [23:0] a;
   wire [55:0] \held' ;
   reg [55:0] \c$held'_app_arg  = {24'd0,   32'b00000000000000000000000000000000};
-  reg  result_6;
+  reg  result_7;
   wire signed [63:0] \b# ;
   reg  y = 1'b0;
   wire signed [63:0] \a# ;
@@ -141,7 +147,7 @@ module pocket_frame
   reg  c$app_arg_5 = 1'b1;
   reg  c$app_arg_6 = 1'b1;
   wire  off;
-  reg  result_7;
+  reg  result_8;
   wire signed [63:0] \a#_0 ;
   wire  mine;
   wire [31:0] c$mine_app_arg;
@@ -153,9 +159,9 @@ module pocket_frame
   reg  c$app_arg_7 = 1'b1;
   reg  c$app_arg_8 = 1'b1;
   wire  offP;
-  wire [9:0] c$i_45;
+  wire [9:0] c$i_38;
   wire [9:0] c$bv;
-  wire [3:0] c$i_63;
+  wire [3:0] c$i_56;
   wire [1727:0] c$vecFlat;
   wire  clk_0;
   wire  clk_fast_0;
@@ -167,16 +173,26 @@ module pocket_frame
   wire [31:0] fill_data_0;
   wire  play_0;
   wire [24:0] tape_len_0;
+  wire [15:0] maze_dq_in_0;
   wire [15:0] dram_dq_in_0;
-  wire [71:0] result_9;
-  wire [3:0] result_0;
-  wire [1:0] shade_1;
+  wire [121:0] result_10;
+  wire [25:0] result_0;
+  wire [23:0] rgb_2;
   wire  seen_1;
   wire  first_0;
   wire [32:0] result_1_9;
   wire  look_over_0;
   wire [31:0] look_sum_0;
-  wire [34:0] result_2_10;
+  wire [27:0] maze_0;
+  wire [5:0] maze_a_1;
+  wire [15:0] maze_dq_out_1;
+  wire  maze_dq_drive_1;
+  wire  maze_adv_1;
+  wire  maze_ce0_1;
+  wire  maze_ce1_1;
+  wire  maze_oe_1;
+  wire  maze_we_1;
+  wire [34:0] result_3_10;
   wire [12:0] dram_a_1;
   wire [1:0] dram_ba_1;
   wire  dram_ras_n_1;
@@ -190,12 +206,13 @@ module pocket_frame
   wire [15:0] c$bv_1;
   wire signed [63:0] result_selection_res;
   wire signed [63:0] result_selection_res_0;
-  wire [62:0] result;
+  wire [90:0] result;
   wire [26:0] result_1;
-  wire [34:0] result_2;
+  wire [27:0] maze;
+  wire [34:0] result_3;
 
   assign result = {c$app_arg,   c$app_arg_0,
-                   pins};
+                   pixels_sums_mazePins_pins1[62:35],   pins};
 
   // register begin
   always @(posedge clk_host or  posedge  off) begin : c$app_arg_register
@@ -226,12 +243,12 @@ module pocket_frame
     if ( offP) begin
       phase <= 2'd0;
     end else begin
-      phase <= result_3;
+      phase <= result_4;
     end
   end
   // register end
 
-  assign result_3 = (~ alive) ? 2'd0 : c$phase_case_False;
+  assign result_4 = (~ alive) ? 2'd0 : c$phase_case_False;
 
   assign c$phase_case_False = (((phase == 2'd0) & (topEntity_lvl_c & c$phase_case_alt_0)) | (c$phase_app_arg & c$phase_case_alt)) ? (phase + 2'd1) : phase;
 
@@ -274,12 +291,12 @@ module pocket_frame
     if ( rstF) begin
       n_0 <= 12'd0;
     end else begin
-      n_0 <= result_4;
+      n_0 <= result_5;
     end
   end
   // register end
 
-  assign result_4 = (r == 1'b0) ? c$n_case_True : \$j ;
+  assign result_5 = (r == 1'b0) ? c$n_case_True : \$j ;
 
   assign c$n_case_True = (c == 1'b1) ? c$n_case_True_0 : \$j ;
 
@@ -295,7 +312,7 @@ module pocket_frame
 
   assign r = pins[19:19];
 
-  assign pins = pixels_sums_pins1[34:0];
+  assign pins = pixels_sums_mazePins_pins1[34:0];
 
   assign c$phase_case_alt_0 = (ww == 10'd806) ? c$phase_case_True : 1'b0;
 
@@ -321,24 +338,18 @@ module pocket_frame
 
   assign c$app_arg_1 = seen ? c$case_True : 24'b000000000000000000000000;
 
-  assign seen = pixels_sums_pins1[69:69];
+  assign seen = pixels_sums_mazePins_pins1[97:97];
 
   always @(*) begin
     case(c$place_picture_app_arg)
-      2'b00 : c$case_True = c$case_Fine; // Fine
+      2'b00 : c$case_True = rgb_1; // Fine
       default : c$case_True = c$case_default;
     endcase
   end
 
-  assign c$case_Fine = (shade == 2'd0) ? 24'b111000001111100011010000 : c$case_False;
+  assign rgb_1 = pixels_sums_mazePins_pins1[121:98];
 
-  assign c$case_default = ((v >= 10'd344) & ((v < 10'd372) & ((h >= 10'd184) & ((h < 10'd616) & (c$app_arg_2 == (1'b1)))))) ? 24'b000010000001100000100000 : 24'b100010001100000001110000;
-
-  assign c$case_False = (shade == 2'd1) ? 24'b100010001100000001110000 : c$case_False_0;
-
-  assign c$case_False_0 = (shade == 2'd2) ? 24'b001101000110100001010110 : 24'b000010000001100000100000;
-
-  assign shade = pixels_sums_pins1[71:70];
+  assign c$case_default = ((v >= 10'd344) & ((v < 10'd372) & ((h >= 10'd184) & ((h < 10'd616) & (c$app_arg_2 == (1'b1)))))) ? 24'b000011100000111000001110 : 24'b011111110111111101111111;
 
   assign c$app_arg_2 = l[(ds4)];
 
@@ -354,13 +365,13 @@ module pocket_frame
 
   assign ds4 = $signed(c$ds4_app_arg);
 
-  assign c$i_45 = ((h - 10'd184) >> (64'sd2));
+  assign c$i_38 = ((h - 10'd184) >> (64'sd2));
 
-  assign c$ds4_app_arg = $unsigned({{(64-10) {1'b0}},c$i_45});
+  assign c$ds4_app_arg = $unsigned({{(64-10) {1'b0}},c$i_38});
 
   assign c$bv = (((v - 10'd344)));
 
-  assign c$i_63 = (({(c$l_app_arg),(c$bv[4 : 2])}));
+  assign c$i_56 = (({(c$l_app_arg),(c$bv[4 : 2])}));
 
   assign c$vecFlat = {108'b001110010001001110001111010001000000011111000001001110011111000000010001001111001110010001011111011111010001,
                       108'b010001010011010001010001010001000000000001000001000100000001000000001001010001010001010001000100000001010011,
@@ -387,7 +398,7 @@ module pocket_frame
     assign vecArray[(16-1)-i] = c$vecFlat[i*108+:108];
   end
   endgenerate
-  assign c$l_case_alt = vecArray[($unsigned({{(64-4) {1'b0}},c$i_63}))];
+  assign c$l_case_alt = vecArray[($unsigned({{(64-4) {1'b0}},c$i_56}))];
   // index end
 
   always @(*) begin
@@ -440,19 +451,19 @@ module pocket_frame
   end
   // register end
 
-  assign s = pixels_sums_pins1[68:68];
+  assign s = pixels_sums_mazePins_pins1[96:96];
 
   // register begin
   always @(posedge clk or  posedge  offP) begin : c$place_picture_app_arg_register
     if ( offP) begin
       c$place_picture_app_arg <= 2'd0;
     end else begin
-      c$place_picture_app_arg <= result_5;
+      c$place_picture_app_arg <= result_6;
     end
   end
   // register end
 
-  assign result_5 = (alive & (~ right)) ? 2'd1 : c$place_picture_case_False;
+  assign result_6 = (alive & (~ right)) ? 2'd1 : c$place_picture_case_False;
 
   assign c$place_picture_case_False = b_0 ? 2'd2 : 2'd0;
 
@@ -466,9 +477,9 @@ module pocket_frame
   end
   // register end
 
-  assign o = pixels_sums_pins1[67:67];
+  assign o = pixels_sums_mazePins_pins1[95:95];
 
-  assign s_0 = pixels_sums_pins1[66:35];
+  assign s_0 = pixels_sums_mazePins_pins1[94:63];
 
   assign clk_0 = clk;
 
@@ -490,9 +501,11 @@ module pocket_frame
 
   assign tape_len_0 = tape_len;
 
+  assign maze_dq_in_0 = maze_dq_in;
+
   assign dram_dq_in_0 = dram_dq_in;
 
-  pocket_core pocket_core_pixels_sums_pins1
+  pocket_core pocket_core_pixels_sums_mazePins_pins1
     ( clk_0
     , clk_fast_0
     , rst_0
@@ -503,12 +516,21 @@ module pocket_frame
     , fill_data_0
     , play_0
     , tape_len_0
+    , maze_dq_in_0
     , dram_dq_in_0
-    , shade_1
+    , rgb_2
     , seen_1
     , first_0
     , look_over_0
     , look_sum_0
+    , maze_a_1
+    , maze_dq_out_1
+    , maze_dq_drive_1
+    , maze_adv_1
+    , maze_ce0_1
+    , maze_ce1_1
+    , maze_oe_1
+    , maze_we_1
     , dram_a_1
     , dram_ba_1
     , dram_ras_n_1
@@ -517,19 +539,22 @@ module pocket_frame
     , dram_dq_out_1
     , dram_dq_drive_1 );
 
-  assign result_9 = {result_0,   result_1_9,
-                     result_2_10};
+  assign result_10 = {result_0,   result_1_9,
+                      maze_0,   result_3_10};
 
-  assign result_0 = {shade_1,   seen_1,
-                     first_0};
+  assign result_0 = {rgb_2,   seen_1,   first_0};
 
   assign result_1_9 = {look_over_0,   look_sum_0};
 
-  assign result_2_10 = {dram_a_1,   dram_ba_1,
+  assign maze_0 = {maze_a_1,   maze_dq_out_1,
+                   maze_dq_drive_1,   maze_adv_1,   maze_ce0_1,
+                   maze_ce1_1,   maze_oe_1,   maze_we_1};
+
+  assign result_3_10 = {dram_a_1,   dram_ba_1,
                         dram_ras_n_1,   dram_cas_n_1,   dram_we_n_1,
                         dram_dq_out_1,   dram_dq_drive_1};
 
-  assign pixels_sums_pins1 = result_9;
+  assign pixels_sums_mazePins_pins1 = result_10;
 
   assign c$rst = ((again));
 
@@ -584,32 +609,32 @@ module pocket_frame
     if ( offP) begin
       topEntity_lvl_c$topEntity_buttons <= 16'b0000000000000000;
     end else begin
-      topEntity_lvl_c$topEntity_buttons <= topEntity_lvl_c$pixels_sums_pins1_app_arg;
+      topEntity_lvl_c$topEntity_buttons <= topEntity_lvl_c$pixels_sums_mazePins_pins1_app_arg;
     end
   end
   // register end
 
   // register begin
-  always @(posedge clk or  posedge  offP) begin : topEntity_lvl_c$pixels_sums_pins1_app_arg_register
+  always @(posedge clk or  posedge  offP) begin : topEntity_lvl_c$pixels_sums_mazePins_pins1_app_arg_register
     if ( offP) begin
-      topEntity_lvl_c$pixels_sums_pins1_app_arg <= 16'b0000000000000000;
+      topEntity_lvl_c$pixels_sums_mazePins_pins1_app_arg <= 16'b0000000000000000;
     end else begin
-      topEntity_lvl_c$pixels_sums_pins1_app_arg <= (c$pixels_sums_pins1_app_arg);
+      topEntity_lvl_c$pixels_sums_mazePins_pins1_app_arg <= (c$pixels_sums_mazePins_pins1_app_arg);
     end
   end
   // register end
 
   // register begin
-  always @(posedge clk_host or  posedge  off) begin : c$pixels_sums_pins1_app_arg_register
+  always @(posedge clk_host or  posedge  off) begin : c$pixels_sums_mazePins_pins1_app_arg_register
     if ( off) begin
-      c$pixels_sums_pins1_app_arg <= 16'b0000000000000000;
+      c$pixels_sums_mazePins_pins1_app_arg <= 16'b0000000000000000;
     end else begin
-      c$pixels_sums_pins1_app_arg <= c$pixels_sums_pins1_app_arg_0;
+      c$pixels_sums_mazePins_pins1_app_arg <= c$pixels_sums_mazePins_pins1_app_arg_0;
     end
   end
   // register end
 
-  assign c$pixels_sums_pins1_app_arg_0 = in_menu ? 16'b0000000000000000 : keys;
+  assign c$pixels_sums_mazePins_pins1_app_arg_0 = in_menu ? 16'b0000000000000000 : keys;
 
   // register begin
   always @(posedge clk or  posedge  offP) begin : right_register
@@ -688,7 +713,7 @@ module pocket_frame
     if ( offP) begin
       came <= 1'b0;
     end else begin
-      came <= result_6;
+      came <= result_7;
     end
   end
   // register end
@@ -715,8 +740,8 @@ module pocket_frame
 
   always @(*) begin
     case(result_selection_res)
-      64'sd1 : result_6 = 1'b0;
-      default : result_6 = 1'b1;
+      64'sd1 : result_7 = 1'b0;
+      default : result_7 = 1'b1;
     endcase
   end
 
@@ -762,7 +787,7 @@ module pocket_frame
     if ( off) begin
       f <= 1'b0;
     end else begin
-      f <= result_7;
+      f <= result_8;
     end
   end
   // register end
@@ -795,8 +820,8 @@ module pocket_frame
 
   always @(*) begin
     case(result_selection_res_0)
-      64'sd1 : result_7 = 1'b0;
-      default : result_7 = 1'b1;
+      64'sd1 : result_8 = 1'b0;
+      default : result_8 = 1'b1;
     endcase
   end
 
@@ -871,11 +896,13 @@ module pocket_frame
 
   assign offP = c$app_arg_7;
 
-  assign ready = result[62:62];
+  assign ready = result[90:90];
 
-  assign result_1 = result[61:35];
+  assign result_1 = result[89:63];
 
-  assign result_2 = result[34:0];
+  assign maze = result[62:35];
+
+  assign result_3 = result[34:0];
 
   assign rgb = result_1[26:3];
 
@@ -885,19 +912,35 @@ module pocket_frame
 
   assign hs = result_1[0:0];
 
-  assign dram_a = result_2[34:22];
+  assign maze_a = maze[27:22];
 
-  assign dram_ba = result_2[21:20];
+  assign maze_dq_out = maze[21:6];
 
-  assign dram_ras_n = result_2[19:19];
+  assign maze_dq_drive = maze[5:5];
 
-  assign dram_cas_n = result_2[18:18];
+  assign maze_adv = maze[4:4];
 
-  assign dram_we_n = result_2[17:17];
+  assign maze_ce0 = maze[3:3];
 
-  assign dram_dq_out = result_2[16:1];
+  assign maze_ce1 = maze[2:2];
 
-  assign dram_dq_drive = result_2[0:0];
+  assign maze_oe = maze[1:1];
+
+  assign maze_we = maze[0:0];
+
+  assign dram_a = result_3[34:22];
+
+  assign dram_ba = result_3[21:20];
+
+  assign dram_ras_n = result_3[19:19];
+
+  assign dram_cas_n = result_3[18:18];
+
+  assign dram_we_n = result_3[17:17];
+
+  assign dram_dq_out = result_3[16:1];
+
+  assign dram_dq_drive = result_3[0:0];
 
 
 endmodule

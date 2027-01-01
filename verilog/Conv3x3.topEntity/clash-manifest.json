@@ -6,6 +6,20 @@
         "transitive": []
     },
     "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
         "IntelSystem": {
             "active_edge": "Rising",
             "init_behavior": "Defined",
@@ -49,7 +63,7 @@
         20,
         20
     ],
-    "hash": "1fc2eae33c307f855f9f07dddab3e609f8a8b41b2c5565e25c7302723a7a00fe",
+    "hash": "84b9394d9bc4a56a956b98742ce9459a8e3360eb8898f59dfe4df842d5b87525",
     "top_component": {
         "name": "conv3x3",
         "ports_flat": [

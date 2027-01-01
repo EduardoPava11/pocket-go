@@ -14,6 +14,20 @@
         "transitive": []
     },
     "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
         "IntelSystem": {
             "active_edge": "Rising",
             "init_behavior": "Defined",
@@ -89,7 +103,7 @@
         20,
         20
     ],
-    "hash": "3f101e353b87f89752f51419a26da5d4d4be45cfbb51c575137cde0f8728576b",
+    "hash": "1831cc930441c0b0cb22ded3b0142dfe997516b11479229dd31091fd95f9b329",
     "top_component": {
         "name": "net",
         "ports_flat": [

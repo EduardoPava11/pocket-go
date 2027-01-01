@@ -1,0 +1,20 @@
+# The colour field alone on the Pocket's chip, to learn its size and its speed. Its wires go nowhere here: virtual pins.
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CEBA4F23C8
+set_global_assignment -name TOP_LEVEL_ENTITY field
+set_global_assignment -name SDC_FILE field.sdc
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 1
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+set_instance_assignment -name VIRTUAL_PIN ON -to rst
+set_instance_assignment -name VIRTUAL_PIN ON -to on
+set_instance_assignment -name VIRTUAL_PIN ON -to hears
+set_instance_assignment -name VIRTUAL_PIN ON -to spot[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to own[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to heard[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to white
+set_instance_assignment -name VIRTUAL_PIN ON -to newest[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to rgb[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to seen
+set_instance_assignment -name VIRTUAL_PIN ON -to first
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"

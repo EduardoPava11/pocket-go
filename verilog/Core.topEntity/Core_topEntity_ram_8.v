@@ -5,38 +5,39 @@
 `timescale 100fs/100fs
 module Core_topEntity_ram_8
     ( // Inputs
-      input wire  c$bindCsr // clock
-    , input wire  c$bindCsr_0 // reset
-    , input wire [8:0] eta2
-    , input wire [41:0] eta3
+      input wire  c$four_bindCsr // clock
+    , input wire  c$four_bindCsr_0 // reset
+    , input wire [5:0] eta2
+    , input wire [30:0] eta3
 
       // Outputs
-    , output reg [31:0] result
+    , output reg [23:0] result
     );
-  wire [31:0] w0;
-  wire [8:0] wa0;
+  wire [23:0] w0;
+  wire [5:0] wa0;
   wire  c$app_arg;
-  wire [40:0] a1;
+  wire [29:0] a1;
 
   // blockRamU begin
-  reg [31:0] result_RAM [0:512-1];
+  reg [23:0] result_RAM [0:64-1];
 
 
-  always @(posedge c$bindCsr) begin : result_blockRam
+  always @(posedge c$four_bindCsr) begin : result_blockRam
     if (c$app_arg) begin
-      result_RAM[($unsigned({{(64-9) {1'b0}},wa0}))] <= w0;
+      result_RAM[($unsigned({{(64-6) {1'b0}},wa0}))] <= w0;
     end
-    result <= result_RAM[($unsigned({{(64-9) {1'b0}},eta2}))];
+    result <= result_RAM[($unsigned({{(64-6) {1'b0}},eta2}))];
   end
   // blockRamU end
 
-  assign w0 = eta3[41:41] ? a1[31:0] : 32'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;
+  assign w0 = eta3[30:30] ? a1[23:0] : {{12 {1'bx}},
+                                        {12 {1'bx}}};
 
-  assign wa0 = eta3[41:41] ? a1[40:32] : ({9 {1'bx}});
+  assign wa0 = eta3[30:30] ? a1[29:24] : ({6 {1'bx}});
 
-  assign c$app_arg = eta3[41:41] ? 1'b1 : 1'b0;
+  assign c$app_arg = eta3[30:30] ? 1'b1 : 1'b0;
 
-  assign a1 = eta3[40:0];
+  assign a1 = eta3[29:0];
 
 
 endmodule

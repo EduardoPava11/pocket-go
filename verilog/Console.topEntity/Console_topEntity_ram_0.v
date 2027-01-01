@@ -5,8 +5,8 @@
 `timescale 100fs/100fs
 module Console_topEntity_ram_0
     ( // Inputs
-      input wire  c$ds8_bindCsr // clock
-    , input wire  c$ds8_bindCsr_0 // reset
+      input wire  \c$likes'_bindCsr  // clock
+    , input wire  \c$likes'_bindCsr_0  // reset
     , input wire [8:0] eta2
     , input wire [25:0] eta3
 
@@ -19,10 +19,10 @@ module Console_topEntity_ram_0
   wire [24:0] a1;
 
   // blockRamU begin
-  reg signed [15:0] result_RAM [0:361-1];
+  reg signed [15:0] result_RAM [0:512-1];
 
 
-  always @(posedge c$ds8_bindCsr) begin : result_blockRam
+  always @(posedge \c$likes'_bindCsr ) begin : result_blockRam
     if (c$app_arg) begin
       result_RAM[($unsigned({{(64-9) {1'b0}},wa0}))] <= w0;
     end

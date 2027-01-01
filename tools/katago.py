@@ -38,6 +38,9 @@ def features(b, c):                                         # the network's inpu
     s, g = goban.features(q, c, .5 + n if n else 6.5); pic = lambda v: np.array([v >> i & 1 for i in range(P)], np.float32).reshape(N, N)
     for k in range(3): s[14 + k] = pic(ladder(b.moves[:max(len(b.moves) - k, n)])[0])
     s[17] = pic(ladder(b.moves)[1 if c == 2 else 2]); return s, g
+def turned(b, c):                                           # the same board as if the other side were to move: the stones change places, no moves before it, no ko, the points White starts with turned round
+    s, g = features(b, c); s, g = s.copy(), g.copy(); s[[1, 2]] = s[[2, 1]]; s[6] = 0; s[9:14] = 0; g[:5] = 0; g[14] = 0; g[5] = -g[5]
+    v = ladder(b.moves)[1 if c == 1 else 2]; s[17] = np.array([v >> i & 1 for i in range(P)], np.float32).reshape(N, N); return s, g
 def legal(b, c):
     out = np.zeros(P + 1, bool); out[P] = True
     for y in range(N):

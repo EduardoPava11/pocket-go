@@ -1,5 +1,11 @@
 {
     "components": [
+        "Display_topEntity_ram_0",
+        "Display_topEntity_ram_2",
+        "Display_topEntity_ram_4",
+        "Display_topEntity_ram_3",
+        "Display_topEntity_ram_1",
+        "Display_topEntity_ram",
         "display"
     ],
     "dependencies": {
@@ -55,15 +61,39 @@
             "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
         },
         {
+            "name": "Display_topEntity_ram_0.v",
+            "sha256": "5748ac0aa159aa745976294f7a149d06e8ac22f83198315526330cc680ba927c"
+        },
+        {
+            "name": "Display_topEntity_ram_2.v",
+            "sha256": "9042f8783088a16e745b3ec9a5a5226199c76a44311e1817c8b633119e86e252"
+        },
+        {
+            "name": "Display_topEntity_ram_4.v",
+            "sha256": "a9a161fa1fd6405c6562e760e4a94aeca3f8465e1ec43980bc77e83a458a27da"
+        },
+        {
+            "name": "Display_topEntity_ram_3.v",
+            "sha256": "06f8d56c9792d9628319af1dc2892b474555524d7727137cc6ca5e2a640f3014"
+        },
+        {
+            "name": "Display_topEntity_ram_1.v",
+            "sha256": "8f7d2be494daf236b952592dbc4666c3599606484dfe9092c0d052face8c9911"
+        },
+        {
+            "name": "Display_topEntity_ram.v",
+            "sha256": "ab0ac92f1f76cd597e28cf1ebca503357a95009b203c1158cc9e789643d38560"
+        },
+        {
             "name": "display.v",
-            "sha256": "039257d73e0f9a79bafab63d65c6f98af72e342f3f461694f31a53d109a2f8a3"
+            "sha256": "cbfc63da83554951e5e301e8a8bd22bc672b7e05ee3e5f48f48c19313ca6d97f"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "69e1036fd0a04fd8615fb6dd86b7cda37ab88e351fa5b5ee9f90d5f2687a850e",
+    "hash": "dc6c66c7612e2f5b89f188bd9e2279297c65af032c1b4142c16c803745330176",
     "top_component": {
         "name": "display",
         "ports_flat": [
@@ -86,6 +116,20 @@
             {
                 "direction": "in",
                 "is_clock": false,
+                "name": "skip",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "on",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
                 "name": "put",
                 "type_name": "",
                 "width": 1
@@ -94,120 +138,78 @@
                 "direction": "in",
                 "is_clock": false,
                 "name": "spot",
-                "type_name": "[8:0]",
-                "width": 9
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "place",
+                "type_name": "[19:0]",
+                "width": 20
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "land",
+                "type_name": "",
+                "width": 1
             },
             {
                 "direction": "in",
                 "is_clock": false,
                 "name": "point",
-                "type_name": "[5:0]",
-                "width": 6
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "past",
-                "type_name": "",
-                "width": 1
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "past_move",
                 "type_name": "[8:0]",
                 "width": 9
             },
             {
                 "direction": "in",
                 "is_clock": false,
-                "name": "past_chance",
-                "type_name": "[6:0]",
-                "width": 7
+                "name": "levels",
+                "type_name": "[15:0]",
+                "width": 16
             },
             {
                 "direction": "in",
                 "is_clock": false,
-                "name": "cursor",
+                "name": "heard",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "source",
                 "type_name": "[9:0]",
                 "width": 10
             },
             {
                 "direction": "in",
                 "is_clock": false,
-                "name": "last",
-                "type_name": "[9:0]",
-                "width": 10
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "white_next",
+                "name": "turn",
                 "type_name": "",
                 "width": 1
             },
             {
                 "direction": "in",
                 "is_clock": false,
-                "name": "thinking",
+                "name": "with_page",
                 "type_name": "",
                 "width": 1
             },
             {
                 "direction": "in",
                 "is_clock": false,
-                "name": "by_black",
-                "type_name": "[19:0]",
-                "width": 20
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "by_white",
-                "type_name": "[19:0]",
-                "width": 20
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "moves",
-                "type_name": "[8:0]",
-                "width": 9
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "viewing",
-                "type_name": "[8:0]",
-                "width": 9
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "words_on",
-                "type_name": "",
-                "width": 1
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "chosen",
-                "type_name": "[3:0]",
-                "width": 4
-            },
-            {
-                "direction": "in",
-                "is_clock": false,
-                "name": "words",
-                "type_name": "[319:0]",
-                "width": 320
+                "name": "scene",
+                "type_name": "[21:0]",
+                "width": 22
             },
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "shade",
-                "type_name": "[1:0]",
-                "width": 2
+                "name": "rgb",
+                "type_name": "[23:0]",
+                "width": 24
             },
             {
                 "direction": "out",
@@ -219,7 +221,14 @@
             {
                 "direction": "out",
                 "is_clock": false,
-                "name": "frame",
+                "name": "first",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "waits",
                 "type_name": "",
                 "width": 1
             }

@@ -1,6 +1,9 @@
 // The clocks, all made from the Pocket's 74.25 MHz and in step with one another. The memory chip's own clock comes DRAM_PHASE picoseconds after ours:
 // the commands must have settled at the chip when it looks, and its answers must have settled at our pins when we look (pocket/pocket.sdc has the numbers).
-module clocks #(parameter DRAM_PHASE = "4770 ps") (input clk_in, output clk, output fast, output dram, output video, output video_90, output locked);
+// The narrow place is the answers: on a slow chip they come late, on a fast one they are gone early, and between the two only 0.70 ns are left. The phase shares them out,
+// in steps of 0.28 ns: 0.40 against too late, 0.30 against gone too early. The commands have more. The two clocks travel over lines of their own across the chip, and which
+// ones, Quartus chose anew in every build: that alone moved half a nanosecond from one side to the other. So pocket/build.sh nails them to two lines.
+module clocks #(parameter DRAM_PHASE = "4489 ps") (input clk_in, output clk, output fast, output dram, output video, output video_90, output locked);
   wire dram_inside;
   altera_pll #(.fractional_vco_multiplier("false"), .reference_clock_frequency("74.25 MHz"), .operation_mode("normal"), .number_of_clocks(5),
     .output_clock_frequency0("111.375 MHz"), .phase_shift0("0 ps"),       .duty_cycle0(50),

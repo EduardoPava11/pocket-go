@@ -1,54 +1,93 @@
-// The Pocket on this Mac: the game circuit and the screen circuit, tick by tick. This file knows no Go.
-// It is driven over pipes, one frame at a time.
-//   in:   'b' and 2 bytes: the buttons held in this frame ('n': the same, and no picture wanted)      'a' and 725 numbers of 2 bytes: the network's answers (pass, 361 moves, 361 owners, win, loss)
-//   out:  'L', 22 x 361 bytes and 19 numbers of 2 bytes: a board for the network       'F' and 144,000 bytes: a new picture, four pixels a byte
-//         '.' and board, total, known, you, ticks (5 numbers of 4 bytes): the frame is over
+// The Pocket on this Mac: the game's circuit and the screen's, tick by tick, and the memory chip with the maze between them. This file knows no Go, and no colours either: both come from the circuits.
+// It is driven over two pipes, one picture at a time.
+//   in:   'b' and 2 bytes: a picture goes by with these buttons held. It is drawn if there is something new on it. What the game paints while it goes by is on the next one, as on the chip ('d': it is drawn anyway)
+//         'c' and 2 bytes: the same for somebody who watches: a picture comes every second time, if this Mac can draw them so fast, but at least every 24th. The others go by unseen, and so the colours live
+//         'n' and 2 bytes: the same for nobody: the screen stands still
+//         'a' and 726 numbers of 2 bytes: the network's answer (pass, 361 moves, 361 owners, win, loss, lead)
+//   out:  'L', 22 x 361 bytes and 19 numbers of 2 bytes: a board for the network
+//         'F', its number (4 bytes) and 800 x 720 x 3 bytes: a picture
+//         '.' and 3 numbers of 4 bytes: the picture has gone by. How much is left to do, how long nobody has pressed anything (at most 16), is there a page still to be shown
+// The screen circuit needs longer for a picture than a picture lasts. So it can be there several times (pocket 3): all of them hear the same, and they draw in turn.
 #include "Vconsole.h"
 #include "Vdisplay.h"
+#include "chip.h"
 #include "verilated.h"
+#include <condition_variable>
 #include <cstdio>
-#include <cstring>
 #include <cstdlib>
-#include <vector>
+#include <cstring>
+#include <deque>
+#include <functional>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <thread>
 double sc_time_stamp() { return 0; }
-static const int P = 361, FRAME = 840 * 736;
-static Vconsole game; static Vdisplay glass;
-static int beam = -1; static uint8_t picture[144000], points[512], past[512]; static bool dirty = true;
-static uint8_t planes[22 * P]; static int16_t nums[19];
+static const int P = 361, N = 800 * 720;
 static void put(const void* p, size_t n) { fwrite(p, 1, n, stdout); }
 static bool get(void* p, size_t n) { return fread(p, 1, n, stdin) == n; }
+void wrong(const char* what) { fprintf(stderr, "FAIL: %s\n", what); fflush(stdout); _Exit(1); }
 
-static void glassTick(bool keep) {                         // one pixel of the screen
-  glass.clk = 1; glass.eval(); glass.clk = 0; glass.eval(); beam = glass.frame ? 0 : beam < 0 ? -1 : beam + 1;
-  if (keep && glass.seen) { int x = beam % 840, y = beam / 840, i = y * 800 + x; if (i < 576000) { int s = 2 * (i & 3); picture[i >> 2] = (picture[i >> 2] & ~(3 << s)) | glass.shade << s; } } }
+struct Glass {                                             // one screen circuit, in a thread of its own
+  VerilatedContext own; Vdisplay d{&own}; using News = std::vector<std::function<void(Vdisplay&)>>; using Picture = std::vector<uint8_t>;
+  struct Frame { std::shared_ptr<const News> news; char what; long nr; bool stones; };      // what the game told in it; draw it, let it go by, or stand still; are there other stones
+  std::deque<Frame> todo; std::map<long, std::unique_ptr<Picture>> done; bool busy = false; std::mutex m; std::condition_variable more, rest; std::thread t;
+  static constexpr int WIDE = 840, HIGH = 736, SHINES = 41;      // the places of a picture, those nobody sees too; so many lines of single ticks the influence of the stones takes
+  bool fresh = true;
+  void tick(int on) { d.on = on; d.clk = 0; d.eval(); d.clk = 1; d.eval(); }
+  void hear(const News& news) { for (auto& f : news) { f(d); tick(0); d.put = d.land = d.heard = d.turn = 0; } }      // it takes something in, and the beam stands still
+  void start() { d.rst = 1; for (int i = 0; i < 4; i++) tick(0); d.rst = 0; t = std::thread([this] { run(); }); }
+  void run() { for (;;) { Frame f; { std::unique_lock<std::mutex> l(m); busy = false; rest.notify_all(); more.wait(l, [this] { return !todo.empty(); }); f = todo.front(); todo.pop_front(); busy = true; }
+      // as on the chip the news comes while the picture is on its way, when the influence of the stones, as they lay before, is worked out already; and what is painted is seen in the next one
+      if (f.what == 'd') { auto p = std::make_unique<Picture>(3 * N); int n = 0;      // a pixel takes two ticks
+        for (int i = 0; i < WIDE * HIGH; i++) { if (i == WIDE * SHINES + 810) hear(*f.news);      // to the right of what is seen: there the beam may stand still
+          tick(0); d.on = 1; d.clk = 0; d.eval(); if (d.first) n = 0; if (d.seen && n < N) { uint32_t c = d.rgb; uint8_t* q = &(*p)[3 * n++]; q[0] = c >> 16; q[1] = c >> 8; q[2] = c; } d.clk = 1; d.eval(); }
+        std::lock_guard<std::mutex> l(m); done[f.nr] = std::move(p); }
+      if (f.what == 's') { for (int i = 0; i < (fresh ? WIDE * SHINES : 1); i++) tick(1); hear(*f.news);      // nobody sees it: the influence, if there are other stones; then what happens below the last line
+        d.skip = 1; tick(0); d.skip = 0; for (int i = 0; i < 1 + WIDE * 15; i++) tick(1); for (int i = 0; i < 2 * WIDE; i++) tick(i & 1); }
+      if (f.what == '-') { hear(*f.news); fresh |= f.stones; } else fresh = f.stones; } }
+  void give(Frame f) { std::unique_lock<std::mutex> l(m); rest.wait(l, [this] { return todo.size() < 60; }); todo.push_back(f); more.notify_one(); }      // never more than a second behind
+  size_t behind() { std::lock_guard<std::mutex> l(m); return todo.size() + busy; }
+  bool idle() { std::lock_guard<std::mutex> l(m); return !busy && todo.empty(); }
+  void wait() { std::unique_lock<std::mutex> l(m); rest.wait(l, [this] { return !busy && todo.empty(); }); }
+  std::unique_ptr<Picture> take(long nr) { std::lock_guard<std::mutex> l(m); auto i = done.find(nr); if (i == done.end()) return nullptr; auto p = std::move(i->second); done.erase(i); return p; } };
 
-template <class A, class B> static void same(A& to, const B& from) { if (memcmp(&to, &from, sizeof to)) { memcpy(&to, &from, sizeof to); dirty = true; } }
-static void wires() {                                      // everything the game tells the screen, except what lies on the points
-  same(glass.cursor, game.cursor); same(glass.last, game.last); same(glass.white_next, game.white_next); same(glass.thinking, game.thinking); same(glass.by_black, game.by_black); same(glass.by_white, game.by_white);
-  same(glass.moves, game.moves); same(glass.viewing, game.viewing); same(glass.words_on, game.words_on); same(glass.chosen, game.chosen); same(glass.words, game.words); }
+static Vconsole game; static Chip chip; static Glass::News news; static uint8_t planes[22 * P]; static int16_t nums[19];
+static bool stones, page, waits, look; static int rounds; static int32_t open_ = -1, still = -1;
 
-static bool gameTick() {                                   // one tick of the game; true: a board for the network is ready
-  game.clk = 0; game.eval();
+// one tick of the game. What it paints now is seen with the next picture, so until then the screen says that it waits
+static void gameTick() {
+  game.clk = 1; game.eval(); game.clk = 0; game.maze_dq_in = chip.tick(game); game.eval();
   if (game.show) { if (game.show_picture) { int c = game.show_row / P * 6 + game.show_bank; planes[c * P + game.show_row % P] = game.show_value; } else nums[game.show_row * 6 + game.show_bank] = game.show_value; }
-  bool p = game.put && points[game.spot] != game.point, q = game.past && past[game.past_move] != game.past_chance, look = game.look;
-  if (p) points[game.spot] = game.point; if (q) past[game.past_move] = game.past_chance;
-  if (p || q) { glass.put = p; glass.spot = game.spot; glass.point = game.point; glass.past = q; glass.past_move = game.past_move; glass.past_chance = game.past_chance; glassTick(false); glass.put = glass.past = 0; dirty = true; }
-  game.clk = 1; game.eval(); return look; }
+  look |= game.look;
+  if (game.put) { int s = game.spot, v = game.place; if (waits) wrong("it paints on a page that has not been shown"); stones = true; news.push_back([s, v](Vdisplay& d) { d.put = 1; d.spot = s; d.place = v; }); }
+  if (game.land) { int p = game.point, l = game.levels; news.push_back([p, l](Vdisplay& d) { d.land = 1; d.point = p; d.levels = l; }); }
+  if (game.heard) { int s = game.source; news.push_back([s](Vdisplay& d) { d.heard = 1; d.source = s; }); }
+  if (game.turn) { int w = game.with_page, s = game.scene; waits = page = true; news.push_back([w, s](Vdisplay& d) { d.turn = 1; d.with_page = w; d.scene = s; }); }
+  if (game.rests) { rounds++; open_ = (int32_t)(game.open << 12) >> 12; still = (int32_t)(game.still << 12) >> 12; }
+  game.showing = waits; }
 
 int main(int argc, char** argv) {
-  Verilated::commandArgs(argc, argv); memset(points, 255, sizeof points); memset(past, 255, sizeof past); setvbuf(stdout, nullptr, _IOFBF, 1 << 18);
-  game.rst = glass.rst = 1; for (int i = 0; i < 4; i++) { gameTick(); glassTick(false); } game.rst = glass.rst = 0; while (beam < 0) glassTick(false);
-  const long ticks = getenv("TICKS") ? atol(getenv("TICKS")) : 0;      // 0: every frame lasts until the game has nothing left to do. Else exactly so many ticks, as on the chip (1,237,500)
-  int turn = 0; unsigned char c;
+  Verilated::commandArgs(argc, argv); setvbuf(stdout, nullptr, _IOFBF, 1 << 18); const int LASTS = 1237500;      // so many ticks a picture lasts on the chip
+  int many = argc > 1 && atoi(argv[1]) > 1 ? atoi(argv[1]) : 1; std::vector<std::unique_ptr<Glass>> glass; for (int i = 0; i < many; i++) { glass.push_back(std::make_unique<Glass>()); glass[i]->start(); }
+  game.rst = 1; game.eval(); for (int i = 0; i < 4; i++) { game.clk = 1; game.eval(); game.clk = 0; game.eval(); } game.rst = 0;
+  int turn = 0, waited = 0; long given = 0, sent = 0; std::deque<int32_t> shows; unsigned char c;
   while (get(&c, 1)) {
-    if (c == 'a') { int16_t v[725]; if (!get(v, sizeof v)) break;
-      for (int i = 0; i < 725; i++) { game.answer = 1; game.answer_bank = i == 724; game.answer_row = i == 0 ? 0 : i <= 2 * P ? P + i - 1 : 3 * P; game.answer_value = v[i]; gameTick(); }
-      game.answer = 0; for (int i = 0; i < 8; i++) gameTick(); game.look_done = 1; for (int i = 0; i < 4; i++) gameTick(); game.look_done = 0; continue; }
-    if (c != 'b' && c != 'n') break;
+    if (c == 'a') { int16_t v[726]; if (!get(v, sizeof v)) break;
+      for (int i = 0; i < 726; i++) { game.answer = 1; game.answer_bank = i < 724 ? 0 : i == 724 ? 1 : 4; game.answer_row = i == 0 ? 0 : i <= 2 * P ? P + i - 1 : 3 * P; game.answer_value = v[i]; gameTick(); }
+      game.answer = 0; for (int i = 0; i < 9; i++) gameTick(); game.look_done = 1; gameTick(); game.look_done = 0; continue; }
+    if (c != 'b' && c != 'c' && c != 'd' && c != 'n') break;
     uint16_t held; if (!get(&held, 2)) break;
-    game.buttons = held; game.frame = 1; bool look = gameTick(); game.frame = 0; int calm = 0, n = 1;
-    while (ticks ? n < ticks : calm < 1000 && n < 40000000) { bool l = gameTick(); look |= l; n++; calm = game.quiet ? calm + 1 : 0; }      // until the game has nothing left to do
-    wires(); if (look) { put("L", 1); put(planes, sizeof planes); put(nums, sizeof nums); }
-    if (c == 'b' && (dirty || (game.thinking && turn % 4 == 0))) { for (int i = 0; i < FRAME; i++) glassTick(true); put("F", 1); put(picture, sizeof picture); dirty = false; }
-    turn++; int32_t end[5] = {(int)game.board, (int)game.total, (int)game.known, (int)game.you_white, n}; put(".", 1); put(end, sizeof end); fflush(stdout); }
-}
+    // a new picture begins, with the page that waited. The game works until it has nothing more to do in this one
+    game.buttons = held; bool other = page; waits = page = false; game.showing = 0; game.frame = 1; gameTick(); game.frame = 0; rounds = 0;
+    for (int n = 1, seen = 0, o = 0, s = 0; n < LASTS; n++) { gameTick(); if (rounds != seen) { seen = rounds; if (seen > 2 && open_ == o && still == s) break; o = open_; s = still; } }
+    if (look) { look = false; put("L", 1); put(planes, sizeof planes); put(nums, sizeof nums); }
+    // the news goes to every screen circuit, and one of them draws, if a picture is wanted and one is free
+    Glass* draws = nullptr; waited++; bool wanted = c == 'd' || (c == 'b' && other) || (c == 'c' && (other || waited >= 2));
+    if (wanted) for (auto& g : glass) if (!draws && (c != 'c' || g->idle())) draws = g.get();
+    if (c == 'c' && !draws && waited >= 24) for (auto& g : glass) if (!draws || g->behind() < draws->behind()) draws = g.get();
+    auto all = std::make_shared<const Glass::News>(std::move(news)); news.clear(); for (auto& g : glass) g->give({all, g.get() == draws ? 'd' : c == 'n' ? '-' : 's', given, stones}); stones = false;
+    if (draws) { given++; shows.push_back(turn); waited = 0; if (c != 'c') draws->wait(); }
+    for (bool found = true; found && sent < given;) { found = false; for (auto& g : glass) if (auto p = g->take(sent)) { put("F", 1); put(&shows.front(), 4); shows.pop_front(); put(p->data(), p->size()); sent++; found = true; break; } }
+    turn++; int32_t end[3] = {open_, still, waits}; put(".", 1); put(end, sizeof end); fflush(stdout); }
+  fflush(stdout); _Exit(0); }

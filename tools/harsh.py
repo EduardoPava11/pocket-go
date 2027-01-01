@@ -16,7 +16,8 @@ def harsh(m):
 for f in sorted(glob.glob(src + "/*.v")):
     t = re.sub(r"// asyncRam begin.*?// asyncRam end", harsh, open(f).read(), flags=re.S)
     if re.search(r"assign swap = ", t) and re.search(r"assign gotSet = ", t):       # quartus/pocket_core.sdc counts on this
-        t = re.sub(r"(  assign swap = )", r'  always @(posedge clk) if (swap && gotSet) begin $display("FAIL: a weight changed while its set stepped over"); $finish; end\n\1', t, count=1)
+        clock = re.search(r"input wire\s+(\S+)\s*// clock", t)[1]      # in a part of the core it has another name than outside
+        t = re.sub(r"(  assign swap = )", r'  always @(posedge ' + clock.replace("\\", r"\\") + r' ) if (swap && gotSet) begin $display("FAIL: a weight changed while its set stepped over"); $finish; end\n\1', t, count=1)
         print("weights watched")
     open(os.path.join(out, os.path.basename(f)), "w").write(t)
 print(done, "small memories made harsh")

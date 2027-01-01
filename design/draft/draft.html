@@ -189,8 +189,9 @@ const disc=(u,v,r,s)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r
 const mid=(s,u,v,z,shade)=>text(s,u-(String(s).length*6*z-z)/2|0,v-(7*z>>1),z,shade);
 function draw(){
   pix.fill(1);place==="board"&&now?drawBoard():drawMenu();show()}
-function show(){                                                        // the 800 x 720 picture, then onto as many of this Mac's own pixels as there is room for, so no thin line gets lost
-  for(let i=0;i<out.length;i++)out[i]=SHADE[pix[i]];if(!full)return cx.putImageData(img,0,0);
+function show(){for(let i=0;i<out.length;i++)out[i]=SHADE[pix[i]];paint()}
+function paint(){                                                       // the 800 x 720 picture, then onto as many of this Mac's own pixels as there is room for, so no thin line gets lost
+  if(!full)return cx.putImageData(img,0,0);
   full.putImageData(img,0,0);const w=Math.max(80,Math.round(cv.clientWidth*devicePixelRatio)),h=Math.round(w*.9);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cx.imageSmoothingEnabled=w%W!==0;cx.imageSmoothingQuality="high";cx.drawImage(full.canvas,0,0,w,h)}
 function drawBoard(){
   const b=now.board(),a=seen(),at=goban(b,8,8,37),n=now.nodes[now.cur],w=ways(),over=now.over();
@@ -229,7 +230,7 @@ function tell(){
   const m=place==="menu",b=hold("b"),x=hold("x"),y=hold("y"),t={pad:m?"up, down: choose. left, right: change it":b?"six points at a time":x?"from tight group to tight group":y?"from idea to idea":bowl?"left: back to the board":"to the next free point; hold to run",
    l:b&&!m?"back to the last fork or mistake":"one move back, hold to run",r:b&&!m?"on to the next fork or mistake":ways&&now&&!m&&ways().length>1?"follow the way under the cursor":"one move on, hold to run",
    a:m?(row&&row<4?(sure?"start; the old game goes":"start the game"):"go in"):bowl?"pass":"play a stone here",b:m?(sure?"keep the old game":now?"back to the game":""):b?"bigger steps":"tap: to the place before. hold: bigger steps",x:m?"":x?"free points, ladders, land":"hold: the board as it is",y:m?"":y?"its five ideas":"hold: what the computer would do",select:!m&&now&&ways().length>1?"to the next way":"only at a fork",start:m?"back":"menu"};
-  if(real)Object.assign(t,{pad:"one point; hold to run",l:"one move back, hold to run",r:"one move on, hold to run",a:"play a stone",b:"to the newest move",x:"hold: whose land",y:"hold: its five ideas",select:"to its next idea",start:"pass, new game"});
+  if(real)Object.assign(t,{pad:b?"six points at a time":"one point; hold to run",l:b?"back to the last fork":"one move back, hold to run",r:b?"on to the next fork":"one move on; at a fork, along the way under the cursor",a:"play a stone; on an old board, a new way",b:"tap: to the newest stone. hold: bigger steps",x:"hold: whose land",y:"hold: its five ideas",select:y?"to its next idea":"at a fork: to the next way",start:"pass, new game, level"});
   for(const k in t){const e=document.getElementById("t-"+k);if(e.textContent!==t[k])e.textContent=t[k];e.className=(k==="pad"&&(b||x||y))||(b&&"lr".includes(k))||(hold(k))?"now":""}}
 /* ---------------------------------------------------------------- keys, touch, memory */
 const KEY={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",a:"a",b:"b",x:"x",y:"y",l:"l",r:"r",s:"select",Enter:"start"},B={};document.querySelectorAll("button[data-k]").forEach(b=>B[b.dataset.k]=b);
@@ -246,13 +247,13 @@ let real=false,sent="",wire=null,queue=Promise.resolve();const note=t=>document.
 function relay(){const s=JSON.stringify([...held]);if(s!==sent){sent=s;queue=queue.then(()=>fetch("/circuit/keys",{method:"POST",headers:{"Content-Type":"application/json"},body:s})).catch(()=>{})}for(const k of NAMES)held.has(k)?old.add(k):old.delete(k)}
 async function verilog(on){
   if(on===real)return;real=on;wire?.abort();sent="";tell();if(!on){note("");dirty=true;return}
-  note("Starting the circuit");const mine=wire=new AbortController(),b=new Uint8Array(W*H/4);let n=0;
+  note("Starting the circuit");const mine=wire=new AbortController(),b=new Uint8Array(W*H*3);let n=0;               // red, green and blue of every pixel
   try{const r=(await fetch("/circuit/screen",{signal:mine.signal})).body.getReader();for(;;){const{done,value}=await r.read();if(done)break;for(let o=0;o<value.length;){const m=Math.min(b.length-n,value.length-o);b.set(value.subarray(o,o+m),n);n+=m;o+=m;
-    if(n===b.length){n=0;if(wire!==mine)return;note("");for(let i=0,j=0;i<b.length;i++){const v=b[i];pix[j++]=v&3;pix[j++]=v>>2&3;pix[j++]=v>>4&3;pix[j++]=v>>6}show()}}}}catch{}
+    if(n===b.length){n=0;if(wire!==mine)return;note("");for(let i=0,j=0;i<out.length;i++,j+=3)out[i]=(255<<24|b[j+2]<<16|b[j+1]<<8|b[j])>>>0;paint()}}}}catch{}
   if(wire===mine&&real)note("The circuit has stopped. Choose the new design, then the Verilog again")}
 let mm=0;async function measure(){try{const d=await(await fetch("/screens")).json(),q=d.find(q=>q.w===screen.width&&q.h===screen.height)||d[0];mm=q.w/q.mm}catch{mm=0}document.getElementById("true").hidden=!mm}       // a sleeping screen has no size: asked again when the page comes to the front
 function size(v){const m=document.getElementById("m");m.className=v==="big"?"flat":"up";m.style.setProperty("--u",v==="real"?`${66.08/82*mm}px`:"");if(v!=="real")m.style.removeProperty("--u");again()}
-const again=()=>{real?show():dirty=true};addEventListener("resize",again);
+const again=()=>{real?paint():dirty=true};addEventListener("resize",again);
 function choice(id,f){const all=[...document.querySelectorAll(`#${id} button`)];all.forEach(b=>{b.onclick=()=>{all.forEach(q=>q.setAttribute("aria-pressed",q===b));b.blur();f(b.dataset.v)}})}
 choice("what",v=>verilog(v==="verilog"));choice("size",size);
 addEventListener("pagehide",()=>{if(now)save()});                       // switched off: whatever was on the board is kept

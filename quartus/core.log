@@ -1,18 +1,46 @@
-23 small memories noted
-step 1 of 3, reading the circuit (try 1)
-Logic utilization (in ALMs) : N/A
-Total registers : 18306
-Total block memory bits : 1,478,013
-Total DSP Blocks : 66
-step 2 of 3, placing it on the chip
-step 3 of 3, measuring its speed
-Logic utilization (in ALMs) : 12,345 / 18,480 ( 67 % )
-Total registers : 16870
-Total RAM Blocks : 249 / 308 ( 81 % )
+Pocket Go 0.3.0 in Analogue's frame, with the Pocket's real pins: sh pocket/build.sh, 2026-12-30, 19 minutes
+
+step 1 of 4, reading the circuit (try 1)
+step 2 of 4, placing it on the chip
+step 3 of 4, measuring its speed
+Slow 1100mV 85C Model | commands late: 0.898 ns of room
+Slow 1100mV 85C Model | commands early: 2.359 ns of room
+Slow 1100mV 85C Model | answers late: 0.416 ns of room
+Slow 1100mV 85C Model | answers early: 2.716 ns of room
+Slow 1100mV 0C Model | commands late: 1.001 ns of room
+Slow 1100mV 0C Model | commands early: 2.342 ns of room
+Slow 1100mV 0C Model | answers late: 0.397 ns of room
+Slow 1100mV 0C Model | answers early: 2.802 ns of room
+Fast 1100mV 85C Model | commands late: 1.403 ns of room
+Fast 1100mV 85C Model | commands early: 2.862 ns of room
+Fast 1100mV 85C Model | answers late: 3.793 ns of room
+Fast 1100mV 85C Model | answers early: 0.455 ns of room
+Fast 1100mV 0C Model | commands late: 1.432 ns of room
+Fast 1100mV 0C Model | commands early: 2.883 ns of room
+Fast 1100mV 0C Model | answers late: 3.983 ns of room
+Fast 1100mV 0C Model | answers early: 0.307 ns of room
+step 4 of 4, writing the file for the Pocket
+Logic utilization (in ALMs) : 13,374 / 18,480 ( 72 % )
+Total registers : 18153
+Total pins : 224 / 224 ( 100 % )
+Total RAM Blocks : 257 / 308 ( 83 % )
 Total DSP Blocks : 66 / 66 ( 100 % )
-clk can run at 79.74 MHz, needs 74.25: FAST ENOUGH
-clk can run at 80.19 MHz, needs 74.25: FAST ENOUGH
-clk_fast can run at 159.08 MHz, needs 148.5: FAST ENOUGH
-clk_fast can run at 165.45 MHz, needs 148.5: FAST ENOUGH
+Total PLLs : 1 / 4 ( 25 % )
 no signal too late or too early, on a slow or a fast chip, at 0 and 85 degrees
-sh compile.sh pocket_core  0.15s user 0.10s system 0% cpu 14:46.70 total
+1979060 bytes: bitstream.rbf_r
+
+main clock: 77.15 MHz  (74.25 needed)
+memory reader: 135.96 MHz (111.375 needed)
+main clock, cold: 78.19 MHz  
+memory reader, cold: 135.3 MHz  
+
+                                                        logic (ALMs)   registers   memory blocks  multipliers   time to spare
+the network                                             7,304   40 %      12,637             233          198        1.23 ns
+the rules of Go, with ladders                           3,483   19 %       2,720               3            0        0.51 ns
+the tree of moves                                         302    2 %         132               6            0        3.17 ns
+the game: buttons, menu, levels, count                    771    4 %         761               5            0        2.29 ns
+the screen                                                648    4 %         136               2            0        1.71 ns
+the memory chip's reader, and what joins the parts        397    2 %         628               6            0        2.39 ns
+the frame: loading the file, the Pocket's side            468    3 %       1,037               2            0        4.27 ns
+together                                               13,374   72 %      18,051             257          198        0.51 ns
+the chip has                                           18,480             73,920             308          198    of 13.47 ns

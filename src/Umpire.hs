@@ -49,7 +49,8 @@ other c = if c == Black then White else Black
 
 data Ground = On Colour | Empty deriving stock (Generic, Show, Eq) deriving anyclass NFDataX      -- where a group may grow
 
-data Do = NewGame Given | Play (Maybe Spot) | Hurry (Maybe Spot) | Show deriving stock (Generic, Show, Eq) deriving anyclass NFDataX
+-- | Orders. ShowOther: the same board as if the other side were to move, with no moves before it.
+data Do = NewGame Given | Play (Maybe Spot) | Hurry (Maybe Spot) | Show | ShowOther deriving stock (Generic, Show, Eq) deriving anyclass NFDataX
 
 -- | How many stones Black is given at the start: none, or two to nine. Then White moves first, for half a point instead of 6.5.
 type Given = Unsigned 4
@@ -81,10 +82,10 @@ spot' (l, c) = Spot l (1 `shiftL` fromIntegral c)
 -- | The places of the machine. GrowOn and AirOn are the walks; "after" says where they return to.
 data At
   = Ready | Ask | Wipe | GrowOn | GrowSum | AirOn | AirSum
-  | Lay | Around | Taken | Remove | Breath | Judged | Lift                              -- play a move, or take it back
+  | Lay | Around | Beside | Taken | Remove | Breath | Breathed | Judged | Lift          -- play a move, or take it back
   | Settle | Seek | Sorted | ToMark | Mark                                              -- every group, by its free points
-  | Enter | Runner | Keep | Weigh | Look | Chaser | Chased | Store                      -- ladders
-  | Kos | KoSide | KoGrown | KoJudge | KoFill | KoAir | KoLift                          -- two kos at once
+  | Enter | Runner | Keep | Weigh | Look | Looked | Chaser | Chased | Store             -- ladders
+  | Kos | KosSeen | KoSide | KoBeside | KoGrown | KoJudge | KoFill | KoAir | KoLift     -- two kos at once
   | Drop | Back | Restore | Restored | Refill | Undone | Caught | ToLost | MarkLost | StartsA | StartsB
   | Allow | Load | Point | Numbers
   deriving stock (Generic, Show, Eq) deriving anyclass NFDataX
@@ -97,12 +98,12 @@ data R = R
   , ground :: Ground, second, early, fresh, down, changed, turned, breathes, twin, knew :: Bool, seed :: Spot, before, land, had, shore :: Line
   , lo, hi, lo2, hi2 :: Y, enough, airs :: Unsigned 3, airA, airB :: Spot
   -- a move being played
-  , real, hasty :: Bool, who :: Colour, point :: Spot, side :: Index 4, took :: Vec 4 Bool, many :: Unsigned 2, lastTaken, koNew :: Spot
+  , real, hasty, near, kin :: Bool, who :: Colour, point :: Spot, side :: Index 4, took :: Vec 4 Bool, many :: Unsigned 2, lastTaken, koNew :: Spot
   -- the group being read
   , stone :: Spot, colour :: Colour, two :: Bool, depth :: Unsigned 10, tries :: Unsigned 15, koNow :: Spot
   , libs :: Unsigned 3, libA, libB, chaser :: Spot, tried :: Tried, giveUp, caught, goodA, goodB, kos :: Bool, koOn :: Bool, weak :: Unsigned 2
   -- the pictures
-  , plane :: Index 22, spotsLeft :: Index Side, bits :: Line, number :: Index 19, bank :: Index 6, toRow :: Row }
+  , plane :: Index 22, spotsLeft :: Index Side, bits :: Line, number :: Index 19, bank :: Index 6, toRow :: Row, asIf :: Bool }
   deriving stock (Generic, Show) deriving anyclass NFDataX
 
 type Row   = Unsigned (CLog 2 (64 * Side * Side))
@@ -112,10 +113,10 @@ start :: R
 start = R { at = Ready, after = Ready, y = 0, next = Black, ko = nowhere, recent = repeat Nothing, extra = 0, over = False, newest = 0, clean = False, given = 0
   , ground = Empty, second = False, early = False, fresh = False, down = False, changed = False, turned = False, breathes = False, twin = False, knew = False, seed = nowhere, before = 0, land = 0, had = 0, shore = 0
   , lo = 0, hi = 0, lo2 = 0, hi2 = 0, enough = 0, airs = 0, airA = nowhere, airB = nowhere
-  , real = False, hasty = False, who = Black, point = nowhere, side = 0, took = repeat False, many = 0, lastTaken = nowhere, koNew = nowhere
+  , real = False, hasty = False, near = False, kin = False, who = Black, point = nowhere, side = 0, took = repeat False, many = 0, lastTaken = nowhere, koNew = nowhere
   , stone = nowhere, colour = Black, two = False, depth = 0, tries = 0, koNow = nowhere
   , libs = 0, libA = nowhere, libB = nowhere, chaser = nowhere, tried = None, giveUp = False, caught = False, goodA = False, goodB = False, kos = False, koOn = False, weak = 0
-  , plane = 0, spotsLeft = 0, bits = 0, number = 0, bank = 0, toRow = 0 }
+  , plane = 0, spotsLeft = 0, bits = 0, number = 0, bank = 0, toRow = 0, asIf = False }
 
 -- | Three neighbouring lines of a set: above, here, below.
 data Lines = Lines { above, here, below :: Line } deriving stock (Generic, Show) deriving anyclass NFDataX
@@ -145,7 +146,8 @@ umpire r (ask, peek, see) = case at r of
     -- a move from the list of a game that is being replayed: only the stones and the ko. The last three moves must be played in full
     Just (Hurry Nothing)  -> quiet r { next = other (next r), ko = nowhere, recent = Just nowhere +>> recent r, over = passed (head (recent r)) }
     Just (Hurry (Just p)) -> quiet r { at = Lay, y = row p, point = p, who = next r, real = True, hasty = True }
-    Just Show            -> quiet r { at = Load, y = 0, plane = 0, bank = 0, toRow = 0 }
+    Just Show            -> quiet r { at = Load, y = 0, plane = 0, bank = 0, toRow = 0, asIf = False }
+    Just ShowOther       -> quiet r { at = Load, y = 0, plane = 0, bank = 0, toRow = 0, asIf = True }
     Nothing              -> quiet r { y = peek }
   Ask
     | (here black .|. here white) .&. dot /= 0 || point r == ko r -> (r { at = Ready }, none { refused = True })
@@ -195,9 +197,11 @@ umpire r (ask, peek, see) = case at r of
 
   -- PLAY: put the stone down, take what has no air left, then see whether the stone itself breathes
   Lay      -> (r { at = Around, side = 0, took = repeat False, many = 0, koNew = nowhere }, ours (here mine .|. dot))
-  Around
-    | neighbour theirs    -> quiet (grow True (On (other (who r))) True (nextTo (side r)) Taken r)
-    | otherwise           -> quiet (nextSide Breath r)
+  -- what lies beside the stone is read in one tick and acted on in the next: to choose the next line in the tick that reads this one was the slowest wire on the chip
+  Around   -> quiet r { at = Beside, near = neighbour theirs }
+  Beside
+    | near r              -> quiet (grow True (On (other (who r))) True (nextTo (side r)) Taken r)
+    | otherwise           -> quiet (nextSide Breath r { at = Around })
   Taken
     | breathes r          -> quiet (nextSide Breath r { at = Around, y = row (point r) })
     | otherwise           -> quiet r { at = Remove, y = lo2 r, took = replace (side r) True (took r) }
@@ -207,10 +211,12 @@ umpire r (ask, peek, see) = case at r of
     in (if y r == hi2 r then nextSide Breath r1 { at = Around, y = row (point r) } else r1 { y = y r + 1 }, foes (here theirs .&. complement gone))
   Breath   ->
     let airy = map (\s -> neighbourAt s free) indicesI :: Vec 4 Bool
-        kin  = beside mine .&. dot /= 0
-        r1   = r { koNew = if many r == 1 && not kin && popCount (pack airy) == 1 then lastTaken r else nowhere }
-    in quiet (if pack airy /= 0 then r1 { at = if real r then Settle else Store }
-              else if kin then grow True (On (who r)) True (point r) Judged r1 else r1 { at = Lift, after = Judged })
+        own  = beside mine .&. dot /= 0
+    in quiet r { at = Breathed, near = pack airy /= 0, kin = own, koNew = if many r == 1 && not own && popCount (pack airy) == 1 then lastTaken r else nowhere }
+  Breathed
+    | near r              -> quiet r { at = if real r then Settle else Store }
+    | kin r               -> quiet (grow True (On (who r)) True (point r) Judged r)
+    | otherwise           -> quiet r { at = Lift, after = Judged }
   Judged
     | breathes r          -> quiet r { at = if real r then Settle else Store }
     | otherwise           -> quiet r { at = Lift, y = row (point r), after = Judged }
@@ -257,9 +263,11 @@ umpire r (ask, peek, see) = case at r of
   Look     ->
     let f = free; l = here f `shiftL` 1; g = here f `shiftR` 1; airy2 = (l .&. g) .|. (above f .&. below f) .|. ((l .|. g) .&. (above f .|. below f))
         rest = if tried r == Taking && y r == row (chaser r) then complement (col (chaser r) .|. (col (chaser r) - 1)) else maxBound
-        c = beside one' .&. here (stonesOf (other (colour r))) .&. complement airy2 .&. rest
+    in quiet r { at = Looked, before = beside one' .&. here (stonesOf (other (colour r))) .&. complement airy2 .&. rest }
+  Looked   ->
+    let c = before r
     in if c /= 0 then quiet (grow True (On (other (colour r))) False (Spot (y r) (lowest c)) Chaser r { chaser = Spot (y r) (lowest c), tried = Taking })
-       else if y r == bottom || y r > hi r then say True else quiet r { y = y r + 1 }
+       else if y r == bottom || y r > hi r then say True else quiet r { at = Look, y = y r + 1 }
   Chaser   -> quiet (air' True 2 Chased r)
   Chased
     | airs r /= 1 || twin r         -> quiet r { at = Look, y = row (chaser r) }
@@ -273,13 +281,15 @@ umpire r (ask, peek, see) = case at r of
        , none { toPile = Just (Played (place' (point r)) (took r) (isAt (koNew r)) (tried r) (place' (chaser r))) })
 
   -- are both free points kos the hunter can take, with nothing that gives the runner air? Then it is caught.
-  Kos                                                                                   -- only the runner's stones around the point
-    | beside free .&. dot /= 0 || beside (stonesOf (other (colour r))) .&. dot /= 0 -> quiet r { at = Weigh, kos = True }
-    | not (koOn r)                  -> quiet r { koOn = True, point = libB r, y = row (libB r) }
+  Kos      -> quiet r { at = KosSeen, near = beside free .&. dot /= 0 || beside (stonesOf (other (colour r))) .&. dot /= 0 }
+  KosSeen                                                                               -- only the runner's stones around the point
+    | near r                        -> quiet r { at = Weigh, kos = True }
+    | not (koOn r)                  -> quiet r { at = Kos, koOn = True, point = libB r, y = row (libB r) }
     | otherwise                     -> quiet r { at = KoSide, side = 0, weak = 0 }                              -- first the second point, then the first
-  KoSide                                                                                -- exactly one lone stone may be taken there
-    | neighbour (stonesOf (colour r)) -> quiet (grow True (On (colour r)) False (nextTo (side r)) KoGrown r)
-    | otherwise                     -> quiet (nextSide' KoFill r)
+  KoSide   -> quiet r { at = KoBeside, near = neighbour (stonesOf (colour r)) }
+  KoBeside                                                                              -- exactly one lone stone may be taken there
+    | near r                        -> quiet (grow True (On (colour r)) False (nextTo (side r)) KoGrown r)
+    | otherwise                     -> quiet (nextSide' KoFill r { at = KoSide })
   KoGrown  -> quiet (air' True 2 KoJudge r { twin = False })
   KoJudge
     | y r /= lo2 r                  -> quiet r { y = lo2 r }
@@ -385,19 +395,20 @@ umpire r (ask, peek, see) = case at r of
   ago :: Index 3 -> Index 3
   ago k = let n = newest r in case k of { 0 -> n; 1 -> if n == 0 then 2 else n - 1; _ -> if n == 2 then 0 else n + 1 }
   picture = case plane r of
-    0 -> maxBound; 1 -> here (stonesOf (next r)); 2 -> here (stonesOf (other (next r))); 3 -> here (ones see); 4 -> twos see; 5 -> threes see
-    6 -> onLine (ko r)
+    0 -> maxBound; 1 -> here (stonesOf mover); 2 -> here (stonesOf (other mover)); 3 -> here (ones see); 4 -> twos see; 5 -> threes see
+    6 | not (asIf r) -> onLine (ko r)
     14 -> losts see !! ago 0; 15 -> losts see !! ago 1; 16 -> losts see !! ago 2
-    17 -> if next r == White then onBlack see else onWhite see
-    p | p >= 9 && p <= 13 -> maybe 0 onLine (recent r !! (p - 9))
+    17 -> if mover == White then onBlack see else onWhite see
+    p | p >= 9 && p <= 13 && not (asIf r) -> maybe 0 onLine (recent r !! (p - 9))
       | otherwise -> 0
   onLine s = if row s == y r then col s else 0
+  mover = if asIf r then other (next r) else next r
   figure :: Index 19 -> Signed 16                       -- 4096 is one
   figure k
-    | k <= 4 = if passed (recent r !! k) then 4096 else 0
-    | k == 5 = let v = komi (extra r) in if next r == White then v else negate v
+    | k <= 4 = if passed (recent r !! k) && not (asIf r) then 4096 else 0
+    | k == 5 = let v = komi (extra r) in if mover == White then v else negate v
     | k == 9 || k == 10 = 4096
-    | k == 14 = if passed (head (recent r)) then 4096 else 0
+    | k == 14 = if passed (head (recent r)) && not (asIf r) then 4096 else 0
     | otherwise = 0
 
 -- | 6.5 points for White, and one more for every stone Black has played beyond White's, in twenties of a point, times 4096.
@@ -434,7 +445,7 @@ topEntity
 topEntity clk rst what pass l c peek = withClockResetEnable clk rst enableGen (told (judge (command <$> what <*> pass <*> l <*> c) peek))
  where
   told (s, p, done, no, _) = out <$> s <*> p <*> done <*> no
-  command w q a b = case w of { 1 -> Just (NewGame (truncateB a)); 2 -> Just (Play (if q then Nothing else Just (spot' (a, b)))); 3 -> Just Show; _ -> Nothing }
+  command w q a b = case w of { 1 -> Just (NewGame (truncateB a)); 2 -> Just (Play (if q then Nothing else Just (spot' (a, b)))); 3 -> Just (if q then ShowOther else Show); _ -> Nothing }
   out x v d n = (ready x, d, n, toMove x == White, lineBlack x, lineWhite x, lineAllowed x, lineKo x, maybe (False, 0, 0, 0, False) (\(a, b, e, f) -> (True, a, b, e, f)) v)
 {-# ANN topEntity (Synthesize
   { t_name = "umpire"

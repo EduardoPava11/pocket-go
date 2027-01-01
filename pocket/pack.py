@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(TOP)
 AUTHOR, NAME, PLATFORM = "EduardoPava11", "PocketGo", "pocket_go"; bits, version = sys.argv[1:3]
-date = subprocess.run(["date", "+%Y-%m-%d"], capture_output=True, text=True, env={**os.environ, "TZ": "America/Edmonton"}).stdout.strip()
+date = subprocess.run(["date", "+%Y-%m-%d"], capture_output=True, text=True).stdout.strip()
 SD = "pocket/sd"; CORE = f"{SD}/Cores/{AUTHOR}.{NAME}"; COMMON = f"{SD}/Assets/{PLATFORM}/common"; TAPE = "test/data19/net_tape.bin"
 # the core refuses any other file than the one it was built for: better to notice it here than on the Pocket
 want = [int(x) for x in re.findall(r"'d(\d+)", open("pocket/tape.vh").read())]; have = np.fromfile(TAPE, ">u2"); have = [len(have), int(have.astype(np.uint64).sum()) % 2**32]
@@ -23,12 +23,13 @@ part("data", data_slots=[dict(name="KataGo network", id=0, required=True, parame
 part("video", scaler_modes=[dict(width=800, height=720, aspect_w=10, aspect_h=9, rotation=0, mirror=0)])
 part("audio"); part("input", controllers=[]); part("interact", variables=[], messages=[]); part("variants", variant_list=[])
 put(f"{SD}/Platforms/{PLATFORM}.json", dict(platform=dict(category="Board Games", name="Pocket Go", year=int(date[:4]), manufacturer=AUTHOR)))
-open(f"{CORE}/info.txt", "w").write("Pocket Go\n\nA full 19 x 19 game of Go. KataGo's network runs as a circuit in this chip.\n\nA: play a stone\nL, R: a move back, a move forward\nX: whose land (hold)\nY: the network's five ideas (hold)\nStart: menu, with pass and new game\n")
+open(f"{CORE}/info.txt", "w").write("Pocket Go\n\nA full 19 x 19 game of Go. KataGo's network runs as a circuit in this chip.\n\nBlack and white are the players' alone. Blue and amber say who owns a place, green and rose whose stones have influence there. Azure is Black's safe land, orange White's. On violet and lime stand dead stones. Grey is nobody's. A colour that swings: the place goes to whoever plays there first.\n\nA: play a stone\nL, R: a move back, a move on; B with L or R: from fork to fork\nX: the points that are sure (hold)\nY: the network's five ideas (hold)\nSelect: the next way at a fork\nStart: menu, with pass, new game and level\n")
 # Pictures: 16 bits a dot, the first byte is the brightness, the whole turned a quarter against the clock
 def image(path, a): t = np.rot90(a.astype(np.uint8)); open(path, "wb").write(np.stack([t, np.zeros_like(t)], -1).tobytes())
 y, x = np.mgrid[:36, :36] - 17.5; icon = (np.hypot(x, y) < 13) | ((abs(x) < 1) | (abs(y) < 1)); image(f"{CORE}/icon.bin", icon * 255)
-shades = [0x081820, 0x346856, 0x88c070, 0xe0f8d0]; s = np.asarray(Image.open("docs/screen.png").convert("RGB")).astype(int); s = (s[..., 0] << 16) + (s[..., 1] << 8) + s[..., 2]
-strip = s[8 + 5 * 37 - 8:, 8 + 2 * 37 - 1:][:165, :521]; grey = sum((strip == c) * (85 * i) for i, c in enumerate(shades)); image(f"{SD}/Platforms/_images/{PLATFORM}.bin", grey)
+# a piece of the board from the README's picture. The Pocket's menu knows only brightness: stones stay as they are, the land and its lines come nearer to the middle, so the stones show on it
+strip = np.asarray(Image.open("docs/screen.png").convert("RGB")).astype(int)[8 + 5 * 37 - 8:, 8 + 2 * 37 - 1:][:165, :521]
+grey = np.where(strip.max(-1) == strip.min(-1), strip[..., 0], 64 + strip @ [77, 150, 29] // 512); image(f"{SD}/Platforms/_images/{PLATFORM}.bin", grey)
 shutil.copyfile(bits, f"{CORE}/bitstream.rbf_r"); shutil.copyfile(TAPE, f"{COMMON}/katago.bin")
 open(f"{COMMON}/katago.txt", "w").write("katago.bin holds the numbers of one of KataGo's networks, turned into 8 bit whole numbers and put in the order this circuit reads them.\nThe network: https://katagotraining.org  Its licence: https://katagotraining.org/network_license/\n")
 # what Analogue's rules limit, checked

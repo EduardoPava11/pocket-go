@@ -1,0 +1,171 @@
+{
+    "components": [
+        "Diary_topEntity_ram",
+        "diary"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "diary.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "Diary_topEntity_ram.v",
+            "sha256": "2179c8215e3ad20e19dcc1c5ac6a4264fd967a296d681cb71226a33ca6b38d0b"
+        },
+        {
+            "name": "diary.v",
+            "sha256": "13762863bb0b33dd011af7666c48174c44ea96ddabfc6aced0bf206f28fe4699"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "9522d1a9d3e2398acf83a15013020a46da9f4d3247edd49e668e2198a17e4468",
+    "top_component": {
+        "name": "diary",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "ask",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "board",
+                "type_name": "[13:0]",
+                "width": 14
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "three",
+                "type_name": "[47:0]",
+                "width": 48
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "wire_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "free",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "told",
+                "type_name": "[2:0]",
+                "width": 3
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "line",
+                "type_name": "[13:0]",
+                "width": 14
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "words",
+                "type_name": "[47:0]",
+                "width": 48
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "place",
+                "type_name": "[16:0]",
+                "width": 17
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "writing",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "showing",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "driving",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "wire_out",
+                "type_name": "[15:0]",
+                "width": 16
+            }
+        ]
+    },
+    "version": "unstable"
+}

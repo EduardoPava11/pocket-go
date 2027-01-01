@@ -7,6 +7,7 @@ module Levels where
 
 import Clash.Prelude hiding (at)
 import Conv3x3 (Pocket)
+import Data.Maybe (isNothing)
 import Parts (Value)
 
 type Level = Unsigned 4                                               -- 1 to 9
@@ -15,11 +16,11 @@ type Level = Unsigned 4                                               -- 1 to 9
 muchChance :: Level -> Unsigned 6
 muchChance l = $(listToVecTH [0 :: Unsigned 6, 48, 38, 31, 27, 25, 23, 21, 19, 0, 0, 0, 0, 0, 0, 0]) !! l
 
-data Best = Best { at :: Maybe (Unsigned 9), sum' :: Signed 17 } deriving stock (Generic, Show, Eq) deriving anyclass NFDataX
+data Best a = Best { at :: Maybe a, sum' :: Signed 17 } deriving stock (Generic, Show, Eq) deriving anyclass NFDataX
 
 levels
-  :: forall dom. HiddenClockResetEnable dom
-  => Signal dom Level -> Signal dom Bool -> Signal dom (Maybe (Unsigned 9, Value)) -> Signal dom Best    -- a new board; an allowed point and its liking, in 512ths; two ticks later the best so far
+  :: forall a dom. (HiddenClockResetEnable dom, NFDataX a)
+  => Signal dom Level -> Signal dom Bool -> Signal dom (Maybe (a, Value)) -> Signal dom (Best a)    -- a new board; an allowed point and its liking, in 512ths; two ticks later the best so far
 levels level new points = best
  where
   -- 31 bits that run through all their values in 29 seconds before they come round. Ten new ones a tick
@@ -29,7 +30,7 @@ levels level new points = best
   -- a multiplier of plain logic: one copy for each of the six bits
   more  = register 0 ((\l t -> fold (+) (imap (\i b -> if b then resize t `shiftL` (5 - fromIntegral i) else 0) (unpack (pack (muchChance l)) :: Vec 6 Bool))) <$> level <*> luck) :: Signal dom (Signed 17)
   best  = register (Best Nothing 0) ((\b n p m -> let c = if n then Best Nothing 0 else b in case p of
-              { Just (i, v) | s <- resize v + m, at c == Nothing || s > sum' c -> Best (Just i) s; _ -> c }) <$> best <*> register False new <*> register Nothing points <*> more)
+              { Just (i, v) | s <- resize v + m, isNothing (at c) || s > sum' c -> Best (Just i) s; _ -> c }) <$> best <*> register False new <*> register Nothing points <*> more)
 
 topEntity :: Clock Pocket -> Reset Pocket -> Signal Pocket Level -> Signal Pocket Bool -> Signal Pocket Bool -> Signal Pocket (Unsigned 9) -> Signal Pocket Value -> Signal Pocket (Bool, Unsigned 9)
 topEntity clk rst l n ok i v = withClockResetEnable clk rst enableGen ((\b -> maybe (False, 0) (True,) (at b)) <$> levels l n ((\o a x -> if o then Just (a, x) else Nothing) <$> ok <*> i <*> v))

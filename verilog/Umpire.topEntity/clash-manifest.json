@@ -7,6 +7,20 @@
         "transitive": []
     },
     "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
         "IntelSystem": {
             "active_edge": "Rising",
             "init_behavior": "Defined",
@@ -47,14 +61,14 @@
         },
         {
             "name": "umpire.v",
-            "sha256": "69d846e51aeda9c7c8758ace7fff2c3ed896d5054d3cb7070114d934f5b6282d"
+            "sha256": "19818d1256b73c4ea64f3704365e91d09d1a743fdc6498a2a430517ca19d4935"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "4f6f6b0f9d50b06b70fbe5222979cd4f513c683fd9d43bbf778b430d31f80a5b",
+    "hash": "aa061d3642b334e7c3285da1a7958a78becd499e655df10b2b3751e3632d0669",
     "top_component": {
         "name": "umpire",
         "ports_flat": [

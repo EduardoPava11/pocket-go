@@ -1,7 +1,7 @@
 -- | Reads the KataGo tape from the Pocket's 64 MB memory chip (AS4C32M16MSA-6), straight ahead and round again, and in
 -- between it fetches and stores the network's pictures there, a whole channel at a time ("Pictures").
 --
--- The tape lies at the start of the chip, the pictures in its last 32nd: a channel is half a row, 512 places.
+-- The tape lies at the start of the chip, the pictures in its last 32nd: a channel is half a row, 512 places (src/Map.hs).
 --
 -- It runs at 111.375 MHz, half again as fast as the machine: one tick is 8.979 ns. At 148.5 MHz the wires to the chip fail, on a slow or on a
 -- fast FPGA (pocket/pocket.sdc). The waiting times are still counted for 148.5 MHz, so that they are right at both speeds. They are from the data sheet of
@@ -10,6 +10,7 @@
 module Sdram where
 
 import Clash.Prelude hiding (at)
+import qualified Map
 import Pictures (Backs, Order, Pair, Pairs)
 
 createDomain vIntelSystem{vName = "Fast", vPeriod = hzToPeriod 111_375_000}
@@ -55,9 +56,9 @@ tick r (play, len, store, popped, order) = (r'' { held = held r'' - (if popped t
   room  = held r <= 88                                           -- 96 halves in the queue, 8 come at a time
   go t w = r { todo = t, rest = w }
   plain s p = (s, p, Nothing', False, False)
-  -- a channel's place: the last 32nd of the chip, then picture, channel and point
+  -- a channel's place, as the map of the memories has it (src/Map.hs)
   spotOf :: BitVector 11 -> Unsigned 9 -> (Unsigned 13, Unsigned 2, Unsigned 10)
-  spotOf h p = rowOfA (bitCoerce (31 :: Unsigned 5, h, p))
+  spotOf h p = rowOfA (Map.picture h p)
   (prow, pbk, pcol) = spotOf (home r) (step r)
   (row, bk, col) = rowOfA (at r)
   (srow, sbk, scol) = rowOfA (maybe 0 (\(a, _) -> bitCoerce (a, 0 :: Bit)) store)

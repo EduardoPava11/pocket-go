@@ -58,14 +58,14 @@
         },
         {
             "name": "pocket_frame.v",
-            "sha256": "0e3c5c775f739176d5e145f6f8adb84733860b001ecf7211f2802b178425942c"
+            "sha256": "5dda648459765787d49a18554ee64291de67d08222d409c71fb52fa73478123e"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "418f4c2ad7ca54f098ac6475cb6a9e5d67c954fb1fa15b7f86e9177e53bbed61",
+    "hash": "d596ba05c12dfea26575b515bbbba1d878ba7a6aacdfec01cd39a9393876e181",
     "top_component": {
         "name": "pocket_frame",
         "ports_flat": [
@@ -166,6 +166,13 @@
             {
                 "direction": "in",
                 "is_clock": false,
+                "name": "maze_dq_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
                 "name": "dram_dq_in",
                 "type_name": "[15:0]",
                 "width": 16
@@ -202,6 +209,62 @@
                 "direction": "out",
                 "is_clock": false,
                 "name": "hs",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_a",
+                "type_name": "[5:0]",
+                "width": 6
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_dq_out",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_dq_drive",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_adv",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce0",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce1",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_oe",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_we",
                 "type_name": "",
                 "width": 1
             },

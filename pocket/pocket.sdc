@@ -26,10 +26,19 @@ set_input_delay -clock dram_chip -min [expr 2.5 + 2 * $near] [get_ports {dram_dq
 set_multicycle_path -setup -end 2 -from [get_clocks dram_chip] -to [get_clocks $fast]
 set_false_path -to [get_ports {dram_clk dram_cke dram_dqm[*]}]
 
+# The maze's chip works without a clock, and src/Pages.hs gives it whole ticks for everything. All it needs is that no wire is more than 12 ns behind another, on the way out or in: test/console.cpp counts on it.
+set maze [get_ports {cram0_a[*] cram0_dq[*] cram0_adv_n cram0_ce0_n cram0_ce1_n cram0_oe_n cram0_we_n}]
+set_output_delay -clock $ours -max 1.4 $maze
+set_output_delay -clock $ours -min 0 $maze
+set_input_delay -clock $ours -max 1.4 [get_ports {cram0_dq[*]}]
+set_input_delay -clock $ours -min 0 [get_ports {cram0_dq[*]}]
+set_false_path -to [get_ports {cram0_clk cram0_cre cram0_ub_n cram0_lb_n}]
+
 # The waiting weights (shadow) step into the multipliers only when their set is full, and a full set does not change until it has stepped over (src/Net.hs).
 # So they cannot come too early there. tools/harsh.py stops the test if a weight ever changes in that tick.
 set_false_path -hold -from [get_registers {*shadow[*]*}] -to [remove_from_collection [all_registers] [get_registers {*shadow[*]*}]]
 # Only while placing: ask for a little more than is needed, so that the measurement afterwards, with the real limits, has room on every kind of chip.
 if {[string equal quartus_fit $::TimeQuestInfo(nameofexecutable)]} {
-  foreach c [list $ours $fast] { set_clock_uncertainty -add -setup 0.2 -from $c -to $c; set_clock_uncertainty -add -hold 0.12 -from $c -to $c }
+  # A signal that comes too early cannot be cured by a slower clock, and what the placing guesses may be wrong by an eighth of a nanosecond.
+  foreach {c early} [list $ours 0.2 $fast 0.12] { set_clock_uncertainty -add -setup 0.2 -from $c -to $c; set_clock_uncertainty -add -hold $early -from $c -to $c }
 }

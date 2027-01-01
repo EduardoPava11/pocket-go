@@ -6,6 +6,20 @@
         "transitive": []
     },
     "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
         "IntelSystem": {
             "active_edge": "Rising",
             "init_behavior": "Defined",
@@ -42,14 +56,14 @@
         },
         {
             "name": "levels.v",
-            "sha256": "4eb182bfbd804f6ce0b9ccce8aa2a68f376fc1c3785883e15d52b91f7788e308"
+            "sha256": "c1e7fc747adb51e8e064c6c2a549145d266ac8c3d476ab02fc866e91176bce91"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "b8f3f508b13e5bb0742822e632585c92b1d544c965dcb500b12fdbfa29ddda00",
+    "hash": "044b72a3cee73240b55c01086f81a920957f6ef3bf96aedc03d3e2e68d93fa51",
     "top_component": {
         "name": "levels",
         "ports_flat": [

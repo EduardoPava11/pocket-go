@@ -19,7 +19,7 @@ module tb_umpire;
       2: if (ready) begin ok = no == want[W-14] && wn == want[22*P+304]; if (!ok) why = 200; if (t - move0 > slow) slow = t - move0; all = all + t - move0; l = 0; peek <= 0; st = 5; end
       5: st = 6; 6: st = 7;
       7: begin if ({b, w, al, ko} !== {want[22*P+305+3*P+l*SIDE +: SIDE], want[22*P+305+2*P+l*SIDE +: SIDE], want[22*P+305+P+l*SIDE +: SIDE], want[22*P+305+l*SIDE +: SIDE]}) begin ok = 0; why = 300 + l; end
-           l = l + 1; if (l == SIDE) begin what <= 3; st = 3; tell0 = t; end else begin peek <= l; st = 5; end end
+           l = l + 1; if (l == SIDE) begin what <= 3; pass <= 0; st = 3; tell0 = t; end else begin peek <= l; st = 5; end end
       3: st = 4;
       4: if (ready) begin tell = t - tell0; if (!ok || puts != 22 * P + 19 || bad != 0) begin wrong = wrong + 1; if (first < 0) begin first = k; $display("step %0d is wrong first: %0d (a picture, 100: a number, 200: turn or refusal, 300: a line of the board), %0d points", k, why, bad); end end k = k + 1; st = 0; end
     endcase

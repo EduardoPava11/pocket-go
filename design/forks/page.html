@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go on the whole screen</title>
+<meta name="claude:search" content="A 19 x 19 game of Go for the Analogue Pocket, with all of its buttons to press. One game at a time, and every stone that was tried stays: a maze of tries in which one way beats the computer. On any board you can change sides and play it as Black or as White. The board is one full view, the branching the other; both are made of the board, the tree and the colour. Also: the save that survives a power cut, and the map of all memories.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f1f1,#0e0e0e);--ink:light-dark(#0e0e0e,#f1f1f1);--soft:light-dark(#575757,#ababab);--line:light-dark(#c9c9c9,#3a3a3a);--key:light-dark(#fff,#1c1c1c);--night:light-dark(#e3e3e3,#1a1a1a);--knob:light-dark(#dcdcdc,#343434);--faint:light-dark(#a9a9a9,#666);--wrote:light-dark(#ffd9cc,#5a1f0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Helvetica Neue",sans-serif;overflow-x:clip}
+section{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}.first{padding-top:14px}section>*{max-width:1180px;margin-inline:auto}
+h1{font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1.06;margin:.2em 0 10px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(23px,2.6vw,30px);line-height:1.15;margin:0 auto 10px;text-wrap:balance}
+h3{font-weight:700;font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:64ch}section>p{max-width:1180px;margin-inline:auto}section>p>span{display:block;max-width:64ch}
+.play{display:grid;grid-template:"pocket head" auto "pocket tell" 1fr/auto minmax(300px,1fr);gap:18px clamp(20px,3.4vw,52px);align-items:start}.head{grid-area:head}.head p{margin:0}.pocket{grid-area:pocket;scroll-margin-top:52px}.tell{grid-area:tell}
+canvas{display:block;width:100%;height:auto;background:#0e0e0e;touch-action:manipulation}
+/* the Pocket, measured in u: 92 wide, 136 high. The screen comes first, the buttons sit where a thumb finds them */
+.pocket{position:relative;z-index:0;background:var(--key);box-shadow:inset 0 0 0 1px var(--line);--u:clamp(3.7px,calc((100vh - 34px)/146),6.3px);width:calc(92*var(--u));height:calc(136*var(--u));margin-top:calc(8*var(--u));border-radius:calc(5*var(--u))}
+.pocket>*{position:absolute}.glass{background:#0e0e0e;left:calc(2.5*var(--u));top:calc(2.5*var(--u));width:calc(87*var(--u));height:calc(78.8*var(--u));padding:calc(2.5*var(--u));border-radius:calc(3*var(--u))}
+.pocket button{border:0;padding:0;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-align:center;background:var(--knob);color:var(--ink);font:700 calc(4.6*var(--u))/1 "Zen Kaku Gothic New","Helvetica Neue",sans-serif}
+.pocket button:hover{box-shadow:inset 0 0 0 1px var(--soft)}.pocket button.on{background:var(--ink);color:var(--bg)}.pocket button[aria-disabled=true]{color:var(--faint);cursor:default}
+.pocket .bump{z-index:-1;top:calc(-7.5*var(--u));width:calc(25*var(--u));height:calc(12*var(--u));padding-bottom:calc(4.5*var(--u));border-radius:calc(4*var(--u)) calc(4*var(--u)) 0 0}.pocket .bump.on{top:calc(-6.5*var(--u))}.bump.l{left:calc(5*var(--u))}.bump.r{right:calc(5*var(--u))}
+.cross{left:calc(5*var(--u));top:calc(85.5*var(--u));width:calc(35*var(--u));height:calc(35*var(--u))}.cross>*{position:absolute;background:var(--knob);width:34%;height:34%}.cross i{left:33%;top:33%}.pocket .cross button{font-size:calc(3.6*var(--u))}
+.cross .u{left:33%;top:0;border-radius:calc(1.6*var(--u)) calc(1.6*var(--u)) 0 0}.cross .d{left:33%;bottom:0;border-radius:0 0 calc(1.6*var(--u)) calc(1.6*var(--u))}.cross .w{left:0;top:33%;border-radius:calc(1.6*var(--u)) 0 0 calc(1.6*var(--u))}.cross .e{right:0;top:33%;border-radius:0 calc(1.6*var(--u)) calc(1.6*var(--u)) 0}
+.four{right:calc(4*var(--u));top:calc(85*var(--u));width:calc(37*var(--u));height:calc(37*var(--u))}.four button{position:absolute;width:36%;height:36%;border-radius:50%}.four .x{left:32%;top:0}.four .b{left:32%;bottom:0}.four .y{left:0;top:32%}.four .a{right:0;top:32%}
+.low{left:0;right:0;bottom:calc(4*var(--u));display:flex;justify-content:center;gap:calc(3*var(--u))}.pocket .low>*{position:relative;width:calc(17*var(--u));height:calc(6*var(--u));border-radius:calc(3*var(--u));font-size:calc(2.9*var(--u))}.low button::after{content:"";position:absolute;inset:-12px -4px}.pocket .low i{width:calc(6*var(--u));background:none;box-shadow:inset 0 0 0 1px var(--line)}
+/* big: the screen as large as it is, the buttons to its left and right */
+.big{grid-template:"head" auto "pocket" auto "tell" auto/minmax(0,1fr)}.big .pocket{--w:min(800px,calc(100vw - 420px),calc((100vh - 60px)*10/9));--u:clamp(3.6px,calc(var(--w)/160),5px);width:calc(var(--w) + 79*var(--u));height:calc(var(--w)*.9 + 10*var(--u));margin-inline:auto}.big .glass{left:calc(37*var(--u));width:calc(var(--w) + 5*var(--u));height:calc(var(--w)*.9 + 5*var(--u))}
+.big .cross{left:calc(1.5*var(--u));top:26%;width:calc(34*var(--u));height:calc(34*var(--u))}.big .four{right:calc(1.5*var(--u));top:25%;width:calc(34*var(--u));height:calc(34*var(--u))}.big .low{bottom:14%;justify-content:space-between;padding-inline:calc(10*var(--u))}.big .low i{visibility:hidden}
+.tell{display:grid;gap:18px}.big .tell{grid-template-columns:1fr 1fr;column-gap:36px}
+button{font:inherit;color:inherit;background:var(--key);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:7px 12px;cursor:pointer;text-align:left;line-height:1.3}
+select{font:inherit;color:inherit;background:var(--key);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:4px 8px}button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.steps button{line-height:1.2}.parts{display:flex;flex-wrap:wrap;gap:8px}.parts button{padding:7px 11px;font-size:16px}
+#does{font-size:16px;line-height:1.3}#does td{padding:5px 12px 5px 0}#does td:first-child{font-weight:700;white-space:nowrap;width:4.6em}#does tr.on{background:var(--ink);color:var(--bg)}#does tr.on td:first-child{padding-left:8px}.small{color:var(--soft);font-size:15px;line-height:1.45;margin:0}
+#say{font-size:17px;line-height:1.45;min-height:8.7em;margin:-.3em 0 0;max-width:none}#say button{margin:4px 0 0}#say b{font-weight:700}
+.apart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(18px,2.6vw,36px);margin-top:18px}.apart h3{font-size:20px;margin-bottom:4px}.apart p{font-size:16px;line-height:1.45;margin:0 0 8px}
+.colours{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);align-items:center;margin-top:20px}
+.sq{position:relative;aspect-ratio:1}.sq canvas{height:100%;background:none}.sq i{position:absolute;font-style:normal;font-weight:700;font-size:15px;line-height:1.15;color:#0e0e0e;width:46%}
+.night{background:var(--night)}.map{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);align-items:start;margin-top:20px}
+#chip{image-rendering:pixelated;cursor:pointer}.under{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:15px;margin:6px 0 20px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}td,th{padding:7px 14px 7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:700}
+.facts td:first-child{white-space:nowrap}#page td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}#page td:nth-child(3){font-variant-numeric:tabular-nums}#page th{padding-top:16px}
+tr.wrote{background:var(--wrote)}.key,.sw{display:inline-block;width:.9em;height:.9em;border:1px solid var(--line);vertical-align:-.1em;margin-right:.45em}.sw{width:1.5em;height:1.5em;border:0;vertical-align:-.4em}
+#did{font-size:16px;margin:12px 0 0}.scroll{overflow-x:auto}ol{margin:0;padding-left:1.3em;max-width:64ch}li{margin-bottom:9px}pre{font:15px/1.5 ui-monospace,Menlo,monospace;margin:0 0 10px;overflow-x:auto}
+@media(max-width:900px){.play{grid-template:"head" auto "pocket" auto "tell" auto/minmax(0,1fr)}.big .tell,.map,.colours{grid-template-columns:minmax(0,1fr)}.play .pocket{--u:min(calc((100vw - 24px)/92),6.6px);margin-inline:auto}[data-size]{display:none}.apart{grid-template-columns:minmax(0,1fr)}.sq{max-width:340px}}
+@media(max-width:640px){section{padding-inline:12px}.facts thead{display:none}.facts tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.facts td{display:block;border:0;padding:2px 0}.facts td:first-child{font-weight:700}.facts td[data-h]::before{content:attr(data-h) ": ";color:var(--soft)}}
+</style></head><body>
+<section class="first">
+<div class="play" id="play">
+<div class="head"><h1>Find the way that beats the computer</h1>
+<p id="intro"><span>One game at a time, and every stone you try stays. So the game grows into a maze of tries, and you map it until one of them wins. On any board you can change sides, and play it as Black or as White.</span></p></div>
+<div class="pocket" id="pocket" role="group" aria-label="The Pocket with its buttons">
+<button class="bump l" data-k="l">L</button><button class="bump r" data-k="r">R</button>
+<div class="glass"><canvas id="screen" width="800" height="720" role="img" aria-label="The game's screen"></canvas></div>
+<div class="cross"><i></i><button class="u" data-k="up" aria-label="Pad up">▲</button><button class="w" data-k="left" aria-label="Pad left">◀</button><button class="e" data-k="right" aria-label="Pad right">▶</button><button class="d" data-k="down" aria-label="Pad down">▼</button></div>
+<div class="four"><button class="x" data-k="x">X</button><button class="y" data-k="y">Y</button><button class="a" data-k="a">A</button><button class="b" data-k="b">B</button></div>
+<div class="low"><button data-k="select">SELECT</button><i></i><button data-k="start">START</button></div>
+</div>
+<div class="tell">
+<p id="say" aria-live="polite"></p>
+<div class="steps" id="steps"></div>
+<table id="does"><tbody><tr data-r="pad"><td>Pad</td><td></td></tr><tr data-r="a"><td>A</td><td></td></tr><tr data-r="b"><td>B</td><td></td></tr><tr data-r="x"><td>X</td><td></td></tr><tr data-r="y"><td>Y</td><td></td></tr><tr data-r="lr"><td>L, R</td><td></td></tr><tr data-r="select"><td>Select</td><td></td></tr><tr data-r="start"><td>Start</td><td></td></tr></tbody></table>
+<p class="small">Keys: the arrows, A, B, X, Y, L, R, S for Select, Enter for Start. With a mouse, Y stays down until you click it again, and so does B after a long press.</p>
+<div><p class="small" style="margin-bottom:8px">Everything on the screen is made of three things. Take one away, or turn all of it into its opposite:</p><div class="parts" role="group" aria-label="What is shown"><button data-part="board" aria-pressed="true">The board</button><button data-part="tree" aria-pressed="true">The tree</button><button data-part="colour" aria-pressed="true">The colour</button><button data-part="flip" aria-pressed="false">The opposite</button><button data-size aria-pressed="false">Large screen</button></div></div>
+</div></div>
+</section>
+<section>
+<h2>Everything on the screen is made of three things</h2>
+<p><span>The two full views, the board and the branching, speak the same language. A board is never shown small.</span></p>
+<div class="apart">
+<div><h3>The board: where?</h3><p>19 x 19 points and the lines between them. A line is a way. On the board all of them are there. In the branching, a missing line is a wall: there two tries part.</p></div>
+<div><h3>The tree: what if?</h3><p>Every stone that was ever tried, and the way to it. A stone you can look through is not on this board: it is still to come, or it is another try. The number on a stone is what it gave away, in points.</p></div>
+<div><h3>The colour: whose?</h3><p>Black and white are the two players, and nothing else is. Colour says whose a place is. Grey is nobody's. In the branching it means nobody has been there.</p></div>
+</div>
+<div class="colours">
+<div class="sq"><canvas id="space" width="340" height="340" role="img" aria-label="The colour space: up is Black's, down is White's; right are Black's stones, left White's"></canvas><i style="left:10px;top:10px;color:#fff">violet</i><i style="right:10px;top:10px;text-align:right">azure</i><i style="left:10px;bottom:10px">orange</i><i style="right:10px;bottom:10px;text-align:right">lime</i></div>
+<div class="scroll"><table class="facts" id="colours"><thead><tr><th>Colour</th><th>On the board</th><th>In the branching</th></tr></thead><tbody></tbody></table></div>
+</div>
+<p style="margin-top:26px"><span><b>The two players are opposites.</b> Swap them, and every stone and every colour on the screen becomes its exact opposite. So neither side has a colour of its own that is stronger or prettier.</span></p>
+</section>
+<section class="night">
+<h2>One game, safely kept</h2>
+<p><span>After every stone the game writes one line of 8 bytes to the card. Switch it off: the memory is filled with rubbish, and the game comes back from those lines.</span></p>
+<div class="map">
+<div><h3 id="linehead"></h3><pre id="line"></pre><p id="lineis"></p><h3>The last line, the cover</h3><pre id="cover"></pre><p id="coveris"></p><p id="cardis"></p><p style="display:flex;flex-wrap:wrap;gap:8px"><button id="power">Switch off</button><button id="pull">Pull the battery while it writes</button></p></div>
+<div><h3>What can go wrong, and what stops it</h3><ol>
+<li><b>The power goes while it writes.</b> The card holds the diary twice, and the two are never written at the same time.</li>
+<li><b>The card has a bad spot.</b> Every line has its own check. If it fails, the line is read from the other copy.</li>
+<li><b>The memory is full.</b> After 16,383 boards the game makes no new one and says so. Nothing old is overwritten.</li>
+<li><b>Something is read before it was written.</b> A new board's page is written before anybody may read it.</li>
+<li><b>Two things lie in the same place.</b> An address is two numbers side by side: which board, and which word of its page. So no board can reach into the page of another. And if anything in the map below did not fit, the circuit could not even be made.</li>
+</ol></div>
+</div>
+<div class="scroll" style="margin-top:26px"><table class="facts"><thead><tr><th>The Pocket's memories</th><th>What lies there</th><th>Taken</th><th>Can it run full?</th></tr></thead><tbody>
+<tr><td>64 MB</td><td data-h="There lies">the network, and its pictures while it looks at a board</td><td data-h="Taken">28.4 MB, always the same</td><td data-h="Full?">No, it does not grow</td></tr>
+<tr><td>16 MB</td><td data-h="There lies">the maze: a page of 1 KB for every board</td><td data-h="Taken" id="mazetaken"></td><td data-h="Full?">After 16,383 boards. The longest of 24 measured sessions had 1,235</td></tr>
+<tr><td>16 MB</td><td data-h="There lies">nothing yet</td><td data-h="Taken">free</td><td data-h="Full?"></td></tr>
+<tr><td>256 KB, quick</td><td data-h="There lies">the save, exactly as it lies on the card</td><td data-h="Taken">all of it: 16,384 lines, twice</td><td data-h="Full?">No: a line for every page</td></tr>
+<tr><td>385 KB in the chip</td><td data-h="There lies">what is needed this moment: the picture, the network's next numbers, the way you are on</td><td data-h="Taken">265 of 308 blocks today</td><td data-h="Full?">No, it is dealt out when the chip is built</td></tr>
+<tr><td>The SD card</td><td data-h="There lies">the save file</td><td data-h="Taken">256 KB, always the same</td><td data-h="Full?">No, it does not grow</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>The maze in the memory</h2>
+<p><span>Each field is the page of one board, in the colour of whoever is ahead there. The tall ones are the way you are on. Click one to go there.</span></p>
+<div class="map">
+<div><canvas id="chip" width="768" height="272" role="img" aria-label="All pages of the memory chip that are used"></canvas><div class="under"><span id="used"></span><span id="limit"></span></div>
+<h3 id="ringhead"></h3><p id="ring"></p><p id="did"></p></div>
+<div class="scroll"><h3 id="pagehead"></h3><table><tbody id="page"></tbody></table></div>
+</div>
+<p style="margin-top:22px"><span id="real">What is real here: the colours, the leads and the chances come from the network that is in the chip, and the game's own colour circuit has painted this branching too. The save is a circuit too by now: with hundreds of cut, rotten and empty cards it did, word for word, what the save of this page does. But it is not wired into the chip yet. The two views, the menu, the change of sides and the maze's memory still run in this page only.</span></p>
+</section>
+<script src="screen.js"></script><script src="forks.js"></script><script src="game.js"></script><script src="save.js"></script><script src="view.js"></script><script src="session.js"></script><script src="page.js"></script>
+</body></html>

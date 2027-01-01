@@ -1,0 +1,219 @@
+{
+    "components": [
+        "Field_topEntity_ram",
+        "Field_topEntity_ram_1",
+        "Field_topEntity_ram_3",
+        "Field_topEntity_ram_2",
+        "Field_topEntity_ram_0",
+        "field"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "field.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "Field_topEntity_ram.v",
+            "sha256": "d793d0ab98f8146c7fae59ede566d95511906c85cd00432ee07eaf79c91d1d7d"
+        },
+        {
+            "name": "Field_topEntity_ram_1.v",
+            "sha256": "f5f3423f9278790a31c05238eb06cf2d8862e75199e31ca6a875eded068561c5"
+        },
+        {
+            "name": "Field_topEntity_ram_3.v",
+            "sha256": "1e39270317595a1a159f19aa8372370fab452da3295a61ac9532e53e2f7c26b9"
+        },
+        {
+            "name": "Field_topEntity_ram_2.v",
+            "sha256": "c1ca6a4382b11eb5531fc5de16ce0ef72921940a667e48b335fab0e1024f16a5"
+        },
+        {
+            "name": "Field_topEntity_ram_0.v",
+            "sha256": "6387c994104142aacf2eae65f814929bba43ecefe3ff369ddea7ffc090cfc02e"
+        },
+        {
+            "name": "field.v",
+            "sha256": "1f6f39769500881fa28e0b9c31f8e500ab54674fd6c75b2ce7cbeb8febdd4288"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "2b61a95eedf7fd1fc5b72783be4aa0c0470f449638d58d730bec7ba2953b4b91",
+    "top_component": {
+        "name": "field",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "on",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "skip",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "put",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "place",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "stone",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "lines",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "hears",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "spot",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "own",
+                "type_name": "signed [15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "heard",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "white",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "newest",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "rgb",
+                "type_name": "[23:0]",
+                "width": 24
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "seen",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "first",
+                "type_name": "",
+                "width": 1
+            }
+        ]
+    },
+    "version": "unstable"
+}

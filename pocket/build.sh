@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 1
 VOL=${POCKET_VOLUME:-pocket-quartus}; A=pocket/analogue; W=$PWD/quartus/work/pocket
 sh pocket/fetch.sh || exit 1
 [ -s verilog/Frame.topEntity/pocket_frame.v ] || sh verilog.sh Frame || exit 1
-F=$A/src/fpga; rm -rf "$W"; mkdir -p "$W/core"; cp -R $F/apf "$W/"; cp $F/core/core_bridge_cmd.v pocket/core_top.v pocket/clocks.v pocket/tape.vh "$W/core/"; cp pocket/pocket.sdc "$W/core/core_constraints.sdc"; cp pocket/memory.tcl "$W/"
+F=$A/src/fpga; rm -rf "$W"; mkdir -p "$W/core"; cp -R $F/apf "$W/"; cp $F/core/core_bridge_cmd.v pocket/core_top.v pocket/clocks.v pocket/tape.vh "$W/core/"; cp pocket/pocket.sdc "$W/core/core_constraints.sdc"; cp pocket/memory.tcl pocket/slowest.tcl "$W/"
 [ -z "$PHASE" ] || sed -i.old "s/DRAM_PHASE = \"[0-9]* ps\"/DRAM_PHASE = \"$PHASE ps\"/" "$W/core/clocks.v"
 for v in Core Frame; do python3 -I tools/for_quartus.py verilog/$v.topEntity "$W/game"; done
 # the pins and what is said about them come from Analogue's project, the rest is ours
@@ -19,6 +19,9 @@ set_global_assignment -name QIP_FILE apf/apf.qip
 set_global_assignment -name SDC_FILE core/core_constraints.sdc
 set_instance_assignment -name FAST_OUTPUT_ENABLE_REGISTER ON -to dram_dq[*]
 set_instance_assignment -name FAST_INPUT_REGISTER ON -to dram_dq[*]'
+  # the memory reader's clock and the memory chip's: always the same two lines (pocket/clocks.v)
+  for k in 0:10:3 1:9:0; do l=${k#*:}; echo "set_location_assignment CLKCTRL_G${l%:*} -to \"core_top:ic|clocks:our_clocks|altera_pll:pll|outclk_wire[${k%%:*}]~CLKENA0\""
+    echo "set_location_assignment PLLOUTPUTCOUNTER_X54_Y${l#*:}_N1 -to \"core_top:ic|clocks:our_clocks|altera_pll:pll|general[${k%%:*}].gpll~PLL_OUTPUT_COUNTER\""; done
   for p in 'dram_a[*]' 'dram_ba[*]' dram_ras_n dram_cas_n dram_we_n 'dram_dq[*]'; do echo "set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to $p"; done
   for f in core/core_top.v core/core_bridge_cmd.v core/clocks.v; do echo "set_global_assignment -name VERILOG_FILE $f"; done
   for f in "$W"/game/*.v; do echo "set_global_assignment -name VERILOG_FILE game/$(basename "$f")"; done; } > "$W/ap_core.qsf"
@@ -32,9 +35,11 @@ n=1; while :; do                                               # the first step 
 echo "step 2 of 4, placing it on the chip"; q quartus_fit ap_core > fit.log 2>&1 || { echo "step 2 failed:"; grep -E "^Error" fit.log | head; exit 1; }
 echo "step 3 of 4, measuring its speed";    q quartus_sta ap_core > sta.log 2>&1 || { grep -E "^Error" sta.log | head; exit 1; }
 q quartus_sta -t memory.tcl > memory.log 2>&1; grep -E "^MEMORY" memory.log | cut -c8-
+q quartus_sta -t slowest.tcl > slowest.log 2>&1; grep -q "^SPARE" slowest.log || echo "NOT GOOD: what time each part has to spare was not measured"
 echo "step 4 of 4, writing the file for the Pocket"; q quartus_asm ap_core > asm.log 2>&1 || { grep -E "^Error" asm.log | head; exit 1; }
 grep -E "Logic utilization|Total registers|Total RAM Blocks|Total DSP Blocks|Total PLLs|Total pins" output_files/ap_core.fit.summary
 awk -F';' '/Summary +;$/{t=$2} NF==5 && $3+0<0 && $2 !~ /Clock/ {split(t,w," "); print "NOT GOOD: " w[1] " chip at " w[3] ", " tolower(w[5]) " of" $2 "is short by" $3 "ns"; b=1} END{if(!b) print "no signal too late or too early, on a slow or a fast chip, at 0 and 85 degrees"}' output_files/ap_core.sta.rpt
+{ grep -qE 'outclk_wire\[0\] .*GCLK10 ' output_files/ap_core.fit.rpt && grep -qE 'outclk_wire\[1\] .*GCLK9 ' output_files/ap_core.fit.rpt; } || echo "NOT GOOD: the memory's clocks do not run over their two lines"
 grep -hE "^Warning.*(Ignored|unconstrained|332060|332174)" sta.log | head
 # the Pocket wants the bits of every byte the other way round
-python3 -I -c "import sys; t=bytes(int(f'{i:08b}'[::-1],2) for i in range(256)); open('bitstream.rbf_r','wb').write(open('output_files/ap_core.rbf','rb').read().translate(t))" && ls -la bitstream.rbf_r | awk '{print $5, "bytes:", $9}'
+python3 -I -c "import sys; t=bytes(int(f'{i:08b}'[::-1],2) for i in range(256)); open('bitstream.rbf_r','wb').write(open('output_files/ap_core.rbf','rb').read().translate(t))" && ls -la bitstream.rbf_r | awk '{print $5, "bytes:", $9}' && python3 ../../../tools/room.py

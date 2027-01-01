@@ -1,5 +1,5 @@
-"""The Pocket in your browser: its screen, its buttons, and behind them the game circuit. This program knows no Go either.
-It passes the buttons to the circuit, shows the picture the circuit draws, and works out the network's numbers when the circuit asks.
+"""The Pocket in your browser: its screen, its buttons, and behind them the circuits of the game. This program knows no Go either.
+It passes the buttons to them, shows the pictures they draw, and works out the network's numbers when they ask.
 Only this Mac can reach it (127.0.0.1)."""
 import json, os, pickle, struct, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,26 +14,28 @@ class Network:
             print("Preparing the network, once (half a minute)", flush=True); k = katago; k.torch.manual_seed(1); net = k.network()
             made = k.build(net, k.ranges(net)); new = f"{keep}.{os.getpid()}"; pickle.dump(made, open(new, "wb")); os.replace(new, keep)     # its own file: two may prepare at once
         self.prog, _ = pickle.load(open(keep, "rb"))
-    def look(self, planes, nums):                           # what the circuit reads from its answers: pass, 361 moves, 361 owners, win, loss
+    def look(self, planes, nums):                           # what the circuit reads from its answers: pass, 361 moves, 361 owners, win, loss, lead
         np = self.np; s = np.frombuffer(planes, np.uint8).reshape(1, 22, 19, 19).astype(np.float32); g = np.frombuffer(nums, "<i2").reshape(1, 19).astype(np.float32) / 4096
-        T = np.asarray(self.k.machine(self.prog, s, g)[0]).reshape(-1, P); return np.concatenate([T[0][:1], T[6], T[12], T[18][:1], T[19][:1]]).astype("<i2").tobytes()
+        T = np.asarray(self.k.machine(self.prog, s, g)[0]).reshape(-1, P); return np.concatenate([T[0][:1], T[6], T[12], T[18][:1], T[19][:1], T[22][:1]]).astype("<i2").tobytes()
 
 class Circuit:
-    def __init__(self): self.p = subprocess.Popen([os.environ.get("POCKET") or os.path.join(TOP, "dist-game", "pocket")], stdin=subprocess.PIPE, stdout=subprocess.PIPE); self.picture = None; self.board = self.total = self.ticks = 0; self.known = self.white = False
-    def frame(self, held=0, draw=True):                                # one sixtieth of a second: the board to look at, if there is one
-        self.p.stdin.write((b"b" if draw else b"n") + struct.pack("<H", held)); self.p.stdin.flush(); ask = None; new = False; read = self.p.stdout.read
+    """The circuits, a picture at a time. screens: so many screen circuits draw in turn, if somebody watches. Each needs a fifth of a second for a picture on this Mac, because it does every tick
+    of the chip: seven of them show 30 pictures a second"""
+    def __init__(self, screens=1): self.p = subprocess.Popen([os.environ.get("POCKET") or os.path.join(TOP, "dist-game", "pocket"), str(screens)], stdin=subprocess.PIPE, stdout=subprocess.PIPE); self.colours = None; self.open = self.still = 0; self.waits = False
+    def picture(self, held=0, how=b"b"):                    # a sixtieth of a second with these buttons held: the board to look at, if there is one, and is there a new picture
+        self.p.stdin.write(how + struct.pack("<H", held)); self.p.stdin.flush(); ask = None; new = False; read = self.p.stdout.read
         while True:
             c = read(1)
             if c == b"L": ask = (read(22 * P), read(38))
-            elif c == b"F": self.picture = read(144000); new = True
-            elif c == b".": self.board, self.total, known, white, self.ticks = struct.unpack("<5i", read(20)); self.known, self.white = bool(known), bool(white); return ask, new
+            elif c == b"F": self.drawn = struct.unpack("<i", read(4))[0]; self.colours = read(1728000); new = True
+            elif c == b".": self.open, self.still, waits = struct.unpack("<3i", read(12)); self.waits = bool(waits); return ask, new
             else: raise EOFError("the circuit stopped")
     def answer(self, a): self.p.stdin.write(b"a" + a)
     def close(self): self.p.kill(); self.p.wait()
 
 class Pocket(threading.Thread):
-    def __init__(self): super().__init__(daemon=True); self.net = Network(); self.circuit = Circuit(); self.held = self.tapped = self.turn = 0; self.new = threading.Condition(); self.trouble = None; self.start()
-    def keys(self, held): self.tapped |= held; self.held = held                  # a short tap still counts for one frame
+    def __init__(self): super().__init__(daemon=True); self.net = Network(); self.circuit = Circuit(max(3, (os.cpu_count() or 6) // 2)); self.held = self.tapped = self.turn = 0; self.new = threading.Condition(); self.trouble = None; self.start()
+    def keys(self, held): self.tapped |= held; self.held = held                  # a short tap still counts for one picture
     def run(self):
         reply = []
         def look(ask): reply.append(self.net.look(*ask))
@@ -41,7 +43,7 @@ class Pocket(threading.Thread):
             while True:
                 t = time.time(); h = self.held | self.tapped; self.tapped = 0
                 if reply: self.circuit.answer(reply.pop())
-                ask, new = self.circuit.frame(h)
+                ask, new = self.circuit.picture(h, b"c")
                 if ask: threading.Thread(target=look, args=(ask,), daemon=True).start()
                 if new:
                     with self.new: self.turn += 1; self.new.notify_all()
@@ -66,7 +68,7 @@ class Page(BaseHTTPRequestHandler):
                 with pocket.new:
                     if pocket.turn == seen: pocket.new.wait(5)
                     if pocket.turn == seen: continue
-                    seen = pocket.turn; b = pocket.circuit.picture
+                    seen = pocket.turn; b = pocket.circuit.colours
                 self.wfile.write(b)
         except OSError: pass
     def do_POST(self):

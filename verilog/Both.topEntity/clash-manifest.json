@@ -92,14 +92,14 @@
         },
         {
             "name": "both.v",
-            "sha256": "87b86d16636a37b4a431cd80e1bc43aecd8e25e2787c2ee7f55c6fe6fa1d5e39"
+            "sha256": "d587a11b1bf8b2a904da1e1e1c1362197e6c3d90bffc284d9f8ec992129d871d"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "c7bcd6dfc630a1077f9cbdddc233c2c4f0b3ba2f34fcd930bad80051cb0a9e26",
+    "hash": "2eee318a336c5f064c93a0261516ce16067bfc17acac7e8c3eb9143e00fb7f24",
     "top_component": {
         "name": "both",
         "ports_flat": [

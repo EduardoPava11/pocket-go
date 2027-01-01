@@ -2,7 +2,7 @@
 -- when the player asks the Pocket for one, and the picture with the marks the Pocket's screen needs.
 --
 -- The network is checked twice, by the sum of all its numbers: once as it comes from the card, and again in every look as it
--- comes out of the memory chip. If a sum is wrong the game does not go on quietly: the screen says so.
+-- comes out of the memory chip. If a sum is wrong, or a look does not end, the game does not go on quietly: the screen says so.
 --
 -- "Host" is the clock of Analogue's side (clk_74a). It runs as fast as ours, but not in step with it.
 module Frame where
@@ -14,6 +14,8 @@ import Clash.Explicit.Synchronizer (dualFlipFlopSynchronizer)
 import Clash.Prelude
 import Conv3x3 (Pocket)
 import qualified Core
+import Field (Colour)
+import qualified Pages
 import Sdram (Address, Fast, Half)
 import Shapes (sentence)
 import System (Wires)
@@ -34,16 +36,16 @@ type Place = (Unsigned 10, Unsigned 10, Bool)
 
 -- | 840 x 736 places. The mark for a new picture comes 11 lines before it, the mark for a new line 20 places before the line, never both at once,
 -- and outside the picture all colours are zero: the Pocket reads other things there.
-video :: HiddenClockResetEnable dom => Signal dom Trouble -> Signal dom (Unsigned 2, Bool, Bool) -> (Signal dom Place, Signal dom Video)
+video :: HiddenClockResetEnable dom => Signal dom Trouble -> Signal dom (Colour, Bool, Bool) -> (Signal dom Place, Signal dom Video)
 video trouble pixel = (now, register (0, False, False, False) (draw <$> now <*> trouble <*> pixel <*> line))
  where
   begins = isRising False ((\(_, _, f) -> f) <$> pixel)
   now    = mux begins (pure (0, 0, False)) (register (0 :: Unsigned 10, 0 :: Unsigned 10, False) (on <$> now))
   on (h, v, half) | not half = (h, v, True) | h /= 839 = (h + 1, v, False) | v /= 735 = (0, v + 1, False) | otherwise = (0, 0, False)
   line   = register 0 ((\(_, v, _) t -> said !! (unpack (pack (t == BadMemory) ++# slice d4 d2 (v - 344)) :: Unsigned 4)) <$> now <*> trouble)
-  draw (h, v, _) t (shade, seen, _) l = (if seen then colour else 0, seen, v == 725 && h == 810, h == 820)
+  draw (h, v, _) t (rgb, seen, _) l = (if seen then colour else 0, seen, v == 725 && h == 810, h == 820)
    where
-    colour = case if t == Fine then shade else if dot then 3 else 1 of { 0 -> 0xe0f8d0; 1 -> 0x88c070; 2 -> 0x346856; _ -> 0x081820 }
+    colour = if t == Fine then rgb else if dot then 0x0e0e0e else 0x7f7f7f
     dot    = v >= 344 && v < 372 && h >= 184 && h < 616 && testBit l (fromIntegral ((h - 184) `shiftR` 2))
 
 topEntity
@@ -52,9 +54,9 @@ topEntity
   -> Signal Host Bool -> Signal Host Bool -> Signal Host Bool                           -- the game may run; all files are here; the Pocket's own menu is open
   -> Signal Host (BitVector 16)                                                         -- the buttons
   -> Signal Pocket Address -> Signal Pocket (Unsigned 32)                               -- how long the network's file must be, in 16 bit numbers, and their sum
-  -> Signal Fast Half
-  -> (Signal Host Bool, Signal Pocket Video, Signal Fast Wires)                         -- ready for files; the picture; the memory chip's wires
-topEntity host clk fast locked wr addr word runs complete menu keys len total din = (ready, picture, pins)
+  -> Signal Pocket (BitVector 16) -> Signal Fast Half                                   -- what the two memory chips say
+  -> (Signal Host Bool, Signal Pocket Video, Signal Pocket Pages.Wires, Signal Fast Wires)      -- ready for files; the picture; the wires of the maze's chip, and of the network's
+topEntity host clk fast locked wr addr word runs complete menu keys len total maze din = (ready, picture, mazePins, pins)
  where
   off :: Reset Host
   off   = resetSynchronizer host (unsafeFromActiveLow locked)
@@ -97,11 +99,12 @@ topEntity host clk fast locked wr addr word runs complete menu keys len total di
   press = over 0 (withClockResetEnable host off enableGen (register 0 ((\m k -> if m then 0 else k) <$> menu <*> keys)))
   trouble = inP (register Fine ((\a r b -> if a && not r then WrongFile else if b then BadMemory else Fine) <$> alive <*> right <*> bad))
   (place, picture) = inP (video trouble pixels)
-  (pixels, sums, pins) = Core.topEntity clk fast rst rstF press came (fst <$> held') (snd <$> held') (inP (register False ((\a r n -> a && r && n == 2) <$> alive <*> right <*> phase))) len din
+  (pixels, sums, mazePins, pins) = Core.topEntity clk fast rst rstF press came (fst <$> held') (snd <$> held') (inP (register False ((\a r n -> a && r && n == 2) <$> alive <*> right <*> phase))) len maze din
 {-# ANN topEntity (Synthesize
   { t_name = "pocket_frame"
   , t_inputs = [ PortName "clk_host", PortName "clk", PortName "clk_fast", PortName "locked", PortName "bridge_wr", PortName "bridge_addr", PortName "bridge_wr_data"
-               , PortName "runs", PortName "complete", PortName "in_menu", PortName "keys", PortName "tape_len", PortName "tape_sum", PortName "dram_dq_in" ]
+               , PortName "runs", PortName "complete", PortName "in_menu", PortName "keys", PortName "tape_len", PortName "tape_sum", PortName "maze_dq_in", PortName "dram_dq_in" ]
   , t_output = PortProduct "" [ PortName "ready", PortProduct "" [ PortName "rgb", PortName "de", PortName "vs", PortName "hs" ]
+                              , PortProduct "maze" [ PortName "a", PortName "dq_out", PortName "dq_drive", PortName "adv", PortName "ce0", PortName "ce1", PortName "oe", PortName "we" ]
                               , PortProduct "" [ PortName "dram_a", PortName "dram_ba", PortName "dram_ras_n", PortName "dram_cas_n", PortName "dram_we_n", PortName "dram_dq_out", PortName "dram_dq_drive" ] ] }) #-}
 {-# OPAQUE topEntity #-}

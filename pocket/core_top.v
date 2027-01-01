@@ -261,18 +261,23 @@ assign port_tran_sck_dir = 1'b0;    // clock direction can change
 assign port_tran_sd = 1'bz;
 assign port_tran_sd_dir = 1'b0;     // SD is input and not used
 
-// tie off the rest of the pins we are not using
-assign cram0_a = 'h0;
-assign cram0_dq = {16{1'bZ}};
+// the chip with the maze in it: 16 MB, a page for every board that was tried (src/Pages.hs). Asked without its clock, every wire straight from a register
+wire [5:0]  maze_a;
+wire [15:0] maze_out;
+wire        maze_drive, maze_adv, maze_ce0, maze_ce1, maze_oe, maze_we;
+assign cram0_a = maze_a;
+assign cram0_dq = maze_drive ? maze_out : {16{1'bZ}};
 assign cram0_clk = 0;
-assign cram0_adv_n = 1;
 assign cram0_cre = 0;
-assign cram0_ce0_n = 1;
-assign cram0_ce1_n = 1;
-assign cram0_oe_n = 1;
-assign cram0_we_n = 1;
-assign cram0_ub_n = 1;
-assign cram0_lb_n = 1;
+assign cram0_adv_n = ~maze_adv;
+assign cram0_ce0_n = ~maze_ce0;
+assign cram0_ce1_n = ~maze_ce1;
+assign cram0_oe_n = ~maze_oe;
+assign cram0_we_n = ~maze_we;
+assign cram0_ub_n = 0;
+assign cram0_lb_n = 0;
+
+// tie off the rest of the pins we are not using
 
 assign cram1_a = 'h0;
 assign cram1_dq = {16{1'bZ}};
@@ -518,12 +523,21 @@ pocket_frame game (
     .keys           ( cont1_key[15:0] ),
     .tape_len       ( `TAPE_LEN ),
     .tape_sum       ( `TAPE_SUM ),
+    .maze_dq_in     ( cram0_dq ),
     .dram_dq_in     ( dram_in ),
     .ready          ( ready ),
     .rgb            ( rgb ),
     .de             ( de ),
     .vs             ( vs ),
     .hs             ( hs ),
+    .maze_a         ( maze_a ),
+    .maze_dq_out    ( maze_out ),
+    .maze_dq_drive  ( maze_drive ),
+    .maze_adv       ( maze_adv ),
+    .maze_ce0       ( maze_ce0 ),
+    .maze_ce1       ( maze_ce1 ),
+    .maze_oe        ( maze_oe ),
+    .maze_we        ( maze_we ),
     .dram_a         ( dram_a ),
     .dram_ba        ( dram_ba ),
     .dram_ras_n     ( dram_ras_n ),

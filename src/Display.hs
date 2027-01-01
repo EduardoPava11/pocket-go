@@ -1,136 +1,168 @@
--- | The whole screen of the Pocket: 800 x 720, the finest picture it takes, in four shades.
+-- | The whole screen of the Pocket: 800 x 720, the finest picture it takes.
 --
--- No picture is stored. For every pixel the circuit asks: which point of the board is this, what lies on it, and which
--- pixel of that shape is it? The board is 19 squares of 37 pixels, the full height. The strip beside it, 80 wide, shows the
--- stones taken, whose turn it is, and the game so far: a row for every move, black as wide as Black's chance to win.
+-- No picture is stored. The screen is 21 x 19 places of one word each, 20 bits: what stands on this point, and which lines go on from it? The 19 columns in the middle are the
+-- 19 x 19 points, in the largest square there is, 38 pixels from line to line. The first and the last column are the strips beside it. Whether those words say the board, the maze of
+-- all that was tried, or the menu: this circuit does not know. It asks for every pixel which place it is in, how far it is from the middle of it, and what that makes it.
+--
+-- Three things make up all pictures, and each has one meaning everywhere.
+--   A line is a way: here one can go on. Where there is none, there is a wall. Your own way is strong.
+--   A stone that is full stands here. One that you can look through is still to come. Its number is points.
+--   A colour says whose ("Field"): stones shine along the lines, on the board as in the maze. Black and white are the players' alone.
+-- Four corners are you.
 module Display where
 
 import Clash.Prelude
 import qualified Prelude as P
 import Conv3x3 (Pocket)
-import Shapes
+import Field (Colour, Level, Over (..), Under (..), field, shine)
+import Parts (delays, ram)
+import Shapes (letters, slim)
 
-type Shade  = Unsigned 2                                     -- 0 lightest, 1 the wood, 2 the lines, 3 darkest
-type Px     = Unsigned 10
-type Letter = Unsigned 5                                     -- 0 to 9, then the letters in "Shapes"
-type Word4  = Vec 4 Letter
+type Px   = Unsigned 10
+type Spot = (Unsigned 5, Unsigned 5)                         -- a place: its row, 0 to 18, and its column, 0 to 20: 0 and 20 are the strips. Row 31: nowhere
 
--- | What lies on a point: a stone, and a mark. Marks: 1 Black's point, 2 White's point, 8 + n the number n.
-data Point = Point { stoneOf :: Unsigned 2, markOf :: Unsigned 4 } deriving stock (Generic, Show) deriving anyclass (NFDataX, BitPack)
+-- | A place, 20 bits, the first one on top.
+data Place = Place
+  { on' :: Unsigned 2                                        -- the ground: 0 the land of this point, 1 Black leads, 2 nobody does, 3 White leads
+  , what :: Unsigned 2                                       -- 0 nothing, 1 a black stone, 2 a white one, 3 a letter
+  , veil :: Unsigned 2                                       -- 0 it is there; 1 it is still to come; 2 the same, fainter
+  , tens, ones :: Unsigned 4                                 -- its number. Tens 10: a smaller stone without one, by its ones. Tens 11: the newest stone. With nothing there, ones 1: a star point, 2: nobody has been here yet. A letter has both
+  , across, along :: Bool                                    -- its lines to the left and right, or up and down, are strong
+  , left, right, up, down :: Bool }                          -- where lines go on
+  deriving stock (Generic, Show) deriving anyclass (NFDataX, BitPack)
 
 data Scene = Scene
-  { cursor, lastMove :: (Unsigned 5, Unsigned 5), whiteNext, thinking :: Bool    -- line 31: nowhere
-  , byBlack, byWhite :: Word4                                -- stones taken
-  , movesShown, viewing :: Unsigned 9                        -- how many rows the game so far has, and which of them is on the board
-  , wordsOn :: Bool, chosen :: Unsigned 4, says :: Vec 16 Word4 }   -- the menu or the result, in place of the game so far
+  { you, when :: Spot                                        -- the places with four corners: where you are, and when
+  , whiteYou, thinking :: Bool }                             -- your colour; the computer thinks: the stone of the next move breathes
+  deriving stock (Generic, Show) deriving anyclass (NFDataX, BitPack)
+
+-- | What is painted. A page is written while the other one is shown, and all of it. "turn" shows it with the next picture, together with what "Scene" says then; or (False) only that.
+data Paint = Paint
+  { puts :: Maybe (Spot, Place)
+  , lands :: Maybe (Unsigned 9, (Level, Level))              -- whose a point is, counted along the lines: with the side to move next, and if the other one were
+  , heard :: Maybe (Unsigned 5, Unsigned 5)                  -- all 361 have been told: their news comes from this point
+  , turn :: Maybe Bool }
   deriving stock (Generic, Show) deriving anyclass NFDataX
 
-data Beam = Beam { x, y :: Px, col, line :: Unsigned 5, inX, inY :: Unsigned 6, spot, first :: Unsigned 9 }
-  deriving stock (Generic, Show) deriving anyclass NFDataX
+nothing' :: Paint
+nothing' = Paint Nothing Nothing Nothing Nothing
+
+type Off = Signed 6
+-- | The pixel: where on the screen, in which place, and how far from the middle of it. The two pixels between the square and a strip are the wall round the board; they belong to the square's place.
+data Beam = Beam { x, y :: Px, row, col :: Unsigned 5, i, j :: Off, wall :: Bool, first :: Unsigned 9 } deriving stock (Generic, Show) deriving anyclass NFDataX
 
 -- 840 x 736 ticks a frame: 60.05 frames a second at 37.125 MHz, half the chip's own clock
-leftOf, topOf, strip :: Px
-leftOf = 8; topOf = 8; strip = 716
-
--- | To the next pixel. It counts board points as it goes, so nothing is ever divided.
+-- | To the next pixel. It counts places as it goes, so nothing is ever divided.
 step :: Beam -> Beam
 step b
-  | x b /= 839 = let b' = b { x = x b + 1 } in
-      if x b' == leftOf then b' { col = 0, inX = 0, spot = first b }
-      else if inX b == 36 then b' { col = if col b == 31 then 31 else col b + 1, inX = 0, spot = spot b + 1 } else b' { inX = inX b + 1 }
-  | otherwise = let b' = b { x = 0, col = 31, inX = 0 } in
-      if y b == 735 then b' { y = 0, line = 31, inY = 0, first = 0 }
-      else let c = b' { y = y b + 1 } in
-        if y c == topOf then c { line = 0, inY = 0, first = 0 }
-        else if inY b == 36 then c { line = if line b == 31 then 31 else line b + 1, inY = 0, first = if line b < 18 then first b + 19 else first b } else c { inY = inY b + 1 }
+  | x b == 839 = let c = b { x = 0, col = 0, i = -18, wall = False } in
+      if y b == 735 then c { y = 0, row = 0, j = -18, first = 0 }
+      else if j b == 18 then c { y = y b + 1, row = satSucc SatBound (row b), j = -19, first = first b + 21 }
+      else c { y = y b + 1, j = j b + 1 }
+  | x b == 36  = n { col = 1, i = -21, wall = True }
+  | x b == 38  = n { i = -19, wall = False }
+  | x b == 760 = n { i = 19, wall = True }
+  | x b == 762 = n { col = 20, i = -18, wall = False }
+  | i b == 18 && col b /= 20 = n { col = col b + 1, i = -19 }
+  | otherwise  = n { i = satSucc SatBound (i b) }
+ where n = b { x = x b + 1 }
 
--- | The shade of one pixel, given what lies on its point and the row of the game so far.
-shade :: Scene -> Unsigned 6 -> Beam -> Point -> Unsigned 7 -> Shade
-shade s tick b here past = if x b >= strip - 2 then side else board
+-- | Three ticks from a place to what a pixel of it shows. First the squares of the distances
+data One = One { p1 :: Place, i1, j1 :: Off, ii, jj, aa, bb :: Unsigned 10, wall1, mine :: Bool } deriving stock (Generic, Show) deriving anyclass NFDataX
+-- | then the distance from the middle, and which dot of which digit or letter this is
+data Two = Two { p2 :: Place, i2, j2 :: Off, far, lit :: Unsigned 10, wall2, mine2 :: Bool, digit :: Unsigned 4, dot :: Unsigned 5, letter :: Unsigned 6, dot' :: Unsigned 6 } deriving stock (Generic, Show) deriving anyclass NFDataX
+-- | and what is there.
+data Three = Three { p3 :: Place, line, inside, rim, light, written, spelt, ring, corner, edge, dark :: Bool } deriving stock (Generic, Show) deriving anyclass NFDataX
+
+squares :: Off -> Unsigned 10
+squares = asyncRom $(listToVecTH [ P.fromIntegral (v * v) :: Unsigned 10 | k <- [0 .. 63 :: Int], let v = if k > 31 then k - 64 else k ]) . (bitCoerce :: Off -> Unsigned 6)
+
+one :: Spot -> Spot -> Bool -> Beam -> Place -> One
+one u w breath b p = One { p1 = if breath && col b == 20 && veil p == 1 then p { veil = 2 } else p, i1 = i b, j1 = j b, ii = squares (i b), jj = squares (j b), aa = squares (i b + tilt), bb = squares (j b + tilt), wall1 = wall b, mine = not (wall b) && (here u || here w) }
+ where here s = s == (row b, col b)
+       tilt = if what p == 2 then 3 else -3                  -- the light on a black stone lies where the shadow of a white one does, turned round
+
+two :: One -> Two
+two o = Two { p2 = p, i2 = i1 o, j2 = j1 o, far = ii o + jj o, lit = aa o + bb o, wall2 = wall1 o, mine2 = mine o
+            , digit = if left' then tens p else ones p, dot = if fits 12 u && fits 21 v then third v `shiftL` 2 + third u else 31
+            , letter = truncateB (bitCoerce (tens p, ones p) :: Unsigned 8), dot' = if fits 20 s && fits 28 t then let r = resize (quarter t) in r `shiftL` 2 + r + resize (quarter s) else 63 }
  where
-  board
-    | not on                            = 1
-    | bracket                           = 3
-    | stoneOf here /= 0                 = if form == 0 then ground else if near 6 && (isLast || marked) then other else stoneShade
-    | marked && near 6                  = if near 5 && markOf here == 2 then 0 else 3
-    | testBit (markOf here) 3 && disc   = if ink (resize (markOf here .&. 7)) (third (inX b - 11)) (third (inY b - 8)) && inX b >= 11 && inY b >= 8 then 0 else 2
-    | otherwise                         = ground
-  on       = col b < 19 && line b < 19
-  marked   = markOf here == 1 || markOf here == 2
-  other    = if stoneOf here == 1 then 0 else 3 :: Shade
-  isLast   = (line b, col b) == lastMove s && diamond 7
-  -- one stone for both: the light on a black one lies where the shadow of a white one does, turned round
-  form     = if stoneOf here == 2 then look (36 - inX b) (36 - inY b) else look (inX b) (inY b)
-  look :: Unsigned 6 -> Unsigned 6 -> Unsigned 2
-  look i j = unpack (slice d1 d0 ((stones !! j) `shiftR` (2 * fromIntegral i))) :: Unsigned 2
-  stones   = $(listToVecTH (P.map (P.fromInteger :: Integer -> BitVector 74) (bigStone 37)))
-  stoneShade = if stoneOf here == 1 then (if form == 3 then 2 else 3) else case form of { 1 -> 3; 3 -> 1; _ -> 0 }
-  from18 a = if a >= 18 then a - 18 else 18 - a
-  dx = from18 (inX b); dy = from18 (inY b)
-  near n    = dx <= n && dy <= n
-  diamond n = dx + dy <= n
-  disc      = form /= 0 && dx <= 14 && dy <= 14 && dx + dy <= 20
-  star n    = n == 3 || n == 9 || n == 15
-  ground
-    | (dx == 0 && (line b /= 0 || inY b >= 18) && (line b /= 18 || inY b <= 18)) || (dy == 0 && (col b /= 0 || inX b >= 18) && (col b /= 18 || inX b <= 18)) = 2
-    | dx <= 1 && (col b == 0 || col b == 18) && (line b /= 0 || inY b >= 17) && (line b /= 18 || inY b <= 19) = 2
-    | dy <= 1 && (line b == 0 || line b == 18) && (col b /= 0 || inX b >= 17) && (col b /= 18 || inX b <= 19) = 2
-    | star (col b) && star (line b) && diamond 5 && near 4 = 2
-    | otherwise = 1
-  -- the cursor: four thick corners round the square
-  bracket = (line b, col b) == cursor s && (dx >= 15 || dy >= 15) && dx >= 9 && dy >= 9
+  p = p1 o; double = tens p /= 0; left' = double && i1 o < 0
+  -- digits are 4 x 7 dots of three pixels, letters 5 x 7 of four
+  u = i1 o + (if left' then 13 else if double then -2 else 6); v = j1 o + 10
+  s = i1 o + 10; t = j1 o + 14
+  fits n a = a >= 0 && a < n
+  third a = asyncRom $(listToVecTH [ P.fromIntegral (k `P.div` 3) :: Unsigned 5 | k <- [0 .. 31 :: Int] ]) (truncateB (bitCoerce a :: Unsigned 6) :: Unsigned 5)
+  quarter a = truncateB (bitCoerce (a `shiftR` 2) :: Unsigned 6) :: Unsigned 3
 
-  -- the strip
-  u = x b - strip
-  side
-    | x b < strip || u >= 80            = 1
-    | Just f <- stoneAt 8               = if f == 0 then 1 else if f == 3 then 2 else 3
-    | Just f <- stoneAt 675             = case f of { 0 -> 1; 1 -> 3; 3 -> 1; _ -> 0 }
-    | u >= 21 && u < 58 && ((not (whiteNext s) && y b >= 49 && y b < 54) || (whiteNext s && y b >= 666 && y b < 671)) = if thinking s && testBit (truncateB (u - resize tick) :: Unsigned 6) 3 then 1 else 3
-    | rowsOf 62 21                      = if letter (byBlack s) (y b - 62) then 3 else 1
-    | rowsOf 637 21                     = if letter (byWhite s) (y b - 637) then 3 else 1
-    | not (rowsOf 98 516)               = 1
-    | wordsOn s                         = if not (rowsOf 100 512) then 1 else let c = resize (wordRow :: Unsigned 5) == chosen s; i = inWord >= 5 && inWord < 26 && letter (says s !! wordRow) (resize inWord - 5) in if c then (if i then 0 else 3) else if i then 3 else 1
-    | rowsOf 100 512 && u >= 2 && u < 78 = if now < movesShown s then (if u - 2 < resize past then (if now > viewing s then 2 else 3) else if now > viewing s then 1 else 0) else if u == 40 && testBit (y b) 2 then 2 else 1
-    | otherwise                         = 2
-  rowsOf t n = y b >= t && y b < t + n
-  stoneAt t = if u >= 21 && u < 58 && rowsOf t 37 then Just (let i = resize (u - 21); j = resize (y b - t) in if t > 300 then look (36 - i) (36 - j) else look i j) else Nothing
-  now     = rowNow s (y b)
-  inStrip = y b - 100
-  wordRow = truncateB (inStrip `shiftR` 5) :: Unsigned 5
-  inWord  = truncateB inStrip :: Unsigned 5
-  letter :: Word4 -> Px -> Bool
-  letter w v = u >= 4 && u < 76 && ink (w !! cell) (third (resize inCell)) (third (resize v))
-  (cell, inCell) = let v = u - 4 in if v < 18 then (0 :: Unsigned 2, v) else if v < 36 then (1, v - 18) else if v < 54 then (2, v - 36) else (3, v - 54)
-  -- letters are 5 x 7 dots of 3 x 3 pixels
-  ink :: Letter -> Unsigned 5 -> Unsigned 5 -> Bool
-  ink g i j = i < 5 && j < 7 && testBit ((letters !! g) `shiftR` fromIntegral (5 * resize j + resize i :: Unsigned 7)) 0
-  letters = $(listToVecTH (P.map (P.fromInteger :: Integer -> BitVector 35) alphabet))
-  third :: Unsigned 6 -> Unsigned 5
-  third a = thirds !! a
-  thirds = $(listToVecTH [ P.fromIntegral (i `P.div` 3) :: Unsigned 5 | i <- [0 .. 63 :: Int] ])
-
--- | The game so far: four pixels a move at first, then two, then one, so 512 moves fit.
-rowNow :: Scene -> Px -> Unsigned 9
-rowNow s at = truncateB ((at - 100) `shiftR` (if movesShown s <= 128 then 2 else if movesShown s <= 256 then 1 else 0))
-
--- | "on" is true in the ticks where the picture moves on by a pixel: every second one on the chip, where a pixel takes two ticks.
-display :: HiddenClockResetEnable dom => Signal dom Bool -> Signal dom Scene -> Signal dom (Maybe (Unsigned 9, Point)) -> Signal dom (Maybe (Unsigned 9, Unsigned 7)) -> (Signal dom Shade, Signal dom Bool, Signal dom Bool)
-display on scene put chance = (register 1 (shade <$> scene <*> tick <*> now <*> here <*> past), register False (seen <$> now), register False (atStart <$> now))
+three :: Two -> Three
+three o = Three
+  { p3 = p, line = (left p && a <= 0 || right p && a >= 0) && thin (across p) b || (up p && b <= 0 || down p && b >= 0) && thin (along p) a || what p == 0 && tens p == 0 && (ones p == 1 && d <= 17 || ones p == 2 && d <= 2)
+  , inside = d <= outer, rim = d > 282, light = d <= 196 && lit o > 240, edge = d > inner
+  , written = tens p < 10 && dot o /= 31 && testBit (asyncRom digits (digit o)) (fromIntegral (dot o)), spelt = dot' o /= 63 && testBit (asyncRom glyphs (letter o)) (fromIntegral (dot' o))
+  , ring = tens p == 11 && d > 42 && d <= 90
+  , corner = mine2 o && a' <= 18 && b' <= 18 && (a' >= 14 || b' >= 14) && a' >= 9 && b' >= 9
+  , dark = wall2 o && not (if a < 0 then left p else right p) || mine2 o && a' <= 17 && b' <= 17 && (a' >= 15 || b' >= 15) && a' >= 10 && b' >= 10 }
  where
-  now  = register (Beam 0 0 31 31 0 0 0 0) next; next = (\g b -> if g then step b else b) <$> on <*> now
-  here = blockRamU NoClearOnReset (SNat @512) (spot <$> next) put
-  past = blockRamU NoClearOnReset (SNat @512) (rowNow <$> scene <*> (y <$> next)) chance
-  tick = register 0 ((\g t b -> if g && atStart b then t + 1 else t) <$> on <*> tick <*> now)
+  p = p2 o; a = i2 o; b = j2 o; d = far o; a' = abs a; b' = abs b
+  thin strong v = v == 0 || strong && (v == 1 || v == -1)
+  -- five sizes: 37 pixels, 31, 25, 19, 13. A stone that is still to come has an edge of its own
+  (outer, inner) = if tens p /= 10 then (331, 256) else case ones p of { 0 -> (331, 256); 1 -> (231, 169); 2 -> (148, 100); 3 -> (84, 49); _ -> (38, 16) } :: (Unsigned 10, Unsigned 10)
+  digits = $(listToVecTH (P.map (P.fromInteger :: Integer -> BitVector 28) (P.take 16 (slim P.++ P.repeat 0))))
+  glyphs = $(listToVecTH (P.map (P.fromInteger :: Integer -> BitVector 35) letters))
+
+-- | Which wall this is, who you are, and what the pixel shows.
+tone :: Bool -> Bool -> Three -> (Under, Over)
+tone isWall me t
+  | isWall        = if dark t then (Under 2 True, Clear) else (Under 0 (line t), Clear)
+  | corner t      = (land, Grey (body (if dark t then me else not me)))
+  | what p == 3   = (land, if spelt t then (if veil p == 0 then Grey (body me) else Veil (veil p == 2) me) else Clear)
+  | what p == 0 || not (inside t) = (land, Clear)
+  | ring t || number = (land, Grey (body (not white)))
+  | veil p /= 0   = (land, if edge t then Grey (body white) else Veil (veil p == 2) white)
+  | otherwise     = (land, Grey (let l = if rim t then 127 else if light t then 84 else 14 in if white then complement l else l))
+ where
+  p = p3 t; white = what p == 2; land = Under (on' p) (line t)
+  number = written t && (tens p /= 0 || ones p /= 0)
+  body w = if w then -15 else 14 :: Level
+
+-- | "on" is true in the ticks where the picture moves on by a pixel: every second one, because a pixel takes two ticks. "skip": straight to the last line, only for a simulator
+-- that needs no picture. Out: the colour of a pixel, is it on the screen, is it the first; and is a painted page still waiting to be shown: until then nobody may paint.
+display :: forall dom. HiddenClockResetEnable dom => Signal dom Bool -> Signal dom Bool -> Signal dom Scene -> Signal dom Paint -> (Signal dom Colour, Signal dom Bool, Signal dom Bool, Signal dom Bool)
+display skip on told' paint = (shine shows ground', late d6 (seen <$> now), late d6 (atStart <$> now), (/= Nothing) <$> waits)
+ where
+  now  = register (Beam 0 0 0 0 (-18) (-18) False 0) next; next = (\k g b -> if k then b { x = 839, y = 719 } else if g then step b else b) <$> skip <*> on <*> now
+  -- two pages: one is shown, the other one painted. They change places between two pictures
+  page  = register (0 :: Bit) (mux turns (complement <$> page) page)
+  waits = register Nothing ((\w t s -> case t of { Just p -> Just (p || w == Just True); _ -> if s then Nothing else w }) <$> waits <*> (turn <$> paint) <*> over')
+  over' = (\g b -> g && x b == 839 && y b == 735) <$> on <*> now
+  turns = (\w s -> s && w == Just True) <$> waits <*> over'
+  scene = regEn (Scene (31, 0) (31, 0) False False) ((\w s -> s && w /= Nothing) <$> waits <*> over') told'
+  spot b = first b + resize (col b) :: Unsigned 9
+  told  = register Nothing (puts <$> paint)
+  here  = unpack <$> ram (SNat @1024) (bitCoerce <$> bundle (page', spot <$> next)) ((\g m -> fmap (\((r, c), v) -> (bitCoerce (complement g, resize r * 21 + resize c :: Unsigned 9), pack v)) m) <$> page <*> told) :: Signal dom Place
+  page' = mux turns (complement <$> page) page
+  -- what a pixel shows
+  s1 = register' (one . you <$> scene <*> (when <$> scene) <*> ((&&) . thinking <$> scene <*> beat) <*> now <*> here)
+  s2 = register' (two <$> s1)
+  s3 = register' (three <$> s2)
+  shows = register (Under 0 False, Clear) (tone <$> register' (wall2 <$> s2) <*> (whiteYou <$> scene) <*> s3)
+  beat = (\t -> testBit (t :: Unsigned 5) 4) <$> tick; tick = register 0 ((\g t b -> if g && atStart b then t + 1 else t) <$> on <*> tick <*> now)
+  -- the stones that are there shine along the lines, on the board and in the maze: the land hears of them as they are painted
+  stones = fmap (\((r, c), v) -> (resize r * 19 + resize c - 1 :: Unsigned 9, (if veil v == 0 && what v /= 3 then what v else 0, (boolToBit (right v), boolToBit (down v))))) . inSquare <$> told
+  inSquare m = case m of { Just ((_, c), _) | c == 0 || c == 20 -> Nothing; _ -> m }
+  ground' = field on (x <$> now) (y <$> now) stones (lands <$> paint) (heard <$> paint)
+  late :: SNat n -> Signal dom Bool -> Signal dom Bool
+  late n = delays n False
+  register' :: NFDataX a => Signal dom a -> Signal dom a
+  register' = delay (deepErrorX "the first ticks")
   seen b = x b < 800 && y b < 720
   atStart b = x b == 0 && y b == 0
 
 type In a = Signal Pocket a
-topEntity :: Clock Pocket -> Reset Pocket -> In Bool -> In (Unsigned 9) -> In Point -> In Bool -> In (Unsigned 9) -> In (Unsigned 7) -> In (Unsigned 5, Unsigned 5) -> In (Unsigned 5, Unsigned 5)
-  -> In Bool -> In Bool -> In Word4 -> In Word4 -> In (Unsigned 9) -> In (Unsigned 9) -> In Bool -> In (Unsigned 4) -> In (Vec 16 Word4) -> Signal Pocket (Shade, Bool, Bool)
-topEntity clk rst pv pa p cv ca c cur la w th bb bw n vw on ch sa = withClockResetEnable clk rst enableGen (bundle (display (pure True)
-  (Scene <$> cur <*> la <*> w <*> th <*> bb <*> bw <*> n <*> vw <*> on <*> ch <*> sa) (maybe' <$> pv <*> pa <*> p) (maybe' <$> cv <*> ca <*> c)))
- where maybe' ok a v = if ok then Just (a, v) else Nothing
-{-# ANN topEntity (Synthesize { t_name = "display", t_inputs = [ PortName "clk", PortName "rst", PortName "put", PortName "spot", PortName "point", PortName "past", PortName "past_move", PortName "past_chance", PortName "cursor", PortName "last"
-  , PortName "white_next", PortName "thinking", PortName "by_black", PortName "by_white", PortName "moves", PortName "viewing", PortName "words_on", PortName "chosen", PortName "words" ], t_output = PortProduct "" [ PortName "shade", PortName "seen", PortName "frame" ] }) #-}
+topEntity :: Clock Pocket -> Reset Pocket -> In Bool -> In Bool -> In Bool -> In Spot -> In Place -> In Bool -> In (Unsigned 9) -> In (Level, Level) -> In Bool -> In (Unsigned 5, Unsigned 5) -> In Bool -> In Bool -> In Scene -> Signal Pocket (Colour, Bool, Bool, Bool)
+topEntity clk rst skip moves pv ps p lv la l hv h tv t s = withClockResetEnable clk rst enableGen (bundle (display skip moves s (Paint <$> (maybe' <$> pv <*> ((,) <$> ps <*> p)) <*> (maybe' <$> lv <*> ((,) <$> la <*> l)) <*> (maybe' <$> hv <*> h) <*> (maybe' <$> tv <*> t))))
+ where maybe' ok a = if ok then Just a else Nothing
+{-# ANN topEntity (Synthesize { t_name = "display", t_inputs = [ PortName "clk", PortName "rst", PortName "skip", PortName "on", PortName "put", PortName "spot", PortName "place", PortName "land", PortName "point", PortName "levels"
+  , PortName "heard", PortName "source", PortName "turn", PortName "with_page", PortName "scene" ], t_output = PortProduct "" [ PortName "rgb", PortName "seen", PortName "first", PortName "waits" ] }) #-}
 {-# OPAQUE topEntity #-}

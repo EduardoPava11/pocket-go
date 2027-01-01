@@ -2,9 +2,9 @@
 
 A full 19 x 19 game of Go for the Analogue Pocket, with KataGo's neural network as a circuit in the Pocket's own chip. No processor and no emulated console: buttons, rules, screen and network are one circuit, made only for the Pocket.
 
-![A 19 x 19 board at move 201 with the network's five favourite moves marked](docs/screen.png)
+![A 19 x 19 board with the network's five ideas for the next stone](docs/screen.png)
 
-*Drawn by the screen circuit in a simulator, pixel for pixel: 800 x 720, four shades.*
+*Drawn by the screen circuit in a simulator, pixel for pixel: 800 x 720. Blue and amber: who owns a place. Green and rose: whose stones reach it. Black and white are the players' alone.*
 
 > **Where it stands: this is not a core you can install yet.** The circuit is right in simulation, and it fits and meets timing in Quartus. It has never run on a Pocket. What is missing is listed below, and help is welcome.
 
@@ -13,33 +13,42 @@ A full 19 x 19 game of Go for the Analogue Pocket, with KataGo's neural network 
 - Plays a whole game of 19 x 19 Go: captures, ko, passing and the count at the end, by Japanese rules.
 - KataGo's 18 block network (b18c384nbt) runs in whole numbers of 8 bits. On 1,191 boards it wants the same move as the original 94.5% of the time and gives up 0.003 points a move.
 - One look at the board takes 0.81 seconds. Today the computer plays from a single look; the search comes next.
-- Shows the network's five favourite moves, whose land is whose, and the chance to win through the game. The idea is that people get familiar with Go, and better at it.
+- Keeps every way you try. Go back with L, play another stone, and the game branches: the old way stays. X shows all of it as a maze on the whole screen: lines are the ways you took, the computer's answers are its walls, and every try ends in a stone with the points of whoever leads there. 16,383 boards a game.
+- Marks the doors: the last board on a lost way where you still had a real chance.
+- Shows the network's five ideas, and in colour whose land is whose. Beside the board a ruler shows who leads if Black moves next, and if White does.
+- Lets you change sides on any board, and gives Black 2 to 9 stones if you like.
+
+The idea is that people get better at Go by going back and trying again.
+
+![The same game as a maze: eight tries, each with the points it ended with](docs/maze.png)
 
 | Button | What it does |
 |---|---|
-| Pad | moves the cursor |
-| A | plays a stone, on an older board too: the game goes on from there |
-| B | back to the newest move |
-| L, R | one move back, one forward; hold to run |
-| X, Y (hold) | whose land it is; the network's five ideas |
-| Select | the cursor jumps to the next idea |
-| Start | menu: pass, let the computer play your move, new game as Black or White |
+| Pad | moves the four corners. In the maze: along your way, and up or down to the next try |
+| A | plays a stone. On an older board it makes a new way, and the old one stays. In the maze: to the board under the corners |
+| L, R | one board back, one on; hold to run. At a fork R goes along the way under the corners |
+| B held | with the pad: six points at a time. With L, R: to the last fork or door, to the next |
+| B tapped | the corners go to the newest stone. In the maze: back to where you came from |
+| X | the maze, and back to the board |
+| Y | hold: the network's five ideas, and the pad goes from one to the next. In the maze: to the next door |
+| Select | the menu: pass, the other side, and a new game with your side, the level and the stones given |
+| Start | the other side |
 
 ## What it takes of the chip
 
-Quartus Prime Lite 25.1, Cyclone V 5CEBA4F23C8, in Analogue's frame with the Pocket's real pins, 2026-12-30:
+Quartus Prime Lite 25.1, Cyclone V 5CEBA4F23C8, in Analogue's frame with the Pocket's real pins, 2026-12-31:
 
 | | Used | The chip has |
 |---|---|---|
-| Logic (ALMs) | 12,761 (69%) | 18,480 |
-| Memory blocks (M10K) | 251 (81%) | 308 |
+| Logic (ALMs) | 13,382 (72%) | 18,480 |
+| Memory blocks (M10K) | 273 (89%) | 308 |
 | DSP blocks | 66 (100%), as 198 small multipliers | 66 |
-| Main clock | up to 80.5 MHz | needs 74.25 |
-| Memory reader | up to 137.8 MHz | needs 111.375 |
+| Main clock | up to 78.4 MHz | needs 74.25 |
+| Memory reader | up to 133.5 MHz | needs 111.375 |
 
-The wires to the memory chip have at least 0.47 ns to spare, on a slow and a fast chip, at 0 and 85 degrees. At 148.5 MHz they would not.
+No signal comes too late or too early, on a slow and a fast chip, at 0 and 85 degrees. At 148.5 MHz the wires to the memory chip would not keep time.
 
-The network's weights (27.7 MB) and its in-between pictures lie in the 64 MB SDRAM. The two PSRAMs are still free.
+The network's weights (27.7 MB) and its in-between pictures lie in the 64 MB SDRAM. The maze lies in one of the two 16 MB PSRAMs, 1 KB a board. The other PSRAM and the SRAM are still free.
 
 ## Put it on a Pocket
 
@@ -87,13 +96,14 @@ Whole games against KataGo's network of human play, 16 for every level, 2026-12-
 | 8 | 5 dan | 10 of 16 | 5 dan |
 | 9 | 9 dan, professional | 16, 16 of 16 | above that network's best |
 
-Level 9 is the network's first choice, with nothing added. **The core plays level 9 only, for now**; the other levels are built and tested as a circuit of their own (`src/Levels.hs`) but not yet wired in.
+Level 9 is the network's first choice, with nothing added. All nine are in the circuit (`src/Levels.hs`). It starts on level 1, a win opens the next one, and you choose it with NEW GAME in the menu. Only the computer's own moves get weaker: the five ideas are the network's best on every level.
 
 ## What is missing
 
 1. A first run on a Pocket.
 2. The search, so the computer looks several times before it moves.
-3. Two saved games, levels that open as you win, and a new menu. They exist as a playable draft (`sh design/draft.sh`), not yet in the circuit.
+3. Keeping the game. Today nothing is kept when the Pocket is switched off, the level neither. The save is a circuit by now (`src/Diary.hs`) and tested, but it is not wired to the Pocket yet.
+4. The full test. Since 2026-12-31 the board, the maze and the menu are new circuits, and `sh check.sh` still asks for the old ones, so it stops. Until it is mended these hold the new ones to their models: `sh tools/maze.sh` (the game and the maze's memory, after every button) and `python3 tools/display.py` (the screen, every pixel).
 
 If you have made cores for the Pocket: the screen is sent as 800 x 720 at 60.05 Hz with a 37.125 MHz pixel clock. That is within Analogue's documents, but no published game at that size turned up. If you know how it behaves on the real screen, please open an issue.
 
@@ -101,9 +111,9 @@ If you have made cores for the Pocket: the screen is sent as 800 x 720 at 60.05 
 
 Haskell first (Clash), then Verilog. `src/` holds the Haskell and `verilog/` what Clash makes of it, so you can read or build the Verilog without Haskell.
 
-- `src/Core.hs`: everything in one circuit. `src/Net.hs` and `src/Conv3x3.hs`: the network. `src/Umpire.hs`: the rules and the ladders. `src/Console.hs`: the game. `src/Display.hs`: the screen. `src/Sdram.hs`: the memory.
+- `src/Core.hs`: everything in one circuit. `src/Net.hs` and `src/Conv3x3.hs`: the network. `src/Umpire.hs`: the rules and the ladders. `src/Console.hs`: the game. `src/Walker.hs`: a small machine, and `src/Maze.hs` its program: the maze, the buttons, the menu. `src/Pages.hs`: the maze's memory chip. `src/Display.hs`: the screen. `src/Sdram.hs`: the network's memory.
 - `katago19.asm`: the network as the 134 instructions the circuit plays.
-- `sh check.sh all`: every test, about 20 minutes. 28,085,439 numbers of the network on three boards must match exactly, and 17 faults planted on purpose must all be caught. It needs GHC 9.8.4, Clash 1.10.4, Verilator and Yosys, and first the two big test files: `python3 tools/katago.py tape test/data19`.
+- `sh check.sh all`: every test, about 25 minutes (being mended, see above). 28,085,439 numbers of the network on three boards must match exactly, and every fault planted on purpose must be caught. It needs GHC 9.8.4, Clash 1.10.4, Verilator, Yosys and Node, and first the two big test files: `python3 tools/katago.py tape test/data19`.
 - `src/Frame.hs` and `pocket/`: Analogue's frame around the core: pins, clocks, loading the file, the marks of the picture, packing for the SD card. Analogue's own files are fetched from Analogue ([core-template](https://github.com/open-fpga/core-template)), not kept here.
 - `sh quartus/compile.sh`: the Quartus run without the frame, in Docker. Quartus itself comes from Altera: `quartus/setup.sh`.
 - [NOTES.md](NOTES.md): the long version, with what was measured and how.

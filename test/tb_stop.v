@@ -3,9 +3,9 @@
 // and the refreshing must go on for as long as the stop lasts, or the chip forgets the network.
 module tb_stop;
   parameter STOPS = 120, SEED = 1; reg cf = 0, clk = 0, rst = 1, play = 0; always #2 cf = ~cf; always #3 clk = ~clk;
-  wire [1:0] shade, ba; wire seen, first, over, ras, cas, we, drive; wire [31:0] sum; wire [12:0] a; wire [15:0] dqo, dqi; integer LEN, ft, n, i, open = 0, w, most = 0, calm = 0, had, still = 0, seed = SEED;
+  wire [23:0] rgb; wire [3:0] ink; wire [1:0] ba; wire seen, first, over, ras, cas, we, drive; wire [31:0] sum; wire [12:0] a; wire [15:0] dqo, dqi; integer LEN, ft, n, i, open = 0, w, most = 0, calm = 0, had, still = 0, seed = SEED;
   pocket_core dut(.clk(clk), .clk_fast(cf), .rst(rst), .rst_fast(rst), .buttons(16'd0), .fill_valid(1'b0), .fill_addr(24'd0), .fill_data(32'd0), .play(play), .tape_len(LEN[24:0]), .dram_dq_in(dqi),
-    .shade(shade), .seen(seen), .first(first), .look_over(over), .look_sum(sum), .dram_a(a), .dram_ba(ba), .dram_ras_n(ras), .dram_cas_n(cas), .dram_we_n(we), .dram_dq_out(dqo), .dram_dq_drive(drive));
+    .rgb(rgb), .ink(ink), .seen(seen), .first(first), .look_over(over), .look_sum(sum), .dram_a(a), .dram_ba(ba), .dram_ras_n(ras), .dram_cas_n(cas), .dram_we_n(we), .dram_dq_out(dqo), .dram_dq_drive(drive));
   sdram_model chip(.clk(cf), .a(a), .ba(ba), .ras_n(ras), .cas_n(cas), .we_n(we), .dq_in(dqo), .drive(drive), .dq_out(dqi));
   always @(posedge cf) calm <= {ras, cas, we} == 3'b011 ? 0 : calm + 1;
   task ticks(input integer k); repeat (k) @(negedge clk); endtask

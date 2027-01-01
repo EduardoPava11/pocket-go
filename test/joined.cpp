@@ -16,6 +16,8 @@ struct Pictures { std::vector<uint16_t> mem = std::vector<uint16_t>(1 << 20); st
     else if (doing == 2 && !line.empty()) { uint64_t o = line.front(); line.erase(line.begin()); mem[home + 2 * n] = o >> 16; mem[home + 2 * n + 1] = o; if (++n == 181) doing = 0; }
     if (ordered) line.push_back(order); net.order_full = line.size() >= 15; } };
 static const int P = 361; static uint8_t planes[22 * P]; static int16_t nums[19], heard[725];
+// first the strongest level, through the menu (Start, up, eight times right, B), a frame each and a frame between; then A, while the network still looks at the empty board
+static int pressed(int f) { if (f >= 30 && f < 34) return 1 << 4; if (f % 2 || f < 2 || f > 22) return 0; int k = f / 2 - 1; return k == 0 ? 1 << 15 : k == 1 ? 1 << 0 : k < 10 ? 1 << 3 : 1 << 5; }
 int main(int argc, char** argv) {
   static Vconsole game; static Vnet net; static Pictures pictures; Verilated::commandArgs(argc, argv); setvbuf(stdout, nullptr, _IOFBF, 1 << 16);
   FILE* f = fopen("test/data19/net_tape.bin", "rb"); if (!f) return 2; std::vector<uint64_t> tape; uint8_t b[6];
@@ -25,7 +27,7 @@ int main(int argc, char** argv) {
     bool reset = t < 4; long inFrame = (t - 4) % 1237500; int frame = (t - 4) / 1237500;      // a sixtieth of a second
     bool hear = net.write_valid && net.write_pic == 2 || over || net.done, awake = reset || hear || calm < 2000 || (!reset && inFrame < 4);
     if (awake) {
-      game.clk = 0; game.rst = reset; game.frame = !reset && inFrame == 0; game.buttons = frame >= 20 && frame < 24 ? 1 << 4 : 0;
+      game.clk = 0; game.rst = reset; game.frame = !reset && inFrame == 0; game.buttons = pressed(frame);
       game.answer = net.write_valid && net.write_pic == 2; game.answer_bank = net.write_bank; game.answer_row = net.write_row; game.answer_value = net.write_value; game.look_done = net.done; game.eval();
       if (game.answer) { int k = net.write_bank, r = net.write_row, i = k == 0 && r == 0 ? 0 : k == 0 && r >= P && r < 3 * P ? r - P + 1 : r == 3 * P && k < 2 ? 723 + k : -1; if (i >= 0) heard[i] = net.write_value; } }
     net.clk = 0; net.rst = reset; net.poke_valid = awake && game.show; net.poke_pic = game.show_picture ? 1 : 3; net.poke_bank = game.show_bank; net.poke_row = game.show_row; net.poke_value = game.show_value;

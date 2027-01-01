@@ -18,7 +18,7 @@ module levels
     , output wire [8:0] best
     );
   wire [8:0] x;
-  wire  c$best_case_Nothing;
+  wire  c$best_case_Best;
   reg [26:0] best_1 = {{1'b0,9'bxxxxxxxxx},   17'sd0};
   wire [26:0] result;
   wire [26:0] result_0;
@@ -29,7 +29,6 @@ module levels
   reg signed [16:0] m = 17'sd0;
   wire  c$best_app_arg_0;
   reg  n = 1'b0;
-  wire  c$best_case_Best;
   wire signed [15:0] v;
   reg [25:0] p = {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
   wire signed [16:0] result_1;
@@ -42,7 +41,6 @@ module levels
   wire [25:0] c$b_app_arg;
   wire [9:0] best_at;
   wire [9:0] best_at_0;
-  wire [9:0] best_at_1;
   wire [9:0] c$i_1031;
   wire [5:0] c$vec;
   wire [95:0] c$vecFlat;
@@ -57,7 +55,7 @@ module levels
 
   assign best_at_0 = best_1[26:17];
 
-  assign c$best_case_Nothing = best_at_0[9:9] ? ({1 {1'bx}}) : 1'b1;
+  assign c$best_case_Best = best_at_0[9:9] ? 1'b0 : 1'b1;
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : best_1_register
@@ -104,10 +102,6 @@ module levels
     end
   end
   // register end
-
-  assign best_at_1 = best_1[26:17];
-
-  assign c$best_case_Best = best_at_1[9:9] ? 1'b0 : c$best_case_Nothing;
 
   assign v = $signed(p[15:0]);
 

@@ -43,7 +43,7 @@ module tb_frame;
   end
   task frame(input integer n); while (frames < n) @(posedge vclk); endtask
   task picture(input integer n); begin if (!$value$plusargs("out=%s", file)) file = "frame.raw"; out = $fopen($sformatf("%s.%0d", file, n), "wb"); wait (got == 576000);
-    for (i = 0; i < 576000; i = i + 1) $fwrite(out, "%c", pic[i] == 24'he0f8d0 ? 8'd0 : pic[i] == 24'h88c070 ? 8'd1 : pic[i] == 24'h346856 ? 8'd2 : pic[i] == 24'h081820 ? 8'd3 : 8'd9); $fclose(out); end endtask
+    for (i = 0; i < 576000; i = i + 1) $fwrite(out, "%c%c%c", pic[i][23:16], pic[i][15:8], pic[i][7:0]); $fclose(out); end endtask
   reg [15:0] rdata_state; reg runs = 0;
   // the picture: every mark is counted and held against what the Pocket asks for
   integer x = 0, y = 0, since = 1000, frames = 0, wrong = 0, look = 0, out, seenframes = 0, got = 0, afterhs = 1000; reg wasde = 0, wasvs = 0, washs = 0; reg [23:0] pic [0:575999];

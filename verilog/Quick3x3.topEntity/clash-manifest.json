@@ -1,0 +1,145 @@
+{
+    "components": [
+        "quick3x3"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Twice": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 6734,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "quick3x3.sdc",
+            "sha256": "2acfcea638501eadfb726304b55f65da6f0c96cc6b09d59d4482db329008b18a"
+        },
+        {
+            "name": "quick3x3.v",
+            "sha256": "4dea81fbf00037cc9ce40e4d4b88dea0a18b4eee95dca06b8fe7ff2886eabd06"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "196cbb6b1ee5fc062822c203e5fe9121c4108a0edefc7e9716411105d8b9d998",
+    "top_component": {
+        "name": "quick3x3",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Twice",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Twice",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "point_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "first_pass",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "last_pass",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "pixels",
+                "type_name": "[197:0]",
+                "width": 198
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "weight_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "weights",
+                "type_name": "[23:0]",
+                "width": 24
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "sum_valid",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "sum_point",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "sum",
+                "type_name": "signed [26:0]",
+                "width": 27
+            }
+        ]
+    },
+    "version": "unstable"
+}
