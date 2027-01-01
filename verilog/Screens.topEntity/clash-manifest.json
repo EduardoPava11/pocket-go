@@ -1,0 +1,309 @@
+{
+    "components": [
+        "Screens_topEntity_ram_0",
+        "Screens_topEntity_ram",
+        "Screens_topEntity_ram_2",
+        "Screens_topEntity_ram_4",
+        "Screens_topEntity_ram_7",
+        "Screens_topEntity_ram_6",
+        "Screens_topEntity_ram_3",
+        "Screens_topEntity_ram_5",
+        "Screens_topEntity_ram_1",
+        "screens"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "screens.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "Screens_topEntity_ram_0.v",
+            "sha256": "4f89b0a2965e60fc1a7b2e93c0400d718c912fb28edfd15fcf127b9df73e6dc4"
+        },
+        {
+            "name": "Screens_topEntity_ram.v",
+            "sha256": "848fdac3435310d877721e31bbf26412ef4bf7abda25935c9f2fc3d03d5397b7"
+        },
+        {
+            "name": "Screens_topEntity_ram_2.v",
+            "sha256": "ba951d1a2ca89e7786cc2cd630ac06c1fcaaec055809d374cefb5deb10eefaac"
+        },
+        {
+            "name": "Screens_topEntity_ram_4.v",
+            "sha256": "a1fed2a6e6e4f114c7a27cf6ee32ea0876b7d9b0312c6598bcd2e7b8be394be1"
+        },
+        {
+            "name": "Screens_topEntity_ram_7.v",
+            "sha256": "1c2ca13bd54354dd0503fb86835be6483b65f8fad9b5aa063dca2e09d1a8d572"
+        },
+        {
+            "name": "Screens_topEntity_ram_6.v",
+            "sha256": "b44dfac58200d16ad02185bc74c3ed5483f26c85b302db11195a40a69abd2ed5"
+        },
+        {
+            "name": "Screens_topEntity_ram_3.v",
+            "sha256": "f8395d447aa8d943cd161a2817aebb44ed927fbe7fe27bc12038b647489b551d"
+        },
+        {
+            "name": "Screens_topEntity_ram_5.v",
+            "sha256": "171d416d3173609678f9d7f5f3102307c0c1ad7ec0f1094e161682588f5f2276"
+        },
+        {
+            "name": "Screens_topEntity_ram_1.v",
+            "sha256": "c35b10a89e8af4ca33a9d88de2b7a335b84f1b128c976f3931966fbae85a5b08"
+        },
+        {
+            "name": "screens.v",
+            "sha256": "9fdb8503221a11efd3f3d315f64c5d1ae4dac782213925895014fd5eb4a118b5"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "155b9cc9edab32419e893a8be996afb7ad5481f10ca09fbfbb2ee52681c8f57c",
+    "top_component": {
+        "name": "screens",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "skip",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "on",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "put",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "spot",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "place",
+                "type_name": "[19:0]",
+                "width": 20
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "land",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "point",
+                "type_name": "[8:0]",
+                "width": 9
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "levels",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "heard",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "source",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "turn",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "with_page",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "cut",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "where",
+                "type_name": "[10:0]",
+                "width": 11
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "row",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "lays",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "floor",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tile",
+                "type_name": "[29:0]",
+                "width": 30
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "scene",
+                "type_name": "[21:0]",
+                "width": 22
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "on_map",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "view",
+                "type_name": "[29:0]",
+                "width": 30
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "rgb",
+                "type_name": "[23:0]",
+                "width": 24
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "seen",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "first",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "waits",
+                "type_name": "",
+                "width": 1
+            }
+        ]
+    },
+    "version": "unstable"
+}

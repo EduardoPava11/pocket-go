@@ -7,10 +7,10 @@ module Core where
 import Clash.Prelude
 import Conv3x3 (Pocket)
 import Console (game)
-import Display (Paint, Scene, display)
 import Field (Colour)
 import Net (Asks, Memory (..), Pic (..), Place, net)
 import qualified Pages
+import Screens (Paint, Told, screens)
 import Umpire (Out3)
 import Sdram
 import System (Wires, feed)
@@ -18,30 +18,30 @@ import System (Wires, feed)
 core
   :: Clock Pocket -> Clock Fast -> Reset Pocket -> Reset Fast
   -> Signal Pocket (BitVector 16)                                    -- the Pocket's buttons
-  -> Signal Pocket (Maybe (Unsigned 24, BitVector 32)) -> Signal Pocket Bool -> Signal Pocket Address -> Signal Pocket (BitVector 16) -> Signal Fast Half
+  -> Signal Pocket (Maybe (Unsigned 24, BitVector 32)) -> Signal Pocket Bool -> Signal Pocket Address -> Signal Pocket (BitVector 16, BitVector 16) -> Signal Fast Half
   -> ((Signal Pocket (Colour, Bool, Bool), Signal Pocket (Maybe (Unsigned 32)), Signal Pocket Pages.Wires), Signal Fast Wires)
-     -- a pixel every second tick: its colour, is it on the screen, is it the first; after every look the sum of what was read, and 0 if a look does not end; the wires of the maze's chip; those of the network's chip
+     -- a pixel every second tick: its colour, is it on the screen, is it the first; after every look the sum of what was read, and 0 if a look does not end; the wires of the game's two chips; those of the network's chip
 core clk fast rst rstF buttons fill play len maze = feed clk fast rst rstF (withClockResetEnable clk rst enableGen inside) fill play len
  where
   inside :: HiddenClockResetEnable Pocket => Memory Pocket -> (Asks Pocket, (Signal Pocket (Colour, Bool, Bool), Signal Pocket (Maybe (Unsigned 32)), Signal Pocket Pages.Wires))
   inside memory@(Memory tape _ _) = (pull, (bundle (rgb, seen, first), (\e s -> if e then Just 0 else s) <$> endless go done play <*> added done ((\p w -> if p then w else Nothing) <$> fst pull <*> tape), wires))
    where
     go = register False (register False look)
-    (put, look, scene, paint, wires) = theGame buttons (isRising False first) writes done showing maze
+    (put, look, told, paint, wires) = theGame buttons (isRising False first) writes done showing maze
     (pull, writes, done)  = theNetwork go (fmap (\(b, r, v, picture) -> (if picture then M else V, b, r, v)) <$> put) memory
-    (rgb, seen, first, showing) = theScreen (register False (not <$> half)) scene paint
+    (rgb, seen, first, showing) = theScreen (register False (not <$> half)) told paint
     half = register False (not <$> half)
 
 -- The parts, each a module of its own in the Verilog, and inside the game its machine and the rules. So Quartus says what every one of them takes.
 type In a = Signal Pocket a
-theGame :: HiddenClockResetEnable Pocket => In (BitVector 16) -> In Bool -> In (Maybe Place) -> In Bool -> In Bool -> In (BitVector 16) -> (In (Maybe Out3), In Bool, In Scene, In Paint, In Pages.Wires)
-theGame buttons frame writes done showing maze = let (put, look, scene, paint, wires, _) = game buttons frame writes done showing maze in (put, look, scene, paint, wires)
+theGame :: HiddenClockResetEnable Pocket => In (BitVector 16) -> In Bool -> In (Maybe Place) -> In Bool -> In Bool -> In (BitVector 16, BitVector 16) -> (In (Maybe Out3), In Bool, In Told, In Paint, In Pages.Wires)
+theGame buttons frame writes done showing maze = let (put, look, told, paint, wires, _) = game buttons frame writes done showing (fst <$> maze) (snd <$> maze) in (put, look, told, paint, wires)
 {-# OPAQUE theGame #-}
 theNetwork :: HiddenClockResetEnable Pocket => In Bool -> In (Maybe Place) -> Memory Pocket -> (Asks Pocket, In (Maybe Place), In Bool)
 theNetwork = net
 {-# OPAQUE theNetwork #-}
-theScreen :: HiddenClockResetEnable Pocket => In Bool -> In Scene -> In Paint -> (In Colour, In Bool, In Bool, In Bool)
-theScreen = display (pure False)
+theScreen :: HiddenClockResetEnable Pocket => In Bool -> In Told -> In Paint -> (In Colour, In Bool, In Bool, In Bool)
+theScreen = screens (pure False)
 {-# OPAQUE theScreen #-}
 
 -- | The sum of all numbers of 16 bits on the tape, as the network takes them, once for every look, when the look is over. It must be the sum of what
@@ -65,15 +65,15 @@ endless go done runs = tooLong <$> ticks
 
 topEntity
   :: Clock Pocket -> Clock Fast -> Reset Pocket -> Reset Fast -> Signal Pocket (BitVector 16)
-  -> Signal Pocket Bool -> Signal Pocket (Unsigned 24) -> Signal Pocket (BitVector 32) -> Signal Pocket Bool -> Signal Pocket Address -> Signal Pocket (BitVector 16) -> Signal Fast Half
+  -> Signal Pocket Bool -> Signal Pocket (Unsigned 24) -> Signal Pocket (BitVector 32) -> Signal Pocket Bool -> Signal Pocket Address -> Signal Pocket (BitVector 16) -> Signal Pocket (BitVector 16) -> Signal Fast Half
   -> (Signal Pocket (Colour, Bool, Bool), Signal Pocket (Bool, Unsigned 32), Signal Pocket Pages.Wires, Signal Fast Wires)
-topEntity clk fast rst rstF buttons fv fa fd play len maze din = flat (core clk fast rst rstF buttons ((\ok a x -> if ok then Just (a, x) else Nothing) <$> fv <*> fa <*> fd) play len maze din)
+topEntity clk fast rst rstF buttons fv fa fd play len maze maze2 din = flat (core clk fast rst rstF buttons ((\ok a x -> if ok then Just (a, x) else Nothing) <$> fv <*> fa <*> fd) play len (bundle (maze, maze2)) din)
  where flat ((p, s, m), q) = (p, maybe (False, 0) (True,) <$> s, m, q)
 {-# ANN topEntity (Synthesize
   { t_name = "pocket_core"
   , t_inputs = [ PortName "clk", PortName "clk_fast", PortName "rst", PortName "rst_fast", PortName "buttons"
-               , PortName "fill_valid", PortName "fill_addr", PortName "fill_data", PortName "play", PortName "tape_len", PortName "maze_dq_in", PortName "dram_dq_in" ]
+               , PortName "fill_valid", PortName "fill_addr", PortName "fill_data", PortName "play", PortName "tape_len", PortName "maze_dq_in", PortName "maze2_dq_in", PortName "dram_dq_in" ]
   , t_output = PortProduct "" [ PortProduct "" [ PortName "rgb", PortName "seen", PortName "first" ], PortProduct "" [ PortName "look_over", PortName "look_sum" ]
-                              , PortProduct "maze" [ PortName "a", PortName "dq_out", PortName "dq_drive", PortName "adv", PortName "ce0", PortName "ce1", PortName "oe", PortName "we" ]
+                              , PortProduct "maze" [ PortName "a", PortName "dq_out", PortName "dq_drive", PortName "adv", PortName "ce0", PortName "ce1", PortName "ce2", PortName "ce3", PortName "oe", PortName "we" ]
                               , PortProduct "" [ PortName "dram_a", PortName "dram_ba", PortName "dram_ras_n", PortName "dram_cas_n", PortName "dram_we_n", PortName "dram_dq_out", PortName "dram_dq_drive" ] ] }) #-}
 {-# OPAQUE topEntity #-}

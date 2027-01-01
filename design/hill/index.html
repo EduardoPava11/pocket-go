@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The map of the game, turn by turn</title>
+<meta name="claude:search" content="The map of a 19 x 19 Go game, turn by turn, as an isometric way: one tile is one turn, its stone carries the turn number, and the height says who leads. Other tries leave the way where another stone was played. For a Go game on a handheld console. Walk with the arrow keys or the on-screen pad, L and R step one turn, X shows the flat board of that turn, and beside it two strips like barcodes: what every turn has cost each player. Start changes sides. Every picture is painted by the game's own screen circuit, compiled for the browser. Also: isometric game tree, variation tree, game record, kifu map, branching moves.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--sky:#adadad;--ink:#101010;--soft:#333;--key:#1b1b1b;--on:#0083f0;--face:#f1f1f1}
+body.white{--sky:#525252;--ink:#f4f4f4;--soft:#dadada;--key:#111;--on:#ff7c0f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 "Hanken Grotesk",-apple-system,"Helvetica Neue",sans-serif;padding:20px 16px 48px;overflow-x:clip}
+header,section{max-width:1200px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:70ch;color:var(--soft)}
+main{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,640px) minmax(160px,1fr);gap:20px 28px;max-width:1200px;margin:22px auto 0;align-items:center}
+.left,.screen,.right{grid-row:1}
+.screen{position:relative;background:#0c0c0c;border-radius:14px;padding:12px}
+canvas{display:block;width:100%;aspect-ratio:10/9;background:var(--sky);border-radius:3px}
+#load{position:absolute;inset:12px;display:grid;place-items:center;text-align:center;padding:20px;color:#101010}
+#say{min-height:3em;margin:0;font-weight:500}.under{grid-column:2;text-align:center}
+body.board .h,body:not(.board) .b{display:none}
+.side{display:flex;flex-direction:column;gap:26px;user-select:none;-webkit-user-select:none}
+.row{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3}.left .row{flex-direction:row-reverse;text-align:right}
+button{font:700 17px/1 inherit;font-family:inherit;color:var(--face);background:var(--key);border:0;border-radius:50%;width:54px;height:54px;flex:none;cursor:pointer;touch-action:none}
+button.long{border-radius:12px;width:76px;height:46px}button.pill{border-radius:23px;width:76px;height:46px;font-size:15px}
+button.on{background:var(--on)}button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.pad{display:grid;width:max-content;grid:repeat(3,52px)/repeat(3,52px);margin-left:auto}.pad button{width:52px;height:52px;border-radius:9px}.pad i{background:var(--key);grid-area:2/2}
+.pad~p{margin:8px 0 0 auto;max-width:190px;text-wrap:balance;font-size:14px;line-height:1.35;text-align:right}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 32px;margin-top:30px;border-top:2px solid var(--ink);padding-top:18px}
+section p{margin:0}section b{display:block}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr;gap:14px;align-items:start}.left,.right{grid-row:3}.screen,.under{grid-column:1/-1}.screen{grid-row:1;padding:8px;border-radius:10px}.under{grid-row:2}#say{min-height:4.5em}.pad{margin:0}.pad~p{text-align:left}.left .row{flex-direction:row;text-align:left}.left .row{order:2}.side{gap:16px;justify-content:start}}
+</style></head><body class="board">
+<header><h1 class="b">The board, and what every turn has cost</h1><h1 class="h">The map of the game</h1><p>A made-up player has tried 15 times to beat the computer, and the 15th try won. Walk along every turn they played with the Pocket's own buttons: L and R go one turn back or on, X changes between the board and the map. Nothing can be played here.</p></header>
+<main>
+<div class="side left">
+ <div class="row"><button class="long" data-k="l" id="k-l">L</button><span>one turn back</span></div>
+ <div><div class="pad"><button data-k="up" id="k-up" style="grid-area:1/2" aria-label="up">&#9650;</button><button data-k="left" id="k-left" style="grid-area:2/1" aria-label="left">&#9664;</button><i></i><button data-k="right" id="k-right" style="grid-area:2/3" aria-label="right">&#9654;</button><button data-k="down" id="k-down" style="grid-area:3/2" aria-label="down">&#9660;</button></div>
+ <p class="h">left, right: to the next turn where something was decided<br>up, down: the same turn in another try</p><p class="b">your mark walks along the lines</p></div>
+</div>
+<div class="screen"><canvas id="c" width="800" height="720" role="img" aria-label="The screen of the game"></canvas><div id="load">Loading the circuits</div></div>
+<div class="under"><p id="say" aria-live="polite"></p></div>
+<div class="side right">
+ <div class="row"><button class="long" data-k="r" id="k-r">R</button><span>one turn on</span></div>
+ <div class="row"><button data-k="x" id="k-x">X</button><span class="h">the board of this turn, from above</span><span class="b">the map of the game</span></div>
+ <div class="row"><button class="pill" data-k="start" id="k-start">Start</button><span>change sides: everything turns over</span></div>
+</div>
+</main>
+<section class="h">
+ <p><b>One tile is one turn</b>The stones lie on the way in the order in which they were played, each with its number. Every tenth turn is darker.</p>
+ <p><b>Up is good for you</b>The way climbs when you gain and falls when you lose. A step down at your own stone is a mistake.</p>
+ <p><b>The arrow is you</b>The stones up to here are on the board now. The see-through ones are still to come in this try.</p>
+ <p><b>The ways in front are other tries</b>One leaves wherever another stone was tried. The stone at its end says on which turn that try was over.</p>
+ <p><b>+5 is a better stone</b>Nobody has tried it yet. It hangs as much higher as it is better, in points. There it pays to fork.</p>
+ <p><b>Who paints this</b>The Verilog of the map's circuit, running in your browser. It counts the turns too. Where the tiles lie still comes from a script, not yet from the program in the chip.</p>
+</section>
+<section class="b">
+ <p><b>The board stays flat</b>It is the board of the turn you stand on. The colour says whose land it is. Land that moves is not decided: there the next stone counts most.</p>
+ <p><b>See-through stones</b>They were tried from here. The number is what each one gives away.</p>
+ <p><b>A strip is a player</b>You are on the left, the computer on the right, each in the colour of its stones. A strip is as long as the board has points, 361: two rows of pixels are one point.</p>
+ <p><b>A line is what a turn cost</b>It is cut out of the strip of the one who lost the points, in the colour of the one who won them. The thicker, the more points. A cut as high as one row of the board is 19 points.</p>
+ <p><b>The difference is the lead</b>What one loses, the other wins. So one strip is cut deeper than the other by exactly the lead. Its number stands at the foot of the one who leads.</p>
+ <p><b>Press L</b>The last line turns grey, the turn is taken back. Go on until the thickest line on your strip is grey: on that board another stone pays most.</p>
+ <p><b>Who paints this</b>The Verilog of the screen's circuit, running in your browser. Which rows are lines still comes from a script, not yet from the program in the chip.</p>
+</section>
+<script src="game.js"></script>
+<script>
+{
+const F=Forks,P=361,$=i=>document.getElementById(i),ctx=$("c").getContext("2d"),img=ctx.createImageData(800,720),glass=new Uint32Array(img.data.buffer),still=matchMedia("(prefers-reduced-motion: reduce)"),wait=t=>new Promise(r=>setTimeout(r,t));
+/* the recorded tries, with everything that the computer would have read ahead by now */
+const bytes=s=>Int8Array.from(atob(s),c=>c.charCodeAt(0)),none=new Int8Array(P),g=new Game.Play(F.BOARDS,{you:1,level:6,given:0,open:6}),m=g.m;
+SESSION.forEach(([up,move,lead,other,chance,ideas,land,then],b)=>{if(b){if(m.here!==up)m.goto(up);g.play(move)}m.saw(b,lead,chance,ideas,bytes(land));m.sawOther(b,other,bytes(then))});
+SESSION.forEach((_,b)=>(OPTIONS[b]??[]).forEach(([v,lead])=>{if(!m.ways(b).some(w=>m.point(w)===v))m.think(b,F.AHEAD+m.ideas(b).indexOf(v),v,lead,0,[],none,P)}));
+/* the 15th try, right after a stone that cost much */
+m.goto(591);m.step(125);let on=null,board=true,hand=180;
+/* the circuits: several copies, each in a thread of its own. The Verilog is fetched and compiled once. The first copy brings its script into the browser's cache, then the others start */
+const many=Math.max(2,Math.min(10,(navigator.hardwareConcurrency||4)-2)),waits=new Map();let id=0,painters=[];
+const verilog=fetch("circuits.wasm").then(r=>r.arrayBuffer()).then(b=>WebAssembly.compile(b)),hire=()=>new Promise((done,fail)=>{const w=new Worker("painter.js");w.onerror=fail;verilog.then(module=>w.postMessage({module}),fail);
+  w.onmessage=()=>{w.onmessage=e=>{waits.get(e.data.id)(e.data.out);waits.delete(e.data.id)};done(w)}}),hired=hire().then(async w=>[w,...await Promise.all(Array.from({length:many-1},hire))]);
+const ask=(w,order)=>new Promise(done=>{waits.set(++id,done);w.postMessage({id,...order})}),show=()=>{ctx.putImageData(img,0,0);$("load").style.display="none"};
+/* the map: every copy paints a piece of the picture. The camera runs along the way from where you stood */
+const paint=q=>Promise.all(painters.map((w,i)=>{const from=720*i/many|0,to=720*(i+1)/many|0;return ask(w,{tiles:q.tiles,view:Hill.view(q),from,to}).then(o=>glass.set(o,from*800))})).then(show);
+const place=()=>new Hill.Hill(g,on);
+async function map(old){const h=place(),[x,y]=h.eye,dx=old?x-old[0]:0,dy=old?y-old[1]:0,n=still.matches||!(dx||dy)?1:Math.max(3,Math.min(12,Math.ceil(Math.hypot(dx,dy)/36)));say(h);for(let i=1;i<=n;i++){const t=(1-i/n)**1.6;await paint(h.tiles(Math.round(dx*t),Math.round(dy*t)))}}
+/* the board of the turn on which you stand. Its land moves as in the chip, sixty steps a second: every copy counts them all, and they take turns in painting */
+let order=null,words=null,last=0,until=0,moving=null,turn=0;
+const mark=()=>((hand/19|0)<<17|hand%19+1<<12|(words.when??31)<<7|(g.who.you===2?2:0))>>>0;
+function look(all){const b=m.here;if(all){const ideas=m.ideas(b),l=on===null?null:{ideas,on,pages:ideas.map((v,k)=>m.ways(b).find(w=>m.point(w)===v)??m.ahead(b,F.AHEAD+k,v))},p=m.point(b),from=p<P?p:180,then=m.land(b,F.THEN);if(l)hand=ideas[on];words=Cells.board(g,l);
+    order={places:Uint32Array.from(words.c),land:Uint32Array.from(m.land(b),(v,i)=>(v&255)<<8|then[i]&255),rows:Uint32Array.from(words.rows),source:(from/19|0)<<5|from%19}}
+  order={...order,scene:mark()};say();until=performance.now()+9000;moving??=frames().finally(()=>{moving=null;if(board&&order)look()})}
+async function frames(){const due=[],next=async()=>{const a=await due.shift();if(board){glass.set(a);show()}};
+  while(board&&(order||!document.hidden&&!still.matches&&performance.now()<until)){const now=performance.now(),o=order??{};order=null;const pictures=o.places?still.matches?170:last?3:40:Math.max(1,Math.min(8,Math.round((now-last)*.06)));last=now;
+    const mine=turn++%many;painters.forEach((w,i)=>{const a=ask(w,{...o,pictures,blind:i!==mine});if(i===mine)due.push(a)});if(due.length>many/2)await next();await wait(Math.max(0,50-(performance.now()-now)))}
+  while(due.length)await next()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&board&&!moving)look()});
+/* in words, for everybody who has to learn to read it */
+const points=v=>{const n=Math.round(Math.abs(v)/10);return n===1?"1 point":n+" points"},leads=v=>Math.round(Math.abs(v)/10)?v>0?`you lead by ${points(v)}`:`you are ${points(v)} behind`:"it is an even game",upper=s=>s[0].toUpperCase()+s.slice(1);
+function way(h){const q=h.me,b=q.b,n=m.get(b,F.DEEP),l=h.lead(b);if(q.k>=0)return`Turn ${n+1}: nobody has tried this stone. It is ${points(q.h-q.from)} better than ${h.kids(b).length>1?"everything you tried":"the one you played"}.`;if(!b)return`The empty board: ${leads(l)}.`;
+  const mine=m.by(b)===g.who.you,tried=m.ways(m.get(b,F.UP)).length,a=[g.over(b)?`Turn ${n}, the end of this try: ${leads(l)}.`:mine?`Turn ${n}, your stone. ${h.gave(b)<5?"It gave nothing away":`It gave away ${points(h.gave(b))}`}: ${leads(l)}.`:`Turn ${n}, the computer's stone: ${leads(l)}.`];
+  if(tried>1)a.push(`${tried} stones were tried here.`);const v=h.cells.get(q.u*4096+q.v-1+2048);if(v?.k>=0)a.push("Up: a better one that nobody has tried.");return a.join(" ")}
+/* whose is the point under your mark? */
+function marked(){const b=m.here,s=g.who.you===1?1:-1,now=s*m.land(b)[hand],then=s*m.land(b,F.THEN)[hand],v=(now+then)/2,open=Math.abs(now-then)>64,c=g.board().g[hand],mine=c===g.who.you,good=mine?v:-v;
+  if(!c)return"Your mark is on free ground"+(open?": whoever plays next decides whose it is.":v>96?" that is yours.":v>32?" that leans to you.":v>-32?" that is nobody's yet.":v>-96?" that leans to the computer.":" that is the computer's.");
+  return`Your mark is on a stone of ${mine?"yours":"the computer's"}`+(open?": whoever plays next decides if it lives.":good>64?" that stands safely.":good>-64?" that is not safe.":" that is as good as dead.")}
+/* what this turn has cost, and where that stands beside the board */
+function cost(){if(!m.at)return"";const[a,b]=[m.line[m.at-1],m.here].map(k=>Cells.whole(m.num(k,F.LEAD))),n=Math.abs(b-a);if(!n)return"This turn cost nobody a point. ";const mine=(b<a?1:2)===g.who.you;return`This turn cost ${mine?"you":"the computer"} ${points(10*n)}: the last full line on the ${mine?"left":"right"}. `}
+function say(h=place()){const b=m.here,n=m.get(b,F.DEEP),s=board&&on===null?`${b?`The board on turn ${n}`:"The empty board"}: ${leads(h.lead(b))}. ${cost()}${marked()}`:way(h);$("say").textContent=s;$("c").setAttribute("aria-label",s)}
+/* the buttons */
+const KEY={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",l:"l",r:"r",x:"x",Enter:"start"},PAD={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},B={},queue=[];let busy=true,held=null,since=0;
+document.querySelectorAll("button[data-k]").forEach(b=>B[b.dataset.k]=b);
+const newest=()=>{const p=m.point(m.here);hand=p<P?p:180};
+async function act(k){const old=place().eye;
+  if(k==="x"){board=!board;document.body.classList.toggle("board",board);last=0;await moving;if(board)newest()}
+  else if(k==="start"){g.change();on=null;document.body.classList.toggle("white",g.who.you===2)}
+  else if(PAD[k]&&board){const[x,y]=PAD[k],c=hand%19+x,r=(hand/19|0)+y,left=on!==null;if(c<0||c>18||r<0||r>18)return;hand=r*19+c;on=null;look(left);return wait(60)}
+  else if(PAD[k]){const q=place().go(...PAD[k]);if(!q)return;on=Hill.stand(g,q)}
+  else{const at=m.at;if(on!==null){if(k==="r")return;on=null}else{m.step(at+(k==="r"?1:-1));if(at===m.at)return}newest()}
+  if(board){look(true);await wait(140)}else await map(k==="start"||k==="x"?null:old)}
+const again=()=>held&&held!=="x"&&held!=="start"&&performance.now()-since>340?held:null;
+async function go(){if(busy)return;busy=true;try{let k;while(k=queue.shift()??again())await act(k)}finally{busy=false}}
+const down=k=>{if(held===k)return;held=k;since=performance.now();B[k].classList.add("on");if(queue.length<(board?12:3))queue.push(k);go();setTimeout(go,350)},up=k=>{B[k].classList.remove("on");if(held===k)held=null};
+addEventListener("keydown",e=>{const k=KEY[e.key.length===1?e.key.toLowerCase():e.key];if(!k||e.metaKey||e.ctrlKey||e.altKey)return;if(k==="start"&&e.target.tagName==="BUTTON")return;e.preventDefault();if(!e.repeat)down(k)});
+addEventListener("keyup",e=>{const k=KEY[e.key.length===1?e.key.toLowerCase():e.key];if(k)up(k)});
+addEventListener("blur",()=>{for(const k in B)up(k)});
+for(const k in B){const b=B[k];b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);down(k)};b.onpointerup=b.onpointercancel=()=>up(k);b.onclick=e=>{if(!e.detail){down(k);up(k)}}}
+newest();say();hired.then(all=>{painters=all;if(!board)return map();look(true);return wait(140)}).then(()=>{busy=false;go()},()=>{$("load").textContent="The circuits could not be loaded in this browser. Please load the page again."});
+}
+</script></body></html>

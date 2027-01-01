@@ -71,7 +71,7 @@
         },
         {
             "name": "Console_topEntity_theWalker.v",
-            "sha256": "74ca44f06c3fe813fc321a7f63d5035f79bd0e91342b5b240ffbf57f7de968cf"
+            "sha256": "895fa7aea39031b533671bce461e164d7318a24d9db7d0a230e9cbafbb72a141"
         },
         {
             "name": "Console_topEntity_ram_3.v",
@@ -91,14 +91,14 @@
         },
         {
             "name": "console.v",
-            "sha256": "9c820205e4962dce2943b55e76088a7c9f9ff03f6a3a32f1c708791a5c667fe4"
+            "sha256": "f8c38249dd5ea1e94f62ffd13e354c1425e3028da5aa3b8f3bfd00c61e2de99f"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "16954405015f021d9475abb6113583aa56b407f8fd34c94ca26175b72144c2c8",
+    "hash": "3fc572cdb05aa9a03c64d7cb4a129def5e10ebab60881c98ddf4a2dcebe7c204",
     "top_component": {
         "name": "console",
         "ports_flat": [
@@ -178,6 +178,13 @@
                 "direction": "in",
                 "is_clock": false,
                 "name": "maze_dq_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "maze2_dq_in",
                 "type_name": "[15:0]",
                 "width": 16
             },
@@ -303,6 +310,62 @@
             {
                 "direction": "out",
                 "is_clock": false,
+                "name": "cut",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "where",
+                "type_name": "[10:0]",
+                "width": 11
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "row",
+                "type_name": "[1:0]",
+                "width": 2
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "lays",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "floor",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "tile",
+                "type_name": "[29:0]",
+                "width": 30
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "on_map",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "view",
+                "type_name": "[29:0]",
+                "width": 30
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
                 "name": "maze_a",
                 "type_name": "[5:0]",
                 "width": 6
@@ -339,6 +402,20 @@
                 "direction": "out",
                 "is_clock": false,
                 "name": "maze_ce1",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce2",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce3",
                 "type_name": "",
                 "width": 1
             },

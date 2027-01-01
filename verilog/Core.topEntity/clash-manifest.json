@@ -6,26 +6,29 @@
         "Core_topEntity_ram_3",
         "Core_topEntity_ram_1",
         "Core_topEntity_ram_2",
+        "Core_topEntity_ram_10",
         "Core_topEntity_ram_11",
-        "Core_topEntity_ram_12",
         "Core_topEntity_ram_0",
         "Core_topEntity_theNetwork",
         "Core_topEntity_trueDualPortBlockRamWrapper_0",
         "Core_topEntity_trueDualPortBlockRamWrapper_1",
-        "Core_topEntity_ram_14",
         "Core_topEntity_ram_13",
+        "Core_topEntity_ram_12",
         "Core_topEntity_theWalker",
-        "Core_topEntity_ram_15",
+        "Core_topEntity_ram_14",
         "Core_topEntity_theRules",
         "Core_topEntity_ram_5",
         "Core_topEntity_ram_6",
         "Core_topEntity_theGame",
         "Core_topEntity_ram_8",
-        "Core_topEntity_ram_10",
-        "Core_topEntity_ram_17",
-        "Core_topEntity_ram_16",
-        "Core_topEntity_ram_9",
         "Core_topEntity_ram_7",
+        "Core_topEntity_ram_15",
+        "Core_topEntity_ram_17",
+        "Core_topEntity_ram_20",
+        "Core_topEntity_ram_19",
+        "Core_topEntity_ram_16",
+        "Core_topEntity_ram_18",
+        "Core_topEntity_ram_9",
         "Core_topEntity_theScreen",
         "Core_topEntity_trueDualPortBlockRamWrapper_2",
         "pocket_core"
@@ -107,12 +110,12 @@
             "sha256": "3e86e7c47df7999aaae479fcd43497b70d40dc416ed9a6c97725dd5b1c92ed94"
         },
         {
-            "name": "Core_topEntity_ram_11.v",
-            "sha256": "81c141b369a202f4c3c5480b17de2e1d0221fe04157aaff4e01796eb327e8ed8"
+            "name": "Core_topEntity_ram_10.v",
+            "sha256": "099bd9feedfbd5a23fd566be65630373e7069ae6905d8b0d408419a2eaed7c76"
         },
         {
-            "name": "Core_topEntity_ram_12.v",
-            "sha256": "5654c3bce0cdaac11db127560dbd312873151b69a0ecaaf2326b309935a64df2"
+            "name": "Core_topEntity_ram_11.v",
+            "sha256": "0767f7b209961505e62d17f2dddb41ea3b469e438acd8263f27db9bdef07cdac"
         },
         {
             "name": "Core_topEntity_ram_0.v",
@@ -120,7 +123,7 @@
         },
         {
             "name": "Core_topEntity_theNetwork.v",
-            "sha256": "82f5b97859db75a47aecbe34527a73e15ae5061db63657b83cba72b7c5e6a0bd"
+            "sha256": "67ddf3d03e56764cd3fa7579ebffcc0174eb53674083e324bf518f908d030ad9"
         },
         {
             "name": "Core_topEntity_trueDualPortBlockRamWrapper_0.v",
@@ -131,24 +134,24 @@
             "sha256": "b49cda5c99573231580f2a8739376845b5cf9c8a6e2a54500d8a5359aa32fe1d"
         },
         {
-            "name": "Core_topEntity_ram_14.v",
-            "sha256": "c9a9d22480752b661f3110c075999ac0344816a280bb269baaebd3889d934224"
+            "name": "Core_topEntity_ram_13.v",
+            "sha256": "84131153ce2635769601d01126ca557571a1a04316cb63bfeefdce692436382e"
         },
         {
-            "name": "Core_topEntity_ram_13.v",
-            "sha256": "f5d1cc3d277782c151458772e4e3c444bf6cf7cd4694c8cad9a322da65a585c8"
+            "name": "Core_topEntity_ram_12.v",
+            "sha256": "95196cca4e11ae07500dcea7ad30b4445a7d9f0fd8f873077b7eeb0ba24b1c68"
         },
         {
             "name": "Core_topEntity_theWalker.v",
-            "sha256": "368f19c12b760c72c4b0bac4c85138d055319b285a1d10ab2edacb2d8be491b5"
+            "sha256": "dd0bb016e419b1588a55938e2d78b885e94655e6d873b8724269e54873857204"
         },
         {
-            "name": "Core_topEntity_ram_15.v",
-            "sha256": "32703105ab537cd7464bec8f92c8538bc03d53243706a40ca474045a7a9ea454"
+            "name": "Core_topEntity_ram_14.v",
+            "sha256": "e3cd3bae8e78fde60d600914db12077c6bec217404be9df4991fec09e30d282c"
         },
         {
             "name": "Core_topEntity_theRules.v",
-            "sha256": "ffab9e877b98e6eff626ffa729f3fbc8377ad7dfac2ad63fabb0ba9342ed44ee"
+            "sha256": "ad3da66b231bd728dfbe81c889956a406d8d406f16014fb1adfff18e6ba2ebfa"
         },
         {
             "name": "Core_topEntity_ram_5.v",
@@ -160,35 +163,47 @@
         },
         {
             "name": "Core_topEntity_theGame.v",
-            "sha256": "8bd622c794c68d7b738035d5fb937e3afedc82b0bcf5336158f3d7bf506d1967"
+            "sha256": "934d70edf6551f887064a087ecf58819271412bd6c5089a530661cc1f0a8252b"
         },
         {
             "name": "Core_topEntity_ram_8.v",
-            "sha256": "f2aca7ee045a0db70bb336e4c1d13656f4aa5585bc9692fbce5e46a72980f47b"
-        },
-        {
-            "name": "Core_topEntity_ram_10.v",
-            "sha256": "ab2ee53d5c2bf66819c159265df2806ff807b30e3dd68037d2c7f01536158ad0"
-        },
-        {
-            "name": "Core_topEntity_ram_17.v",
-            "sha256": "e89fce4e2965e7c3be5c2089c3255a7f75b86321c59050de2fc628f9eef41688"
-        },
-        {
-            "name": "Core_topEntity_ram_16.v",
-            "sha256": "31682635408373a4d6985c1a6cb51cd7a11b6616fd3c6f2b4b2746ff16eda6f8"
-        },
-        {
-            "name": "Core_topEntity_ram_9.v",
-            "sha256": "883b108baa002858145e6032fe8d0e35e9e4b3237ce310559d49cefa5ef68746"
+            "sha256": "6033586738f3fc05629651b06bda5e1fd484f374cc6b8e7c984dc4718d0c2559"
         },
         {
             "name": "Core_topEntity_ram_7.v",
-            "sha256": "4e4bfece53ce8173b7aed18f75165c2ba556aebef9ade6346ef19e171ae411a3"
+            "sha256": "fecdc31df3b86f4891f2c1564efcabf958198bdd748079a641982e1eec2e5ad5"
+        },
+        {
+            "name": "Core_topEntity_ram_15.v",
+            "sha256": "35b15e0644e61af91952a8eab8225d48543d0d18b67b98a19dcbc744828b30a1"
+        },
+        {
+            "name": "Core_topEntity_ram_17.v",
+            "sha256": "9414d4d35311af43d27407c2a7969027b54bd682c54ef12e242743dca923c8d9"
+        },
+        {
+            "name": "Core_topEntity_ram_20.v",
+            "sha256": "fabc1f623e0e36a07ac5c47489d8fffb0de5deb92aa7c6cc50e545a0fa77bda6"
+        },
+        {
+            "name": "Core_topEntity_ram_19.v",
+            "sha256": "aad87a2cc28fdbf6bc7acadadbdddbb002f9ed8a6e4ccec334bc23c7064f85c5"
+        },
+        {
+            "name": "Core_topEntity_ram_16.v",
+            "sha256": "a307da74176dd383130c1df0460889a8e8ac9219f260a113c3b8fa61b56f2ae9"
+        },
+        {
+            "name": "Core_topEntity_ram_18.v",
+            "sha256": "b78a1c4cc41a9a429d38bdc4bf8e1921b5302df58fac3e82e59a53bceabd3c2c"
+        },
+        {
+            "name": "Core_topEntity_ram_9.v",
+            "sha256": "f55cf758911c8bee9caa4d65f262e3e6d2bb58e6030f3642c0a8425a48079094"
         },
         {
             "name": "Core_topEntity_theScreen.v",
-            "sha256": "c3d49eb37372367acaf7331298d5bac5b7741d4d17abfa37c7422a68b00cdad4"
+            "sha256": "eb8f31dd01c486537f3ad689a6f6426def6ee6cc615ed1296eba9a112257e1fd"
         },
         {
             "name": "Core_topEntity_trueDualPortBlockRamWrapper_2.v",
@@ -196,14 +211,14 @@
         },
         {
             "name": "pocket_core.v",
-            "sha256": "2712939da81bdedb6980345c1c790ca5a9bec37a85bad27580406d3cea25556f"
+            "sha256": "a62004611faa9d7c28dc83ae915a1b2149f03f30be568d45f093415205459d4c"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "38ae2e08ef60d03378bb5350040ee14b5564d88b7c9e75d985788b189440600e",
+    "hash": "29ef1d46a2f5bbd4a6fa58b3467d543ec9ccc720ba949c3a4776d2a8df0ac28b",
     "top_component": {
         "name": "pocket_core",
         "ports_flat": [
@@ -291,6 +306,13 @@
             {
                 "direction": "in",
                 "is_clock": false,
+                "name": "maze2_dq_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
                 "name": "dram_dq_in",
                 "type_name": "[15:0]",
                 "width": 16
@@ -369,6 +391,20 @@
                 "direction": "out",
                 "is_clock": false,
                 "name": "maze_ce1",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce2",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce3",
                 "type_name": "",
                 "width": 1
             },

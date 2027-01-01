@@ -23,6 +23,8 @@ set_instance_assignment -name FAST_INPUT_REGISTER ON -to dram_dq[*]'
   for k in 0:10:3 1:9:0; do l=${k#*:}; echo "set_location_assignment CLKCTRL_G${l%:*} -to \"core_top:ic|clocks:our_clocks|altera_pll:pll|outclk_wire[${k%%:*}]~CLKENA0\""
     echo "set_location_assignment PLLOUTPUTCOUNTER_X54_Y${l#*:}_N1 -to \"core_top:ic|clocks:our_clocks|altera_pll:pll|general[${k%%:*}].gpll~PLL_OUTPUT_COUNTER\""; done
   for p in 'dram_a[*]' 'dram_ba[*]' dram_ras_n dram_cas_n dram_we_n 'dram_dq[*]'; do echo "set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to $p"; done
+  # the game's two memory chips share their wires, but not their pins, and those lie far apart: each pin gets a copy of the register in its own cell
+  for k in 0 1; do for p in "a[*]" "dq[*]" adv_n ce0_n ce1_n oe_n we_n; do echo "set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to cram${k}_$p"; done; echo "set_instance_assignment -name FAST_OUTPUT_ENABLE_REGISTER ON -to cram${k}_dq[*]"; done
   for f in core/core_top.v core/core_bridge_cmd.v core/clocks.v; do echo "set_global_assignment -name VERILOG_FILE $f"; done
   for f in "$W"/game/*.v; do echo "set_global_assignment -name VERILOG_FILE game/$(basename "$f")"; done; } > "$W/ap_core.qsf"
 # Analogue's timing file already reads ours: naming it twice would count it twice
@@ -40,6 +42,7 @@ echo "step 4 of 4, writing the file for the Pocket"; q quartus_asm ap_core > asm
 grep -E "Logic utilization|Total registers|Total RAM Blocks|Total DSP Blocks|Total PLLs|Total pins" output_files/ap_core.fit.summary
 awk -F';' '/Summary +;$/{t=$2} NF==5 && $3+0<0 && $2 !~ /Clock/ {split(t,w," "); print "NOT GOOD: " w[1] " chip at " w[3] ", " tolower(w[5]) " of" $2 "is short by" $3 "ns"; b=1} END{if(!b) print "no signal too late or too early, on a slow or a fast chip, at 0 and 85 degrees"}' output_files/ap_core.sta.rpt
 { grep -qE 'outclk_wire\[0\] .*GCLK10 ' output_files/ap_core.fit.rpt && grep -qE 'outclk_wire\[1\] .*GCLK9 ' output_files/ap_core.fit.rpt; } || echo "NOT GOOD: the memory's clocks do not run over their two lines"
-grep -hE "^Warning.*(Ignored|unconstrained|332060|332174)" sta.log | head
+grep -hE "^Warning.*(Ignored|unconstrained|332060|332174)" sta.log | sort -u | head
+python3 ../../../tools/contents.py .
 # the Pocket wants the bits of every byte the other way round
 python3 -I -c "import sys; t=bytes(int(f'{i:08b}'[::-1],2) for i in range(256)); open('bitstream.rbf_r','wb').write(open('output_files/ap_core.rbf','rb').read().translate(t))" && ls -la bitstream.rbf_r | awk '{print $5, "bytes:", $9}' && python3 ../../../tools/room.py

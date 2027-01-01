@@ -1,21 +1,23 @@
--- | The game itself: the Pocket's buttons and the memory chip with the maze on one side, the screen on the other, the rules inside and the network beside it.
+-- | The game itself: the Pocket's buttons and the memory chips with the maze and the thoughts on one side, the screen on the other, the rules inside and the network beside it.
 --
--- What happens when a button is pressed, how the maze is kept and laid out, and what stands on the screen is a program ("Maze") for a small machine ("Walker"). Here is what it can ask and what it can tell,
+-- What happens when a button is pressed, how the maze is kept and its map laid out, and what stands on the screen is a program ("Maze") for a small machine ("Walker"). Here is what it can ask and what it can tell,
 -- each under a number of its own, and the three things that are too much work for it: the rules, the ear for the network's answer, and the ranking of all 361 points.
 module Console where
 
 import Clash.Prelude
 import Conv3x3 (Pocket)
-import Display (Paint (..), Scene (..))
+import Display (Scene (..))
+import qualified Display
 import Field (surely)
 import qualified Field
 import qualified Levels
 import Levels (levels)
-import Map (Board)
+import Map (Page)
 import Net (Pic (..), Row, points)
 import qualified Net (Place)
 import Pages (Wires, pages)
 import Parts
+import Screens (Paint (..), Told (..), nothing', untold)
 import Umpire (Colour (..), Do (..), Line, Out3, Shown (..), judge, spot')
 import Walker (Number, Port, walker)
 
@@ -29,7 +31,7 @@ data Sweep = Sweep { line, col :: Unsigned 5, waits' :: Unsigned 2, point :: Poi
 
 data C = C
   { pictures :: Unsigned 8, fresh, ranked, refusal, forBlack :: Bool                                -- pictures so far; what the network and the rules have said since they were asked; the network speaks for Black
-  , scene :: Scene, pair :: Unsigned 8, second :: Maybe (Point, (Field.Level, Field.Level)), level :: Levels.Level
+  , shown' :: Told, pair :: Unsigned 8, second :: Maybe (Point, (Field.Level, Field.Level)), level :: Levels.Level
   , sweep :: Maybe Sweep, five :: Vec 5 Point, passes :: Bool, ownB, ownW :: Point, rests :: (Bool, Number, Number) } deriving stock (Generic, Show) deriving anyclass NFDataX
 
 -- | What the network has said about a point: how surely it is whose, is it as good as settled, is it more than nothing.
@@ -42,30 +44,33 @@ console c h = (c'' { pictures = if picture h then pictures c + 1 else pictures c
  where
   s = rules h
   -- 1. WHAT THE PROGRAM TELLS
-  cut x = truncateB (pack x); byte n x = unpack (truncateB (pack (x `shiftR` n))) :: Field.Level
-  place x = unpack (cut x) :: (Unsigned 5, Unsigned 5)
-  nothing = Paint Nothing Nothing Nothing Nothing
+  low x = truncateB (pack x); byte n x = unpack (truncateB (pack (x `shiftR` n))) :: Field.Level
+  place x = unpack (low x) :: (Unsigned 5, Unsigned 5)
+  flat p = nothing' { piece = p }; none' = Display.nothing'; sees f = c0 { shown' = f (shown' c) }
   c0 = c { second = Nothing, refusal = no h || refusal c, rests = (False, 0, 0) }
   (c', ask, paint') = case told h of
-    Just (0, what, v) -> case cut what :: BitVector 3 of
-      0 -> (c0 { refusal = no h }, Just (NewGame (unpack (cut v))), nothing)
-      1 -> (c0 { refusal = no h }, Just (Play (spot v)), nothing)
-      2 -> (c0 { refusal = no h }, Just (Hurry (spot v)), nothing)
-      3 -> (c0 { fresh = False, forBlack = toMove s == Black }, Just Show, nothing)
-      _ -> (c0 { fresh = False, forBlack = toMove s == White }, Just ShowOther, nothing)
-    Just (1, a, v) -> (c0, Nothing, nothing { puts = Just (place a, unpack (pack v)) })
-    Just (2, a, _) -> (c0, Nothing, nothing { turn = Just (a /= 0) })
-    Just (3, a, v) -> (c0 { scene = (scene c) { you = place a, when = place v } }, Nothing, nothing)
-    Just (4, a, _) -> (c0 { scene = (scene c) { whiteYou = testBit a 0, thinking = testBit a 1 } }, Nothing, nothing)
+    Just (0, what', v) -> case low what' :: BitVector 3 of
+      0 -> (c0 { refusal = no h }, Just (NewGame (unpack (low v))), nothing')
+      1 -> (c0 { refusal = no h }, Just (Play (spot v)), nothing')
+      2 -> (c0 { refusal = no h }, Just (Hurry (spot v)), nothing')
+      3 -> (c0 { fresh = False, forBlack = toMove s == Black }, Just Show, nothing')
+      _ -> (c0 { fresh = False, forBlack = toMove s == White }, Just ShowOther, nothing')
+    Just (1, a, v) -> (c0, Nothing, flat none' { Display.puts = Just (place a, unpack (pack v)) })
+    Just (2, a, _) -> (c0, Nothing, flat none' { Display.turn = Just (a /= 0) })
+    Just (3, a, v) -> (sees (\t -> t { board = (board t) { you = place a, when = place v } }), Nothing, nothing')
+    Just (4, a, _) -> (sees (\t -> t { board = (board t) { whiteYou = testBit a 0, thinking = testBit a 1 }, onMap = testBit a 2 }), Nothing, nothing')
     -- two points at once: the second one goes to the screen a tick later
-    Just (5, a, v) -> (c0 { pair = pair c + 1, second = Just (unpack (pack (pair c, 1 :: Bit)), (byte 8 a, byte 8 v)) }, Nothing, nothing { lands = Just (unpack (pack (pair c, 0 :: Bit)), (byte 0 a, byte 0 v)) })
-    Just (6, a, v) -> (c0, Nothing, nothing { lands = Just (unpack (cut a), (byte 0 v, byte 0 v)) })
-    Just (7, a, _) -> (c0 { pair = 0 }, Nothing, nothing { heard = Just (place a) })
-    Just (8, a, _) -> (c0 { ranked = False, level = unpack (cut a), sweep = Just start, five = repeat none }, Nothing, nothing)
-    Just (9, a, v) -> (c0 { rests = (True, a, v) }, Nothing, nothing)
-    _              -> (c0, Nothing, nothing)
+    Just (5, a, v) -> (c0 { pair = pair c + 1, second = Just (unpack (pack (pair c, 1 :: Bit)), (byte 8 a, byte 8 v)) }, Nothing, flat none' { Display.lands = Just (unpack (pack (pair c, 0 :: Bit)), (byte 0 a, byte 0 v)) })
+    Just (7, a, _) -> (c0 { pair = 0 }, Nothing, flat none' { Display.heard = Just (place a) })
+    Just (8, a, _) -> (c0 { ranked = False, level = unpack (low a), sweep = Just start, five = repeat none }, Nothing, nothing')
+    Just (9, a, v) -> (c0 { rests = (True, a, v) }, Nothing, nothing')
+    -- a row of one of the two sides; a tile of the map, its first twenty bits and then the place and the last ten; and how the map is looked at
+    Just (10, a, v) -> (c0, Nothing, flat none' { Display.cut = Just (unpack (low a), unpack (low v)) })
+    Just (11, a, v) -> (c0, Nothing, nothing' { tile = Just (unpack (slice d19 d10 v), unpack (pack a ++# slice d9 d0 v)) })
+    Just (12, a, v) -> (sees (\t -> t { view = unpack (slice d11 d0 v ++# slice d17 d0 a) }), Nothing, nothing')
+    _              -> (c0, Nothing, nothing')
   spot v = let (l, k) = place v in if l == 31 then Nothing else Just (spot' (l, k))
-  paint = case second c of { Just q -> paint' { lands = Just q }; Nothing -> paint' }
+  paint = case second c of { Just q -> paint' { piece = (piece paint') { Display.lands = Just q } }; Nothing -> paint' }
 
   -- 2. THE RANKING
   start = Sweep 0 0 0 0 0 0 0 0 none 0 0 0 0
@@ -93,21 +98,21 @@ console c h = (c'' { pictures = if picture h then pictures c + 1 else pictures c
 -- | The game without its network and its screen.
 game
   :: forall dom. HiddenClockResetEnable dom
-  => Signal dom (BitVector 16) -> Signal dom Bool -> Signal dom (Maybe Net.Place) -> Signal dom Bool -> Signal dom Bool -> Signal dom (BitVector 16)
-     -- the buttons; a new picture begins; what the network writes, and is it done; the screen has not shown the last page yet; the wires of the memory chip
-  -> ( Signal dom (Maybe Out3), Signal dom Bool, Signal dom Scene, Signal dom Paint, Signal dom Wires, Signal dom (Bool, Number, Number) )
+  => Signal dom (BitVector 16) -> Signal dom Bool -> Signal dom (Maybe Net.Place) -> Signal dom Bool -> Signal dom Bool -> Signal dom (BitVector 16) -> Signal dom (BitVector 16)
+     -- the buttons; a new picture begins; what the network writes, and is it done; the screen has not shown the last page yet; what the two memory chips say
+  -> ( Signal dom (Maybe Out3), Signal dom Bool, Signal dom Told, Signal dom Paint, Signal dom Wires, Signal dom (Bool, Number, Number) )
      -- the position, look now; the screen; the wires; how much is left to do
-game buttons frame writes done showing wire = (put, sent, scene <$> c, paint, wires, rests <$> c)
+game buttons frame writes done showing wire wire' = (put, sent, shown' <$> c, paint, wires, rests <$> c)
  where
   c = register begin c'
-  begin = C 0 False False False False (Scene (31, 0) (31, 0) False False) 0 Nothing 1 Nothing (repeat none) False 0 0 (False, 0, 0)
+  begin = C 0 False False False False untold 0 Nothing 1 Nothing (repeat none) False 0 0 (False, 0, 0)
   (c', does) = unbundle (console <$> c <*> hears)
   (ask, paint) = unbundle does
   hears = Hears <$> shown <*> refused' <*> frame <*> isRising False done <*> gives <*> likes' <*> passing <*> (choose <$> odd' <*> owners) <*> (Levels.at <$> choice)
 
-  -- THE MACHINE, its memory chip, and what it can ask
+  -- THE MACHINE, its memory chips, and what it can ask
   (toChip, asked, gives) = theWalker fromChip answer
-  (fromChip, wires) = pages toChip wire
+  (fromChip, wires) = pages toChip wire wire'
   arg = truncateB . pack . snd <$> asked :: Signal dom (BitVector 9)
   answer = register 0 (says <$> asked <*> c <*> shown <*> bundle (buttons, showing, choice, sure') <*> bundle (owners, win, loss, lead))
   says (p, x) k s (b, busy, w, l) (o, v, q, z) = case p of
@@ -160,24 +165,27 @@ game buttons frame writes done showing wire = (put, sent, scene <$> c, paint, wi
 theRules :: HiddenClockResetEnable dom => Signal dom (Maybe Do) -> Signal dom (Unsigned 5) -> (Signal dom Shown, Signal dom (Maybe Out3), Signal dom Bool, Signal dom Bool)
 theRules ask l = let (shown, put, sent, refused', _) = judge ask l in (shown, put, sent, refused')
 {-# OPAQUE theRules #-}
-theWalker :: HiddenClockResetEnable dom => Signal dom (Maybe (BitVector 16)) -> Signal dom Number -> (Signal dom (Maybe (Board, Unsigned 9, Maybe (BitVector 16))), Signal dom (Port, Number), Signal dom (Maybe (Port, Number, Number)))
+theWalker :: HiddenClockResetEnable dom => Signal dom (Maybe (BitVector 16)) -> Signal dom Number -> (Signal dom (Maybe (Page, Unsigned 9, Maybe (BitVector 16))), Signal dom (Port, Number), Signal dom (Maybe (Port, Number, Number)))
 theWalker = walker
 {-# OPAQUE theWalker #-}
 
 topEntity
   :: Clock Pocket -> Reset Pocket -> Signal Pocket (BitVector 16) -> Signal Pocket Bool
-  -> Signal Pocket Bool -> Signal Pocket (Index 6) -> Signal Pocket Row -> Signal Pocket Value -> Signal Pocket Bool -> Signal Pocket Bool -> Signal Pocket (BitVector 16)
-  -> Signal Pocket ((Bool, Index 6, Row, Value, Bool, Bool), Scene, (Bool, (Unsigned 5, Unsigned 5), BitVector 20), (Bool, Point, (Field.Level, Field.Level)), (Bool, (Unsigned 5, Unsigned 5)), (Bool, Bool), Wires, (Bool, Number, Number))
-topEntity clk rst b f av ab ar ax d w q = withClockResetEnable clk rst enableGen (told' (game b f ((\ok k r x -> if ok then Just (T, k, r, x) else Nothing) <$> av <*> ab <*> ar <*> ax) d w q))
+  -> Signal Pocket Bool -> Signal Pocket (Index 6) -> Signal Pocket Row -> Signal Pocket Value -> Signal Pocket Bool -> Signal Pocket Bool -> Signal Pocket (BitVector 16) -> Signal Pocket (BitVector 16)
+  -> Signal Pocket ((Bool, Index 6, Row, Value, Bool, Bool), Scene, (Bool, (Unsigned 5, Unsigned 5), BitVector 20), (Bool, Point, (Field.Level, Field.Level)), (Bool, (Unsigned 5, Unsigned 5)), (Bool, Bool)
+                   , ((Bool, BitVector 11, Unsigned 2), (Bool, Unsigned 10, BitVector 30), (Bool, BitVector 30)), Wires, (Bool, Number, Number))
+topEntity clk rst b f av ab ar ax d w q q2 = withClockResetEnable clk rst enableGen (told' (game b f ((\ok k r x -> if ok then Just (T, k, r, x) else Nothing) <$> av <*> ab <*> ar <*> ax) d w q q2))
  where
-  told' (p, go, sc, o, wires, r) = (\p' g' s' o' w' r' -> (maybe (False, 0, 0, 0, False, g') (\(k, y, v, pic) -> (True, k, y, v, pic, g')) p', s'
-      , maybe (False, (0, 0), 0) (\(a, v) -> (True, a, pack v)) (puts o'), maybe (False, 0, (0, 0)) (\(a, v) -> (True, a, v)) (lands o'), maybe (False, (0, 0)) (True,) (heard o'), maybe (False, False) (True,) (turn o'), w', r')) <$> p <*> go <*> sc <*> o <*> wires <*> r
+  told' (p, go, sc, o, wires, r) = (\p' g' s' o' w' r' -> let t = piece o' in (maybe (False, 0, 0, 0, False, g') (\(k, y, v, pic) -> (True, k, y, v, pic, g')) p', board s'
+      , maybe (False, (0, 0), 0) (\(a, v) -> (True, a, pack v)) (Display.puts t), maybe (False, 0, (0, 0)) (\(a, v) -> (True, a, v)) (Display.lands t), maybe (False, (0, 0)) (True,) (Display.heard t), maybe (False, False) (True,) (Display.turn t)
+      , (maybe (False, 0, 0) (\(a, v) -> (True, pack a, v)) (Display.cut t), maybe (False, 0, 0) (\(a, v) -> (True, a, pack v)) (tile o'), (onMap s', pack (view s'))), w', r')) <$> p <*> go <*> sc <*> o <*> wires <*> r
 {-# ANN topEntity (Synthesize
   { t_name = "console"
-  , t_inputs = [ PortName "clk", PortName "rst", PortName "buttons", PortName "frame", PortName "answer", PortName "answer_bank", PortName "answer_row", PortName "answer_value", PortName "look_done", PortName "showing", PortName "maze_dq_in" ]
+  , t_inputs = [ PortName "clk", PortName "rst", PortName "buttons", PortName "frame", PortName "answer", PortName "answer_bank", PortName "answer_row", PortName "answer_value", PortName "look_done", PortName "showing", PortName "maze_dq_in", PortName "maze2_dq_in" ]
   , t_output = PortProduct "" [ PortProduct "" [ PortName "show", PortName "show_bank", PortName "show_row", PortName "show_value", PortName "show_picture", PortName "look" ]
                               , PortName "scene", PortProduct "" [ PortName "put", PortName "spot", PortName "place" ], PortProduct "" [ PortName "land", PortName "point", PortName "levels" ]
                               , PortProduct "" [ PortName "heard", PortName "source" ], PortProduct "" [ PortName "turn", PortName "with_page" ]
-                              , PortProduct "maze" [ PortName "a", PortName "dq_out", PortName "dq_drive", PortName "adv", PortName "ce0", PortName "ce1", PortName "oe", PortName "we" ]
+                              , PortProduct "" [ PortProduct "" [ PortName "cut", PortName "where", PortName "row" ], PortProduct "" [ PortName "lays", PortName "floor", PortName "tile" ], PortProduct "" [ PortName "on_map", PortName "view" ] ]
+                              , PortProduct "maze" [ PortName "a", PortName "dq_out", PortName "dq_drive", PortName "adv", PortName "ce0", PortName "ce1", PortName "ce2", PortName "ce3", PortName "oe", PortName "we" ]
                               , PortProduct "" [ PortName "rests", PortName "open", PortName "still" ] ] }) #-}
 {-# OPAQUE topEntity #-}

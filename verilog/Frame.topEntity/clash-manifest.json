@@ -58,14 +58,14 @@
         },
         {
             "name": "pocket_frame.v",
-            "sha256": "5dda648459765787d49a18554ee64291de67d08222d409c71fb52fa73478123e"
+            "sha256": "e8a1cf458e859f022e7f271bbf9996a2c4a4125c116078132ff0889f3a4fd98a"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "d596ba05c12dfea26575b515bbbba1d878ba7a6aacdfec01cd39a9393876e181",
+    "hash": "6c58df6682928b7b0b4a0ec6f52f85ce63165813641ddfb59145ff463b4af93e",
     "top_component": {
         "name": "pocket_frame",
         "ports_flat": [
@@ -173,6 +173,13 @@
             {
                 "direction": "in",
                 "is_clock": false,
+                "name": "maze2_dq_in",
+                "type_name": "[15:0]",
+                "width": 16
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
                 "name": "dram_dq_in",
                 "type_name": "[15:0]",
                 "width": 16
@@ -251,6 +258,20 @@
                 "direction": "out",
                 "is_clock": false,
                 "name": "maze_ce1",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce2",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "maze_ce3",
                 "type_name": "",
                 "width": 1
             },

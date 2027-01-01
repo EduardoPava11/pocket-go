@@ -2,9 +2,10 @@
     "components": [
         "Display_topEntity_ram_0",
         "Display_topEntity_ram_2",
+        "Display_topEntity_ram_5",
         "Display_topEntity_ram_4",
-        "Display_topEntity_ram_3",
         "Display_topEntity_ram_1",
+        "Display_topEntity_ram_3",
         "Display_topEntity_ram",
         "display"
     ],
@@ -69,16 +70,20 @@
             "sha256": "9042f8783088a16e745b3ec9a5a5226199c76a44311e1817c8b633119e86e252"
         },
         {
-            "name": "Display_topEntity_ram_4.v",
-            "sha256": "a9a161fa1fd6405c6562e760e4a94aeca3f8465e1ec43980bc77e83a458a27da"
+            "name": "Display_topEntity_ram_5.v",
+            "sha256": "c02e81d465ea0980be20439ea8c08c8efc2ed3114f384527101db4bb9c75e529"
         },
         {
-            "name": "Display_topEntity_ram_3.v",
-            "sha256": "06f8d56c9792d9628319af1dc2892b474555524d7727137cc6ca5e2a640f3014"
+            "name": "Display_topEntity_ram_4.v",
+            "sha256": "556c001c320514f9981b7a63ad60274b01d8043513481d7c1a94c941ea5908ce"
         },
         {
             "name": "Display_topEntity_ram_1.v",
             "sha256": "8f7d2be494daf236b952592dbc4666c3599606484dfe9092c0d052face8c9911"
+        },
+        {
+            "name": "Display_topEntity_ram_3.v",
+            "sha256": "3fa34c25ca88347b6cc04e2c52712a8d159f080cf6930ece673d34e25f629d2d"
         },
         {
             "name": "Display_topEntity_ram.v",
@@ -86,14 +91,14 @@
         },
         {
             "name": "display.v",
-            "sha256": "cbfc63da83554951e5e301e8a8bd22bc672b7e05ee3e5f48f48c19313ca6d97f"
+            "sha256": "44dde713ff52a9d09f28c99e25b567a9a8af9c5fbecdce1a39ba3d967936b611"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "dc6c66c7612e2f5b89f188bd9e2279297c65af032c1b4142c16c803745330176",
+    "hash": "11107388e80c55aa5e308164180f1a66ef9cd3687b8b63021593cbbbac91aac3",
     "top_component": {
         "name": "display",
         "ports_flat": [
@@ -203,6 +208,27 @@
                 "name": "scene",
                 "type_name": "[21:0]",
                 "width": 22
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "cut",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "where",
+                "type_name": "[10:0]",
+                "width": 11
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "row",
+                "type_name": "[1:0]",
+                "width": 2
             },
             {
                 "direction": "out",

@@ -3,7 +3,7 @@
 The parts are modules of their own in the Verilog (src/Core.hs, src/Console.hs), and that is what makes this table possible."""
 import os, sys
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); report = sys.argv[1] if sys.argv[1:] else TOP + "/quartus/work/pocket/output_files/ap_core.fit.rpt"
-PARTS = [("the network", "theNetwork", []), ("the rules of Go, with ladders", "theRules", []), ("the tree of moves", "topEntity_tree", []), ("the game: buttons, menu, levels, count", "theGame", ["theRules", "topEntity_tree"]),
+PARTS = [("the network", "theNetwork", []), ("the rules of Go, with ladders", "theRules", []), ("the small machine that runs the maze", "theWalker", []), ("the rest of the game: the maze's chip, levels, the count", "theGame", ["theRules", "theWalker"]),
          ("the screen", "theScreen", []), ("the memory chip's reader, and what joins the parts", "pocket_core:", ["theNetwork", "theGame", "theScreen"]), ("the frame: loading the file, the Pocket's side", "|apf_top", ["pocket_core:"])]
 CHIP = (18480, 73920, 308, 198)
 rows, on = {}, False

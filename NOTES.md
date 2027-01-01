@@ -4,71 +4,97 @@ The long version of the [README](README.md): what was built, how it was measured
 
 KataGo's neural network as a circuit for the Analogue Pocket. Haskell first (Clash), then Verilog, then assembly.
 
-**New on 2026-12-31: the board, the maze and the menu are circuits.** What this page calls a drawing further down (`design/forks`) is now in Verilog, with these changes: the strip left of the board is your own way through the maze; the strip on the right is a ruler with the lead if Black moves next and if White does; every try ends in a full stone with its points; a door marks the last board on a lost way where you still had a real chance. A small machine with 20 bit words (`src/Walker.hs`) runs the program in `src/Steps.hs` and `src/Maze.hs`; the maze lies in the first PSRAM (`src/Pages.hs`, 12 ticks a word; the timing is from the data sheet of its sister chip, Alliance AS1C4M16PL-70BIN). In Quartus: 13,382 of 18,480 logic units, 273 of 308 memory blocks, every signal in time; that build had one fault, mended since, in how often a held button repeats. `sh tools/maze.sh` holds the circuit to its model after every button, and every board it hands to the network to KataGo's own picture of it. `python3 tools/display.py` holds the screen to its model, pixel by pixel. `sh check.sh`, the whole core in a simulator and the tools `console.py`, `edges.py`, `forks.py`, `core.py`, `frame.py` still speak of the circuits before that and have to be mended.
+**Where it stands, 2027-01-01.** The whole game is one circuit (`src/Core.hs`), with both of its views: the board with its two sides, and the map of the game, turn by turn. In it are the buttons, a small machine that runs the game's program, the rules of Go, the network, the screen, the reader of the big memory chip and the way to the game's own two. Quartus, the chip maker's own program, puts it into Analogue's frame with the Pocket's real pins: it takes 14,510 of 18,480 logic units (ALMs, 79%), 290 of 308 memory blocks (94%), all 66 multiplier blocks and 21,991 registers, and no signal comes too late or too early, on a slow or a fast chip, at 0 and 85 degrees. The main clock could run at 84.8 MHz and needs 74.25; the memory reader's at 142.4 and needs 111.375. What Quartus put into the eight memories that start with something in them is, word for word, what the Verilog says (`tools/contents.py`). In a simulator that plays the Pocket the whole chip is switched on, gets the network's file through the bridge, and is played with the buttons. Every picture that was kept was worked out anew by the models and is the same in every pixel, and no chip on the board had a rule broken. **It has never run on a real Pocket.**
 
-**Where it stood before:** the whole 19 x 19 core is one circuit (`src/Core.hs`): buttons, game, rules, screen, network and memory reader. On 2026-12-30 it went through Quartus, the chip maker's own program, and it fits and is fast enough: in Analogue's frame and with the Pocket's real pins it takes 12,761 of 18,480 logic units (ALMs, 69%), 251 of 308 memory blocks (81%), all 66 multiplier blocks, 18,114 of 73,920 registers. The main clock can run at 80.5 MHz and needs 74.25; the memory reader's at 137.8 and needs 111.375. No signal comes too late or too early, on a slow or a fast chip, at 0 and 85 degrees. The network's in-between pictures now lie in the Pocket's memory chip, beside the network itself, and come and go a channel at a time (`src/Pictures.hs`). In a simulator one look at the board takes 60.0 million ticks, 0.81 seconds (0.76 with the memory at 148.5 MHz, 0.69 with the pictures inside the chip), and the core draws the network's own five favourites on the screen. Never yet on a Pocket. With the search and the levels added (estimates) it would take about 76% of the logic and 87% of the memory blocks; 16 of those blocks are delay lines that can move into spare logic, which makes it 82%. The weights at work are kept in two sets of 1,584 registers that always hold the same; one set would do, about 4% of the logic, if room gets short.
+Not in it yet:
 
-**Why the memory runs at 111.375 MHz:** the memory chip answers at most 5.5 ns after its clock and holds the answer 2.5 ns; a command must stand 2.0 ns before the clock and 1.0 ns after. (Data sheet of the same family: Alliance AS4C16M32MSA-6, December 2017.) Between a slow and a fast Pocket chip the way out and back differs by more than 3 ns. At 148.5 MHz a tick is 6.7 ns, and then no place of the memory's clock suits both: 1.1 ns are missing. At 111.375 MHz a tick is 9.0 ns, and with the memory's clock 4.77 ns after ours every wire has at least 0.47 ns to spare (`pocket/pocket.sdc`, `pocket/memory.tcl`). A look takes 6% longer, because the network mostly waits for its multipliers, not for the memory. Not known: the length of the copper between the two chips; 0.1 to 0.3 ns each way is allowed for.
+- The save. It is finished as a circuit (`src/Diary.hs`), but not wired up: when the core ends, the game is gone.
+- A search. The computer plays from a single look at each board, 0.81 seconds. While you think it reads ahead, and keeps what it has read.
 
-**What happens when the Pocket stops us:** its menu can stop and start the core at any moment. The network then finishes what it has the weights for, 1.3 ms at most in 480 stops. Only when the memory has been quiet does the game begin afresh, exactly between two pictures (`src/Frame.hs`). A fixed wait of 0.1 ms was not enough: in one stop of twelve the reader was still at work, and a new start could then leave a row of the memory chip open longer than it allows. The test found it. `test/tb_stop.v` stops the core 120 times, `test/tb_frame.v` eleven times.
+What only a real Pocket can tell:
+
+- How long the copper between the chips is. For the big memory chip 0.1 to 0.3 ns each way is allowed for, for the game's two chips 12 ns in all, and a read word has another 40 ns to spare (`tools/faults.mjs`: taken three ticks earlier it is still right, four ticks earlier it is not).
+- What another core has left behind in the two smaller memory chips. They keep their settings as long as they have power. Almost all of them do not matter for the slow and simple way we read and write (data sheet of the sister chip, note 8). Only a core that had told them to refresh just a part of themselves, or to sleep deeply, could hurt. None is known.
+- Whether the Pocket shows 800 x 720 pixel for pixel. Analogue's pages allow the size, and do not say how it gets onto the 1600 x 1440 of the screen.
+- In which order the Pocket starts things, and how long it waits for an answer. The pages do not say; the bench tries the order of Analogue's own example.
+
+Found on 2027-01-01, when all of the code was read again and everything was run again:
+
+- With both of the game's memory chips on the same registers the wires to their pins came 0.36 ns too late, and on the quickest chip one signal inside the network came 0.016 ns too early. Now every pin has a register in its own cell, and the placing is asked for more room.
+- Nobody had ever looked whether the program really arrives in the chip's memory. A simulator cannot tell: it reads the Verilog. It does arrive, and from now on every build is asked.
+- No test had ever come to the last pages of the two chips through the circuit: a game would need 8,192 thoughts for it. `test/PagesTest.hs` writes each address together with the 24 that differ from it in one wire.
+- The test of the joined screen looked at a pixel in only one of its two ticks. Now the colour has to stand in both.
+- When the oldest thought makes room for its own answer, the model of the game tied that page to itself. The chip did not. The model was mended; new made-up players had found it, two of two hundred.
+
+**Why the memory runs at 111.375 MHz:** the memory chip answers at most 5.5 ns after its clock and holds the answer 2.5 ns; a command must stand 2.0 ns before the clock and 1.0 ns after. (Data sheet of the same family: Alliance AS4C16M32MSA-6, December 2017.) Between a slow and a fast Pocket chip the way out and back differs by more than 3 ns. At 148.5 MHz a tick is 6.7 ns, and then no place of the memory's clock suits both: 1.1 ns are missing. At 111.375 MHz a tick is 9.0 ns, and with the memory's clock 4.77 ns after ours every wire has time to spare, 0.31 ns at the tightest in the chip of 2027-01-01 (`pocket/pocket.sdc`, `pocket/memory.tcl`). A look takes 6% longer, because the network mostly waits for its multipliers, not for the memory. Not known: the length of the copper between the two chips; 0.1 to 0.3 ns each way is allowed for.
+
+**What happens when the Pocket stops us:** its menu can stop and start the core at any moment. The network then finishes what it has the weights for, 1.3 ms at most in 480 stops. Only when the memory has been quiet does the game begin afresh, exactly between two pictures (`src/Frame.hs`). A fixed wait of 0.1 ms was not enough: in one stop of twelve the reader was still at work, and a new start could then leave a row of the memory chip open longer than it allows. The test found it. `test/tb_stop.v` stops the core 60 times and starts it again, and `test/play_stopped.txt` stops the whole chip in the middle of a look.
 
 **In a fresh copy from GitHub:** the Haskell, the Verilog and the tests of the rules are all there. Two test files are not, because of their size: `test/data19/net_tape.bin` (the network as the circuit reads it) and `net_writes.bin` (every number of a look). `python3 tools/katago.py tape test/data19` writes them again. The Python tools and the game on this Mac also need KataGo with its network from Homebrew, numpy and torch. KataGo's networks are the work of the KataGo project and are not in here; they come from katagotraining.org under their own licence.
 
-**Play the full game:** `sh pocket.sh` opens the 19 x 19 game in your browser, with the Pocket's whole screen (800 x 720, in colour) and all its buttons. The game and the screen are the circuits. The network's numbers come from the same whole number arithmetic on this Mac's graphics chip, in under a second a move, because the network circuit itself needs more than a minute a look here. Both give the same numbers (`sh check.sh all`). Ctrl C ends it.
-
-| Button | Key | |
-|---|---|---|
-| L, R | L, R | one move back, one on; hold to run. At a fork R goes along the way under the cursor, if you have put it there |
-| B with L, R | B with L, R | back to the last fork; on to the next, or to the end |
-| pad | arrows | the cursor; with B held, six points at a time |
-| A | A | play a stone. On an old board it is a new way, or, where a way with that stone is there already, a step along it |
-| B | B | tap: the cursor goes to the newest stone; closes the menu |
-| X, Y | X, Y | hold: whose land it is; hold: the computer's five ideas |
-| Select | S | at a fork: the cursor goes to the next way; with Y held: to the next of the five |
-| Start | Return | menu: PASS, GO (the computer plays your move), NEW as Black, NEW as White, LEV (left and right: the computer's level, 1 to 9) |
+**Play the full game:** `sh pocket.sh` opens the 19 x 19 game in your browser, with the Pocket's whole screen (800 x 720, in colour) and all its buttons. The game and the screen are the circuits, with two memory chips as strict as the real ones. The network's numbers come from the same whole number arithmetic on this Mac's graphics chip, in under a second a move, because the network circuit itself needs ten minutes a look here. Both give the same numbers (`sh check.sh network`). Ctrl C ends it. The keys: arrows for the pad, A, B, X, Y, L and R as they are called, S for Select, Return for Start. What they do stands below, under "The buttons".
 
 **Play on a handheld:** `sh simulator.sh` opens a handheld in your browser (port 8783), played with the keyboard, the mouse or a controller. "The new design" is the draft that was made before `design/forks`; "The Verilog" is the game circuit itself, as it is today. "Real size" shows it as big as a real Pocket's screen (66 mm wide). Searched on 2026-12-30: no ready-made tool was found that plays another person's Pocket core in a live window; the part underneath, Verilator, is the ready-made one.
 
 **What the Pocket's screen allows, and what we send** (Analogue's own pages): at most 800 x 720 in 24 bit colour, 47 to 61 pictures a second, a pixel clock of 1 to 50 MHz. We send 800 x 720 in 24 bit colour, 60.05 pictures a second at 37.125 MHz, so each of our pixels is 2 x 2 of the screen's 1600 x 1440. On the real screen a board point is 3.1 mm and the small letters 1.7 mm high. Not yet seen on a real Pocket.
 
-**The design language.** Everything on the screen is made of three things, and each asks one question.
+**The design language.** It is set up from the bottom: axioms, the words of Go, one measure, and only then the screens. A form is never chosen; it is what the axioms leave. `python3 tools/axioms.py` asks the pictures that the screen's Verilog paints of recorded games whether they keep axioms 2 to 4, and reads nothing but their pixels.
 
-| | It asks | What it is |
+| | Axiom | Where it comes from |
 |---|---|---|
-| the board | where? | 19 x 19 points and the lines between them |
-| the tree | what if? | every stone that was ever tried, and the way to it |
-| the colour | whose? | blue and amber: who owns a place; green and rose: whose stones reach it (`src/Field.hs`) |
+| 1 | Only Go. The screen says what the rules of Go speak of, all of it and nothing else | the rules in the wording of [Tromp and Taylor](https://tromp.github.io/go.html); [Mackinlay 1986](https://courses.ischool.berkeley.edu/i247/f05/readings/Mackinlay_APT_TOG86.pdf): a picture is a sentence, and it must say all the facts and only the facts |
+| 2 | One thing, one sign. Every word has a sign of its own, and no sign means two things | the first axiom of [Suh's axiomatic design](https://web.mit.edu/axiom/www/introduction.shtml): every function has its own means |
+| 3 | Same game, same picture. Another game, another picture: the screen can be read back | [Kindlmann and Scheidegger 2014](https://vis.cs.ucdavis.edu/vis2014papers/TVCG/papers/2181_20tvcg12-kindlmann-2346325.pdf), their first two principles |
+| 4 | What the game does, the picture does. A turn more is a mark more and moves no other one; a turn back takes it off; change the players' colours, and every pixel turns into its opposite | the same, the third principle |
+| 5 | The least. Of all the pictures that obey these four, the one with the fewest signs | Suh's second axiom: the least information |
 
-They share seven rules, so whoever can read one view can read the other:
+These five are set since 2027-01-01. Two things carry them on the screen, and nothing else does: shapes and gradients. A shape is a fact: a stone, a line, a strip, a step of the map, the four corners. It is there or it is not, and it says who, where and when. A gradient is a measure: the land runs from one player's colour into the other's, the walls of the map from their colour into nothing. It says whose, and how surely.
 
-1. One grid. A point, a stone and a number are 38 pixels wide, on the board, in the branching and beside them.
-2. A line is a way. On the board all lines are there. In the branching only those that were played: a missing line is a wall.
-3. Black and white are the two players and nothing else. Colour says whose a place is and nothing else. It decorates nothing, and it does not follow the levels.
-4. A full stone lies on this board. A stone you can look through does not: it is still to come, or another branch, or an idea of the computer, the larger the more it likes it.
-5. A number is points. On a stone: what that move gave away. Without a stone: the lead.
-6. Four corners are you: the point under your thumb, the board you stand on in the branching, and beside the board the end of the scale where your side sits.
-7. Swap the players, and every stone and every colour turns into its exact opposite.
+The rules of Go speak of five things. Each has one sign:
 
-**Two views, each on the whole screen** (`sh pocket.sh` plays the circuits; `sh design/forks.sh` the drawing that came before them). X changes from one to the other. The board is never shown small.
+| Word | It asks | Its sign |
+|---|---|---|
+| point | where? | a place on the 19 x 19 |
+| player | who? | black or white, and nothing else is ever black or white |
+| reach | whose? | colour: blue and amber for who owns a point, green and rose for whose stones reach it (`src/Field.hs`) |
+| turn | when? | the order along a way or a strip |
+| score | how much? | length; and a number where a length is hard to read |
 
-- The board takes the largest square, 720 x 720. The strip on its left looks back: the up to 19 moves that gave away most on the way here. The strip on its right looks ahead: the lead, where the game goes from here, and the branches of this board, up for Black, down for White.
-- The branching is the whole game as a maze. From left to right runs its time; every row is one try. The board's own colour circuit paints it: blue and amber say who was ahead on a board, green and rose how the tries from there ended. So violet is a place where Black was ahead and lost all the same: a place to go back to. Only a try that your side has won runs out at the right edge. That is the way out.
+Two more signs are not about Go but about you: four corners are where you are, and what you can look through is not on this board, or not yet.
+
+One measure. 19 x 19 points are 361. In the largest square a line of the board gets 38 rows of pixels, 2 x 19. So the side of the board is 2 x 361 rows: two rows are one point, a row of the board is 19 points, and a strip beside it is as long as the board has points.
+
+The sides (`src/Sides.hs`) follow. Beside the board there is no point, so nothing there can say where, and no colour can say whose. Player, turn and score are left, and a strip has one direction. So it is a row of lines in black and white, in the order of the turns, as thick as the score they moved: a barcode. Each strip is a player. What a turn costs them is a line in the other one's colour, for what one loses the other one wins; so one strip is cut deeper than the other by exactly the lead. In the 15 recorded tries these sums agree with the network's lead on every board, to the whole point. Of the 1,036 points that changed hands in the longest one, 1,000 did so on the turn of the one who lost them; the rest is the network changing its mind, never by more than 3 points at once.
+
+Where the screens still break an axiom:
+
+- The map says who leads twice, by the height of the way and by the colour of its walls (2).
+- A number is points everywhere but on the stones of the map: there it is the turn (2).
+- The newest stone on the board has a ring, a second sign for the turn (2).
+- The computer's five ideas, before it has thought them through, differ in size by how much it likes them: a sign for something the rules do not know (1).
+- When a player has lost more than 341 points, both strips move up by a whole row of the board (4). In the longest try that happens from turn 218 on.
+
+**Two views, each on the whole screen** (`sh pocket.sh` plays the circuits; `sh design/hill/build.sh open` puts the circuit of the screen into a page of its own). X changes from one to the other. The board is never shown small.
+
+- The board takes the largest square, 720 x 720. Beside it stand the two players and what every turn has cost them.
+- The map is the whole game, seen from above and from the side (`src/Hill.hs`). A tile of 64 x 32 pixels is one turn, with its stone on it. The next turn of a try lies to the right and down; across from it lies the same turn of the other tries. The ground is as high as your lead. What you can see through is still to come, or a better stone that nobody has tried, with the points it is better by. Every tenth turn is a little darker. Only the piece of the map round you is drawn: 1,024 tiles, 32 turns by 32.
+- Both are on one screen (`src/Screens.hs`). The beam goes over it once, both circuits answer for every pixel, and which one is seen changes only between two pictures.
 
 **The buttons** are the Pocket's own: pad, A, B, X, Y, L, R, Select, Start. The pad moves you, A does it, B goes back, X shows the other view, Y asks the computer, L and R walk through the time of the game, Select is the menu, Start changes sides.
 
-| | On the board | In the branching | In the menu |
+| | On the board | On the map | In the menu |
 |---|---|---|---|
-| Pad | moves the corners | along your try; up and down to the others | chooses, changes |
-| A | lays a stone, and the computer answers | to the board under the corners | takes it |
-| B tapped | the corners to the newest stone | back to where you were | back |
-| B held | with the pad six points at a time; with L and R to the last or next fork or mistake | bigger steps | |
-| X | the branching | the board | |
-| Y held | the computer's five ideas; the pad goes from one to the next | | |
+| Pad | moves the corners | left and right along your way, to the turns where something was decided; up and down to the same turn of another try, or onto a better stone that nobody has tried | chooses, changes |
+| A | lays a stone, and the computer answers | to the board of the place where you stand | takes it |
+| B tapped | the corners to the newest stone | back to where you came from | back |
+| B held | with the pad six points at a time; with L and R to the last or the next turn where the game parts or a better stone hangs | the same with L and R | |
+| X | the map | the board | |
+| Y | tapped: the corners to the stone the computer likes best. Held: you look ahead, the five ideas and the board after the one under the corners; the pad goes from one to the next | to the next better stone | |
 | L, R | a move back, a move on; held they run | the same | |
 | Select | the menu | the menu | back |
 | Start | the other side | the other side | on the page NEW GAME: begins it |
 
-The Analogue button between Select and Start stays the Pocket's own (sleep, its menu, its save states). A core can also give each button a name for the Pocket's own list of controls (`input.json`, up to 19 letters a name); `pocket/pack.py` leaves that empty until these buttons are in the circuit.
+The Analogue button between Select and Start stays the Pocket's own (sleep, its menu, its save states). Each button has a name in the Pocket's own list of controls (`input.json`, written by `pocket/pack.py`).
 
 **One game, two sides, and the levels as a guide:**
 
@@ -91,16 +117,16 @@ The Analogue button between Select and Start stays the Pocket's own (sleep, its 
 | Memory | What lies there | Taken | Can it run full? |
 |---|---|---|---|
 | SDRAM, 64 MB | the network from the start; its pictures in the last 32nd | 28.4 MB, always | no, nothing there grows |
-| first PSRAM, 16 MB | the maze: a page of 512 words for each board | 1 KB a board | after 16,383 boards. The longest of 24 measured sessions had 1,235 |
-| second PSRAM, 16 MB | nothing yet | | |
+| first PSRAM, 16 MB | the game with all its tries: a page of 512 words for each board. The last page is the map's own, a number for every turn | 1 KB a board | after 16,383 boards. The longest of 24 measured sessions had 1,235 |
+| second PSRAM, 16 MB | what the computer has thought: the boards after its five ideas and its answers to them, a page each | 1 KB a thought | never: after 16,383 thoughts the oldest make room. Every thought names the board it belongs to, so an old one is never taken for a new one |
 | SRAM, 256 KB | the save, word for word as it lies on the card | all of it | no: there is a line for every page |
-| in the chip, 385 KB | what is needed at the moment | 265 of 308 blocks (version 0.5.0) | no, it is dealt out when the chip is built |
+| in the chip, 385 KB | what is needed at the moment | 290 of 308 blocks | no, it is dealt out when the chip is built |
 
 - Two things in one place: an address is numbers side by side (board and word; copy, line and word), so no board can reach into the page of another.
 - Things that do not fit: the map says what has to fit, and the compiler checks it. With a wrong number there is no circuit. The network's reader (`src/Sdram.hs`) takes its addresses from the map already; the maze and the save will.
 - Something read before it was written: `node design/forks/test.mjs memory` fills the memory with rubbish and lets nobody read a word that was not written (40 made-up players, every step held to a plain tree).
 - Full: the game makes no new board and says so. Nothing old is written over.
-- In the circuit the maze lies in the first PSRAM as drawn here. Nothing is kept yet when it is switched off.
+- In the circuit both PSRAMs are used as drawn here. The SRAM is not wired up yet: nothing is kept when the core ends.
 
 **What was measured for the buttons and the levels**, with the draft before this one (`sh design/draft.sh`, port 8783: plain software with the real network):
 
@@ -139,26 +165,30 @@ Stones given are in the rules' circuit and tested. The levels are wired in since
 - `katago19.asm`: the 134 instructions on the tape, to read. This is the assembly of this machine.
 - `src/Umpire.hs`: the rules of Go for any board, a line at a time, with ladders and the 22 pictures and 19 numbers the network wants. 3,765 logic cells on 19 x 19, with the stones given.
 - `src/Both.hs`: those rules and the network in one circuit. While the network looks at a board, the rules prepare the next. It picks the network's favourite allowed move.
-- `src/Console.hs`: the game itself: buttons, the list of moves, walking back and forward, the computer's turn, the five ideas, the count at the end. The rules are inside it.
-- `src/Core.hs`: everything in one circuit, with the Pocket's memory pins on one side and the pixels on the other. `test/tb_core.v` runs it, `python3 tools/core.py` reads the picture.
+- `src/Console.hs`: the game without its network and its screen: what the small machine may ask and tell, the rules, the order of the moves the network likes, the count at the end.
+- `src/Walker.hs`, `src/Steps.hs`, `src/Maze.hs`: the small machine (20 bit words, 32 registers, three ticks a step), the language it is written in, and its program: what every button does, the game with all its tries, the reading ahead, and everything that is painted. 3,729 of 4,096 steps. `sh tools/words.sh . out.txt` writes the program out, and `tools/maze.mjs` can run it without the circuit.
+- `src/Pages.hs`: the way to the game's two memory chips, 12 ticks a word. Timing from the data sheet of the sister chip, Alliance AS1C4M16PL-70BIN.
+- `src/Core.hs`: everything in one circuit, with the memory chips' pins on one side and the pixels on the other.
 - `src/Frame.hs`: what stands between the core and the Pocket: the network's file on its way into the memory chip, counted and summed; the buttons; the start; the picture's marks and colours; NETWORK FILE WRONG and MEMORY FAULT.
 - `pocket/`: `core_top.v` (Analogue's template with the game in it), `clocks.v` (all clocks from the Pocket's 74.25 MHz), `tape.vh` (length and sum of the network's file), `pocket.sdc` (what the wires to the memory chip must keep), `sh pocket/build.sh` (Quartus with the real pins), `python3 pocket/pack.py` (the SD card), `sh pocket/simulate.sh` (the test below), `fetch.sh` (Analogue's own files, always the same version).
-- `test/tb_frame.v`: plays the Pocket: wakes the core up, hands over the 27.7 MB through the bridge, opens the Pocket's menu, presses A, starts again; the memory chip hangs on wires that take time. `test/clocks_model.v` stands in for the clocks. `python3 tools/frame.py` reads the pictures.
+- `test/tb_frame.v`: plays the Pocket: wakes the core up, hands over the 27.7 MB through the bridge, opens the Pocket's menu, presses the buttons, stops the core and lets it go on; all three memory chips hang on wires that take time. What the player does stands in `test/play_*.txt`. `test/clocks_model.v` stands in for the clocks. While it runs it writes down, tick by tick, what the game tells the screen inside the chip. Out of that `python3 tools/frame.py` works out every kept picture anew, with the whole past of its colours; and `tools/framed.mjs` plays the same buttons on the model of the game, with KataGo's own numbers, and holds every word to it.
 - `src/Levels.hs`: how the computer plays weaker: some chance added to how much it likes each move.
-- `src/Display.hs`: the full screen, 800 x 720. No picture is stored.
-- `src/Field.hs`, `src/Influence.hs`: the colour space and the land; the influence of the stones, 81 walks along the lines. `python3 tools/field.py` holds them to whole numbers, pixel by pixel.
+- `src/Display.hs`: the board and the menu, 800 x 720. `src/Sides.hs`: the two strips. `src/Hill.hs`: the map. `src/Screens.hs`: all of it on one screen. No picture is stored: every pixel is worked out while the beam is on its way to it. `tools/display.py`, `tools/hill.py` and `tools/screens.py` hold them to their models, pixel by pixel.
+- `src/Field.hs`, `src/Influence.hs`: the colour space and the land; the influence of the stones, 81 walks along the lines. `tools/field.py` is their model in whole numbers.
 - `src/Map.hs`: the map of all memories, checked by the compiler. `src/Diary.hs`: the save. `tools/diary.mjs` and `test/diary.cpp` hold it to the save of `design/forks`.
 - `game/pocket.cpp`, `game/pocket.py`, `game/pocket.html`: the Pocket on this Mac: they run the two circuits, pass the buttons in and show the picture. They know no Go.
 - `src/Board.hs`: the one file that sets the board's size.
-- `src/Shapes.hs`: stones, digits and letters. `src/Screen.hs`: the older, smaller screens, 160 x 144 and 320 x 288.
+- `src/Letters.hs`: the digits and letters of the full screen. `src/Shapes.hs`: those of the older, smaller screens (`src/Screen.hs`, 160 x 144 and 320 x 288, not in the chip), and of the two lines the frame can show.
 - `design/map.html`: the map of the full 19 x 19 game: what each part takes, where everything lives, the order of building.
 - `verilog/`: what Clash makes from it. Never edit by hand.
 - `sh verilog.sh Core`: Haskell to Verilog, for one circuit.
 - `quartus/`: Quartus in Docker. `sh quartus/all.sh` waits for Altera's two files in Downloads (`QuartusLiteSetup-25.1std.0.1129-linux.run` and `cyclonev-25.1std.0.1129.qdz`, 3.2 GB together, a free Altera sign-in is needed), checks them against Altera's sums, installs them and runs the 19 x 19 core, first two parts of it, then the whole. Installed since 2026-12-30, in the Docker volume `pocket-quartus`. By hand: `sh quartus/compile.sh` (the whole core, about 14 minutes). It works in `quartus/work/`, says what the core takes and how fast it can run, and names every signal limit that is not met.
+- `tools/contents.py`: holds the lists that Quartus writes of the memories' starting contents to the Verilog. `pocket/build.sh` asks it at the end.
 - `tools/for_quartus.py`: makes the Verilog ready for Quartus: plain names (Haskell's names crash it) and a note that puts the rules' 22 little memories into the chip's small memories. `tools/harsh.py`: makes those memories give wrong numbers in the tick right after a writing, because the chip promises nothing there and neither the simulator nor Quartus says so. The circuit must still be right.
 - `python3 tools/katago.py tape test/data19`: writes the tape, three boards and every number the circuit must write (half a minute, 170 MB; needs KataGo's network from Homebrew). `python3 tools/katago.py measure`: does it still play like KataGo.
 - `python3 tools/rules.py`: writes the tests for the rules. `python3 tools/ladders.py`, `python3 tools/against.py`: hold the ladders and the circuit's play to KataGo itself. `python3 tools/screen.py`: boards for the screen, and pictures of what it drew.
-- `python3 tools/console.py 30 1`: a made-up player presses the buttons through a game; every board and every picture is read back. `python3 tools/console.py record 20`: a whole recorded game, to the last pass and the count.
-- `python3 tools/edges.py late`: A pressed at 24 moments while the rules are busy. `python3 tools/edges.py full`: a game of 511 moves, all the list can hold. `python3 tools/edges.py levels`: levels chosen in the menu, 720 games; do the computer's stones fall as often as the formula says, and does GO still play the favourite. (Once with 19,200 games at levels 1, 3, 5 and 7: within 1.8 in 100 of the formula everywhere.)
-- `sh check.sh`: about ten minutes (`all`: about 25), all on 19 x 19. The rules, two kos, giving up on a ladder, the stones given; a whole look with the memory chip's real timing, every number; the first layers with a slow tape and with pictures that dawdle; the full game with its buttons and pictures, a late press, a full list of moves; the levels, the screens, the colours, the tree of moves, the save, no wire that runs in a circle; 42 faults that must be caught (a few more with `all`); and what the whole core takes (Yosys, an estimate and too rosy: it said 55% where Quartus said more). `all` adds three real boards through rules and network together, the game circuit wired to the real network circuit, the whole core in one circuit, and two whole games.
+- `sh tools/maze.sh`: made-up players press the Pocket's buttons on the game's circuit, and after each one the screen's words, the corners and every word of both memory chips must be the model's (`design/forks/pocket.js`). In the last games KataGo itself answers, and every board that the circuit hands to it must be exactly KataGo's own picture of that board. `tools/maze.mjs` does the same with the program alone, two hundred players in a minute.
+- `node tools/faults.mjs program` (or `circuits`, `sides`, `axioms`): plants one fault at a time, 66 in all, and sees whether the tests find it.
+- Left over from the game before, and not used any more: `src/Tree.hs`, `tools/console.py`, `forks.py`, `edges.py`, `tree.py`, `core.py`, `pictures.py`, `test/TreeTest.hs`, `joined.cpp`, `field.cpp`, `tb_core.v`, `tb_screen.v`, `docs/maze.png`.
+- `sh check.sh`: everything, in parts that also run alone (`sh check.sh screen`): is the Verilog what the Haskell says; the network, every number of a look, with slow memories, and stopped in the middle; the rules, ladders, kos, stones given, and the levels; the game against its model and against KataGo; the screen, pixel by pixel; the save. Two parts only run when they are named: `faults` (about an hour) and `pocket`, the whole chip in the simulated Pocket (several hours).
 - Play with the circuit in GHCi: `sh play.sh`, then for example `onBoard (Tag 0 8 True True)`

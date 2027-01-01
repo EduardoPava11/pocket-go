@@ -7,36 +7,36 @@ module Core_topEntity_ram_13
     ( // Inputs
       input wire  \c$s'1_does1_bindCsr  // clock
     , input wire  \c$s'1_does1_bindCsr_0  // reset
-    , input wire [4:0] eta2
-    , input wire [25:0] eta3
+    , input wire [9:0] eta2
+    , input wire [30:0] eta3
 
       // Outputs
     , output reg signed [19:0] result
     );
   wire signed [19:0] w0;
-  wire [4:0] wa0;
+  wire [9:0] wa0;
   wire  c$app_arg;
-  wire [24:0] a1;
+  wire [29:0] a1;
 
   // blockRamU begin
-  reg signed [19:0] result_RAM [0:32-1];
+  reg signed [19:0] result_RAM [0:1024-1];
 
 
   always @(posedge \c$s'1_does1_bindCsr ) begin : result_blockRam
     if (c$app_arg) begin
-      result_RAM[($unsigned({{(64-5) {1'b0}},wa0}))] <= w0;
+      result_RAM[($unsigned({{(64-10) {1'b0}},wa0}))] <= w0;
     end
-    result <= result_RAM[($unsigned({{(64-5) {1'b0}},eta2}))];
+    result <= result_RAM[($unsigned({{(64-10) {1'b0}},eta2}))];
   end
   // blockRamU end
 
-  assign w0 = eta3[25:25] ? $signed(a1[19:0]) : ({20 {1'bx}});
+  assign w0 = eta3[30:30] ? $signed(a1[19:0]) : ({20 {1'bx}});
 
-  assign wa0 = eta3[25:25] ? a1[24:20] : ({5 {1'bx}});
+  assign wa0 = eta3[30:30] ? a1[29:20] : ({10 {1'bx}});
 
-  assign c$app_arg = eta3[25:25] ? 1'b1 : 1'b0;
+  assign c$app_arg = eta3[30:30] ? 1'b1 : 1'b0;
 
-  assign a1 = eta3[24:0];
+  assign a1 = eta3[29:0];
 
 
 endmodule

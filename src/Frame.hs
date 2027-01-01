@@ -54,9 +54,9 @@ topEntity
   -> Signal Host Bool -> Signal Host Bool -> Signal Host Bool                           -- the game may run; all files are here; the Pocket's own menu is open
   -> Signal Host (BitVector 16)                                                         -- the buttons
   -> Signal Pocket Address -> Signal Pocket (Unsigned 32)                               -- how long the network's file must be, in 16 bit numbers, and their sum
-  -> Signal Pocket (BitVector 16) -> Signal Fast Half                                   -- what the two memory chips say
-  -> (Signal Host Bool, Signal Pocket Video, Signal Pocket Pages.Wires, Signal Fast Wires)      -- ready for files; the picture; the wires of the maze's chip, and of the network's
-topEntity host clk fast locked wr addr word runs complete menu keys len total maze din = (ready, picture, mazePins, pins)
+  -> Signal Pocket (BitVector 16) -> Signal Pocket (BitVector 16) -> Signal Fast Half   -- what the memory chips say: the maze's, the thoughts', the network's
+  -> (Signal Host Bool, Signal Pocket Video, Signal Pocket Pages.Wires, Signal Fast Wires)      -- ready for files; the picture; the wires of the game's two chips, and of the network's
+topEntity host clk fast locked wr addr word runs complete menu keys len total maze maze2 din = (ready, picture, mazePins, pins)
  where
   off :: Reset Host
   off   = resetSynchronizer host (unsafeFromActiveLow locked)
@@ -99,12 +99,12 @@ topEntity host clk fast locked wr addr word runs complete menu keys len total ma
   press = over 0 (withClockResetEnable host off enableGen (register 0 ((\m k -> if m then 0 else k) <$> menu <*> keys)))
   trouble = inP (register Fine ((\a r b -> if a && not r then WrongFile else if b then BadMemory else Fine) <$> alive <*> right <*> bad))
   (place, picture) = inP (video trouble pixels)
-  (pixels, sums, mazePins, pins) = Core.topEntity clk fast rst rstF press came (fst <$> held') (snd <$> held') (inP (register False ((\a r n -> a && r && n == 2) <$> alive <*> right <*> phase))) len maze din
+  (pixels, sums, mazePins, pins) = Core.topEntity clk fast rst rstF press came (fst <$> held') (snd <$> held') (inP (register False ((\a r n -> a && r && n == 2) <$> alive <*> right <*> phase))) len maze maze2 din
 {-# ANN topEntity (Synthesize
   { t_name = "pocket_frame"
   , t_inputs = [ PortName "clk_host", PortName "clk", PortName "clk_fast", PortName "locked", PortName "bridge_wr", PortName "bridge_addr", PortName "bridge_wr_data"
-               , PortName "runs", PortName "complete", PortName "in_menu", PortName "keys", PortName "tape_len", PortName "tape_sum", PortName "maze_dq_in", PortName "dram_dq_in" ]
+               , PortName "runs", PortName "complete", PortName "in_menu", PortName "keys", PortName "tape_len", PortName "tape_sum", PortName "maze_dq_in", PortName "maze2_dq_in", PortName "dram_dq_in" ]
   , t_output = PortProduct "" [ PortName "ready", PortProduct "" [ PortName "rgb", PortName "de", PortName "vs", PortName "hs" ]
-                              , PortProduct "maze" [ PortName "a", PortName "dq_out", PortName "dq_drive", PortName "adv", PortName "ce0", PortName "ce1", PortName "oe", PortName "we" ]
+                              , PortProduct "maze" [ PortName "a", PortName "dq_out", PortName "dq_drive", PortName "adv", PortName "ce0", PortName "ce1", PortName "ce2", PortName "ce3", PortName "oe", PortName "we" ]
                               , PortProduct "" [ PortName "dram_a", PortName "dram_ba", PortName "dram_ras_n", PortName "dram_cas_n", PortName "dram_we_n", PortName "dram_dq_out", PortName "dram_dq_drive" ] ] }) #-}
 {-# OPAQUE topEntity #-}

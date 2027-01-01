@@ -18,18 +18,18 @@ small{font-size:14px;color:#9fb39a}
 @media(max-width:1000px){main{grid-template-columns:1fr 1fr}canvas{grid-column:1/-1;grid-row:1;width:min(800px,calc(100vw - 48px));margin:14px auto}.side{padding:0 8px}}
 </style></head><body><main>
 <div class="side left">
- <div class="row"><button class="long" data-k="l">L</button><small>one board back, hold to run. With B: to the last fork or door</small></div>
- <div><div class="pad"><button data-k="up" style="grid-area:1/2" aria-label="up">&#9650;</button><button data-k="left" style="grid-area:2/1" aria-label="left">&#9664;</button><i></i><button data-k="right" style="grid-area:2/3" aria-label="right">&#9654;</button><button data-k="down" style="grid-area:3/2" aria-label="down">&#9660;</button></div><small>arrow keys: your corners. In the maze: along your way, and up or down to the next try</small></div>
+ <div class="row"><button class="long" data-k="l">L</button><small>a move back, hold to run. With B: to the last turn where the game parts</small></div>
+ <div><div class="pad"><button data-k="up" style="grid-area:1/2" aria-label="up">&#9650;</button><button data-k="left" style="grid-area:2/1" aria-label="left">&#9664;</button><i></i><button data-k="right" style="grid-area:2/3" aria-label="right">&#9654;</button><button data-k="down" style="grid-area:3/2" aria-label="down">&#9660;</button></div><small>arrow keys: your corners. On the map: along your way, and up or down to another try</small></div>
  <div class="row"><button class="pill" data-k="select">Select</button><small>S key: the menu. Pass, new game, your side, level</small></div>
 </div>
 <canvas id="c" width="800" height="720" aria-label="The Pocket's screen"></canvas>
 <div class="side right">
- <div class="row"><button class="long" data-k="r">R</button><small>one board on; at a fork, along the way under your corners. With B: to the next fork or door</small></div>
+ <div class="row"><button class="long" data-k="r">R</button><small>a move on. With B: to the next turn where the game parts</small></div>
  <div class="four">
-  <div class="row"><button data-k="a">A</button><small>play a stone; on an old board that is a new way. In the maze: stand here</small></div>
-  <div class="row"><button data-k="b">B</button><small>to the newest stone. Hold: bigger steps. In the maze: back to where you came from</small></div>
-  <div class="row"><button data-k="x">X</button><small>the maze, and back to the board</small></div>
-  <div class="row"><button data-k="y">Y</button><small>hold: the computer's five ideas, the arrows go through them. In the maze: to the next door</small></div></div>
+  <div class="row"><button data-k="a">A</button><small>play a stone; on an old board that is a new try. On the map: go there</small></div>
+  <div class="row"><button data-k="b">B</button><small>to the newest stone. Hold: bigger steps. On the map: back to where you came from</small></div>
+  <div class="row"><button data-k="x">X</button><small>the map of the game, and back to the board</small></div>
+  <div class="row"><button data-k="y">Y</button><small>to the computer's best stone. Hold: you look ahead, the arrows go through its five ideas. On the map: to the next better stone</small></div></div>
  <div class="row"><button class="pill" data-k="start">Start</button><small>Return key: change sides</small></div>
 </div></main><div id="out">The game program has stopped. Start it again with: sh pocket.sh</div>
 <script>

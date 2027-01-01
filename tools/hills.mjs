@@ -1,0 +1,9 @@
+// The recorded games as maps, turn by turn, as design/forks/hill.js lays them out: for tools/hill.py. Usage: node tools/hills.mjs
+import{createRequire}from"module";const r=createRequire(import.meta.url),D="../design/forks/",G=r(D+"game.js"),F=r(D+"forks.js"),Z=r(D+"session.js"),O=r(D+"options.js"),H=r(D+"hill.js"),none=new Int8Array(361);
+/* the first n boards of the recording, and everything that the computer would have read ahead by now: what its ideas are worth. Only the numbers are needed here, not whose land */
+export function load(n,at,you=1){const g=new G.Play(F.BOARDS,{you,level:6,given:0,open:6}),m=g.m;for(let b=0;b<n;b++){const[up,move,lead,,chance,ideas]=Z[b];if(b){if(m.here!==up)m.goto(up);g.play(move)}m.saw(b,lead,chance,ideas,none)}
+  for(let b=0;b<n;b++)for(const[v,lead]of O[b]??[]){const k=m.ideas(b).indexOf(v);if(!m.ways(b).some(w=>m.point(w)===v))m.think(b,F.AHEAD+k,v,lead,0,[],none,361)}m.goto(n-1);if(at!==undefined)m.step(at);return g}
+export const scene=(name,g,on=null,...how)=>{const q=new H.Hill(g,on).tiles(...how);return{name,tiles:[...q.tiles],first:q.first,across:q.across,camera:q.camera,white:q.white}};
+if(process.argv[1].endsWith("hills.mjs")){const at=(...a)=>load(...a),walk=(g,...w)=>{let on=null;for(const[dx,dy]of w){const q=new H.Hill(g,on).go(dx,dy);if(q)on=H.stand(g,q)}return[g,on]};
+  process.stdout.write(JSON.stringify([scene("first_game",at(37,24)),scene("first_game_at_its_start",at(37,3)),scene("eleven_tries_at_a_fork",at(243,42)),scene("a_better_stone",...walk(at(243,49),[0,-1])),scene("another_way",...walk(at(243,43),[0,1],[0,1])),
+    scene("the_stone_that_won",at(592,80)),scene("the_start_of_all_tries",at(592,4)),scene("the_end",at(592,311)),scene("as_white",at(592,43,2)),scene("as_white_at_the_end",at(592,310,2)),scene("between_two_places",at(243,42),null,17,-23)]))}

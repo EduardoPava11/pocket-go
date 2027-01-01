@@ -5,17 +5,17 @@
 `timescale 100fs/100fs
 module Core_topEntity_theGame
     ( // Inputs
-      input wire  c$put_look_scene_paint_wires_bindCsr // clock
-    , input wire  c$put_look_scene_paint_wires_bindCsr_0 // reset
+      input wire  c$put_look_told_paint_wires_bindCsr // clock
+    , input wire  c$put_look_told_paint_wires_bindCsr_0 // reset
     , input wire [15:0] eta
     , input wire  eta1
     , input wire [36:0] eta2
     , input wire  eta3
     , input wire  eta4
-    , input wire [15:0] eta5
+    , input wire [31:0] eta5
 
       // Outputs
-    , output wire [156:0] result
+    , output wire [244:0] result
     );
   wire [1:0] c$game_$sbits1_arg0;
   wire [0:0] c$game_$sbits1_arg0_case_Shown;
@@ -24,7 +24,7 @@ module Core_topEntity_theGame
   wire [0:0] c$game_$sbits1_arg0_case_C_1;
   wire [4:0] p;
   wire [24:0] asked;
-  wire [111:0] result_0;
+  wire [112:0] result_0;
   reg signed [19:0] c$toChip_asked1_gives_app_arg = 20'sd0;
   wire signed [19:0] c$toChip_asked1_gives_case_alt;
   wire signed [19:0] c$toChip_asked1_gives_case_False;
@@ -50,7 +50,7 @@ module Core_topEntity_theGame
   wire signed [19:0] result_2;
   wire signed [19:0] c$toChip_asked1_gives_case_False_12;
   wire signed [16:0] d;
-  wire [16:0] eta7;
+  wire [16:0] eta8;
   reg signed [15:0] z = 16'sd0;
   wire signed [15:0] c$app_arg_3;
   wire signed [15:0] a1;
@@ -58,10 +58,10 @@ module Core_topEntity_theGame
   wire [2:0] b;
   wire [14:0] r;
   wire signed [15:0] v;
-  reg [16:0] c$eta7_case_alt;
-  wire [16:0] c$eta7_case_T;
-  wire [16:0] c$eta7_case_True;
-  wire [16:0] eta7_0;
+  reg [16:0] c$eta8_case_alt;
+  wire [16:0] c$eta8_case_T;
+  wire [16:0] c$eta8_case_True;
+  wire [16:0] eta8_0;
   reg signed [15:0] q = 16'sd0;
   wire signed [15:0] c$app_arg_5;
   wire signed [15:0] a1_0;
@@ -69,10 +69,10 @@ module Core_topEntity_theGame
   wire [2:0] b_0;
   wire [14:0] r_0;
   wire signed [15:0] v_0;
-  reg [16:0] c$eta7_case_alt_0;
-  wire [16:0] c$eta7_case_T_0;
-  wire [16:0] c$eta7_case_True_0;
-  wire [16:0] eta7_1;
+  reg [16:0] c$eta8_case_alt_0;
+  wire [16:0] c$eta8_case_T_0;
+  wire [16:0] c$eta8_case_True_0;
+  wire [16:0] eta8_1;
   reg signed [15:0] v_1 = 16'sd0;
   wire signed [15:0] c$app_arg_7;
   wire signed [15:0] a1_1;
@@ -80,28 +80,36 @@ module Core_topEntity_theGame
   wire [2:0] b_1;
   wire [14:0] r_1;
   wire signed [15:0] v_2;
-  reg [16:0] c$eta7_case_alt_1;
-  wire [16:0] c$eta7_case_T_1;
-  wire [16:0] c$eta7_case_True_1;
+  reg [16:0] c$eta8_case_alt_1;
+  wire [16:0] c$eta8_case_T_1;
+  wire [16:0] c$eta8_case_True_1;
   wire [8:0] wild;
   wire  c$wild_app_arg;
   wire signed [19:0] c$toChip_asked1_gives_case_C;
   wire [8:0] c$wild_case_C;
-  reg [317:0] c = {8'd0,   1'b0,   1'b0,   1'b0,   1'b0,   {{5'd31,   5'd0},   {5'd31,   5'd0},
-                                          1'b0,   1'b0},   8'd0,
- {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},   4'd1,
+  reg [348:0] c = {8'd0,   1'b0,   1'b0,   1'b0,   1'b0,   {{{5'd31,   5'd0},   {5'd31,   5'd0},
+                                           1'b0,   1'b0},   1'b0,   {{4'd0,
+                                                                      4'd0,
+                                                                      4'd0},
+                                                                     5'd0,
+                                                                     10'd0,
+                                                                     1'b0,
+                                                                     2'd0}},
+ 8'd0,   {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},   4'd1,
  {1'b0,140'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
  {9'd361,   9'd361,   9'd361,   9'd361,   9'd361},   1'b0,   9'd0,   9'd0,
  {1'b0,   20'sd0,   20'sd0}};
   wire [179:0] h;
-  wire [69:0] c$case_C;
+  wire [124:0] c$case_C;
+  wire [40:0] fresh1;
+  wire [30:0] pictures1;
+  wire [13:0] forBlack1;
   wire [1:0] refusal1;
   wire [10:0] ranked1;
-  wire [30:0] pictures1;
-  wire [317:0] \c' ;
-  wire [317:0] c$case_Sweep;
-  wire [317:0] c$case_False;
-  wire [317:0] result_3;
+  wire [348:0] \c' ;
+  wire [348:0] c$case_Sweep;
+  wire [348:0] c$case_False;
+  wire [348:0] result_3;
   wire [8:0] ownW1;
   wire [8:0] ownB1;
   wire [40:0] rests1;
@@ -111,8 +119,8 @@ module Core_topEntity_theGame
   wire [3:0] level1;
   wire [25:0] second1;
   wire [7:0] pair1;
-  wire [21:0] scene1;
-  wire  forBlack1;
+  wire [52:0] \shown'1 ;
+  wire  forBlack1_0;
   wire  refusal1_0;
   wire  ranked1_0;
   wire [8:0] c$app_arg_9;
@@ -127,7 +135,7 @@ module Core_topEntity_theGame
   wire [8:0] c$app_arg_12;
   wire  zero;
   wire  c$fresh;
-  wire  fresh1;
+  wire  fresh1_0;
   wire [7:0] c$case_Hears;
   wire  c$counts_app_arg;
   wire  c$counts_app_arg_0;
@@ -138,14 +146,14 @@ module Core_topEntity_theGame
   wire [140:0] sweep1_0;
   wire  c$fresh_0;
   wire [7:0] c$case_Hears_0;
-  wire [317:0] c$console_count_arg12;
-  wire [317:0] c$console_count_arg12_case_False;
+  wire [348:0] c$console_count_arg12;
+  wire [348:0] c$console_count_arg12_case_False;
   wire  c$console_count_arg12_passes;
   wire [44:0] c$console_count_arg12_five;
   wire [140:0] c$console_count_arg12_sweep;
   wire  done;
   wire [40:0] rests1_0;
-  wire  fresh1_0;
+  wire  fresh1_1;
   wire [8:0] ownW1_0;
   wire [8:0] ownB1_0;
   wire  passes1_0;
@@ -153,14 +161,14 @@ module Core_topEntity_theGame
   wire [3:0] level1_0;
   wire [25:0] second1_0;
   wire [7:0] pair1_0;
-  wire [21:0] scene1_0;
-  wire  forBlack1_0;
+  wire [52:0] \shown'1_0 ;
+  wire  forBlack1_1;
   wire  refusal1_1;
   wire  ranked1_1;
   wire [7:0] pictures1_0;
-  wire [416:0] result_7;
-  wire [416:0] \c$c'_ask_paint'_case_alt ;
-  wire [416:0] \c$c'_ask_paint'_case_False ;
+  wire [502:0] result_7;
+  wire [502:0] \c$c'_ask_paint'_case_alt ;
+  wire [502:0] \c$c'_ask_paint'_case_False ;
   wire [19:0] front_back;
   wire [0:0] back;
   wire [0:0] front;
@@ -191,33 +199,76 @@ module Core_topEntity_theGame
   wire [3:0] c$front_back_case_alt_6;
   wire [13:0] front_8;
   wire [13:0] c$front_back_case_alt_7;
-  wire [416:0] \c$c'_ask_paint'_case_False_0 ;
-  wire [416:0] \c$c'_ask_paint'_case_False_1 ;
-  wire [416:0] \c$c'_ask_paint'_case_False_2 ;
+  wire [502:0] \c$c'_ask_paint'_case_False_0 ;
+  wire [502:0] \c$c'_ask_paint'_case_False_1 ;
+  wire [502:0] \c$c'_ask_paint'_case_False_2 ;
   wire  \c$c'_ask_paint'_app_arg ;
   wire  \c$c'_ask_paint'_app_arg_0 ;
-  wire [416:0] \c$c'_ask_paint'_case_False_3 ;
-  wire [7:0] \c$c'_ask_paint'_app_arg_1 ;
-  wire [416:0] \c$c'_ask_paint'_case_False_4 ;
-  wire signed [7:0] \c$c'_ask_paint'_app_arg_2 ;
-  wire [416:0] \c$c'_ask_paint'_case_False_5 ;
+  wire  \c$c'_ask_paint'_app_arg_1 ;
+  wire [502:0] \c$c'_ask_paint'_case_False_3 ;
+  wire [7:0] \c$c'_ask_paint'_app_arg_2 ;
+  wire [502:0] \c$c'_ask_paint'_case_False_4 ;
   wire [4:0] b1;
   wire [4:0] a1_2;
   wire [9:0] a1_b1;
-  wire [416:0] \c$c'_ask_paint'_case_False_6 ;
-  wire [416:0] \c$c'_ask_paint'_case_False_7 ;
-  wire [416:0] result_8;
+  wire [502:0] \c$c'_ask_paint'_case_False_5 ;
+  wire [502:0] \c$c'_ask_paint'_case_False_6 ;
+  wire [502:0] \c$c'_ask_paint'_case_False_7 ;
+  wire [9:0] b1_0;
+  wire [0:0] a1_3;
+  wire [10:0] a1_b1_0;
+  wire [502:0] \c$c'_ask_paint'_case_False_8 ;
+  wire [29:0] front1_back;
+  wire [0:0] back_9;
+  wire [0:0] front1;
+  wire [7:0] front1_0;
+  wire [5:0] back_10;
+  wire [0:0] front1_1;
+  wire [1:0] back_11;
+  wire [8:0] front1_2;
+  wire [0:0] back_12;
+  wire [0:0] front1_3;
+  wire [1:0] back_13;
+  wire [1:0] c$front1_back_case_alt;
+  wire [9:0] back_14;
+  wire [9:0] c$front1_back_case_alt_0;
+  wire [6:0] front1_4;
+  wire [6:0] c$front1_back_case_alt_1;
+  wire [16:0] back_15;
+  wire [16:0] c$front1_back_case_alt_2;
+  wire [10:0] back_16;
+  wire [10:0] c$front1_back_case_alt_3;
+  wire [1:0] front1_5;
+  wire [1:0] c$front1_back_case_alt_4;
+  wire [12:0] front1_6;
+  wire [12:0] c$front1_back_case_alt_5;
+  wire [502:0] \c$c'_ask_paint'_case_False_9 ;
+  wire  onMap;
+  wire [21:0] board;
+  wire [29:0] front1_back_0;
+  wire [1:0] back_17;
+  wire [0:0] front1_7;
+  wire [9:0] front1_8;
+  wire [4:0] back_18;
+  wire [11:0] c$first;
+  wire [2:0] back_19;
+  wire [2:0] c$front1_back_case_alt_6;
+  wire [12:0] back_20;
+  wire [12:0] c$front1_back_case_alt_7;
+  wire [16:0] front1_9;
+  wire [16:0] c$front1_back_case_alt_8;
+  wire [502:0] result_8;
   wire [19:0] \c$c'_ask_paint'_app_arg_3 ;
-  wire [416:0] result_9;
-  wire [416:0] \c$c'_ask_paint'_case_False_8 ;
+  wire [502:0] result_9;
+  wire [502:0] \c$c'_ask_paint'_case_False_10 ;
   wire [24:0] \c$c'_ask_paint'_case_alt_0 ;
   wire [4:0] l;
   wire [4:0] c_0;
   wire signed [63:0] ds1;
   wire signed [63:0] c$ds1_app_arg;
-  wire  fresh1_1;
-  wire  forBlack1_1;
-  wire [416:0] \c$c'_ask_paint'_case_False_9 ;
+  wire  fresh1_2;
+  wire  forBlack1_2;
+  wire [502:0] \c$c'_ask_paint'_case_False_11 ;
   wire  \c$c'_ask_paint'_case_Shown ;
   wire [40:0] rests1_1;
   wire [8:0] ownW1_1;
@@ -228,40 +279,36 @@ module Core_topEntity_theGame
   wire [3:0] level1_1;
   wire [25:0] second1_1;
   wire [7:0] pair1_1;
-  wire [21:0] scene1_1;
+  wire [52:0] \shown'1_1 ;
   wire  refusal1_2;
   wire  ranked1_2;
   wire [7:0] pictures1_1;
-  wire [317:0] c0;
+  wire [348:0] c0;
   wire [8:0] ownW1_2;
   wire [8:0] ownB1_2;
   wire  passes1_2;
   wire [44:0] five1_2;
   wire [3:0] level1_2;
   wire [7:0] pair1_2;
-  wire [21:0] scene1_2;
-  wire  forBlack1_2;
+  wire [52:0] \shown'1_2 ;
+  wire  forBlack1_3;
   wire  ranked1_3;
-  wire  fresh1_2;
+  wire  fresh1_3;
   wire [7:0] pictures1_2;
   wire  \c$c'_ask_paint'_case_Shown_0 ;
-  wire signed [15:0] lastV1;
-  wire [8:0] bestV1;
-  wire [8:0] lastNo1;
-  wire [2:0] bestAt1;
-  wire [18:0] \turn'1 ;
-  wire signed [15:0] lastV1_0;
+  wire signed [15:0] onMap_0;
+  wire signed [15:0] board_0;
   wire [8:0] sweep1_2;
   wire [139:0] v_3;
   wire signed [15:0] ownB1_3;
   wire [8:0] five1_3;
   wire [2:0] second1_2;
   wire [18:0] pair1_3;
-  wire [18:0] scene1_3;
-  wire [18:0] forBlack1_3;
+  wire [18:0] \shown'1_3 ;
+  wire [18:0] forBlack1_4;
   wire [8:0] refusal1_3;
   wire [1:0] ranked1_4;
-  wire [4:0] fresh1_3;
+  wire [4:0] fresh1_4;
   wire [4:0] pictures1_3;
   wire  c$app_arg_13;
   wire signed [63:0] ds29_0;
@@ -271,10 +318,10 @@ module Core_topEntity_theGame
   wire [2:0] ds12;
   wire [19:0] c$ds12_app_arg;
   wire [19:0] c$ds12_app_arg_0;
-  wire signed [19:0] what;
-  wire [4:0] b1_0;
-  wire [4:0] a1_3;
-  wire [9:0] a1_b1_0;
+  wire signed [19:0] \what' ;
+  wire [4:0] b1_1;
+  wire [4:0] a1_4;
+  wire [9:0] a1_b1_1;
   wire [19:0] c$a1_b1_app_arg;
   wire signed [19:0] v_4;
   wire [78:0] shown;
@@ -307,17 +354,17 @@ module Core_topEntity_theGame
   wire signed [63:0] c$ds33_app_arg;
   wire  c$choice_case_C_0;
   wire  c$choice_case_Sweep_0;
-  wire [16:0] eta7_2;
+  wire [16:0] eta8_2;
   reg signed [15:0] result_13 = 16'sd0;
   wire signed [15:0] c$app_arg_14;
-  wire signed [15:0] a1_4;
+  wire signed [15:0] a1_5;
   wire  c$app_arg_15;
   wire [2:0] b_2;
   wire [14:0] r_2;
   wire signed [15:0] v_6;
-  reg [16:0] c$eta7_case_alt_2;
-  wire [16:0] c$eta7_case_T_2;
-  wire [16:0] c$eta7_case_True_2;
+  reg [16:0] c$eta8_case_alt_2;
+  wire [16:0] c$eta8_case_T_2;
+  wire [16:0] c$eta8_case_True_2;
   wire [116:0] result_14;
   wire [4:0] \c$shown1_put_sent_refused'_case_C ;
   wire [139:0] x1_0;
@@ -380,67 +427,71 @@ module Core_topEntity_theGame
   wire signed [19:0] x;
   wire  c$toChip_asked1_gives_case_scrut;
   wire signed [19:0] result_23;
-  reg [27:0] c$app_arg_16 = {6'd0,   16'b0000000000000000,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0};
-  wire [27:0] c$app_arg_17;
-  wire  second;
+  reg [29:0] c$app_arg_16 = {6'd0,   16'b0000000000000000,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,
+ 1'b0,   1'b0};
+  wire [29:0] c$app_arg_17;
+  wire [1:0] half;
   wire [15:0] c$says;
   wire  c$case_scrut_0;
   wire [15:0] c$case_At;
   wire [15:0] x_0;
   wire  writes;
-  wire  c$second_app_arg;
   reg [16:0] c$app_arg_18 = {1'b0,16'bxxxxxxxxxxxxxxxx};
   wire [16:0] c$case_At_0;
-  reg [15:0] h_0 = 16'b0000000000000000;
-  reg [43:0] now = {4'd0,   14'd0,   9'd0,   {1'b0,16'bxxxxxxxxxxxxxxxx}};
-  wire [43:0] c$now_app_arg;
+  wire [15:0] c$app_arg_19;
+  reg [15:0] b_4 = 16'b0000000000000000;
+  reg [15:0] a_1 = 16'b0000000000000000;
+  wire  c$app_arg_20;
+  reg [44:0] now = {4'd0,   15'd0,   9'd0,   {1'b0,16'bxxxxxxxxxxxxxxxx}};
+  wire [44:0] c$now_app_arg;
   wire [16:0] t_0;
   wire [8:0] w_0;
-  wire [13:0] b_4;
-  wire [43:0] c$now_case_At;
-  wire [43:0] c$now_case_False;
+  wire [14:0] b_5;
+  wire [44:0] c$now_case_At;
+  wire [44:0] c$now_case_False;
   wire  c$now_case_scrut;
   wire  c$now_case_scrut_0;
   wire [9:0] best_at;
   wire signed [15:0] c$s;
   wire [19:0] c$bv;
   wire [19:0] c$bv_0;
-  wire [1:0] c$eta7_case_alt_selection_2;
-  wire [1:0] c$eta7_case_alt_selection_6;
-  wire [1:0] c$eta7_case_alt_selection_10;
+  wire [1:0] c$eta8_case_alt_selection_2;
+  wire [1:0] c$eta8_case_alt_selection_6;
+  wire [1:0] c$eta8_case_alt_selection_10;
   wire [2:0] c$i_56;
   wire [44:0] c$vecFlat;
   wire [25:0] c_second;
   wire [140:0] c_sweep;
   wire [18:0] c$bv_1;
   wire [18:0] c$bv_2;
-  wire [4:0] c$i_103;
-  wire [2:0] c$i_114;
+  wire [4:0] c$i_115;
+  wire [2:0] c$i_126;
   wire [45:0] h_told;
   wire [19:0] c$bv_3;
   wire [19:0] c$bv_4;
   wire [19:0] c$bv_5;
   wire [19:0] c$bv_6;
   wire [19:0] c$bv_7;
+  wire [11:0] c$vec;
   wire [18:0] c$bv_8;
-  wire [4:0] c$i_176;
+  wire [4:0] c$i_198;
   wire [19:0] c$bv_9;
   wire [9:0] best_at_0;
-  wire [9:0] c$i_1209;
-  wire [5:0] c$vec;
-  wire [3:0] c$i_1227;
+  wire [9:0] c$i_1231;
+  wire [5:0] c$vec_0;
+  wire [3:0] c$i_1249;
   wire [95:0] c$vecFlat_0;
   wire [140:0] c_sweep_0;
   wire [18:0] c$bv_10;
-  wire [4:0] c$i_1231;
+  wire [4:0] c$i_1253;
   wire [140:0] c_sweep_1;
-  wire [1:0] c$eta7_case_alt_selection_14;
+  wire [1:0] c$eta8_case_alt_selection_14;
   wire [28:0] result_fun_arg;
   wire [140:0] c_sweep_2;
   wire [8:0] c$bv_11;
   wire signed [63:0] c$tte_rhs;
   wire [8:0] c$bv_12;
-  wire [7:0] c$i_1505;
+  wire [7:0] c$i_1527;
   wire signed [63:0] c$tte_rhs_0;
   wire  c$dtt_rhs;
   wire [8:0] c$bv_13;
@@ -453,27 +504,27 @@ module Core_topEntity_theGame
   wire [1:0] c$case_alt_selection_6;
   wire [14:0] c$bv_17;
   wire [140:0] \c'_sweep_1 ;
-  wire [13:0] c$bv_18;
-  wire [13:0] c$bv_19;
-  wire [13:0] c$bv_20;
+  wire [14:0] c$bv_18;
+  wire [14:0] c$bv_19;
+  wire [14:0] c$bv_20;
   wire [16:0] now_text;
   wire [16:0] now_text_0;
-  wire [13:0] c$bv_21;
-  wire [40:0] c$now_app_arg_selection_1;
+  wire [14:0] c$bv_21;
+  wire [41:0] c$now_app_arg_selection_1;
 
   assign result = {result_14[37:2],
-                   result_14[1:1],   c[305:284],   c$case_C,
+                   result_14[1:1],   c[336:284],   c$case_C,
                    c$app_arg_16};
 
   assign c$game_$sbits1_arg0 = c$toChip_asked1_gives_case_scrut ? (({(c$game_$sbits1_arg0_case_C),(c$game_$sbits1_arg0_case_Shown)})) : (({(c$game_$sbits1_arg0_case_C_1),(c$game_$sbits1_arg0_case_C_0)}));
 
   assign c$game_$sbits1_arg0_case_Shown = shown[78:78] ? 1'b1 : 1'b0;
 
-  assign c$game_$sbits1_arg0_case_C = c[307:307] ? 1'b1 : 1'b0;
+  assign c$game_$sbits1_arg0_case_C = c[338:338] ? 1'b1 : 1'b0;
 
-  assign c$game_$sbits1_arg0_case_C_0 = c[309:309] ? 1'b1 : 1'b0;
+  assign c$game_$sbits1_arg0_case_C_0 = c[340:340] ? 1'b1 : 1'b0;
 
-  assign c$game_$sbits1_arg0_case_C_1 = c[308:308] ? 1'b1 : 1'b0;
+  assign c$game_$sbits1_arg0_case_C_1 = c[339:339] ? 1'b1 : 1'b0;
 
   assign p = asked[24:20];
 
@@ -481,14 +532,14 @@ module Core_topEntity_theGame
 
   Core_topEntity_theWalker Core_topEntity_theWalker_result_0
     ( .result (result_0)
-    , .c$toChip_asked1_gives_bindCsr (c$put_look_scene_paint_wires_bindCsr)
-    , .c$toChip_asked1_gives_bindCsr_0 (c$put_look_scene_paint_wires_bindCsr_0)
+    , .c$toChip_asked1_gives_bindCsr (c$put_look_told_paint_wires_bindCsr)
+    , .c$toChip_asked1_gives_bindCsr_0 (c$put_look_told_paint_wires_bindCsr_0)
     , .eta (c$app_arg_18)
     , .eta1 (c$toChip_asked1_gives_app_arg) );
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : c$toChip_asked1_gives_app_arg_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : c$toChip_asked1_gives_app_arg_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       c$toChip_asked1_gives_app_arg <= 20'sd0;
     end else begin
       c$toChip_asked1_gives_app_arg <= c$toChip_asked1_gives_case_alt;
@@ -496,7 +547,7 @@ module Core_topEntity_theGame
   end
   // register end
 
-  assign c$toChip_asked1_gives_case_alt = (p == 5'd0) ? ($signed(({12'b000000000000,((c[317:310]))}))) : c$toChip_asked1_gives_case_False;
+  assign c$toChip_asked1_gives_case_alt = (p == 5'd0) ? ($signed(({12'b000000000000,((c[348:341]))}))) : c$toChip_asked1_gives_case_False;
 
   assign c$toChip_asked1_gives_case_False = (p == 5'd1) ? ($signed(({4'b0000,eta}))) : result_1;
 
@@ -552,11 +603,11 @@ module Core_topEntity_theGame
 
   assign d = ($signed({{(17-16) {v_1[16-1]}},v_1})) - ($signed({{(17-16) {q[16-1]}},q}));
 
-  assign eta7 = eta2[36:36] ? c$eta7_case_alt : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign eta8 = eta2[36:36] ? c$eta8_case_alt : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : z_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : z_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       z <= 16'sd0;
     end else if (c$app_arg_4) begin
       z <= c$app_arg_3;
@@ -564,11 +615,11 @@ module Core_topEntity_theGame
   end
   // register end
 
-  assign c$app_arg_3 = eta7[16:16] ? a1 : ({16 {1'bx}});
+  assign c$app_arg_3 = eta8[16:16] ? a1 : ({16 {1'bx}});
 
-  assign a1 = $signed(eta7[15:0]);
+  assign a1 = $signed(eta8[15:0]);
 
-  assign c$app_arg_4 = eta7[16:16] ? 1'b1 : 1'b0;
+  assign c$app_arg_4 = eta8[16:16] ? 1'b1 : 1'b0;
 
   assign b = eta2[33:31];
 
@@ -576,24 +627,24 @@ module Core_topEntity_theGame
 
   assign v = $signed(eta2[15:0]);
 
-  assign c$eta7_case_alt_selection_2 = eta2[35:34];
+  assign c$eta8_case_alt_selection_2 = eta2[35:34];
 
   always @(*) begin
-    case(c$eta7_case_alt_selection_2)
-      2'b10 : c$eta7_case_alt = c$eta7_case_T; // T
-      default : c$eta7_case_alt = {1'b0,16'bxxxxxxxxxxxxxxxx};
+    case(c$eta8_case_alt_selection_2)
+      2'b10 : c$eta8_case_alt = c$eta8_case_T; // T
+      default : c$eta8_case_alt = {1'b0,16'bxxxxxxxxxxxxxxxx};
     endcase
   end
 
-  assign c$eta7_case_T = (b == 3'd4) ? c$eta7_case_True : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_T = (b == 3'd4) ? c$eta8_case_True : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
-  assign c$eta7_case_True = (r == 15'd1083) ? {1'b1,v} : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_True = (r == 15'd1083) ? {1'b1,v} : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
-  assign eta7_0 = eta2[36:36] ? c$eta7_case_alt_0 : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign eta8_0 = eta2[36:36] ? c$eta8_case_alt_0 : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : q_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : q_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       q <= 16'sd0;
     end else if (c$app_arg_6) begin
       q <= c$app_arg_5;
@@ -601,11 +652,11 @@ module Core_topEntity_theGame
   end
   // register end
 
-  assign c$app_arg_5 = eta7_0[16:16] ? a1_0 : ({16 {1'bx}});
+  assign c$app_arg_5 = eta8_0[16:16] ? a1_0 : ({16 {1'bx}});
 
-  assign a1_0 = $signed(eta7_0[15:0]);
+  assign a1_0 = $signed(eta8_0[15:0]);
 
-  assign c$app_arg_6 = eta7_0[16:16] ? 1'b1 : 1'b0;
+  assign c$app_arg_6 = eta8_0[16:16] ? 1'b1 : 1'b0;
 
   assign b_0 = eta2[33:31];
 
@@ -613,24 +664,24 @@ module Core_topEntity_theGame
 
   assign v_0 = $signed(eta2[15:0]);
 
-  assign c$eta7_case_alt_selection_6 = eta2[35:34];
+  assign c$eta8_case_alt_selection_6 = eta2[35:34];
 
   always @(*) begin
-    case(c$eta7_case_alt_selection_6)
-      2'b10 : c$eta7_case_alt_0 = c$eta7_case_T_0; // T
-      default : c$eta7_case_alt_0 = {1'b0,16'bxxxxxxxxxxxxxxxx};
+    case(c$eta8_case_alt_selection_6)
+      2'b10 : c$eta8_case_alt_0 = c$eta8_case_T_0; // T
+      default : c$eta8_case_alt_0 = {1'b0,16'bxxxxxxxxxxxxxxxx};
     endcase
   end
 
-  assign c$eta7_case_T_0 = (b_0 == 3'd1) ? c$eta7_case_True_0 : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_T_0 = (b_0 == 3'd1) ? c$eta8_case_True_0 : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
-  assign c$eta7_case_True_0 = (r_0 == 15'd1083) ? {1'b1,v_0} : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_True_0 = (r_0 == 15'd1083) ? {1'b1,v_0} : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
-  assign eta7_1 = eta2[36:36] ? c$eta7_case_alt_1 : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign eta8_1 = eta2[36:36] ? c$eta8_case_alt_1 : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : v_1_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : v_1_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       v_1 <= 16'sd0;
     end else if (c$app_arg_8) begin
       v_1 <= c$app_arg_7;
@@ -638,11 +689,11 @@ module Core_topEntity_theGame
   end
   // register end
 
-  assign c$app_arg_7 = eta7_1[16:16] ? a1_1 : ({16 {1'bx}});
+  assign c$app_arg_7 = eta8_1[16:16] ? a1_1 : ({16 {1'bx}});
 
-  assign a1_1 = $signed(eta7_1[15:0]);
+  assign a1_1 = $signed(eta8_1[15:0]);
 
-  assign c$app_arg_8 = eta7_1[16:16] ? 1'b1 : 1'b0;
+  assign c$app_arg_8 = eta8_1[16:16] ? 1'b1 : 1'b0;
 
   assign b_1 = eta2[33:31];
 
@@ -650,18 +701,18 @@ module Core_topEntity_theGame
 
   assign v_2 = $signed(eta2[15:0]);
 
-  assign c$eta7_case_alt_selection_10 = eta2[35:34];
+  assign c$eta8_case_alt_selection_10 = eta2[35:34];
 
   always @(*) begin
-    case(c$eta7_case_alt_selection_10)
-      2'b10 : c$eta7_case_alt_1 = c$eta7_case_T_1; // T
-      default : c$eta7_case_alt_1 = {1'b0,16'bxxxxxxxxxxxxxxxx};
+    case(c$eta8_case_alt_selection_10)
+      2'b10 : c$eta8_case_alt_1 = c$eta8_case_T_1; // T
+      default : c$eta8_case_alt_1 = {1'b0,16'bxxxxxxxxxxxxxxxx};
     endcase
   end
 
-  assign c$eta7_case_T_1 = (b_1 == 3'd0) ? c$eta7_case_True_1 : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_T_1 = (b_1 == 3'd0) ? c$eta8_case_True_1 : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
-  assign c$eta7_case_True_1 = (r_1 == 15'd1083) ? {1'b1,v_2} : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_True_1 = (r_1 == 15'd1083) ? {1'b1,v_2} : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
   assign wild = (c$wild_app_arg == 1'b1) ? c[49:41] : c[58:50];
 
@@ -685,11 +736,17 @@ module Core_topEntity_theGame
   // index end
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : c_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
-      c <= {8'd0,   1'b0,   1'b0,   1'b0,   1'b0,   {{5'd31,   5'd0},   {5'd31,   5'd0},
-                                            1'b0,   1'b0},   8'd0,
-   {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},   4'd1,
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : c_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
+      c <= {8'd0,   1'b0,   1'b0,   1'b0,   1'b0,   {{{5'd31,   5'd0},   {5'd31,   5'd0},
+                                             1'b0,   1'b0},   1'b0,   {{4'd0,
+                                                                        4'd0,
+                                                                        4'd0},
+                                                                       5'd0,
+                                                                       10'd0,
+                                                                       1'b0,
+                                                                       2'd0}},
+   8'd0,   {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},   4'd1,
    {1'b0,140'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
    {9'd361,   9'd361,   9'd361,   9'd361,   9'd361},   1'b0,   9'd0,   9'd0,
    {1'b0,   20'sd0,   20'sd0}};
@@ -706,27 +763,31 @@ module Core_topEntity_theGame
 
   assign c_second = c[275:250];
 
-  assign c$case_C = c_second[25:25] ? {pictures1,
-                                       c[275:250],   ranked1,
-                                       refusal1} : result_7[69:0];
+  assign c$case_C = c_second[25:25] ? {{pictures1,
+                                        c[275:250],   ranked1,   refusal1,
+                                        forBlack1},   fresh1} : result_7[124:0];
 
-  assign refusal1 = result_7[1:0];
+  assign fresh1 = result_7[40:0];
 
-  assign ranked1 = result_7[12:2];
+  assign pictures1 = result_7[124:94];
 
-  assign pictures1 = result_7[69:39];
+  assign forBlack1 = result_7[54:41];
+
+  assign refusal1 = result_7[56:55];
+
+  assign ranked1 = result_7[67:57];
 
   assign c_sweep = c[245:105];
 
   assign \c'  = c_sweep[140:140] ? c$case_Sweep : {c$case_Hears_0,
                                                    c$fresh_0,   ranked1_1,   refusal1_1,
-                                                   forBlack1_0,   scene1_0,   pair1_0,
+                                                   forBlack1_1,   \shown'1_0 ,   pair1_0,
                                                    second1_0,   level1_0,   sweep1_0,   five1_0,
                                                    passes1_0,   ownB1_0,   ownW1_0,   rests1_0};
 
   assign c$case_Sweep = (w[129:128] == 2'd0) ? {c$case_Hears_0,
                                                 c$fresh_0,   ranked1_1,   refusal1_1,
-                                                forBlack1_0,   scene1_0,   pair1_0,
+                                                forBlack1_1,   \shown'1_0 ,   pair1_0,
                                                 second1_0,   level1_0,   {1'b1,{w[139:135],
                                                                                 w[134:130],   2'd1,   w[127:119],
                                                                                 w[118:100],   w[99:81],   w[80:62],
@@ -738,7 +799,7 @@ module Core_topEntity_theGame
 
   assign c$case_False = (w[129:128] == 2'd1) ? {c$case_Hears_0,
                                                 c$fresh_0,   ranked1_1,   refusal1_1,
-                                                forBlack1_0,   scene1_0,   pair1_0,
+                                                forBlack1_1,   \shown'1_0 ,   pair1_0,
                                                 second1_0,   level1_0,   {1'b1,{w[139:135],
                                                                                 w[134:130],   2'd2,   w[127:119],
                                                                                 h[176:158],   h[157:139],   h[138:120],
@@ -750,11 +811,11 @@ module Core_topEntity_theGame
 
   assign result_3 = (w[61:59] != 3'd0) ? {c$case_Hears,
                                           c$fresh,   ranked1_0,   refusal1_0,
-                                          forBlack1,   scene1,   pair1,   second1,
+                                          forBlack1_0,   \shown'1 ,   pair1,   second1,
                                           level1,   sweep1,   five1,   passes1,   ownB1,
                                           ownW1,   rests1} : {c$case_Hears,   c$fresh,
-                                                              ranked1_0,   refusal1_0,   forBlack1,
-                                                              scene1,   pair1,   second1,   level1,
+                                                              ranked1_0,   refusal1_0,   forBlack1_0,
+                                                              \shown'1 ,   pair1,   second1,   level1,
                                                               sweep1,   five1,   passes1,
                                                               c$app_arg_12 + c$app_arg_11,
                                                               c$app_arg_10 + c$app_arg_9,   rests1};
@@ -777,13 +838,13 @@ module Core_topEntity_theGame
 
   assign pair1 = c$console_count_arg12[283:276];
 
-  assign scene1 = c$console_count_arg12[305:284];
+  assign \shown'1  = c$console_count_arg12[336:284];
 
-  assign forBlack1 = c$console_count_arg12[306:306];
+  assign forBlack1_0 = c$console_count_arg12[337:337];
 
-  assign refusal1_0 = c$console_count_arg12[307:307];
+  assign refusal1_0 = c$console_count_arg12[338:338];
 
-  assign ranked1_0 = c$console_count_arg12[308:308];
+  assign ranked1_0 = c$console_count_arg12[339:339];
 
   assign c$app_arg_9 = (counts & result_4) ? 9'd1 : 9'd0;
 
@@ -805,7 +866,7 @@ module Core_topEntity_theGame
   assign c$case_scrut = (\a#  == \b# ) ? 64'sd1 : 64'sd0;
 
   assign \b#  = $unsigned({{63 {1'b0}},
-                           forBlack1_2});
+                           forBlack1_3});
 
   assign \a#  = $unsigned({{63 {1'b0}},   his});
 
@@ -813,9 +874,9 @@ module Core_topEntity_theGame
 
   assign zero = (w[129:128] == 2'd2) & (w[127:119] == 9'd0);
 
-  assign c$fresh = h[98:98] | fresh1;
+  assign c$fresh = h[98:98] | fresh1_0;
 
-  assign fresh1 = c$console_count_arg12[309:309];
+  assign fresh1_0 = c$console_count_arg12[340:340];
 
   assign c$case_Hears = h[99:99] ? (pictures1_2 + 8'd1) : pictures1_2;
 
@@ -831,61 +892,61 @@ module Core_topEntity_theGame
 
   assign ds29 = $signed(c$ds29_app_arg);
 
-  assign c$i_103 = w[134:130];
+  assign c$i_115 = w[134:130];
 
-  assign c$ds29_app_arg = $unsigned({{(64-5) {1'b0}},c$i_103});
+  assign c$ds29_app_arg = $unsigned({{(64-5) {1'b0}},c$i_115});
 
   assign his = $signed(h[19:12]) < 8'sd0;
 
-  assign sweep1_0 = result_7[344:204];
+  assign sweep1_0 = result_7[399:259];
 
-  assign c$fresh_0 = h[98:98] | fresh1_0;
+  assign c$fresh_0 = h[98:98] | fresh1_1;
 
   assign c$case_Hears_0 = h[99:99] ? (pictures1_2 + 8'd1) : pictures1_2;
 
   assign c$console_count_arg12 = (w[134:130] != 5'd18) ? {pictures1_0,
-                                                          fresh1_0,   ranked1_1,   refusal1_1,
-                                                          forBlack1_0,   scene1_0,   pair1_0,
+                                                          fresh1_1,   ranked1_1,   refusal1_1,
+                                                          forBlack1_1,   \shown'1_0 ,   pair1_0,
                                                           second1_0,   level1_0,   {1'b1,{v_3[139:135],
                                                                                           w[134:130] + 5'd1,
                                                                                           v_3[129:128],
                                                                                           c$console_count_arg12_point,
                                                                                           v_3[118:100],   v_3[99:81],
-                                                                                          \turn'1 ,   bestAt1,
-                                                                                          lastNo1,   sweep1_2,
-                                                                                          bestV1,   lastV1,
-                                                                                          lastV1_0}},   five1_0,
+                                                                                          v_3[80:62],   v_3[61:59],
+                                                                                          v_3[58:50],   sweep1_2,
+                                                                                          v_3[40:32],   board_0,
+                                                                                          onMap_0}},   five1_0,
                                                           passes1_0,   ownB1_0,   ownW1_0,
                                                           rests1_0} : c$console_count_arg12_case_False;
 
   assign c$console_count_arg12_case_False = (w[139:135] != 5'd18) ? {pictures1_0,
-                                                                     fresh1_0,   ranked1_1,   refusal1_1,
-                                                                     forBlack1_0,   scene1_0,   pair1_0,
+                                                                     fresh1_1,   ranked1_1,   refusal1_1,
+                                                                     forBlack1_1,   \shown'1_0 ,   pair1_0,
                                                                      second1_0,   level1_0,
                                                                      {1'b1,{w[139:135] + 5'd1,   5'd0,   2'd0,
                                                                             c$console_count_arg12_point,
-                                                                            v_3[118:100],   v_3[99:81],   \turn'1 ,
-                                                                            bestAt1,   lastNo1,   sweep1_2,   bestV1,
-                                                                            lastV1,   lastV1_0}},   five1_0,
-                                                                     passes1_0,   ownB1_0,   ownW1_0,
-                                                                     rests1_0} : {pictures1_0,   fresh1_0,   done,
-                                                                                  refusal1_1,   forBlack1_0,
-                                                                                  scene1_0,   pair1_0,   second1_0,
+                                                                            v_3[118:100],   v_3[99:81],   v_3[80:62],
+                                                                            v_3[61:59],   v_3[58:50],   sweep1_2,
+                                                                            v_3[40:32],   board_0,   onMap_0}},
+                                                                     five1_0,   passes1_0,   ownB1_0,   ownW1_0,
+                                                                     rests1_0} : {pictures1_0,   fresh1_1,   done,
+                                                                                  refusal1_1,   forBlack1_1,
+                                                                                  \shown'1_0 ,   pair1_0,   second1_0,
                                                                                   level1_0,
                                                                                   c$console_count_arg12_sweep,
                                                                                   c$console_count_arg12_five,
                                                                                   c$console_count_arg12_passes,
                                                                                   ownB1_0,   ownW1_0,   rests1_0};
 
-  assign c$console_count_arg12_passes = (w[61:59] == 3'd0) ? ((lastNo1 == 9'd361) | (lastV1 < $signed(h[35:20]))) : passes1_0;
+  assign c$console_count_arg12_passes = (w[61:59] == 3'd0) ? ((v_3[58:50] == 9'd361) | (board_0 < $signed(h[35:20]))) : passes1_0;
 
-  assign c$i_114 = w[61:59];
+  assign c$i_126 = w[61:59];
 
   // vector replace begin
   genvar i_1;
   generate
   for (i_1=0;i_1<5;i_1=i_1+1) begin : vector_replace
-    assign c$console_count_arg12_five[(4-i_1)*9+:9] = ($unsigned({{(64-3) {1'b0}},c$i_114})) == i_1 ? lastNo1 : five1_0[(4-i_1)*9+:9];
+    assign c$console_count_arg12_five[(4-i_1)*9+:9] = ($unsigned({{(64-3) {1'b0}},c$i_126})) == i_1 ? v_3[58:50] : five1_0[(4-i_1)*9+:9];
   end
   endgenerate
   // vector replace end
@@ -902,61 +963,64 @@ module Core_topEntity_theGame
                                                                                                                                                                                                                 9'd0,
                                                                                                                                                                                                                 sweep1_2,
                                                                                                                                                                                                                 16'sd0,
-                                                                                                                                                                                                                lastV1}};
+                                                                                                                                                                                                                board_0}};
 
   assign done = w[61:59] == 3'd4;
 
-  assign rests1_0 = result_7[139:99];
+  assign rests1_0 = result_7[194:154];
 
-  assign fresh1_0 = result_7[408:408];
+  assign fresh1_1 = result_7[494:494];
 
-  assign ownW1_0 = result_7[148:140];
+  assign ownW1_0 = result_7[203:195];
 
-  assign ownB1_0 = result_7[157:149];
+  assign ownB1_0 = result_7[212:204];
 
-  assign passes1_0 = result_7[158:158];
+  assign passes1_0 = result_7[213:213];
 
-  assign five1_0 = result_7[203:159];
+  assign five1_0 = result_7[258:214];
 
-  assign level1_0 = result_7[348:345];
+  assign level1_0 = result_7[403:400];
 
-  assign second1_0 = result_7[374:349];
+  assign second1_0 = result_7[429:404];
 
-  assign pair1_0 = result_7[382:375];
+  assign pair1_0 = result_7[437:430];
 
-  assign scene1_0 = result_7[404:383];
+  assign \shown'1_0  = result_7[490:438];
 
-  assign forBlack1_0 = result_7[405:405];
+  assign forBlack1_1 = result_7[491:491];
 
-  assign refusal1_1 = result_7[406:406];
+  assign refusal1_1 = result_7[492:492];
 
-  assign ranked1_1 = result_7[407:407];
+  assign ranked1_1 = result_7[493:493];
 
-  assign pictures1_0 = result_7[416:409];
+  assign pictures1_0 = result_7[502:495];
 
   assign h_told = h[97:52];
 
   assign result_7 = h_told[45:45] ? \c$c'_ask_paint'_case_alt  : {c0,
                                                                   {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                  {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                   {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                   {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx}}};
+                                                                  {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                    {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                    {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                    {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                   {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}};
 
   assign \c$c'_ask_paint'_case_alt  = (h[96:92] == 5'd0) ? result_8 : \c$c'_ask_paint'_case_False ;
 
   assign \c$c'_ask_paint'_case_False  = (h[96:92] == 5'd1) ? {c0,
                                                               {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                              {{1'b1,{{a1_2,   b1},   {front_5,   back_2,
-                                                                                       front_4,   front_3,   back_1,
-                                                                                       front_2 == 1'b1,
-                                                                                       front_1 == 1'b1,
-                                                                                       back_0 == 1'b1,
-                                                                                       front_0 == 1'b1,
-                                                                                       front == 1'b1,
-                                                                                       back == 1'b1}}},
-                                                               {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                               {1'b0,10'bxxxxxxxxxx},
-                                                               {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_0 ;
+                                                              {{{1'b1,{{a1_2,   b1},   {front_5,   back_2,
+                                                                                        front_4,   front_3,   back_1,
+                                                                                        front_2 == 1'b1,
+                                                                                        front_1 == 1'b1,
+                                                                                        back_0 == 1'b1,
+                                                                                        front_0 == 1'b1,
+                                                                                        front == 1'b1,
+                                                                                        back == 1'b1}}},
+                                                                {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                {1'b0,13'bxxxxxxxxxxxxx}},
+                                                               {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_0 ;
 
   assign front_back = \c$c'_ask_paint'_app_arg_3 ;
 
@@ -1020,91 +1084,88 @@ module Core_topEntity_theGame
 
   assign \c$c'_ask_paint'_case_False_0  = (h[96:92] == 5'd2) ? {c0,
                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,10'bxxxxxxxxxx},
-                                                                 {1'b1,what != 20'sd0}}} : \c$c'_ask_paint'_case_False_1 ;
+                                                                {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,10'bxxxxxxxxxx},
+                                                                  {1'b1,\what'  != 20'sd0},
+                                                                  {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                 {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_1 ;
 
   assign \c$c'_ask_paint'_case_False_1  = (h[96:92] == 5'd3) ? {{pictures1_1,
-                                                                 fresh1_1,   ranked1_2,   refusal1_2,
-                                                                 forBlack1_1,   {{a1_2,   b1},   {a1_3,
-                                                                                                  b1_0},
-                                                                                 scene1_2[1:1],   scene1_2[0:0]},
-                                                                 pair1_1,   second1_1,   level1_1,   sweep1_1,
-                                                                 five1_1,   passes1_1,   ownB1_1,   ownW1_1,
-                                                                 rests1_1},
+                                                                 fresh1_2,   ranked1_2,   refusal1_2,
+                                                                 forBlack1_2,   {{{a1_2,   b1},   {a1_4,
+                                                                                                   b1_1},   board[1:1],
+                                                                                  board[0:0]},   onMap,
+                                                                                 \shown'1_2 [29:0]},   pair1_1,
+                                                                 second1_1,   level1_1,   sweep1_1,   five1_1,
+                                                                 passes1_1,   ownB1_1,   ownW1_1,   rests1_1},
                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,10'bxxxxxxxxxx},
-                                                                 {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_2 ;
+                                                                {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                  {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                 {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_2 ;
 
   assign \c$c'_ask_paint'_case_False_2  = (h[96:92] == 5'd4) ? {{pictures1_1,
-                                                                 fresh1_1,   ranked1_2,   refusal1_2,
-                                                                 forBlack1_1,   {scene1_2[21:12],
-                                                                                 scene1_2[11:2],
-                                                                                 \c$c'_ask_paint'_app_arg_0  == 1'b1,
-                                                                                 \c$c'_ask_paint'_app_arg  == 1'b1},
-                                                                 pair1_1,   second1_1,   level1_1,   sweep1_1,
-                                                                 five1_1,   passes1_1,   ownB1_1,   ownW1_1,
-                                                                 rests1_1},
+                                                                 fresh1_2,   ranked1_2,   refusal1_2,
+                                                                 forBlack1_2,   {{board[21:12],   board[11:2],
+                                                                                  \c$c'_ask_paint'_app_arg_1  == 1'b1,
+                                                                                  \c$c'_ask_paint'_app_arg_0  == 1'b1},
+                                                                                 \c$c'_ask_paint'_app_arg  == 1'b1,
+                                                                                 \shown'1_2 [29:0]},   pair1_1,
+                                                                 second1_1,   level1_1,   sweep1_1,   five1_1,
+                                                                 passes1_1,   ownB1_1,   ownW1_1,   rests1_1},
                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,10'bxxxxxxxxxx},
-                                                                 {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_3 ;
+                                                                {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                  {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                 {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_3 ;
 
-  assign \c$c'_ask_paint'_app_arg  = c$ds12_app_arg[1];
+  assign \c$c'_ask_paint'_app_arg  = c$ds12_app_arg[2];
 
-  assign \c$c'_ask_paint'_app_arg_0  = c$ds12_app_arg[0];
+  assign \c$c'_ask_paint'_app_arg_0  = c$ds12_app_arg[1];
 
-  assign c$bv_3 = (($unsigned((what >>> (64'sd8)))));
+  assign \c$c'_ask_paint'_app_arg_1  = c$ds12_app_arg[0];
+
+  assign c$bv_3 = (($unsigned((\what'  >>> (64'sd8)))));
 
   assign c$bv_4 = (($unsigned((v_4 >>> (64'sd8)))));
 
-  assign c$bv_5 = (($unsigned((what >>> (64'sd0)))));
+  assign c$bv_5 = (($unsigned((\what'  >>> (64'sd0)))));
+
+  assign c$bv_6 = (($unsigned((v_4 >>> (64'sd0)))));
 
   assign \c$c'_ask_paint'_case_False_3  = (h[96:92] == 5'd5) ? {{pictures1_1,
-                                                                 fresh1_1,   ranked1_2,   refusal1_2,
-                                                                 forBlack1_1,   scene1_1,   pair1_2 + 8'd1,
-                                                                 {1'b1,{(({\c$c'_ask_paint'_app_arg_1 ,(1'b1)})),
+                                                                 fresh1_2,   ranked1_2,   refusal1_2,
+                                                                 forBlack1_2,   \shown'1_1 ,   pair1_2 + 8'd1,
+                                                                 {1'b1,{(({\c$c'_ask_paint'_app_arg_2 ,(1'b1)})),
                                                                         {$signed((c$bv_3[0+:8])),
                                                                          $signed((c$bv_4[0+:8]))}}},   level1_1,
                                                                  sweep1_1,   five1_1,   passes1_1,   ownB1_1,
                                                                  ownW1_1,   rests1_1},
                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b1,{(({\c$c'_ask_paint'_app_arg_1 ,(1'b0)})),
-                                                                        {$signed((c$bv_5[0+:8])),
-                                                                         \c$c'_ask_paint'_app_arg_2 }}},
-                                                                 {1'b0,10'bxxxxxxxxxx},
-                                                                 {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_4 ;
+                                                                {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b1,{(({\c$c'_ask_paint'_app_arg_2 ,(1'b0)})),
+                                                                         {$signed((c$bv_5[0+:8])),
+                                                                          $signed((c$bv_6[0+:8]))}}},
+                                                                  {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                  {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                 {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_4 ;
 
-  assign \c$c'_ask_paint'_app_arg_1  = (pair1_2);
+  assign \c$c'_ask_paint'_app_arg_2  = (pair1_2);
 
-  assign \c$c'_ask_paint'_case_False_4  = (h[96:92] == 5'd6) ? {c0,
+  assign \c$c'_ask_paint'_case_False_4  = (h[96:92] == 5'd7) ? {{pictures1_1,
+                                                                 fresh1_2,   ranked1_2,   refusal1_2,
+                                                                 forBlack1_2,   \shown'1_1 ,   8'd0,
+                                                                 second1_1,   level1_1,   sweep1_1,   five1_1,
+                                                                 passes1_1,   ownB1_1,   ownW1_1,   rests1_1},
                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b1,{(c$ds12_app_arg[0+:9]),
-                                                                        {\c$c'_ask_paint'_app_arg_2 ,
-                                                                         \c$c'_ask_paint'_app_arg_2 }}},
-                                                                 {1'b0,10'bxxxxxxxxxx},
-                                                                 {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_5 ;
-
-  assign c$bv_6 = (($unsigned((v_4 >>> (64'sd0)))));
-
-  assign \c$c'_ask_paint'_app_arg_2  = $signed((c$bv_6[0+:8]));
-
-  assign \c$c'_ask_paint'_case_False_5  = (h[96:92] == 5'd7) ? {{pictures1_1,
-                                                                 fresh1_1,   ranked1_2,   refusal1_2,
-                                                                 forBlack1_1,   scene1_1,   8'd0,   second1_1,
-                                                                 level1_1,   sweep1_1,   five1_1,   passes1_1,
-                                                                 ownB1_1,   ownW1_1,   rests1_1},
-                                                                {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b1,{a1_2,   b1}},
-                                                                 {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_6 ;
+                                                                {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b1,{a1_2,   b1}},   {1'b0,1'bx},
+                                                                  {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                 {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_5 ;
 
   assign b1 = a1_b1[4:0];
 
@@ -1114,9 +1175,9 @@ module Core_topEntity_theGame
 
   assign a1_b1 = (c$bv_7[0+:10]);
 
-  assign \c$c'_ask_paint'_case_False_6  = (h[96:92] == 5'd8) ? {{pictures1_1,
-                                                                 fresh1_1,   1'b0,   refusal1_2,   forBlack1_1,
-                                                                 scene1_1,   pair1_1,   second1_1,
+  assign \c$c'_ask_paint'_case_False_5  = (h[96:92] == 5'd8) ? {{pictures1_1,
+                                                                 fresh1_2,   1'b0,   refusal1_2,   forBlack1_2,
+                                                                 \shown'1_1 ,   pair1_1,   second1_1,
                                                                  (c$ds12_app_arg[0+:4]),   {1'b1,{5'd0,   5'd0,
                                                                                                   2'd0,   9'd0,
                                                                                                   19'b0000000000000000000,
@@ -1128,98 +1189,255 @@ module Core_topEntity_theGame
                                                                  {5 {9'd361}},   passes1_1,   ownB1_1,
                                                                  ownW1_1,   rests1_1},
                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,10'bxxxxxxxxxx},
-                                                                 {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_7 ;
+                                                                {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                  {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                 {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_6 ;
 
-  assign \c$c'_ask_paint'_case_False_7  = (h[96:92] == 5'd9) ? {{pictures1_1,
-                                                                 fresh1_1,   ranked1_2,   refusal1_2,
-                                                                 forBlack1_1,   scene1_1,   pair1_1,
+  assign \c$c'_ask_paint'_case_False_6  = (h[96:92] == 5'd9) ? {{pictures1_1,
+                                                                 fresh1_2,   ranked1_2,   refusal1_2,
+                                                                 forBlack1_2,   \shown'1_1 ,   pair1_1,
                                                                  second1_1,   level1_1,   sweep1_1,   five1_1,
                                                                  passes1_1,   ownB1_1,   ownW1_1,   {1'b1,
-                                                                                                     what,   v_4}},
+                                                                                                     \what' ,   v_4}},
                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                 {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx}}} : {c0,
-                                                                                                           {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                                                           {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                                                            {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                                                            {1'b0,10'bxxxxxxxxxx},
-                                                                                                            {1'b0,1'bx}}};
+                                                                {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                  {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                  {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                 {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_7 ;
+
+  assign \c$c'_ask_paint'_case_False_7  = (h[96:92] == 5'd10) ? {c0,
+                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                 {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                   {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                   {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                   {1'b1,{{a1_3,   b1_0},
+                                                                          (\c$c'_ask_paint'_app_arg_3 [0+:2])}}},
+                                                                  {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_8 ;
+
+  assign b1_0 = a1_b1_0[9:0];
+
+  assign a1_3 = a1_b1_0[10:10];
+
+  assign a1_b1_0 = (c$ds12_app_arg[0+:11]);
+
+  assign \c$c'_ask_paint'_case_False_8  = (h[96:92] == 5'd11) ? {c0,
+                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                 {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                   {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                   {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                   {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                  {1'b1,{(\c$c'_ask_paint'_app_arg_3 [19 : 10]),
+                                                                         {front1_3 == 1'b1,   back_12 == 1'b1,
+                                                                          $signed(front1_2),   back_11,
+                                                                          front1_1 == 1'b1,   back_10,   front1_0,
+                                                                          front1 == 1'b1,
+                                                                          back_9 == 1'b1}}}}} : \c$c'_ask_paint'_case_False_9 ;
+
+  assign front1_back = ({c$ds12_app_arg,(\c$c'_ask_paint'_app_arg_3 [9 : 0])});
+
+  assign back_9 = c$front1_back_case_alt[0:0];
+
+  assign front1 = c$front1_back_case_alt[1:1];
+
+  assign front1_0 = c$front1_back_case_alt_0[9:2];
+
+  assign back_10 = c$front1_back_case_alt_1[5:0];
+
+  assign front1_1 = c$front1_back_case_alt_1[6:6];
+
+  assign back_11 = c$front1_back_case_alt_3[1:0];
+
+  assign front1_2 = c$front1_back_case_alt_3[10:2];
+
+  assign back_12 = c$front1_back_case_alt_4[0:0];
+
+  assign front1_3 = c$front1_back_case_alt_4[1:1];
+
+  assign back_13 = c$front1_back_case_alt_0[1:0];
+
+  assign c$front1_back_case_alt = back_13;
+
+  assign back_14 = c$front1_back_case_alt_2[9:0];
+
+  assign c$front1_back_case_alt_0 = back_14;
+
+  assign front1_4 = c$front1_back_case_alt_2[16:10];
+
+  assign c$front1_back_case_alt_1 = front1_4;
+
+  assign back_15 = front1_back[16:0];
+
+  assign c$front1_back_case_alt_2 = back_15;
+
+  assign back_16 = c$front1_back_case_alt_5[10:0];
+
+  assign c$front1_back_case_alt_3 = back_16;
+
+  assign front1_5 = c$front1_back_case_alt_5[12:11];
+
+  assign c$front1_back_case_alt_4 = front1_5;
+
+  assign front1_6 = front1_back[29:17];
+
+  assign c$front1_back_case_alt_5 = front1_6;
+
+  assign \c$c'_ask_paint'_case_False_9  = (h[96:92] == 5'd12) ? {{pictures1_1,
+                                                                  fresh1_2,   ranked1_2,   refusal1_2,
+                                                                  forBlack1_2,   {board,   onMap,   {c$first,
+                                                                                                     back_18,
+                                                                                                     front1_8,
+                                                                                                     front1_7 == 1'b1,
+                                                                                                     back_17}},
+                                                                  pair1_1,   second1_1,   level1_1,   sweep1_1,
+                                                                  five1_1,   passes1_1,   ownB1_1,   ownW1_1,
+                                                                  rests1_1},
+                                                                 {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                 {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                   {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                   {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                   {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                  {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : {c0,
+                                                                                                                           {1'b0,28'bxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                                                                           {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                                                                             {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                                                                             {1'b0,10'bxxxxxxxxxx},
+                                                                                                                             {1'b0,1'bx},
+                                                                                                                             {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                                                                            {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}};
+
+  assign onMap = \shown'1_2 [30:30];
+
+  assign board = \shown'1_2 [52:31];
+
+  assign front1_back_0 = ({(\c$c'_ask_paint'_app_arg_3 [11 : 0]),(c$ds12_app_arg[17 : 0])});
+
+  assign back_17 = c$front1_back_case_alt_6[1:0];
+
+  assign front1_7 = c$front1_back_case_alt_6[2:2];
+
+  assign front1_8 = c$front1_back_case_alt_7[12:3];
+
+  assign back_18 = c$front1_back_case_alt_8[4:0];
+
+  assign c$vec = (c$front1_back_case_alt_8[16:5]);
+
+  // map begin
+  genvar i_2;
+  generate
+  for (i_2=0; i_2 < 3; i_2 = i_2 + 1) begin : map
+    localparam vec_index = 2 - i_2;
+    wire [3:0] map_in;
+    assign map_in = c$vec[vec_index*4+:4];
+    wire [3:0] map_out;
+    assign map_out = map_in;
+
+
+    assign c$first[vec_index*4+:4] = map_out;
+  end
+  endgenerate
+  // map end
+
+  assign back_19 = c$front1_back_case_alt_7[2:0];
+
+  assign c$front1_back_case_alt_6 = back_19;
+
+  assign back_20 = front1_back_0[12:0];
+
+  assign c$front1_back_case_alt_7 = back_20;
+
+  assign front1_9 = front1_back_0[29:13];
+
+  assign c$front1_back_case_alt_8 = front1_9;
 
   assign result_8 = (ds12 == 3'b000) ? {{pictures1_1,
-                                         fresh1_1,   ranked1_2,   h[100:100],
-                                         forBlack1_1,   scene1_1,   pair1_1,
+                                         fresh1_2,   ranked1_2,   h[100:100],
+                                         forBlack1_2,   \shown'1_1 ,   pair1_1,
                                          second1_1,   level1_1,   sweep1_1,   five1_1,
                                          passes1_1,   ownB1_1,   ownW1_1,   rests1_1},
                                         {1'b1,{3'b000,(\c$c'_ask_paint'_app_arg_3 [0+:4]),21'bxxxxxxxxxxxxxxxxxxxxx}},
-                                        {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                         {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                         {1'b0,10'bxxxxxxxxxx},
-                                         {1'b0,1'bx}}} : result_9;
+                                        {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                          {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                          {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                          {1'b0,13'bxxxxxxxxxxxxx}},
+                                         {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : result_9;
 
   assign \c$c'_ask_paint'_app_arg_3  = c$a1_b1_app_arg;
 
   assign result_9 = (ds12 == 3'b001) ? {{pictures1_1,
-                                         fresh1_1,   ranked1_2,   h[100:100],
-                                         forBlack1_1,   scene1_1,   pair1_1,
+                                         fresh1_2,   ranked1_2,   h[100:100],
+                                         forBlack1_2,   \shown'1_1 ,   pair1_1,
                                          second1_1,   level1_1,   sweep1_1,   five1_1,
                                          passes1_1,   ownB1_1,   ownW1_1,   rests1_1},
                                         {1'b1,{3'b001,\c$c'_ask_paint'_case_alt_0 }},
-                                        {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                         {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                         {1'b0,10'bxxxxxxxxxx},
-                                         {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_8 ;
+                                        {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                          {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                          {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                          {1'b0,13'bxxxxxxxxxxxxx}},
+                                         {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_10 ;
 
-  assign \c$c'_ask_paint'_case_False_8  = (ds12 == 3'b010) ? {{pictures1_1,
-                                                               fresh1_1,   ranked1_2,   h[100:100],
-                                                               forBlack1_1,   scene1_1,   pair1_1,
-                                                               second1_1,   level1_1,   sweep1_1,   five1_1,
-                                                               passes1_1,   ownB1_1,   ownW1_1,   rests1_1},
-                                                              {1'b1,{3'b010,\c$c'_ask_paint'_case_alt_0 }},
-                                                              {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                               {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                               {1'b0,10'bxxxxxxxxxx},
-                                                               {1'b0,1'bx}}} : \c$c'_ask_paint'_case_False_9 ;
+  assign \c$c'_ask_paint'_case_False_10  = (ds12 == 3'b010) ? {{pictures1_1,
+                                                                fresh1_2,   ranked1_2,   h[100:100],
+                                                                forBlack1_2,   \shown'1_1 ,   pair1_1,
+                                                                second1_1,   level1_1,   sweep1_1,   five1_1,
+                                                                passes1_1,   ownB1_1,   ownW1_1,   rests1_1},
+                                                               {1'b1,{3'b010,\c$c'_ask_paint'_case_alt_0 }},
+                                                               {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                 {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                 {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : \c$c'_ask_paint'_case_False_11 ;
 
-  assign \c$c'_ask_paint'_case_alt_0  = ((a1_3) == 5'd31) ? {1'b0,24'bxxxxxxxxxxxxxxxxxxxxxxxx} : {1'b1,{l,
+  assign \c$c'_ask_paint'_case_alt_0  = ((a1_4) == 5'd31) ? {1'b0,24'bxxxxxxxxxxxxxxxxxxxxxxxx} : {1'b1,{l,
                                                                                                          19'b0000000000000000001 << (ds1)}};
 
-  assign l = a1_3;
+  assign l = a1_4;
 
-  assign c_0 = b1_0;
+  assign c_0 = b1_1;
 
   assign ds1 = $signed(c$ds1_app_arg);
 
   assign c$ds1_app_arg = $unsigned({{(64-5) {1'b0}},c_0});
 
-  assign fresh1_1 = c0[309:309];
+  assign fresh1_2 = c0[340:340];
 
-  assign forBlack1_1 = c0[306:306];
+  assign forBlack1_2 = c0[337:337];
 
-  assign \c$c'_ask_paint'_case_False_9  = (ds12 == 3'b011) ? {{pictures1_1,
-                                                               1'b0,   ranked1_2,   refusal1_2,
-                                                               \c$c'_ask_paint'_case_Shown ,   scene1_1,
-                                                               pair1_1,   second1_1,   level1_1,   sweep1_1,
-                                                               five1_1,   passes1_1,   ownB1_1,   ownW1_1,
-                                                               rests1_1},
-                                                              {1'b1,{3'b011,25'bxxxxxxxxxxxxxxxxxxxxxxxxx}},
-                                                              {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                               {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                               {1'b0,10'bxxxxxxxxxx},
-                                                               {1'b0,1'bx}}} : {{pictures1_1,   1'b0,
-                                                                                 ranked1_2,   refusal1_2,
-                                                                                 \c$c'_ask_paint'_case_Shown_0 ,
-                                                                                 scene1_1,   pair1_1,   second1_1,
-                                                                                 level1_1,   sweep1_1,   five1_1,
-                                                                                 passes1_1,   ownB1_1,   ownW1_1,
-                                                                                 rests1_1},
-                                                                                {1'b1,{3'b100,25'bxxxxxxxxxxxxxxxxxxxxxxxxx}},
-                                                                                {{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
-                                                                                 {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx}}};
+  assign \c$c'_ask_paint'_case_False_11  = (ds12 == 3'b011) ? {{pictures1_1,
+                                                                1'b0,   ranked1_2,   refusal1_2,
+                                                                \c$c'_ask_paint'_case_Shown ,   \shown'1_1 ,
+                                                                pair1_1,   second1_1,   level1_1,   sweep1_1,
+                                                                five1_1,   passes1_1,   ownB1_1,   ownW1_1,
+                                                                rests1_1},
+                                                               {1'b1,{3'b011,25'bxxxxxxxxxxxxxxxxxxxxxxxxx}},
+                                                               {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                 {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                 {1'b0,10'bxxxxxxxxxx},   {1'b0,1'bx},
+                                                                 {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}} : {{pictures1_1,
+                                                                                                                          1'b0,
+                                                                                                                          ranked1_2,
+                                                                                                                          refusal1_2,
+                                                                                                                          \c$c'_ask_paint'_case_Shown_0 ,
+                                                                                                                          \shown'1_1 ,
+                                                                                                                          pair1_1,
+                                                                                                                          second1_1,
+                                                                                                                          level1_1,
+                                                                                                                          sweep1_1,
+                                                                                                                          five1_1,
+                                                                                                                          passes1_1,
+                                                                                                                          ownB1_1,
+                                                                                                                          ownW1_1,
+                                                                                                                          rests1_1},
+                                                                                                                         {1'b1,{3'b100,25'bxxxxxxxxxxxxxxxxxxxxxxxxx}},
+                                                                                                                         {{{1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                                                                           {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
+                                                                                                                           {1'b0,10'bxxxxxxxxxx},
+                                                                                                                           {1'b0,1'bx},
+                                                                                                                           {1'b0,13'bxxxxxxxxxxxxx}},
+                                                                                                                          {1'b0,40'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}};
 
   assign \c$c'_ask_paint'_case_Shown  = h[177:177] ? 1'b0 : 1'b1;
 
@@ -1241,17 +1459,17 @@ module Core_topEntity_theGame
 
   assign pair1_1 = c0[283:276];
 
-  assign scene1_1 = c0[305:284];
+  assign \shown'1_1  = c0[336:284];
 
-  assign refusal1_2 = c0[307:307];
+  assign refusal1_2 = c0[338:338];
 
-  assign ranked1_2 = c0[308:308];
+  assign ranked1_2 = c0[339:339];
 
-  assign pictures1_1 = c0[317:310];
+  assign pictures1_1 = c0[348:341];
 
-  assign c0 = {pictures1_2,   fresh1_2,
-               ranked1_3,   h[100:100] | c[307:307],
-               forBlack1_2,   scene1_2,   pair1_2,
+  assign c0 = {pictures1_2,   fresh1_3,
+               ranked1_3,   h[100:100] | c[338:338],
+               forBlack1_3,   \shown'1_2 ,   pair1_2,
                {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx},
                level1_2,   c[245:105],   five1_2,
                passes1_2,   ownB1_2,   ownW1_2,   {1'b0,
@@ -1269,38 +1487,30 @@ module Core_topEntity_theGame
 
   assign pair1_2 = c[283:276];
 
-  assign scene1_2 = c[305:284];
+  assign \shown'1_2  = c[336:284];
 
-  assign forBlack1_2 = c[306:306];
+  assign forBlack1_3 = c[337:337];
 
-  assign ranked1_3 = c[308:308];
+  assign ranked1_3 = c[339:339];
 
-  assign fresh1_2 = c[309:309];
+  assign fresh1_3 = c[340:340];
 
-  assign pictures1_2 = c[317:310];
+  assign pictures1_2 = c[348:341];
 
   assign \c$c'_ask_paint'_case_Shown_0  = h[177:177] ? 1'b1 : 1'b0;
 
-  assign lastV1 = $signed(v_3[31:16]);
+  assign onMap_0 = $signed(v_3[15:0]);
 
-  assign bestV1 = v_3[40:32];
-
-  assign lastNo1 = v_3[58:50];
-
-  assign bestAt1 = v_3[61:59];
-
-  assign \turn'1  = v_3[80:62];
-
-  assign lastV1_0 = $signed(v_3[15:0]);
+  assign board_0 = $signed(v_3[31:16]);
 
   assign sweep1_2 = v_3[49:41];
 
   assign v_3 = ((c$app_arg_13 == (1'b1)) & (((w[61:59] == 3'd0) | (($signed(h[51:36]) < $signed(w[15:0])) | (($signed(h[51:36]) == $signed(w[15:0])) & (w[127:119] > w[40:32])))) & ((w[58:50] == 9'd361) | ($signed(h[51:36]) > $signed(w[31:16]))))) ? {pictures1_3,
-                                                                                                                                                                                                                                                          fresh1_3,
+                                                                                                                                                                                                                                                          fresh1_4,
                                                                                                                                                                                                                                                           ranked1_4,
                                                                                                                                                                                                                                                           refusal1_3,
-                                                                                                                                                                                                                                                          forBlack1_3,
-                                                                                                                                                                                                                                                          scene1_3,
+                                                                                                                                                                                                                                                          forBlack1_4,
+                                                                                                                                                                                                                                                          \shown'1_3 ,
                                                                                                                                                                                                                                                           pair1_3,
                                                                                                                                                                                                                                                           second1_2,
                                                                                                                                                                                                                                                           w[127:119],
@@ -1317,15 +1527,15 @@ module Core_topEntity_theGame
 
   assign pair1_3 = w[80:62];
 
-  assign scene1_3 = w[99:81];
+  assign \shown'1_3  = w[99:81];
 
-  assign forBlack1_3 = w[118:100];
+  assign forBlack1_4 = w[118:100];
 
   assign refusal1_3 = w[127:119];
 
   assign ranked1_4 = w[129:128];
 
-  assign fresh1_3 = w[134:130];
+  assign fresh1_4 = w[134:130];
 
   assign pictures1_3 = w[139:135];
 
@@ -1335,9 +1545,9 @@ module Core_topEntity_theGame
 
   assign ds29_0 = $signed(c$ds29_app_arg_0);
 
-  assign c$i_176 = w[134:130];
+  assign c$i_198 = w[134:130];
 
-  assign c$ds29_app_arg_0 = $unsigned({{(64-5) {1'b0}},c$i_176});
+  assign c$ds29_app_arg_0 = $unsigned({{(64-5) {1'b0}},c$i_198});
 
   assign c$console_count_arg12_point = w[127:119] + 9'd1;
 
@@ -1347,17 +1557,17 @@ module Core_topEntity_theGame
 
   assign c$ds12_app_arg = c$ds12_app_arg_0;
 
-  assign c$ds12_app_arg_0 = $unsigned(what);
+  assign c$ds12_app_arg_0 = $unsigned(\what' );
 
-  assign what = $signed(h[91:72]);
+  assign \what'  = $signed(h[91:72]);
 
-  assign b1_0 = a1_b1_0[4:0];
+  assign b1_1 = a1_b1_1[4:0];
 
-  assign a1_3 = a1_b1_0[9:5];
+  assign a1_4 = a1_b1_1[9:5];
 
   assign c$bv_9 = (c$a1_b1_app_arg);
 
-  assign a1_b1_0 = (c$bv_9[0+:10]);
+  assign a1_b1_1 = (c$bv_9[0+:10]);
 
   assign c$a1_b1_app_arg = $unsigned(v_4);
 
@@ -1370,8 +1580,8 @@ module Core_topEntity_theGame
   assign c$best_case_Best = best_at_0[9:9] ? 1'b0 : 1'b1;
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : best_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : best_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       best <= {{1'b0,9'bxxxxxxxxx},   17'sd0};
     end else begin
       best <= result_10;
@@ -1394,8 +1604,8 @@ module Core_topEntity_theGame
   assign s = ($signed({{(17-16) {v_5[16-1]}},v_5})) + m;
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : m_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : m_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       m <= 17'sd0;
     end else begin
       m <= result_12;
@@ -1406,8 +1616,8 @@ module Core_topEntity_theGame
   assign c$best_app_arg_0 = n ? 1'b1 : c$best_case_Best;
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : n_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : n_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       n <= 1'b0;
     end else begin
       n <= c$choice_case_C_0;
@@ -1418,8 +1628,8 @@ module Core_topEntity_theGame
   assign v_5 = $signed(p_0[15:0]);
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : p_0_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : p_0_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       p_0 <= {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
     end else begin
       p_0 <= c$choice_case_C;
@@ -1478,40 +1688,40 @@ module Core_topEntity_theGame
 
 
   // imap begin
-  genvar i_3;
+  genvar i_4;
   generate
-  for (i_3=0; i_3 < 6; i_3 = i_3 + 1) begin : imap
-    localparam vec_index = 5 - i_3;
+  for (i_4=0; i_4 < 6; i_4 = i_4 + 1) begin : imap
+    localparam vec_index_0 = 5 - i_4;
     wire [3-1:0] map_index;
-    wire  map_in;
-    assign map_in = c$m_app_arg_0[vec_index*1+:1];
-    wire signed [16:0] map_out;
+    wire  map_in_0;
+    assign map_in_0 = c$m_app_arg_0[vec_index_0*1+:1];
+    wire signed [16:0] map_out_0;
 
-    assign map_index = i_3[0+:3];
+    assign map_index = i_4[0+:3];
     wire signed [63:0] ds;
     wire signed [63:0] c$ds_app_arg;
     wire signed [16:0] result_25;
-    assign map_out = result_25;
+    assign map_out_0 = result_25;
 
     assign ds = $signed(c$ds_app_arg);
 
     assign c$ds_app_arg = $unsigned({{(64-3) {1'b0}},map_index});
 
-    assign result_25 = map_in ? (($signed({{(17-10) {t[10-1]}},t})) <<< ((64'sd5 - ds))) : 17'sd0;
+    assign result_25 = map_in_0 ? (($signed({{(17-10) {t[10-1]}},t})) <<< ((64'sd5 - ds))) : 17'sd0;
 
 
-    assign c$m_app_arg[vec_index*17+:17] = map_out;
+    assign c$m_app_arg[vec_index_0*17+:17] = map_out_0;
   end
   endgenerate
   // imap end
 
-  assign c$i_1209 = ((c$bits_app_arg[9 : 0]));
+  assign c$i_1231 = ((c$bits_app_arg[9 : 0]));
 
   // rom begin
   reg signed [9:0] ROM [0:1024-1];
 
   reg [10239:0] rom_init;
-  integer i_4;
+  integer i_5;
   initial begin
     rom_init = {-10'sd65,   -10'sd60,   -10'sd57,   -10'sd56,   -10'sd54,   -10'sd53,
    -10'sd52,   -10'sd51,   -10'sd50,   -10'sd49,   -10'sd49,   -10'sd48,
@@ -1665,35 +1875,35 @@ module Core_topEntity_theGame
    10'sd134,   10'sd136,   10'sd138,   10'sd141,   10'sd143,   10'sd146,
    10'sd150,   10'sd153,   10'sd157,   10'sd162,   10'sd167,   10'sd174,
    10'sd182,   10'sd192,   10'sd209,   10'sd244};
-    for (i_4=0; i_4 < 1024; i_4 = i_4 + 1) begin
-      ROM[1024-1-i_4] = rom_init[i_4*10+:10];
+    for (i_5=0; i_5 < 1024; i_5 = i_5 + 1) begin
+      ROM[1024-1-i_5] = rom_init[i_5*10+:10];
     end
   end
 
-  always @(posedge c$put_look_scene_paint_wires_bindCsr) begin : Core_topEntity_theGame_rom
-    t <= ROM[($unsigned({{(64-10) {1'b0}},c$i_1209}))];
+  always @(posedge c$put_look_told_paint_wires_bindCsr) begin : Core_topEntity_theGame_rom
+    t <= ROM[($unsigned({{(64-10) {1'b0}},c$i_1231}))];
   end
   // rom end
 
-  assign c$vec = (((c$m_app_arg_1)));
+  assign c$vec_0 = (((c$m_app_arg_1)));
 
   // map begin
-  genvar i_5;
+  genvar i_6;
   generate
-  for (i_5=0; i_5 < 6; i_5 = i_5 + 1) begin : map
-    localparam vec_index_0 = 5 - i_5;
-    wire [0:0] map_in_0;
-    assign map_in_0 = c$vec[vec_index_0*1+:1];
-    wire  map_out_0;
-    assign map_out_0 = map_in_0 == 1'b1;
+  for (i_6=0; i_6 < 6; i_6 = i_6 + 1) begin : map_0
+    localparam vec_index_1 = 5 - i_6;
+    wire [0:0] map_in_1;
+    assign map_in_1 = c$vec_0[vec_index_1*1+:1];
+    wire  map_out_1;
+    assign map_out_1 = map_in_1 == 1'b1;
 
 
-    assign c$m_app_arg_0[vec_index_0*1+:1] = map_out_0;
+    assign c$m_app_arg_0[vec_index_1*1+:1] = map_out_1;
   end
   endgenerate
   // map end
 
-  assign c$i_1227 = c[249:246];
+  assign c$i_1249 = c[249:246];
 
   assign c$vecFlat_0 = {6'd0,   6'd48,   6'd38,
                         6'd31,   6'd27,   6'd25,   6'd23,   6'd21,
@@ -1702,18 +1912,18 @@ module Core_topEntity_theGame
 
   // index begin
   wire [5:0] vecArray_0 [0:16-1];
-  genvar i_6;
+  genvar i_7;
   generate
-  for (i_6=0; i_6 < 16; i_6=i_6+1) begin : mk_array_0
-    assign vecArray_0[(16-1)-i_6] = c$vecFlat_0[i_6*6+:6];
+  for (i_7=0; i_7 < 16; i_7=i_7+1) begin : mk_array_0
+    assign vecArray_0[(16-1)-i_7] = c$vecFlat_0[i_7*6+:6];
   end
   endgenerate
-  assign c$m_app_arg_1 = vecArray_0[($unsigned({{(64-4) {1'b0}},c$i_1227}))];
+  assign c$m_app_arg_1 = vecArray_0[($unsigned({{(64-4) {1'b0}},c$i_1249}))];
   // index end
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : bits_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : bits_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       bits <= 31'b0000000000000000000000000000001;
     end else begin
       bits <= ({(c$bits_app_arg[20 : 0]),((c$bits_app_arg[30 : 21]) ^ (c$bits_app_arg[27 : 18]))});
@@ -1740,9 +1950,9 @@ module Core_topEntity_theGame
 
   assign ds33 = $signed(c$ds33_app_arg);
 
-  assign c$i_1231 = x1_0[134:130];
+  assign c$i_1253 = x1_0[134:130];
 
-  assign c$ds33_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1231});
+  assign c$ds33_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1253});
 
   assign c_sweep_1 = c[245:105];
 
@@ -1750,11 +1960,11 @@ module Core_topEntity_theGame
 
   assign c$choice_case_Sweep_0 = x1_0[61:59] == 3'd0;
 
-  assign eta7_2 = eta2[36:36] ? c$eta7_case_alt_2 : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign eta8_2 = eta2[36:36] ? c$eta8_case_alt_2 : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : result_13_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : result_13_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       result_13 <= 16'sd0;
     end else if (c$app_arg_15) begin
       result_13 <= c$app_arg_14;
@@ -1762,11 +1972,11 @@ module Core_topEntity_theGame
   end
   // register end
 
-  assign c$app_arg_14 = eta7_2[16:16] ? a1_4 : ({16 {1'bx}});
+  assign c$app_arg_14 = eta8_2[16:16] ? a1_5 : ({16 {1'bx}});
 
-  assign a1_4 = $signed(eta7_2[15:0]);
+  assign a1_5 = $signed(eta8_2[15:0]);
 
-  assign c$app_arg_15 = eta7_2[16:16] ? 1'b1 : 1'b0;
+  assign c$app_arg_15 = eta8_2[16:16] ? 1'b1 : 1'b0;
 
   assign b_2 = eta2[33:31];
 
@@ -1774,25 +1984,25 @@ module Core_topEntity_theGame
 
   assign v_6 = $signed(eta2[15:0]);
 
-  assign c$eta7_case_alt_selection_14 = eta2[35:34];
+  assign c$eta8_case_alt_selection_14 = eta2[35:34];
 
   always @(*) begin
-    case(c$eta7_case_alt_selection_14)
-      2'b10 : c$eta7_case_alt_2 = c$eta7_case_T_2; // T
-      default : c$eta7_case_alt_2 = {1'b0,16'bxxxxxxxxxxxxxxxx};
+    case(c$eta8_case_alt_selection_14)
+      2'b10 : c$eta8_case_alt_2 = c$eta8_case_T_2; // T
+      default : c$eta8_case_alt_2 = {1'b0,16'bxxxxxxxxxxxxxxxx};
     endcase
   end
 
-  assign c$eta7_case_T_2 = (b_2 == 3'd0) ? c$eta7_case_True_2 : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_T_2 = (b_2 == 3'd0) ? c$eta8_case_True_2 : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
-  assign c$eta7_case_True_2 = (r_2 == 15'd0) ? {1'b1,v_6} : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$eta8_case_True_2 = (r_2 == 15'd0) ? {1'b1,v_6} : {1'b0,16'bxxxxxxxxxxxxxxxx};
 
-  assign result_fun_arg = result_7[98:70];
+  assign result_fun_arg = result_7[153:125];
 
   Core_topEntity_theRules Core_topEntity_theRules_result_14
     ( .result (result_14)
-    , .\c$shown1_put_sent_refused'_bindCsr  (c$put_look_scene_paint_wires_bindCsr)
-    , .\c$shown1_put_sent_refused'_bindCsr_0  (c$put_look_scene_paint_wires_bindCsr_0)
+    , .\c$shown1_put_sent_refused'_bindCsr  (c$put_look_told_paint_wires_bindCsr)
+    , .\c$shown1_put_sent_refused'_bindCsr_0  (c$put_look_told_paint_wires_bindCsr_0)
     , .ask (result_fun_arg)
     , .peek (\c$shown1_put_sent_refused'_case_C ) );
 
@@ -1812,8 +2022,8 @@ module Core_topEntity_theGame
 
   Core_topEntity_ram_5 Core_topEntity_ram_5_result_15
     ( .result (result_15)
-    , .c$owners_bindCsr (c$put_look_scene_paint_wires_bindCsr)
-    , .c$owners_bindCsr_0 (c$put_look_scene_paint_wires_bindCsr_0)
+    , .c$owners_bindCsr (c$put_look_told_paint_wires_bindCsr)
+    , .c$owners_bindCsr_0 (c$put_look_told_paint_wires_bindCsr_0)
     , .eta2 (c$owners_case_C)
     , .eta3 (c$owners_app_arg) );
 
@@ -1832,8 +2042,8 @@ module Core_topEntity_theGame
 
   Core_topEntity_ram_5 Core_topEntity_ram_5_result_17
     ( .result (result_17)
-    , .c$owners_bindCsr (c$put_look_scene_paint_wires_bindCsr)
-    , .c$owners_bindCsr_0 (c$put_look_scene_paint_wires_bindCsr_0)
+    , .c$owners_bindCsr (c$put_look_told_paint_wires_bindCsr)
+    , .c$owners_bindCsr_0 (c$put_look_told_paint_wires_bindCsr_0)
     , .eta2 (c$owners_case_C)
     , .eta3 (c$owners_app_arg_0) );
 
@@ -1847,8 +2057,8 @@ module Core_topEntity_theGame
                                                      v_7 != 16'sd0}}} : {1'b0,18'bxxxxxxxxxxxxxxxxxx};
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : sure_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : sure_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       \sure'  <= 8'sd0;
     end else begin
       \sure'  <= result_19;
@@ -1896,19 +2106,19 @@ module Core_topEntity_theGame
    7'd127,   7'd127,   7'd127,   7'd127,   7'd127,   7'd127,   7'd127,   7'd127,
    7'd127,   7'd127,   7'd127,   7'd127,   7'd127,   7'd127,   7'd127,   7'd127,
    7'd127,   7'd127};
-  genvar i_7;
+  genvar i_8;
   generate
-  for (i_7=0; i_7 < 256; i_7=i_7+1) begin : mk_array_1
-    assign ROM_0[(256-1)-i_7] = romflat[i_7*7+:7];
+  for (i_8=0; i_8 < 256; i_8=i_8+1) begin : mk_array_1
+    assign ROM_0[(256-1)-i_8] = romflat[i_8*7+:7];
   end
   endgenerate
 
   assign c$l_app_arg = ROM_0[result_20];
   // asyncRom end
 
-  assign c$i_1505 = ((c$l_app_arg_0[10 : 3]));
+  assign c$i_1527 = ((c$l_app_arg_0[10 : 3]));
 
-  assign result_20 = ((c$l_app_arg_0[14 : 11]) != 4'b0000) ? 64'sd255 : ($unsigned({{(64-8) {1'b0}},c$i_1505}));
+  assign result_20 = ((c$l_app_arg_0[14 : 11]) != 4'b0000) ? 64'sd255 : ($unsigned({{(64-8) {1'b0}},c$i_1527}));
 
   assign c$l_app_arg_0 = a_0;
 
@@ -1919,8 +2129,8 @@ module Core_topEntity_theGame
   assign c$a_case_scrut = c$surely_v < 16'sd0;
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : c$surely_v_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : c$surely_v_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       c$surely_v <= 16'sd0;
     end else begin
       c$surely_v <= \c$sure'_app_arg ;
@@ -1950,8 +2160,8 @@ module Core_topEntity_theGame
   assign p_1 = \heard' [24:16];
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : heard_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : heard_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       \heard'  <= {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
     end else begin
       \heard'  <= \c$heard'_app_arg ;
@@ -1960,8 +2170,8 @@ module Core_topEntity_theGame
   // register end
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : c$heard_app_arg_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : c$heard_app_arg_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       \c$heard'_app_arg  <= {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
     end else begin
       \c$heard'_app_arg  <= owns;
@@ -1970,8 +2180,8 @@ module Core_topEntity_theGame
   // register end
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : owns_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : owns_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       owns <= {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
     end else begin
       owns <= result_21;
@@ -2012,8 +2222,8 @@ module Core_topEntity_theGame
   assign arg = c$wild_app_arg_0[0+:9];
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : o_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : o_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       o <= 1'b0;
     end else begin
       o <= (c$o_app_arg == (1'b1));
@@ -2034,8 +2244,8 @@ module Core_topEntity_theGame
   assign c$ds8_app_arg_0 = old ? 1'b0 : 1'b1;
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : old_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : old_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       old <= 1'b0;
     end else begin
       old <= eta3;
@@ -2045,8 +2255,8 @@ module Core_topEntity_theGame
 
   Core_topEntity_ram_6 Core_topEntity_ram_6_likes
     ( .result (\likes' )
-    , .\c$likes'_bindCsr  (c$put_look_scene_paint_wires_bindCsr)
-    , .\c$likes'_bindCsr_0  (c$put_look_scene_paint_wires_bindCsr_0)
+    , .\c$likes'_bindCsr  (c$put_look_told_paint_wires_bindCsr)
+    , .\c$likes'_bindCsr_0  (c$put_look_told_paint_wires_bindCsr_0)
     , .eta2 (\c$likes'_case_C )
     , .eta3 (result_22) );
 
@@ -2087,36 +2297,38 @@ module Core_topEntity_theGame
   assign result_23 = $signed(({18'b000000000000000000,c$game_$sbits1_arg0}));
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : c$app_arg_16_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
-      c$app_arg_16 <= {6'd0,   16'b0000000000000000,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0};
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : c$app_arg_16_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
+      c$app_arg_16 <= {6'd0,   16'b0000000000000000,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,   1'b0,
+   1'b0,   1'b0};
     end else begin
       c$app_arg_16 <= c$app_arg_17;
     end
   end
   // register end
 
-  assign c$bv_18 = now[39:26];
+  assign c$bv_18 = (now[40:26] >> (64'sd7));
 
-  assign c$bv_19 = ((c$bv_18[0+:14]) >> (64'sd7));
-
-  assign c$app_arg_17 = (c$now_case_scrut_0 | (now[43:40] >= 4'd11)) ? {6'd0,
+  assign c$app_arg_17 = (c$now_case_scrut_0 | (now[44:41] >= 4'd11)) ? {6'd0,
                                                                         16'b0000000000000000,   1'b0,   1'b0,   1'b0,
-                                                                        1'b0,   1'b0,   1'b0} : {c$bv_19[0+:6],
-                                                                                                 c$says,
-                                                                                                 c$case_scrut_0 | writes,
-                                                                                                 now[43:40] <= 4'd2,
-                                                                                                 ~ second,   second,
-                                                                                                 (~ writes) & (now[43:40] >= 4'd5),
-                                                                                                 writes & ((now[43:40] >= 4'd4) & (now[43:40] <= 4'd9))};
+                                                                        1'b0,   1'b0,   1'b0,   1'b0,
+                                                                        1'b0} : {c$bv_18[0+:6],   c$says,
+                                                                                 c$case_scrut_0 | writes,
+                                                                                 now[44:41] <= 4'd2,   half == 2'd0,
+                                                                                 half == 2'd1,   half == 2'd2,
+                                                                                 half == 2'd3,
+                                                                                 (~ writes) & (now[44:41] >= 4'd5),
+                                                                                 writes & ((now[44:41] >= 4'd4) & (now[44:41] <= 4'd9))};
 
-  assign second = c$second_app_arg == (1'b1);
+  assign c$bv_19 = (now[40:26] >> (64'sd13));
 
-  assign c$bv_20 = now[39:26];
+  assign half = c$bv_19[0+:2];
+
+  assign c$bv_20 = now[40:26];
 
   assign c$says = c$case_scrut_0 ? (({(((c$bv_20[0+:7]))),((now[25:17]))})) : c$case_At;
 
-  assign c$case_scrut_0 = now[43:40] <= 4'd3;
+  assign c$case_scrut_0 = now[44:41] <= 4'd3;
 
   assign now_text = now[16:0];
 
@@ -2128,13 +2340,9 @@ module Core_topEntity_theGame
 
   assign writes = now_text_0[16:16] ? 1'b1 : 1'b0;
 
-  assign c$bv_21 = ((now[39:26]));
-
-  assign c$second_app_arg = c$bv_21[13];
-
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : c$app_arg_18_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : c$app_arg_18_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
       c$app_arg_18 <= {1'b0,16'bxxxxxxxxxxxxxxxx};
     end else begin
       c$app_arg_18 <= c$case_At_0;
@@ -2142,49 +2350,65 @@ module Core_topEntity_theGame
   end
   // register end
 
-  assign c$case_At_0 = c$now_case_scrut ? {1'b1,h_0} : {1'b0,16'bxxxxxxxxxxxxxxxx};
+  assign c$case_At_0 = c$now_case_scrut ? {1'b1,c$app_arg_19} : {1'b0,16'bxxxxxxxxxxxxxxxx};
+
+  assign c$app_arg_19 = (c$app_arg_20 == (1'b1)) ? b_4 : a_1;
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : h_0_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
-      h_0 <= 16'b0000000000000000;
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : b_4_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
+      b_4 <= 16'b0000000000000000;
     end else begin
-      h_0 <= eta5;
+      b_4 <= eta5[15:0];
     end
   end
   // register end
 
   // register begin
-  always @(posedge c$put_look_scene_paint_wires_bindCsr or  posedge  c$put_look_scene_paint_wires_bindCsr_0) begin : now_register
-    if ( c$put_look_scene_paint_wires_bindCsr_0) begin
-      now <= {4'd0,   14'd0,   9'd0,   {1'b0,16'bxxxxxxxxxxxxxxxx}};
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : a_1_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
+      a_1 <= 16'b0000000000000000;
+    end else begin
+      a_1 <= eta5[31:16];
+    end
+  end
+  // register end
+
+  assign c$bv_21 = ((now[40:26]));
+
+  assign c$app_arg_20 = c$bv_21[14];
+
+  // register begin
+  always @(posedge c$put_look_told_paint_wires_bindCsr or  posedge  c$put_look_told_paint_wires_bindCsr_0) begin : now_register
+    if ( c$put_look_told_paint_wires_bindCsr_0) begin
+      now <= {4'd0,   15'd0,   9'd0,   {1'b0,16'bxxxxxxxxxxxxxxxx}};
     end else begin
       now <= c$now_app_arg;
     end
   end
   // register end
 
-  assign c$now_app_arg_selection_1 = result_0[111:71];
+  assign c$now_app_arg_selection_1 = result_0[112:71];
 
-  assign c$now_app_arg = c$now_app_arg_selection_1[40:40] ? {4'd1,
-                                                             b_4,   w_0,   t_0} : c$now_case_At;
+  assign c$now_app_arg = c$now_app_arg_selection_1[41:41] ? {4'd1,
+                                                             b_5,   w_0,   t_0} : c$now_case_At;
 
   assign t_0 = result_0[87:71];
 
   assign w_0 = result_0[96:88];
 
-  assign b_4 = result_0[110:97];
+  assign b_5 = result_0[111:97];
 
   assign c$now_case_At = c$now_case_scrut_0 ? now : c$now_case_False;
 
   assign c$now_case_False = c$now_case_scrut ? {4'd0,
-                                                now[39:26],   now[25:17],
-                                                now[16:0]} : {now[43:40] + 4'd1,   now[39:26],
+                                                now[40:26],   now[25:17],
+                                                now[16:0]} : {now[44:41] + 4'd1,   now[40:26],
                                                               now[25:17],   now[16:0]};
 
-  assign c$now_case_scrut = now[43:40] == 4'd12;
+  assign c$now_case_scrut = now[44:41] == 4'd12;
 
-  assign c$now_case_scrut_0 = now[43:40] == 4'd0;
+  assign c$now_case_scrut_0 = now[44:41] == 4'd0;
 
 
 endmodule

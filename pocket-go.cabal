@@ -1,6 +1,6 @@
 cabal-version:      2.4
 name:               pocket-go
-version:            0.5.0
+version:            0.6.0
 synopsis:           KataGo's network as a circuit for the Analogue Pocket
 build-type:         Simple
 
@@ -18,7 +18,7 @@ common circuit
 library
   import:          circuit
   hs-source-dirs:  src
-  exposed-modules: Board, Both, Console, Conv3x3, Core, Diary, Display, Field, Frame, Influence, Levels, Map, Maze, Net, Pages, Parts, Pictures, Quick3x3, Screen, Sdram, Shapes, Steps, System, Umpire, Walker
+  exposed-modules: Board, Both, Console, Conv3x3, Core, Diary, Display, Field, Frame, Hill, Influence, Letters, Levels, Map, Maze, Net, Pages, Parts, Pictures, Quick3x3, Screen, Screens, Sdram, Shapes, Sides, Steps, System, Umpire, Walker
 
 -- the Haskell to Verilog compiler, and GHCi for circuits
 executable clash
@@ -37,3 +37,9 @@ executable same-sums
   hs-source-dirs:   test
   main-is:          SameSums.hs
   build-depends:    pocket-go
+-- the way to the two memory chips, all over both of them
+executable pages-test
+  import:           circuit
+  hs-source-dirs:   test
+  main-is:          PagesTest.hs
+  build-depends:    containers, pocket-go

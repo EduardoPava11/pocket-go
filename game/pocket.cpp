@@ -1,4 +1,4 @@
-// The Pocket on this Mac: the game's circuit and the screen's, tick by tick, and the memory chip with the maze between them. This file knows no Go, and no colours either: both come from the circuits.
+// The Pocket on this Mac: the game's circuit and the screen's, tick by tick, and the two memory chips of the game beside them. This file knows no Go, and no colours either: both come from the circuits.
 // It is driven over two pipes, one picture at a time.
 //   in:   'b' and 2 bytes: a picture goes by with these buttons held. It is drawn if there is something new on it. What the game paints while it goes by is on the next one, as on the chip ('d': it is drawn anyway)
 //         'c' and 2 bytes: the same for somebody who watches: a picture comes every second time, if this Mac can draw them so fast, but at least every 24th. The others go by unseen, and so the colours live
@@ -9,7 +9,7 @@
 //         '.' and 3 numbers of 4 bytes: the picture has gone by. How much is left to do, how long nobody has pressed anything (at most 16), is there a page still to be shown
 // The screen circuit needs longer for a picture than a picture lasts. So it can be there several times (pocket 3): all of them hear the same, and they draw in turn.
 #include "Vconsole.h"
-#include "Vdisplay.h"
+#include "Vscreens.h"
 #include "chip.h"
 #include "verilated.h"
 #include <condition_variable>
@@ -29,13 +29,13 @@ static bool get(void* p, size_t n) { return fread(p, 1, n, stdin) == n; }
 void wrong(const char* what) { fprintf(stderr, "FAIL: %s\n", what); fflush(stdout); _Exit(1); }
 
 struct Glass {                                             // one screen circuit, in a thread of its own
-  VerilatedContext own; Vdisplay d{&own}; using News = std::vector<std::function<void(Vdisplay&)>>; using Picture = std::vector<uint8_t>;
+  VerilatedContext own; Vscreens d{&own}; using News = std::vector<std::function<void(Vscreens&)>>; using Picture = std::vector<uint8_t>;
   struct Frame { std::shared_ptr<const News> news; char what; long nr; bool stones; };      // what the game told in it; draw it, let it go by, or stand still; are there other stones
   std::deque<Frame> todo; std::map<long, std::unique_ptr<Picture>> done; bool busy = false; std::mutex m; std::condition_variable more, rest; std::thread t;
   static constexpr int WIDE = 840, HIGH = 736, SHINES = 41;      // the places of a picture, those nobody sees too; so many lines of single ticks the influence of the stones takes
   bool fresh = true;
   void tick(int on) { d.on = on; d.clk = 0; d.eval(); d.clk = 1; d.eval(); }
-  void hear(const News& news) { for (auto& f : news) { f(d); tick(0); d.put = d.land = d.heard = d.turn = 0; } }      // it takes something in, and the beam stands still
+  void hear(const News& news) { for (auto& f : news) { f(d); tick(0); d.put = d.land = d.heard = d.turn = d.cut = d.lays = 0; } }      // it takes something in, and the beam stands still
   void start() { d.rst = 1; for (int i = 0; i < 4; i++) tick(0); d.rst = 0; t = std::thread([this] { run(); }); }
   void run() { for (;;) { Frame f; { std::unique_lock<std::mutex> l(m); busy = false; rest.notify_all(); more.wait(l, [this] { return !todo.empty(); }); f = todo.front(); todo.pop_front(); busy = true; }
       // as on the chip the news comes while the picture is on its way, when the influence of the stones, as they lay before, is worked out already; and what is painted is seen in the next one
@@ -52,18 +52,22 @@ struct Glass {                                             // one screen circuit
   void wait() { std::unique_lock<std::mutex> l(m); rest.wait(l, [this] { return !busy && todo.empty(); }); }
   std::unique_ptr<Picture> take(long nr) { std::lock_guard<std::mutex> l(m); auto i = done.find(nr); if (i == done.end()) return nullptr; auto p = std::move(i->second); done.erase(i); return p; } };
 
-static Vconsole game; static Chip chip; static Glass::News news; static uint8_t planes[22 * P]; static int16_t nums[19];
-static bool stones, page, waits, look; static int rounds; static int32_t open_ = -1, still = -1;
+static Vconsole game; static Chips chips; static Glass::News news; static uint8_t planes[22 * P]; static int16_t nums[19];
+static bool stones, page, waits, look; static int rounds, scene = -1, onMap = -1; static unsigned view; static int32_t open_ = -1, still = -1;
 
 // one tick of the game. What it paints now is seen with the next picture, so until then the screen says that it waits
 static void gameTick() {
-  game.clk = 1; game.eval(); game.clk = 0; game.maze_dq_in = chip.tick(game); game.eval();
+  game.clk = 1; game.eval(); game.clk = 0; chips.tick(game); game.eval();
   if (game.show) { if (game.show_picture) { int c = game.show_row / P * 6 + game.show_bank; planes[c * P + game.show_row % P] = game.show_value; } else nums[game.show_row * 6 + game.show_bank] = game.show_value; }
   look |= game.look;
-  if (game.put) { int s = game.spot, v = game.place; if (waits) wrong("it paints on a page that has not been shown"); stones = true; news.push_back([s, v](Vdisplay& d) { d.put = 1; d.spot = s; d.place = v; }); }
-  if (game.land) { int p = game.point, l = game.levels; news.push_back([p, l](Vdisplay& d) { d.land = 1; d.point = p; d.levels = l; }); }
-  if (game.heard) { int s = game.source; news.push_back([s](Vdisplay& d) { d.heard = 1; d.source = s; }); }
-  if (game.turn) { int w = game.with_page, s = game.scene; waits = page = true; news.push_back([w, s](Vdisplay& d) { d.turn = 1; d.with_page = w; d.scene = s; }); }
+  if (game.put) { int s = game.spot, v = game.place; if (waits) wrong("it paints on a page that has not been shown"); stones = true; news.push_back([s, v](Vscreens& d) { d.put = 1; d.spot = s; d.place = v; }); }
+  if (game.cut) { int r = game.where, v = game.row; if (waits) wrong("it paints on a page that has not been shown"); news.push_back([r, v](Vscreens& d) { d.cut = 1; d.where = r; d.row = v; }); }
+  if (game.lays) { int f = game.floor; unsigned v = game.tile; if (waits) wrong("it paints on a page that has not been shown"); news.push_back([f, v](Vscreens& d) { d.lays = 1; d.floor = f; d.tile = v; }); }
+  if (game.land) { int p = game.point, l = game.levels; news.push_back([p, l](Vscreens& d) { d.land = 1; d.point = p; d.levels = l; }); }
+  if (game.heard) { int s = game.source; news.push_back([s](Vscreens& d) { d.heard = 1; d.source = s; }); }
+  if (game.turn) { int w = game.with_page; waits = page = true; news.push_back([w](Vscreens& d) { d.turn = 1; d.with_page = w; }); }
+  // what is told beside a page is taken when the page is turned, as it stands then
+  if (int s = game.scene, m = game.on_map; s != scene || m != onMap || game.view != view) { scene = s; onMap = m; view = game.view; unsigned v = view; news.push_back([s, m, v](Vscreens& d) { d.scene = s; d.on_map = m; d.view = v; }); }
   if (game.rests) { rounds++; open_ = (int32_t)(game.open << 12) >> 12; still = (int32_t)(game.still << 12) >> 12; }
   game.showing = waits; }
 

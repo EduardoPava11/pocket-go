@@ -1,5 +1,5 @@
--- | The game's own small machine. It walks through the tree of all boards that were tried, page by page in the Pocket's memory chip, and lays the maze out of it; it reads the buttons, gives the
--- rules their orders, and paints the board, the maze and the menu, place by place. What it does stands in "Maze", in the language of "Steps".
+-- | The game's own small machine. It walks through the tree of all boards that were tried, page by page in the Pocket's memory chip, and lays the map out of it; it reads the buttons, gives the
+-- rules their orders, and paints the board, the map and the menu, place by place. What it does stands in "Maze", in the language of "Steps".
 --
 -- One step takes three ticks: the step comes out of its memory, its two registers come out of theirs, and then it is done. Whoever has to wait for something takes longer.
 -- No multiplier: the network has them all.
@@ -9,7 +9,7 @@ import Clash.Prelude hiding (at)
 import Clash.Prelude.ROM.Blob (MemBlob, memBlobTH, romBlob)
 import qualified Prelude as P
 import qualified Maze
-import Map (Board)
+import Map (Page)
 import Parts (ram)
 
 type Number = Signed 20
@@ -24,13 +24,13 @@ data W = W { at, from :: Place, phase :: Phase, a, b :: Number, pile :: Vec 4 Pl
 -- | What it does to the rest of the world in a tick.
 data Does = Does
   { toRegister :: Maybe (Unsigned 5, Number), toMemory :: Maybe (Unsigned 10, Number), looks :: Unsigned 10
-  , toChip :: Maybe (Board, Unsigned 9, Maybe (BitVector 16)), gives :: Maybe (Port, Number, Number) } deriving stock (Generic, Show) deriving anyclass NFDataX
+  , toChip :: Maybe (Page, Unsigned 9, Maybe (BitVector 16)), gives :: Maybe (Port, Number, Number) } deriving stock (Generic, Show) deriving anyclass NFDataX
 
 walker
   :: forall dom. HiddenClockResetEnable dom
   => Signal dom (Maybe (BitVector 16))                          -- the memory chip is done with what it was asked, and this is what it read
   -> Signal dom Number                                          -- the answer to the port and number that were asked: it has three ticks
-  -> ( Signal dom (Maybe (Board, Unsigned 9, Maybe (BitVector 16)))      -- a word of a page: to read, or to write
+  -> ( Signal dom (Maybe (Page, Unsigned 9, Maybe (BitVector 16)))      -- a word of a page: to read, or to write
      , Signal dom (Port, Number)                                -- what is asked
      , Signal dom (Maybe (Port, Number, Number)) )              -- what is given
 walker chip answer = (register Nothing (toChip <$> does), asked, register Nothing (gives <$> does))
@@ -68,7 +68,7 @@ tick w (i, (l, r), memory, chip, answer) = case phase w of
   on = to after
   put v = (on w, none { toRegister = Just (d', v) })
   jumps c = (to (if c then after + bitCoerce (resize (unpack ten :: Signed 10) :: Signed 12) else after) w, none)
-  page = truncateB (bitCoerce (a w) :: Unsigned 20) :: Board
+  page = truncateB (bitCoerce (a w) :: Unsigned 20) :: Page
   half = truncateB (pack (b w)) :: BitVector 16
   here = truncateB (bitCoerce (a w) :: Unsigned 20) + resize small :: Unsigned 10
   act = case op of

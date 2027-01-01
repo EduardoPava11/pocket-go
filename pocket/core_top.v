@@ -261,10 +261,11 @@ assign port_tran_sck_dir = 1'b0;    // clock direction can change
 assign port_tran_sd = 1'bz;
 assign port_tran_sd_dir = 1'b0;     // SD is input and not used
 
-// the chip with the maze in it: 16 MB, a page for every board that was tried (src/Pages.hs). Asked without its clock, every wire straight from a register
+// two chips of 16 MB: the first one holds the maze, a page for every board that was tried, the second one what the computer has thought (src/Pages.hs). Asked without their clock, every wire straight from a register.
+// Both are told the same, but only the one that is awake hears it: never more than one is
 wire [5:0]  maze_a;
 wire [15:0] maze_out;
-wire        maze_drive, maze_adv, maze_ce0, maze_ce1, maze_oe, maze_we;
+wire        maze_drive, maze_adv, maze_ce0, maze_ce1, maze_ce2, maze_ce3, maze_oe, maze_we;
 assign cram0_a = maze_a;
 assign cram0_dq = maze_drive ? maze_out : {16{1'bZ}};
 assign cram0_clk = 0;
@@ -276,27 +277,26 @@ assign cram0_oe_n = ~maze_oe;
 assign cram0_we_n = ~maze_we;
 assign cram0_ub_n = 0;
 assign cram0_lb_n = 0;
-
-// tie off the rest of the pins we are not using
-
-assign cram1_a = 'h0;
-assign cram1_dq = {16{1'bZ}};
+assign cram1_a = maze_a;
+assign cram1_dq = maze_drive ? maze_out : {16{1'bZ}};
 assign cram1_clk = 0;
-assign cram1_adv_n = 1;
 assign cram1_cre = 0;
-assign cram1_ce0_n = 1;
-assign cram1_ce1_n = 1;
-assign cram1_oe_n = 1;
-assign cram1_we_n = 1;
-assign cram1_ub_n = 1;
-assign cram1_lb_n = 1;
+assign cram1_adv_n = ~maze_adv;
+assign cram1_ce0_n = ~maze_ce2;
+assign cram1_ce1_n = ~maze_ce3;
+assign cram1_oe_n = ~maze_oe;
+assign cram1_we_n = ~maze_we;
+assign cram1_ub_n = 0;
+assign cram1_lb_n = 0;
 
-// the memory chip: every wire comes straight from a register, its clock from the PLL, a part of a tick later
+// the network's memory chip: every wire comes straight from a register, its clock from the PLL, a part of a tick later
 wire [15:0] dram_out;
 wire        dram_drive;
 assign dram_dq  = dram_drive ? dram_out : {16{1'bZ}};
 assign dram_dqm = 2'b00;
 assign dram_cke = 1'b1;
+
+// tie off the rest of the pins we are not using
 
 assign sram_a = 'h0;
 assign sram_dq = {16{1'bZ}};
@@ -524,6 +524,7 @@ pocket_frame game (
     .tape_len       ( `TAPE_LEN ),
     .tape_sum       ( `TAPE_SUM ),
     .maze_dq_in     ( cram0_dq ),
+    .maze2_dq_in    ( cram1_dq ),
     .dram_dq_in     ( dram_in ),
     .ready          ( ready ),
     .rgb            ( rgb ),
@@ -536,6 +537,8 @@ pocket_frame game (
     .maze_adv       ( maze_adv ),
     .maze_ce0       ( maze_ce0 ),
     .maze_ce1       ( maze_ce1 ),
+    .maze_ce2       ( maze_ce2 ),
+    .maze_ce3       ( maze_ce3 ),
     .maze_oe        ( maze_oe ),
     .maze_we        ( maze_we ),
     .dram_a         ( dram_a ),

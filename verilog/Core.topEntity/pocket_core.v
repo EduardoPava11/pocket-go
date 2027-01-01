@@ -16,6 +16,7 @@ module pocket_core
     , input wire  play
     , input wire [24:0] tape_len
     , input wire [15:0] maze_dq_in
+    , input wire [15:0] maze2_dq_in
     , input wire [15:0] dram_dq_in
 
       // Outputs
@@ -30,6 +31,8 @@ module pocket_core
     , output wire  maze_adv
     , output wire  maze_ce0
     , output wire  maze_ce1
+    , output wire  maze_ce2
+    , output wire  maze_ce3
     , output wire  maze_oe
     , output wire  maze_we
     , output wire [12:0] dram_a
@@ -202,7 +205,7 @@ module pocket_core
   reg [10:0] bin_ptr_flag_0 = {5'b00000,   5'b00000,   1'b1};
   reg [4:0] \$sasyncFIFOSynchronizer1_lvl4_s_ptr  = 5'b00000;
   reg [4:0] \$sasyncFIFOSynchronizer1_lvl4_c$s_ptr_inc_app_arg  = 5'b00000;
-  wire [86:0] result_9;
+  wire [88:0] result_9;
   wire [32:0] result_10;
   reg [32:0] some_s = {1'b0,   32'd0};
   reg [18:0] t_1 = {1'b0,18'bxxxxxxxxxxxxxxxxxx};
@@ -336,10 +339,10 @@ module pocket_core
   wire [1:0] c$pull_writes_done1_app_arg_2;
   wire  picture;
   wire [34:0] a1_8;
-  wire [156:0] result_13;
+  wire [244:0] result_13;
   wire  done;
-  wire  c$put_look_scene_paint_wires_app_arg;
-  wire  c$put_look_scene_paint_wires_app_arg_0;
+  wire  c$put_look_told_paint_wires_app_arg;
+  wire  c$put_look_told_paint_wires_app_arg_0;
   reg  old_0 = 1'b0;
   wire  first_1;
   wire [26:0] result_14;
@@ -392,7 +395,7 @@ module pocket_core
   reg  feed_lvl_c$pins_words48_stored_took_backs_app_arg_0 = 1'b0;
   wire [25:0] p;
   wire [32:0] s_2;
-  wire [27:0] m;
+  wire [29:0] m;
   wire [32:0] c$app_arg_34;
   wire [31:0] x_1;
   wire [56:0] c$core_fill;
@@ -415,12 +418,13 @@ module pocket_core
   wire  result_fun_arg_0;
   wire [36:0] result_fun_arg_1;
   wire  result_fun_arg_2;
-  wire [21:0] result_fun_arg_3;
-  wire [69:0] result_fun_arg_4;
-  wire [121:0] c$case_alt;
+  wire [31:0] result_fun_arg_3;
+  wire [52:0] result_fun_arg_4;
+  wire [124:0] result_fun_arg_5;
+  wire [123:0] c$case_alt;
   wire [25:0] c$case_alt_0;
   wire [32:0] c$case_alt_1;
-  wire [27:0] maze;
+  wire [29:0] maze;
   wire [34:0] c$case_alt_3;
 
   // register begin
@@ -523,9 +527,9 @@ module pocket_core
 
   assign c$left_case_False = c$left_case_scrut ? (left - 3'd1) : 3'd0;
 
-  wire  iterateI_ho1_0_res_13;
-  wire  iterateI_ho1_1_res_13;
-  wire  iterateI_ho1_2_res_11;
+  wire  iterateI_ho1_0_res_14;
+  wire  iterateI_ho1_1_res_14;
+  wire  iterateI_ho1_2_res_12;
   wire  iterateI_ho1_3_res_10;
   wire  iterateI_ho1_4_res_10;
   wire  iterateI_ho1_5_res_5;
@@ -540,7 +544,7 @@ module pocket_core
   end
   // register end
 
-  assign iterateI_ho1_0_res_13 = c$bb_res_res;
+  assign iterateI_ho1_0_res_14 = c$bb_res_res;
 
 
 
@@ -550,12 +554,12 @@ module pocket_core
     if ( rst_fast) begin
       c$bb_res_res_0 <= 1'b0;
     end else begin
-      c$bb_res_res_0 <= iterateI_ho1_0_res_13;
+      c$bb_res_res_0 <= iterateI_ho1_0_res_14;
     end
   end
   // register end
 
-  assign iterateI_ho1_1_res_13 = c$bb_res_res_0;
+  assign iterateI_ho1_1_res_14 = c$bb_res_res_0;
 
 
 
@@ -565,12 +569,12 @@ module pocket_core
     if ( rst_fast) begin
       c$bb_res_res_1 <= 1'b0;
     end else begin
-      c$bb_res_res_1 <= iterateI_ho1_1_res_13;
+      c$bb_res_res_1 <= iterateI_ho1_1_res_14;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_11 = c$bb_res_res_1;
+  assign iterateI_ho1_2_res_12 = c$bb_res_res_1;
 
 
 
@@ -580,7 +584,7 @@ module pocket_core
     if ( rst_fast) begin
       c$bb_res_res_2 <= 1'b0;
     end else begin
-      c$bb_res_res_2 <= iterateI_ho1_2_res_11;
+      c$bb_res_res_2 <= iterateI_ho1_2_res_12;
     end
   end
   // register end
@@ -620,9 +624,9 @@ module pocket_core
 
 
   assign c$arrives_app_arg = {result_1,
-                              iterateI_ho1_0_res_13,
-                              iterateI_ho1_1_res_13,
-                              iterateI_ho1_2_res_11,
+                              iterateI_ho1_0_res_14,
+                              iterateI_ho1_1_res_14,
+                              iterateI_ho1_2_res_12,
                               iterateI_ho1_3_res_10,
                               iterateI_ho1_4_res_10,   iterateI_ho1_5_res_5};
 
@@ -1142,9 +1146,9 @@ module pocket_core
 
   assign arrives_0 = c$arrives_app_arg_0[1-1:0];
 
-  wire  iterateI_ho1_0_res_14;
-  wire  iterateI_ho1_1_res_14;
-  wire  iterateI_ho1_2_res_12;
+  wire  iterateI_ho1_0_res_15;
+  wire  iterateI_ho1_1_res_15;
+  wire  iterateI_ho1_2_res_13;
   wire  iterateI_ho1_3_res_11;
   wire  iterateI_ho1_4_res_11;
   wire  iterateI_ho1_5_res_6;
@@ -1159,7 +1163,7 @@ module pocket_core
   end
   // register end
 
-  assign iterateI_ho1_0_res_14 = c$bb_res_res_5;
+  assign iterateI_ho1_0_res_15 = c$bb_res_res_5;
 
 
 
@@ -1169,12 +1173,12 @@ module pocket_core
     if ( rst_fast) begin
       c$bb_res_res_6 <= 1'b0;
     end else begin
-      c$bb_res_res_6 <= iterateI_ho1_0_res_14;
+      c$bb_res_res_6 <= iterateI_ho1_0_res_15;
     end
   end
   // register end
 
-  assign iterateI_ho1_1_res_14 = c$bb_res_res_6;
+  assign iterateI_ho1_1_res_15 = c$bb_res_res_6;
 
 
 
@@ -1184,12 +1188,12 @@ module pocket_core
     if ( rst_fast) begin
       c$bb_res_res_7 <= 1'b0;
     end else begin
-      c$bb_res_res_7 <= iterateI_ho1_1_res_14;
+      c$bb_res_res_7 <= iterateI_ho1_1_res_15;
     end
   end
   // register end
 
-  assign iterateI_ho1_2_res_12 = c$bb_res_res_7;
+  assign iterateI_ho1_2_res_13 = c$bb_res_res_7;
 
 
 
@@ -1199,7 +1203,7 @@ module pocket_core
     if ( rst_fast) begin
       c$bb_res_res_8 <= 1'b0;
     end else begin
-      c$bb_res_res_8 <= iterateI_ho1_2_res_12;
+      c$bb_res_res_8 <= iterateI_ho1_2_res_13;
     end
   end
   // register end
@@ -1239,9 +1243,9 @@ module pocket_core
 
 
   assign c$arrives_app_arg_0 = {result_8,
-                                iterateI_ho1_0_res_14,
-                                iterateI_ho1_1_res_14,
-                                iterateI_ho1_2_res_12,
+                                iterateI_ho1_0_res_15,
+                                iterateI_ho1_1_res_15,
+                                iterateI_ho1_2_res_13,
                                 iterateI_ho1_3_res_11,
                                 iterateI_ho1_4_res_11,   iterateI_ho1_5_res_6};
 
@@ -1462,7 +1466,7 @@ module pocket_core
 
   assign result_9 = {{result_14[26:3],
                       result_14[2:2],   first_1},   result_10,
-                     result_13[27:0]};
+                     result_13[29:0]};
 
   assign result_10 = e ? {1'b1,32'd0} : s_1;
 
@@ -1625,7 +1629,7 @@ module pocket_core
     if ( rst) begin
       c$go_app_arg <= 1'b0;
     end else begin
-      c$go_app_arg <= result_13[120:120];
+      c$go_app_arg <= result_13[208:208];
     end
   end
   // register end
@@ -2012,7 +2016,7 @@ module pocket_core
 
   assign c$pull_writes_done1_app_arg_0 = flag_0 ? {1'b0,48'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx} : {1'b1,c$case_scrut[95:48]};
 
-  assign c$pull_writes_done1_app_arg_selection_3 = result_13[156:121];
+  assign c$pull_writes_done1_app_arg_selection_3 = result_13[244:209];
 
   assign c$pull_writes_done1_app_arg_1 = c$pull_writes_done1_app_arg_selection_3[35:35] ? {1'b1,{c$pull_writes_done1_app_arg_2,
                                                                                                  b_6,   r,
@@ -2028,30 +2032,33 @@ module pocket_core
 
   assign picture = a1_8[0:0];
 
-  assign a1_8 = result_13[155:121];
+  assign a1_8 = result_13[243:209];
 
-  assign result_fun_arg_0 = c$put_look_scene_paint_wires_app_arg_0 & c$put_look_scene_paint_wires_app_arg;
+  assign result_fun_arg_0 = c$put_look_told_paint_wires_app_arg_0 & c$put_look_told_paint_wires_app_arg;
 
   assign result_fun_arg_1 = result_12[37:1];
 
   assign result_fun_arg_2 = result_14[0:0];
 
+  assign result_fun_arg_3 = {maze_dq_in,
+                             maze2_dq_in};
+
   Core_topEntity_theGame Core_topEntity_theGame_result_13
     ( .result (result_13)
-    , .c$put_look_scene_paint_wires_bindCsr (clk)
-    , .c$put_look_scene_paint_wires_bindCsr_0 (rst)
+    , .c$put_look_told_paint_wires_bindCsr (clk)
+    , .c$put_look_told_paint_wires_bindCsr_0 (rst)
     , .eta (buttons)
     , .eta1 (result_fun_arg_0)
     , .eta2 (result_fun_arg_1)
     , .eta3 (done)
     , .eta4 (result_fun_arg_2)
-    , .eta5 (maze_dq_in) );
+    , .eta5 (result_fun_arg_3) );
 
   assign done = result_12[0:0];
 
-  assign c$put_look_scene_paint_wires_app_arg = first_1 ? 1'b1 : 1'b0;
+  assign c$put_look_told_paint_wires_app_arg = first_1 ? 1'b1 : 1'b0;
 
-  assign c$put_look_scene_paint_wires_app_arg_0 = old_0 ? 1'b0 : 1'b1;
+  assign c$put_look_told_paint_wires_app_arg_0 = old_0 ? 1'b0 : 1'b1;
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : old_0_register
@@ -2065,17 +2072,17 @@ module pocket_core
 
   assign first_1 = result_14[1:1];
 
-  assign result_fun_arg_3 = result_13[119:98];
+  assign result_fun_arg_4 = result_13[207:155];
 
-  assign result_fun_arg_4 = result_13[97:28];
+  assign result_fun_arg_5 = result_13[154:30];
 
   Core_topEntity_theScreen Core_topEntity_theScreen_result_14
     ( .result (result_14)
     , .c$rgb_seen_first1_showing_bindCsr (clk)
     , .c$rgb_seen_first1_showing_bindCsr_0 (rst)
     , .c$arg (half)
-    , .c$arg_0 (result_fun_arg_3)
-    , .c$arg_1 (result_fun_arg_4) );
+    , .c$arg_0 (result_fun_arg_4)
+    , .c$arg_1 (result_fun_arg_5) );
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : half_register
@@ -2300,11 +2307,11 @@ module pocket_core
   end
   // register end
 
-  assign p = result_9[86:61];
+  assign p = result_9[88:63];
 
-  assign s_2 = result_9[60:28];
+  assign s_2 = result_9[62:30];
 
-  assign m = result_9[27:0];
+  assign m = result_9[29:0];
 
   assign c$case_alt = {p,   c$app_arg_34,   m,
                        q};
@@ -2317,11 +2324,11 @@ module pocket_core
   assign c$core_fill = fill_valid ? {1'b1,{fill_addr,
                                            fill_data}} : {1'b0,56'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign c$case_alt_0 = c$case_alt[121:96];
+  assign c$case_alt_0 = c$case_alt[123:98];
 
-  assign c$case_alt_1 = c$case_alt[95:63];
+  assign c$case_alt_1 = c$case_alt[97:65];
 
-  assign maze = c$case_alt[62:35];
+  assign maze = c$case_alt[64:35];
 
   assign c$case_alt_3 = c$case_alt[34:0];
 
@@ -2335,17 +2342,21 @@ module pocket_core
 
   assign look_sum = c$case_alt_1[31:0];
 
-  assign maze_a = maze[27:22];
+  assign maze_a = maze[29:24];
 
-  assign maze_dq_out = maze[21:6];
+  assign maze_dq_out = maze[23:8];
 
-  assign maze_dq_drive = maze[5:5];
+  assign maze_dq_drive = maze[7:7];
 
-  assign maze_adv = maze[4:4];
+  assign maze_adv = maze[6:6];
 
-  assign maze_ce0 = maze[3:3];
+  assign maze_ce0 = maze[5:5];
 
-  assign maze_ce1 = maze[2:2];
+  assign maze_ce1 = maze[4:4];
+
+  assign maze_ce2 = maze[3:3];
+
+  assign maze_ce3 = maze[2:2];
 
   assign maze_oe = maze[1:1];
 

@@ -1,0 +1,162 @@
+{
+    "components": [
+        "Hill_topEntity_ram_0",
+        "Hill_topEntity_ram",
+        "hill"
+    ],
+    "dependencies": {
+        "transitive": []
+    },
+    "domains": {
+        "Fast": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 8978,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Host": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "Pocket": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 13468,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "hill.sdc",
+            "sha256": "c51851e85e29c1d0cb4c8825161ed0662bb6c8a9218ee15c2b22c155609a5016"
+        },
+        {
+            "name": "Hill_topEntity_ram_0.v",
+            "sha256": "ea3dd3ca372cfc93b297dc0d19542a0c13a856cc18d1bbb3df68ae665163227e"
+        },
+        {
+            "name": "Hill_topEntity_ram.v",
+            "sha256": "3dd69d2a9bdd4727ad5f7a040587eca5094dbfc183a7082b4224de616a49b95d"
+        },
+        {
+            "name": "hill.v",
+            "sha256": "7a6e578e93583d258d023bf201fc2ba52c7fb38bea5f7f13ef492eeec2c0c971"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "1e8791449b49a1ea90c38e329a245b344e9b12cde7d2a7a7ae58b14d13af3726",
+    "top_component": {
+        "name": "hill",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": true,
+                "name": "clk",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "domain": "Pocket",
+                "is_clock": false,
+                "name": "rst",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "on",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "x",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "y",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "page",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "view",
+                "type_name": "[29:0]",
+                "width": 30
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "put",
+                "type_name": "",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "spot",
+                "type_name": "[9:0]",
+                "width": 10
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "tile",
+                "type_name": "[29:0]",
+                "width": 30
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "rgb",
+                "type_name": "[23:0]",
+                "width": 24
+            }
+        ]
+    },
+    "version": "unstable"
+}

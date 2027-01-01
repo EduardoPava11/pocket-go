@@ -1735,7 +1735,7 @@ module Core_topEntity_theNetwork
 
   assign c$case_scrut_2 = a;
 
-  Core_topEntity_ram_11 Core_topEntity_ram_11_b_1
+  Core_topEntity_ram_10 Core_topEntity_ram_10_b_1
     ( .result (b_1)
     , .c$bindCsr (c$pull_writes_done1_bindCsr)
     , .c$bindCsr_0 (c$pull_writes_done1_bindCsr_0)
@@ -1780,7 +1780,7 @@ module Core_topEntity_theNetwork
 
   assign x_0 = c$orders_sent_landed_waiting_numbers1_case_S[9:9];
 
-  Core_topEntity_ram_11 Core_topEntity_ram_11_a
+  Core_topEntity_ram_10 Core_topEntity_ram_10_a
     ( .result (a)
     , .c$bindCsr (c$pull_writes_done1_bindCsr)
     , .c$bindCsr_0 (c$pull_writes_done1_bindCsr_0)
@@ -1910,7 +1910,7 @@ module Core_topEntity_theNetwork
 
   assign result_13 = sending ? {1'b1,{({1'b0,(($unsigned(a_0)))}),(($unsigned(b_2)))}} : c$case_False_3;
 
-  Core_topEntity_ram_12 Core_topEntity_ram_12_b_2
+  Core_topEntity_ram_11 Core_topEntity_ram_11_b_2
     ( .result (b_2)
     , .\c$likes'_bindCsr  (c$pull_writes_done1_bindCsr)
     , .\c$likes'_bindCsr_0  (c$pull_writes_done1_bindCsr_0)
@@ -1953,7 +1953,7 @@ module Core_topEntity_theNetwork
 
   assign c$app_arg_19 = p_1 >> (64'sd1);
 
-  Core_topEntity_ram_12 Core_topEntity_ram_12_a_0
+  Core_topEntity_ram_11 Core_topEntity_ram_11_a_0
     ( .result (a_0)
     , .\c$likes'_bindCsr  (c$pull_writes_done1_bindCsr)
     , .\c$likes'_bindCsr_0  (c$pull_writes_done1_bindCsr_0)

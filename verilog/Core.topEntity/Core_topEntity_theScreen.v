@@ -8,148 +8,708 @@ module Core_topEntity_theScreen
       input wire  c$rgb_seen_first1_showing_bindCsr // clock
     , input wire  c$rgb_seen_first1_showing_bindCsr_0 // reset
     , input wire  c$arg
-    , input wire [21:0] c$arg_0
-    , input wire [69:0] c$arg_1
+    , input wire [52:0] c$arg_0
+    , input wire [124:0] c$arg_1
 
       // Outputs
     , output wire [26:0] result
     );
-  wire [6:0] c$app_arg;
-  wire  x;
-  wire [6:0] c$app_arg_0;
-  reg [23:0] result_0 = 24'b000000000000000000000000;
-  reg [23:0] result_1;
-  wire [23:0] c$app_arg_1;
-  wire [23:0] c$app_arg_2;
-  wire  w;
-  wire  f;
-  wire [7:0] c$app_arg_3;
-  wire signed [7:0] a;
-  reg [9:0] o = {2'b00,8'bxxxxxxxx};
+  reg [52:0] now = {{{5'd31,   5'd0},   {5'd31,   5'd0},   1'b0,   1'b0},   1'b0,   {{4'd0,
+                                                                   4'd0,
+                                                                   4'd0},
+                                                                  5'd0,
+                                                                  10'd0,
+                                                                  1'b0,   2'd0}};
+  wire  b;
+  wire [23:0] result_0;
+  reg [23:0] t = 24'bxxxxxxxxxxxxxxxxxxxxxxxx;
+  wire [23:0] result_1;
+  wire [23:0] karg;
+  wire [23:0] c$karg_app_arg;
+  reg [23:0] c = {{8 {1'bx}},   {8 {1'bx}},   {8 {1'bx}}};
+  wire [23:0] c$c_case_alt;
+  wire [23:0] c_0;
+  wire [4:0] c$blend_k;
+  wire [4:0] c$c_case_False;
+  wire [7:0] b_0;
+  wire [7:0] c$c_case_False_0;
+  wire [7:0] c$c_case_False_1;
+  wire [1:0] ds1;
+  wire [3:0] v;
+  reg [27:0] c_v = {{{8 {1'bx}},   {8 {1'bx}},   {8 {1'bx}}},   {4 {1'bx}}};
+  wire [23:0] c$c_v_app_arg;
+  wire [3:0] v_0;
+  wire [23:0] c_1;
+  reg [27:0] c_v_0 = {{{8 {1'bx}},   {8 {1'bx}},   {8 {1'bx}}},   {4 {1'bx}}};
+  wire [3:0] v_1;
+  wire [23:0] c$c_v_app_arg_0;
+  wire [4:0] far;
+  wire [23:0] c_2;
+  reg [32:0] c_far_v = {{{8 {1'bx}},   {8 {1'bx}},   {8 {1'bx}}},   {5 {1'bx}},   {4 {1'bx}}};
+  wire [3:0] v_2;
+  wire [4:0] far_0;
+  wire [23:0] c$c_far_v_app_arg;
+  wire [4:0] dark;
+  wire [23:0] c_3;
+  reg [37:0] c_dark_far_v = {{{8 {1'bx}},   {8 {1'bx}},   {8 {1'bx}}},   {5 {1'bx}},   {5 {1'bx}},
+ {4 {1'bx}}};
+  wire [3:0] v_3;
+  wire [4:0] far_1;
+  wire [4:0] dark_0;
+  wire [23:0] c$c_dark_far_v_app_arg;
+  wire  t_0;
+  wire signed [10:0] \f' ;
+  wire signed [10:0] \o' ;
+  wire [23:0] result_2;
+  wire signed [7:0] f;
+  wire signed [7:0] o;
+  reg [30:0] o_f_dark_far_t_v = {{8 {1'bx}},   {8 {1'bx}},   {5 {1'bx}},   {5 {1'bx}},   {1 {1'bx}},
+ {4 {1'bx}}};
+  wire [4:0] c$o_f_dark_far_t_v_case_Dot;
+  wire [4:0] c$o_f_dark_far_t_v_case_True;
+  wire [4:0] k;
+  wire [4:0] c$o_f_dark_far_t_v_case_Dot_0;
+  wire [4:0] c$o_f_dark_far_t_v_case_False;
+  wire [12:0] d;
+  wire [1:0] line;
+  wire [4:0] c$o_f_dark_far_t_v_app_arg;
+  wire [4:0] c$o_f_dark_far_t_v_app_arg_0;
+  wire  tenth;
+  wire [4:0] c$o_f_dark_far_t_v_app_arg_1;
+  wire  r;
+  wire signed [11:0] start;
+  reg [31:0] r_k_start_tenth_d = {{1 {1'bx}},   {5 {1'bx}},   {12 {1'bx}},   {1 {1'bx}},   {{6 {1'bx}},
+                                                           {1 {1'bx}},
+                                                           {1 {1'bx}},
+                                                           {1 {1'bx}},
+                                                           {4 {1'bx}}}};
+  wire signed [7:0] o_0;
+  wire [1:0] b1;
+  wire [7:0] a1;
+  wire [9:0] a1_b1;
+  reg [9:0] eta5;
+  wire [8:0] c$eta5_case_Dot;
+  wire signed [11:0] result_3;
+  wire signed [11:0] c$eta5_case_True;
+  wire signed [11:0] y;
+  wire [12:0] d_0;
+  wire  tenth_0;
+  wire  r_0;
+  wire [4:0] m;
+  wire signed [11:0] c$r_k_start_tenth_d_app_arg;
+  wire signed [11:0] deep;
+  wire signed [11:0] b_1;
+  wire signed [8:0] h;
+  reg [40:0] p3 = {{1 {1'bx}},   {5 {1'bx}},   {12 {1'bx}},   {9 {1'bx}},   {1 {1'bx}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}}};
+  wire  tenth_1;
+  wire signed [8:0] h_0;
+  wire [12:0] d_1;
+  wire  r_1;
+  wire signed [11:0] b_2;
+  wire [4:0] m_0;
+  reg [30:0] r_m_b_d = {{1 {1'bx}},   {5 {1'bx}},   {12 {1'bx}},   {{6 {1'bx}},   {1 {1'bx}},
+                                             {1 {1'bx}},   {1 {1'bx}},
+                                             {4 {1'bx}}}};
+  wire [9:0] result_4;
+  wire [9:0] y_0;
+  wire [4:0] c$r_m_b_d_app_arg;
+  wire  r_2;
+  wire [4:0] i;
+  wire [12:0] d_2;
+  wire [4:0] s;
+  reg [32:0] p1 = {{5 {1'bx}},   {5 {1'bx}},   {10 {1'bx}},   {{6 {1'bx}},   {1 {1'bx}},
+                                             {1 {1'bx}},   {1 {1'bx}},
+                                             {4 {1'bx}}}};
+  wire [9:0] y_1;
+  wire [4:0] s_0;
+  wire [12:0] c$p1_app_arg;
+  wire [4:0] i_0;
+  reg [19:0] s_i_y = {{5 {1'bx}},   {5 {1'bx}},   {10 {1'bx}}};
+  reg [415:0] result_5 = {{{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}}};
+  wire [4:0] s_1;
+  wire [415:0] c$strips_case_alt;
+  reg [415:0] strips = {{{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}}};
+  reg [255:0] ss = {{{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}}};
+  wire [5:0] d_3;
+  reg [10:0] to8 = {{5 {1'bx}},   {6 {1'bx}}};
+  wire [31:0] c$strokes_$j_arg9;
+  wire [191:0] c$app_arg;
+  wire [63:0] karg_0;
+  wire [31:0] c$zipWith_arg5;
+  wire [95:0] result_6;
+  wire [31:0] c$zipWith_arg5_case_True;
+  wire [63:0] c$karg_case_True;
+  wire [63:0] c$karg_case_False;
+  wire [31:0] c$karg_app_arg_0;
+  wire [31:0] c$karg_app_arg_1;
+  wire [95:0] c$app_arg_0;
+  wire [63:0] c$app_arg_1;
+  wire [63:0] c$case_True;
+  wire [63:0] c$case_False;
+  wire [31:0] c$app_arg_2;
+  wire [31:0] c$app_arg_3;
+  wire [255:0] result_7;
+  wire [31:0] c$strokes_$j_arg9_case_True;
+  reg [271:0] c$strokes_p = {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {{1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}},
+                                            {1 {1'bx}},   {1 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}}},   {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}}},   {{1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}},
+                                                              {1 {1'bx}}},
+ {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+  {1 {1'bx}},   {1 {1'bx}}},   {{1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+                                {1 {1'bx}},   {1 {1'bx}}},   {{2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}},
+                                                              {2 {1'bx}}},
+ {{4 {1'bx}},   {4 {1'bx}}}};
+  wire [63:0] result_8;
+  wire [63:0] c$case_True_0;
+  wire [7:0] y_2;
   wire [23:0] c$app_arg_4;
-  reg [23:0] c = {8'd0,   8'd0,   8'd0};
+  wire [15:0] c$case_scrut;
+  wire [15:0] c$app_arg_5;
+  wire [15:0] c$app_arg_6;
+  wire [15:0] result_9;
+  wire [31:0] c$body7;
+  wire [31:0] c$top7;
+  wire [31:0] c$edge;
+  wire [31:0] c$app_arg_7;
+  wire [31:0] c$app_arg_8;
+  wire [31:0] c$app_arg_9;
+  wire [31:0] c$app_arg_10;
+  wire [31:0] c$app_arg_11;
+  wire [31:0] c$app_arg_12;
+  wire [31:0] c$app_arg_13;
+  wire [31:0] h_1;
+  wire [31:0] c$app_arg_14;
+  wire [31:0] c$app_arg_15;
+  wire [31:0] c$app_arg_16;
+  wire [31:0] c$clear;
+  wire [31:0] c$app_arg_17;
+  wire [31:0] c$ground;
+  wire  v_4;
+  wire [31:0] g;
+  wire [15:0] c$map_out;
+  wire [15:0] c$map_arg4_case_False;
+  wire [15:0] c$map_arg4_case_True;
+  reg [15:0] c$parts_o;
+  wire signed [11:0] r_3;
+  wire [7:0] x;
+  wire [3:0] a1_0;
+  wire [3:0] b1_0;
+  wire [3:0] c$x_app_arg;
+  reg [15:0] c$parts_i;
+  wire signed [11:0] r_4;
+  wire [7:0] x_0;
+  wire [3:0] a1_1;
+  wire [3:0] b1_1;
+  wire [3:0] c$x_app_arg_0;
+  reg [58:0] c$parts_e = {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
+ {5 {1'bx}},   {5 {1'bx}},   {5 {1'bx}},   {5 {1'bx}},   {5 {1'bx}},
+ {5 {1'bx}},   {5 {1'bx}},   {5 {1'bx}},   {{4 {1'bx}},   {4 {1'bx}}},
+ {1 {1'bx}}};
+  wire [7:0] c$code6;
+  wire [0:0] c$app_arg_18;
+  wire [0:0] c$app_arg_19;
+  wire [0:0] c$app_arg_20;
+  wire [0:0] c$app_arg_21;
+  reg  pale;
+  wire signed [63:0] \b# ;
+  wire signed [63:0] \a# ;
+  wire signed [11:0] r_5;
+  wire [4:0] c$case_False_0;
+  wire [4:0] result_10;
+  wire signed [11:0] r_6;
+  wire [4:0] c$case_False_1;
+  wire [4:0] result_11;
+  wire signed [11:0] r_7;
+  wire [4:0] c$case_False_2;
+  wire [4:0] result_12;
+  wire signed [11:0] r_8;
+  wire [4:0] c$case_False_3;
+  wire [4:0] result_13;
+  wire signed [11:0] r_9;
+  wire [4:0] c$case_False_4;
+  wire [4:0] result_14;
+  wire [4:0] c$case_False_5;
+  wire [4:0] result_15;
+  wire [9:0] widths;
+  wire [9:0] c$widths_case_True;
+  wire  c$widths_app_arg;
+  wire signed [11:0] i_1;
+  wire  arrow;
+  wire signed [11:0] r_10;
+  reg [10:0] c$to8_app_arg = {{5 {1'bx}},   {6 {1'bx}}};
+  reg [10:0] c$to8_app_arg_0 = {{5 {1'bx}},   {6 {1'bx}}};
+  reg [73:0] s5 = {{5 {1'bx}},   {6 {1'bx}},   {{1 {1'bx}},   {1 {1'bx}},   {9 {1'bx}},
+                              {2 {1'bx}},   {1 {1'bx}},   {6 {1'bx}},
+                              {8 {1'bx}},   {1 {1'bx}},   {1 {1'bx}}},
+ {12 {1'bx}},   {12 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},   {1 {1'bx}}};
+  wire [3:0] c$outer;
+  wire [3:0] c$case_False_6;
+  wire  c$app_arg_22;
+  wire [3:0] c$case_Tile;
+  wire [3:0] c$case_False_7;
+  wire  c$case_scrut_0;
+  wire [3:0] c$case_False_8;
+  wire [3:0] c_4;
+  wire [3:0] a;
+  wire  right;
+  wire [3:0] b_3;
+  wire [11:0] a1_b_c;
+  wire signed [11:0] c$case_Tile_0;
+  wire signed [11:0] r_11;
+  wire [5:0] d_4;
+  wire [4:0] s_2;
+  wire [11:0] c$a1_b_c_case_False;
+  wire [11:0] c$a1_b_c_case_alt;
+  wire [3:0] ones;
+  wire [7:0] c$a1_b_c_case_scrut;
+  wire [11:0] c$a1_b_c_case_False_0;
+  wire [3:0] h_2;
+  wire [3:0] o_1;
+  wire [3:0] n;
+  wire [29:0] t_1;
+  reg [11:0] c$s5_app_arg = {{4 {1'bx}},   {4 {1'bx}},   {4 {1'bx}}};
+  wire [3:0] o_2;
+  wire [4:0] s_3;
+  wire [4:0] result_16;
+  wire [4:0] c$s_app_arg;
+  wire [3:0] h_3;
+  wire [4:0] s_4;
+  wire [4:0] result_17;
+  wire [4:0] c$s_app_arg_0;
+  wire  more;
+  wire [3:0] t_2;
+  wire [3:0] n_0;
+  reg [16:0] n3 = {{4 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},   {1 {1'bx}}};
+  reg [52:0] c$s5_app_arg_0 = {{5 {1'bx}},   {6 {1'bx}},   {12 {1'bx}},   {{1 {1'bx}},   {1 {1'bx}},
+                                             {9 {1'bx}},   {2 {1'bx}},
+                                             {1 {1'bx}},   {6 {1'bx}},
+                                             {8 {1'bx}},   {1 {1'bx}},
+                                             {1 {1'bx}}}};
+  wire [5:0] d_5;
+  wire [4:0] s_5;
+  wire signed [11:0] b_4;
+  reg [22:0] s3 = {{5 {1'bx}},   {6 {1'bx}},   {12 {1'bx}}};
+  wire [29:0] front1_back;
+  wire [29:0] tile3;
+  wire [0:0] back;
+  wire [0:0] front1;
+  wire [7:0] front1_0;
+  wire [5:0] back_0;
+  wire [0:0] front1_1;
+  wire [1:0] back_1;
+  wire [8:0] front1_2;
+  wire [0:0] back_2;
+  wire [0:0] front1_3;
+  wire [1:0] back_3;
+  wire [1:0] c$front1_back_case_alt;
+  wire [9:0] back_4;
+  wire [9:0] c$front1_back_case_alt_0;
+  wire [6:0] front1_4;
+  wire [6:0] c$front1_back_case_alt_1;
+  wire [16:0] back_5;
+  wire [16:0] c$front1_back_case_alt_2;
+  wire [10:0] back_6;
+  wire [10:0] c$front1_back_case_alt_3;
+  wire [1:0] front1_5;
+  wire [1:0] c$front1_back_case_alt_4;
+  wire [12:0] front1_6;
+  wire [12:0] c$front1_back_case_alt_5;
+  wire [9:0] c$s_i_y_app_arg;
+  wire [9:0] a_0;
+  wire [19:0] result_18;
+  wire [9:0] a_1;
+  wire [10:0] y_3;
+  wire [4:0] s_6;
+  wire [4:0] result_19;
+  wire [3:0] c$n3_case_View;
+  wire [3:0] c$n3_case_View_0;
+  wire [7:0] t_o;
+  wire [3:0] \c$o'_more_case_View ;
+  reg [5:0] n_1 = ({6 {1'bx}});
+  wire [29:0] b_5;
+  wire [41:0] c$tile3_app_arg;
+  wire [29:0] packedFields;
+  wire  g1;
+  wire  g2;
+  wire signed [8:0] g3;
+  wire [1:0] g4;
+  wire  g5;
+  wire [5:0] g6;
+  wire [7:0] g7;
+  wire  g8;
+  wire  g9;
+  wire [0:0] c$packedFields_app_arg;
+  wire [0:0] c$packedFields_app_arg_0;
+  wire [0:0] c$packedFields_app_arg_1;
+  wire [0:0] c$packedFields_app_arg_2;
+  wire [0:0] c$packedFields_app_arg_3;
+  wire [29:0] t_3;
+  wire [9:0] b1_2;
+  wire  a1_2;
+  wire [10:0] x_1;
+  wire [9:0] a_2;
+  wire [39:0] a1_3;
+  wire [4:0] b1_3;
+  wire [4:0] a1_4;
+  wire [9:0] b1_4;
+  wire  a1_5;
+  wire [10:0] x_2;
+  wire [4:0] c$x_app_arg_1;
+  wire [5:0] c$x_app_arg_2;
+  wire [5:0] d_6;
+  wire [4:0] s_7;
+  reg [21:0] s2 = {{5 {1'bx}},   {6 {1'bx}},   {11 {1'bx}}};
+  wire [5:0] d_7;
+  wire [4:0] s_8;
+  wire [9:0] y_4;
+  reg [20:0] s1 = {{5 {1'bx}},   {6 {1'bx}},   {10 {1'bx}}};
+  wire [0:0] c$s1_app_arg;
+  wire [9:0] c$s1_app_arg_0;
+  wire [9:0] x_3;
+  wire [19:0] result_20;
+  wire [9:0] c$x1_y_app_arg;
+  wire [9:0] y_5;
+  wire [9:0] a_3;
+  wire [9:0] x_4;
+  wire [9:0] n_2;
+  wire [9:0] c$n_app_arg;
+  wire  seen;
+  wire  first;
+  wire [19:0] beam;
+  wire [6:0] c$app_arg_23;
+  wire  x_5;
+  wire [6:0] c$app_arg_24;
+  reg [23:0] plain = 24'b000000000000000000000000;
+  reg [23:0] result_21;
+  wire [23:0] c$app_arg_25;
+  wire [23:0] c$app_arg_26;
+  wire  w;
+  wire  f_0;
+  wire [7:0] c$app_arg_27;
+  wire signed [7:0] a_4;
+  reg [9:0] o_3 = {2'b00,8'bxxxxxxxx};
+  wire [23:0] c$app_arg_28;
+  reg [23:0] c_5 = {8'd0,   8'd0,   8'd0};
   wire [23:0] c$c_case_Under;
   wire [23:0] c$c_case_True;
-  wire [23:0] c$c_case_False;
-  wire [7:0] result_2;
-  wire [7:0] c$case_False;
+  wire [23:0] c$c_case_False_2;
+  wire [7:0] result_22;
+  wire [7:0] c$case_False_9;
   wire signed [9:0] eta;
-  wire [7:0] result_3;
-  wire [7:0] c$case_False_0;
+  wire [7:0] result_23;
+  wire [7:0] c$case_False_10;
   wire signed [9:0] eta_0;
-  wire [7:0] result_4;
-  wire [7:0] c$case_False_1;
+  wire [7:0] result_24;
+  wire [7:0] c$case_False_11;
   wire signed [9:0] eta_1;
   wire signed [9:0] c$eta_app_arg;
-  wire signed [7:0] f_0;
+  wire signed [7:0] f_1;
   wire signed [9:0] c$eta_app_arg_0;
-  wire signed [7:0] o_0;
+  wire signed [7:0] o_4;
   wire [23:0] c$c_case_True_0;
-  wire [23:0] c$c_case_False_0;
+  wire [23:0] c$c_case_False_3;
   wire [23:0] c$c_case_True_1;
-  wire [23:0] c$c_case_False_1;
+  wire [23:0] c$c_case_False_4;
   wire [2:0] x1;
-  reg [15:0] result_5 = {8'sd0,   8'sd0};
-  wire [15:0] result_6;
-  reg signed [7:0] o_1 = 8'sd0;
-  wire signed [19:0] c$app_arg_5;
+  reg [15:0] result_25 = {8'sd0,   8'sd0};
+  wire [15:0] result_26;
+  reg signed [7:0] o_5 = 8'sd0;
+  wire signed [19:0] c$app_arg_29;
   wire signed [19:0] sums;
-  reg signed [19:0] d = 20'sd0;
-  wire  c$app_arg_6;
-  wire signed [19:0] result_7;
-  wire  c$app_arg_7;
-  wire signed [19:0] result_8;
-  wire  c$app_arg_8;
-  wire signed [19:0] result_9;
-  wire  c$app_arg_9;
-  wire signed [19:0] result_10;
-  wire  c$app_arg_10;
-  wire signed [19:0] result_11;
-  wire  c$app_arg_11;
-  wire signed [19:0] result_12;
-  wire  c$app_arg_12;
-  wire signed [19:0] result_13;
-  wire  c$app_arg_13;
-  wire signed [19:0] result_14;
+  reg signed [19:0] d_8 = 20'sd0;
+  wire  c$app_arg_30;
+  wire signed [19:0] result_27;
+  wire  c$app_arg_31;
+  wire signed [19:0] result_28;
+  wire  c$app_arg_32;
+  wire signed [19:0] result_29;
+  wire  c$app_arg_33;
+  wire signed [19:0] result_30;
+  wire  c$app_arg_34;
+  wire signed [19:0] result_31;
+  wire  c$app_arg_35;
+  wire signed [19:0] result_32;
+  wire  c$app_arg_36;
+  wire signed [19:0] result_33;
+  wire  c$app_arg_37;
+  wire signed [19:0] result_34;
   wire [7:0] c$by_w;
   wire signed [11:0] c$by_a;
-  wire [23:0] c$case_scrut;
-  reg signed [19:0] c_0 = 20'sd0;
-  wire  c$app_arg_14;
-  wire signed [19:0] result_15;
-  wire  c$app_arg_15;
-  wire signed [19:0] result_16;
-  wire  c$app_arg_16;
-  wire signed [19:0] result_17;
-  wire  c$app_arg_17;
-  wire signed [19:0] result_18;
-  wire  c$app_arg_18;
-  wire signed [19:0] result_19;
-  wire  c$app_arg_19;
-  wire signed [19:0] result_20;
-  wire  c$app_arg_20;
-  wire signed [19:0] result_21;
-  wire  c$app_arg_21;
-  wire signed [19:0] result_22;
+  wire [23:0] c$case_scrut_1;
+  reg signed [19:0] c_6 = 20'sd0;
+  wire  c$app_arg_38;
+  wire signed [19:0] result_35;
+  wire  c$app_arg_39;
+  wire signed [19:0] result_36;
+  wire  c$app_arg_40;
+  wire signed [19:0] result_37;
+  wire  c$app_arg_41;
+  wire signed [19:0] result_38;
+  wire  c$app_arg_42;
+  wire signed [19:0] result_39;
+  wire  c$app_arg_43;
+  wire signed [19:0] result_40;
+  wire  c$app_arg_44;
+  wire signed [19:0] result_41;
+  wire  c$app_arg_45;
+  wire signed [19:0] result_42;
   wire [7:0] c$by_w_0;
   wire signed [11:0] c$by_a_0;
-  wire [23:0] c$case_scrut_0;
-  reg signed [19:0] b = 20'sd0;
-  wire  c$app_arg_22;
-  wire signed [19:0] result_23;
-  wire  c$app_arg_23;
-  wire signed [19:0] result_24;
-  wire  c$app_arg_24;
-  wire signed [19:0] result_25;
-  wire  c$app_arg_25;
-  wire signed [19:0] result_26;
-  wire  c$app_arg_26;
-  wire signed [19:0] result_27;
-  wire  c$app_arg_27;
-  wire signed [19:0] result_28;
-  wire  c$app_arg_28;
-  wire signed [19:0] result_29;
-  wire  c$app_arg_29;
-  wire signed [19:0] result_30;
+  wire [23:0] c$case_scrut_2;
+  reg signed [19:0] b_6 = 20'sd0;
+  wire  c$app_arg_46;
+  wire signed [19:0] result_43;
+  wire  c$app_arg_47;
+  wire signed [19:0] result_44;
+  wire  c$app_arg_48;
+  wire signed [19:0] result_45;
+  wire  c$app_arg_49;
+  wire signed [19:0] result_46;
+  wire  c$app_arg_50;
+  wire signed [19:0] result_47;
+  wire  c$app_arg_51;
+  wire signed [19:0] result_48;
+  wire  c$app_arg_52;
+  wire signed [19:0] result_49;
+  wire  c$app_arg_53;
+  wire signed [19:0] result_50;
   wire [7:0] c$by_w_1;
   wire signed [11:0] c$by_a_1;
-  wire [23:0] c$case_scrut_1;
-  reg signed [19:0] a_0 = 20'sd0;
-  wire  c$app_arg_30;
-  wire signed [19:0] result_31;
-  wire  c$app_arg_31;
-  wire signed [19:0] result_32;
-  wire  c$app_arg_32;
-  wire signed [19:0] result_33;
-  wire  c$app_arg_33;
-  wire signed [19:0] result_34;
-  wire  c$app_arg_34;
-  wire signed [19:0] result_35;
-  wire  c$app_arg_35;
-  wire signed [19:0] result_36;
-  wire  c$app_arg_36;
-  wire signed [19:0] result_37;
-  wire  c$app_arg_37;
-  wire signed [19:0] result_38;
+  wire [23:0] c$case_scrut_3;
+  reg signed [19:0] a_5 = 20'sd0;
+  wire  c$app_arg_54;
+  wire signed [19:0] result_51;
+  wire  c$app_arg_55;
+  wire signed [19:0] result_52;
+  wire  c$app_arg_56;
+  wire signed [19:0] result_53;
+  wire  c$app_arg_57;
+  wire signed [19:0] result_54;
+  wire  c$app_arg_58;
+  wire signed [19:0] result_55;
+  wire  c$app_arg_59;
+  wire signed [19:0] result_56;
+  wire  c$app_arg_60;
+  wire signed [19:0] result_57;
+  wire  c$app_arg_61;
+  wire signed [19:0] result_58;
   wire [7:0] c$by_w_2;
   wire signed [11:0] c$by_a_2;
-  wire [23:0] c$case_scrut_2;
+  wire [23:0] c$case_scrut_4;
   reg [31:0] weights = {8'd0,   8'd0,   8'd0,   8'd0};
   reg [95:0] still = {{12'sd0,   12'sd0},   {12'sd0,   12'sd0},   {12'sd0,   12'sd0},   {12'sd0,
                                                                     12'sd0}};
   reg [95:0] four = {{12'sd0,   12'sd0},   {12'sd0,   12'sd0},   {12'sd0,   12'sd0},   {12'sd0,
                                                                     12'sd0}};
-  wire [23:0] result_39;
+  wire [23:0] result_59;
   wire [30:0] c$four_case_alt;
-  wire  r;
-  reg signed [11:0] o_2 = 12'sd0;
-  wire signed [19:0] c$app_arg_38;
-  wire [5:0] x_0;
-  wire  a1;
-  wire [4:0] b1;
-  wire [0:0] c$app_arg_39;
-  wire [4:0] c_1;
-  wire  f_1;
+  wire  r_12;
+  reg signed [11:0] o_6 = 12'sd0;
+  wire signed [19:0] c$app_arg_62;
+  wire [5:0] x_6;
+  wire  a1_6;
+  wire [4:0] b1_5;
+  wire [0:0] c$app_arg_63;
+  wire [4:0] c_7;
+  wire  f_2;
   wire  c$o_app_arg;
   wire [1:0] j;
   reg [8:0] walk4 = {1'b0,   5'd0,   1'b0,   2'd0};
@@ -158,60 +718,60 @@ module Core_topEntity_theScreen
   reg signed [19:0] p = 20'sd0;
   wire [1:0] j_0;
   reg [8:0] walk3 = {1'b0,   5'd0,   1'b0,   2'd0};
-  wire signed [11:0] a_1;
-  wire  c$app_arg_40;
-  wire signed [19:0] result_40;
-  wire  c$app_arg_41;
-  wire signed [19:0] result_41;
-  wire  c$app_arg_42;
-  wire signed [19:0] result_42;
-  wire  c$app_arg_43;
-  wire signed [19:0] result_43;
-  wire  c$app_arg_44;
-  wire signed [19:0] result_44;
-  wire  c$app_arg_45;
-  wire signed [19:0] result_45;
-  wire  c$app_arg_46;
-  wire signed [19:0] result_46;
-  wire  c$app_arg_47;
-  wire signed [19:0] result_47;
+  wire signed [11:0] a_6;
+  wire  c$app_arg_64;
+  wire signed [19:0] result_60;
+  wire  c$app_arg_65;
+  wire signed [19:0] result_61;
+  wire  c$app_arg_66;
+  wire signed [19:0] result_62;
+  wire  c$app_arg_67;
+  wire signed [19:0] result_63;
+  wire  c$app_arg_68;
+  wire signed [19:0] result_64;
+  wire  c$app_arg_69;
+  wire signed [19:0] result_65;
+  wire  c$app_arg_70;
+  wire signed [19:0] result_66;
+  wire  c$app_arg_71;
+  wire signed [19:0] result_67;
   reg [7:0] w_0 = 8'd0;
-  wire signed [11:0] result_48;
-  wire signed [11:0] c_2;
-  wire signed [12:0] c$case_True;
-  wire signed [12:0] c$case_False_2;
-  wire signed [12:0] result_49;
-  wire  f_2;
+  wire signed [11:0] result_68;
+  wire signed [11:0] c_8;
+  wire signed [12:0] c$case_True_1;
+  wire signed [12:0] c$case_False_12;
+  wire signed [12:0] result_69;
+  wire  f_3;
   reg [8:0] walk2 = {1'b0,   5'd0,   1'b0,   2'd0};
   reg [7:0] c$w_app_arg = 8'd0;
   wire [7:0] c$w_case_alt;
   wire [31:0] c$w_app_arg_0;
-  wire [5:0] y;
+  wire [5:0] y_6;
   reg [8:0] c$walk2_app_arg = {1'b0,   5'd0,   1'b0,   2'd0};
-  wire [0:0] c$app_arg_48;
-  reg  a1_0;
-  wire signed [63:0] \b# ;
-  wire signed [63:0] \a# ;
+  wire [0:0] c$app_arg_72;
+  reg  a1_7;
+  wire signed [63:0] \b#_0 ;
+  wire signed [63:0] \a#_0 ;
   wire  \c$a#_app_arg ;
   wire  \c$a#_app_arg_0 ;
-  wire [4:0] y_0;
+  wire [4:0] y_7;
   reg [4:0] next = 5'd0;
   wire [4:0] c$next_app_arg;
   wire [4:0] c$next_case_False;
-  wire [4:0] result_50;
+  wire [4:0] result_70;
   wire  fetch;
   wire [31:0] c$weights_case_alt;
-  wire [5:0] y_1;
+  wire [5:0] y_8;
   wire [6:0] c$weights_case_scrut;
-  wire [5:0] i;
+  wire [5:0] i_2;
   wire [10:0] c$case_alt;
-  wire [10:0] c$case_False_3;
-  wire  c$app_arg_49;
-  wire [5:0] i_0;
-  wire [4:0] c_3;
+  wire [10:0] c$case_False_13;
+  wire  c$app_arg_73;
+  wire [5:0] i_3;
+  wire [4:0] c_9;
   reg [10:0] across = {5'd0,   6'd0};
   wire [10:0] c$across_app_arg;
-  reg  c$app_arg_50 = 1'b0;
+  reg  c$app_arg_74 = 1'b0;
   reg  summed = 1'b0;
   reg  owners = 1'b0;
   reg  c$owners_app_arg = 1'b0;
@@ -221,78 +781,78 @@ module Core_topEntity_theScreen
   wire [38:0] c$held_app_arg;
   reg  begun = 1'b0;
   reg signed [9:0] \v'  = 10'sd0;
-  wire signed [13:0] result_51;
+  wire signed [13:0] result_71;
   wire signed [13:0] \c$v'_case_False ;
-  wire signed [13:0] y_2;
-  wire signed [13:0] d_0;
+  wire signed [13:0] y_9;
+  wire signed [13:0] d_9;
   wire signed [13:0] p_0;
   reg [27:0] p_d = {14'sd0,   14'sd0};
-  wire signed [13:0] result_52;
+  wire signed [13:0] result_72;
   wire signed [13:0] c$p_d_case_False;
-  wire signed [13:0] result_53;
-  wire signed [13:0] y_3;
-  wire signed [13:0] s;
-  wire signed [13:0] result_54;
-  wire signed [13:0] y_4;
-  wire signed [13:0] result_55;
+  wire signed [13:0] result_73;
+  wire signed [13:0] y_10;
+  wire signed [13:0] s_9;
+  wire signed [13:0] result_74;
+  wire signed [13:0] y_11;
+  wire signed [13:0] result_75;
   wire signed [13:0] c$p_d_case_False_0;
-  wire signed [13:0] result_56;
-  wire signed [13:0] y_5;
-  wire signed [13:0] result_57;
-  wire signed [13:0] y_6;
+  wire signed [13:0] result_76;
+  wire signed [13:0] y_12;
+  wire signed [13:0] result_77;
+  wire signed [13:0] y_13;
   wire signed [13:0] eta13;
   wire signed [12:0] u;
-  reg signed [11:0] g = 12'sd0;
-  wire signed [19:0] c$app_arg_51;
+  reg signed [11:0] g_0 = 12'sd0;
+  wire signed [19:0] c$app_arg_75;
   wire signed [19:0] c$g_case_Step;
   wire signed [19:0] q;
   wire signed [19:0] p_1;
   reg [39:0] p_q = {20'sd0,   20'sd0};
   wire [7:0] w_1;
-  wire  c$app_arg_52;
-  wire signed [19:0] result_58;
-  wire  c$app_arg_53;
-  wire signed [19:0] result_59;
-  wire  c$app_arg_54;
-  wire signed [19:0] result_60;
-  wire  c$app_arg_55;
-  wire signed [19:0] result_61;
-  wire  c$app_arg_56;
-  wire signed [19:0] result_62;
-  wire  c$app_arg_57;
-  wire signed [19:0] result_63;
-  wire  c$app_arg_58;
-  wire signed [19:0] result_64;
-  wire  c$app_arg_59;
-  wire signed [19:0] result_65;
+  wire  c$app_arg_76;
+  wire signed [19:0] result_78;
+  wire  c$app_arg_77;
+  wire signed [19:0] result_79;
+  wire  c$app_arg_78;
+  wire signed [19:0] result_80;
+  wire  c$app_arg_79;
+  wire signed [19:0] result_81;
+  wire  c$app_arg_80;
+  wire signed [19:0] result_82;
+  wire  c$app_arg_81;
+  wire signed [19:0] result_83;
+  wire  c$app_arg_82;
+  wire signed [19:0] result_84;
+  wire  c$app_arg_83;
+  wire signed [19:0] result_85;
   wire [7:0] c$p_q_app_arg;
-  wire signed [7:0] b_0;
-  wire  c$app_arg_60;
-  wire signed [19:0] result_66;
-  wire  c$app_arg_61;
-  wire signed [19:0] result_67;
-  wire  c$app_arg_62;
-  wire signed [19:0] result_68;
-  wire  c$app_arg_63;
-  wire signed [19:0] result_69;
-  wire  c$app_arg_64;
-  wire signed [19:0] result_70;
-  wire  c$app_arg_65;
-  wire signed [19:0] result_71;
-  wire  c$app_arg_66;
-  wire signed [19:0] result_72;
-  wire  c$app_arg_67;
-  wire signed [19:0] result_73;
+  wire signed [7:0] b_7;
+  wire  c$app_arg_84;
+  wire signed [19:0] result_86;
+  wire  c$app_arg_85;
+  wire signed [19:0] result_87;
+  wire  c$app_arg_86;
+  wire signed [19:0] result_88;
+  wire  c$app_arg_87;
+  wire signed [19:0] result_89;
+  wire  c$app_arg_88;
+  wire signed [19:0] result_90;
+  wire  c$app_arg_89;
+  wire signed [19:0] result_91;
+  wire  c$app_arg_90;
+  wire signed [19:0] result_92;
+  wire  c$app_arg_91;
+  wire signed [19:0] result_93;
   wire [19:0] c$p_q_case_Step;
   reg [19:0] m_n = {12'sd0,   8'd0};
   wire [7:0] w_2;
-  wire [15:0] result_74;
-  wire [15:0] y_7;
-  wire signed [11:0] result_75;
-  wire signed [11:0] s_0;
-  wire [15:0] result_76;
-  wire [15:0] y_8;
-  wire [15:0] m;
+  wire [15:0] result_94;
+  wire [15:0] y_14;
+  wire signed [11:0] result_95;
+  wire signed [11:0] s_10;
+  wire [15:0] result_96;
+  wire [15:0] y_15;
+  wire [15:0] m_1;
   wire signed [15:0] p_2;
   wire [19:0] comes;
   wire [19:0] \cell ;
@@ -301,91 +861,91 @@ module Core_topEntity_theScreen
   wire signed [15:0] c$cell_app_arg;
   wire signed [15:0] c$cell_case_True;
   wire signed [15:0] c$cell_case_False;
-  wire signed [17:0] result_77;
-  wire signed [17:0] s_1;
-  wire signed [16:0] h;
-  wire signed [16:0] v;
+  wire signed [17:0] result_97;
+  wire signed [17:0] s_11;
+  wire signed [16:0] h_4;
+  wire signed [16:0] v_5;
   reg [33:0] v_h = {17'sd0,   17'sd0};
   wire signed [16:0] c$v_h_app_arg;
-  wire signed [15:0] r_0;
+  wire signed [15:0] r_13;
   wire signed [16:0] c$v_h_app_arg_0;
   wire signed [15:0] l;
   wire  rl;
   reg [16:0] rl_l = {1'b0,   16'sd0};
-  wire  r_1;
+  wire  r_14;
   wire signed [16:0] c$v_h_app_arg_1;
-  reg signed [15:0] d_1 = 16'sd0;
+  reg signed [15:0] d_10 = 16'sd0;
   wire  dc;
   wire signed [16:0] c$v_h_app_arg_2;
   wire signed [15:0] u_0;
   wire signed [16:0] c$v_h_case_False;
-  wire signed [15:0] c_4;
+  wire signed [15:0] c_10;
   wire  du;
   reg [16:0] du_u = {1'b0,   16'sd0};
-  wire [16:0] result_78;
+  wire [16:0] result_98;
   wire [21:0] wr_din;
-  wire [21:0] a1_1;
+  wire [21:0] a1_8;
   wire  c$du_u_app_arg;
   wire [22:0] c$eta5_case_Pass;
-  wire signed [15:0] c_5;
-  wire  d_2;
+  wire signed [15:0] c_11;
+  wire  d_11;
   wire  c$cell_app_arg_0;
   wire  c$cell_app_arg_1;
-  wire [1:0] b_1;
+  wire [1:0] b_8;
   wire [3:0] w_3;
-  wire [12:0] a1_2;
-  reg [13:0] g_0 = {1'b0,13'bxxxxxxxxxxxxx};
+  wire [12:0] a1_9;
+  reg [13:0] g_1 = {1'b0,13'bxxxxxxxxxxxxx};
   wire [13:0] c$g_case_alt;
   reg [8:0] out = 9'd0;
   wire [8:0] c$out_app_arg;
   wire [8:0] c$out_case_Pass;
-  wire [3:0] b_2;
+  wire [3:0] b_9;
   reg [19:0] centre = {{2'd0,   {1'b0,   1'b0}},   16'sd0};
   wire [19:0] middle;
   wire [24:0] wr_din_0;
-  wire [24:0] a1_3;
+  wire [24:0] a1_10;
   wire  c$middle_app_arg;
   wire [25:0] c$eta2_case_Pass;
   wire signed [63:0] c$middle_app_arg_0;
   wire  c$g_case_Pass;
-  wire [8:0] result_79;
-  wire  b_3;
+  wire [8:0] result_99;
+  wire  b_10;
   reg [26:0] here = {1'b0,   7'd0,   5'd0,   5'd0,   9'd0};
   wire signed [15:0] c$comes_case_alt;
   wire signed [15:0] c$comes_case_False;
   wire [1:0] x1_0;
-  wire [3:0] b_4;
-  reg [26:0] now = {1'b0,   7'd0,   5'd0,   5'd0,   9'd0};
-  wire [26:0] result_80;
+  wire [3:0] b_11;
+  reg [26:0] now_0 = {1'b0,   7'd0,   5'd0,   5'd0,   9'd0};
+  wire [26:0] result_100;
   wire [26:0] c$now_case_False;
   wire [26:0] c$now_case_Pass;
   wire [26:0] c$now_case_False_0;
-  wire  b_5;
+  wire  b_12;
   reg  whole = 1'b0;
   wire  c$whole_app_arg;
   wire [8:0] x1_1;
-  wire [12:0] x_1;
+  wire [12:0] x_7;
   reg [7:0] w_4 = 8'd0;
-  wire [7:0] result_81;
-  wire [7:0] s_2;
-  wire [6:0] c$s_app_arg;
-  wire signed [63:0] c$s_app_arg_0;
-  wire [5:0] c$s_app_arg_1;
-  wire  c$s_app_arg_2;
+  wire [7:0] result_101;
+  wire [7:0] s_12;
+  wire [6:0] c$s_app_arg_1;
+  wire signed [63:0] c$s_app_arg_2;
+  wire [5:0] c$s_app_arg_3;
+  wire  c$s_app_arg_4;
   wire  c$w_app_arg_1;
   wire [7:0] c$w_app_arg_2;
   reg [7:0] beat = 8'd0;
   wire [7:0] c$beat_app_arg;
   wire [7:0] c$beat_case_False;
   wire [7:0] c$p_q_app_arg_0;
-  wire signed [7:0] a_2;
+  wire signed [7:0] a_7;
   reg [15:0] goals = {8'sd0,   8'sd0};
   wire [15:0] c$goals_case_Step;
   wire [15:0] c$goals_case_False;
-  reg  t = 1'b0;
+  reg  t_4 = 1'b0;
   wire [9:0] c$t_app_arg;
   wire [4:0] c$t_case_Step;
-  wire [4:0] c_6;
+  wire [4:0] c_12;
   wire [9:0] c$t_app_arg_0;
   wire [4:0] c$t_case_Step_0;
   wire [4:0] l_0;
@@ -393,72 +953,72 @@ module Core_topEntity_theScreen
   wire [9:0] c$l_c_app_arg;
   wire [9:0] c$l_c_case_alt;
   wire [4:0] l_1;
-  wire [9:0] x_2;
+  wire [9:0] x_8;
   wire [6:0] age;
   reg [20:0] age1_reach1 = {7'd127,   14'd16129};
   wire [20:0] c$age1_reach1_case_alt;
   wire [20:0] c$age1_reach1_case_False;
   wire [13:0] reach;
-  wire signed [7:0] b_6;
-  wire signed [7:0] a_3;
-  wire [15:0] n;
-  reg [26:0] c$n_app_arg = {1'b0,26'bxxxxxxxxxxxxxxxxxxxxxxxxxx};
-  wire [26:0] c$n_app_arg_0;
+  wire signed [7:0] b_13;
+  wire signed [7:0] a_8;
+  wire [15:0] n_3;
+  reg [26:0] c$n_app_arg_0 = {1'b0,26'bxxxxxxxxxxxxxxxxxxxxxxxxxx};
+  wire [26:0] c$n_app_arg_1;
   wire [15:0] l_2;
-  wire [0:0] c$app_arg_68;
+  wire [0:0] c$app_arg_92;
   wire [8:0] p_3;
-  wire [24:0] a1_4;
-  wire [9:0] x_3;
-  wire  a1_5;
-  wire [8:0] b1_0;
-  wire [0:0] c$app_arg_69;
+  wire [24:0] a1_11;
+  wire [9:0] x_9;
+  wire  a1_12;
+  wire [8:0] b1_6;
+  wire [0:0] c$app_arg_93;
   reg  half = 1'b0;
-  reg  result_82;
-  wire signed [63:0] \b#_0 ;
+  reg  result_102;
+  wire signed [63:0] \b#_1 ;
   wire  comes_0;
-  wire signed [63:0] \a#_0 ;
+  wire signed [63:0] \a#_1 ;
   wire signed [13:0] c$y_app_arg;
-  wire signed [9:0] v_0;
+  wire signed [9:0] v_6;
   wire  c$held_case_Step;
-  wire [9:0] result_83;
+  wire [9:0] result_103;
   reg [9:0] f1 = 10'd0;
-  wire [9:0] x_4;
-  wire  a1_6;
-  wire [8:0] b1_1;
-  wire [0:0] c$app_arg_70;
-  wire [8:0] r_2;
-  wire [6:0] result_84;
+  wire [9:0] x_10;
+  wire  a1_13;
+  wire [8:0] b1_7;
+  wire [0:0] c$app_arg_94;
+  wire [8:0] r_15;
+  wire [6:0] result_104;
   wire [6:0] c$r_case_False;
-  wire signed [6:0] y_9;
+  wire signed [6:0] y_16;
   wire signed [6:0] c$y_case_alt;
   wire  x1_2;
   wire [6:0] c$y_case_scrut;
-  wire [5:0] i_1;
+  wire [5:0] i_4;
   reg [8:0] walk = {1'b0,   5'd0,   1'b0,   2'd0};
   wire [8:0] c$walk_case_alt;
   wire [8:0] c$walk_case_False;
   wire [8:0] c$walk_case_False_0;
   wire [8:0] c$walk_case_False_1;
   wire [8:0] c$walk_case_False_2;
-  wire [4:0] c_7;
-  wire  f_3;
+  wire [4:0] c_13;
+  wire  f_4;
   wire [1:0] j_1;
-  wire  r_3;
+  wire  r_16;
   wire [4:0] l_3;
   reg [10:0] below = {5'd0,   6'd0};
   wire [10:0] c$below_app_arg;
   wire [10:0] c$case_alt_0;
-  wire [10:0] c$case_False_4;
-  wire  c$app_arg_71;
-  wire [5:0] i_2;
-  wire [4:0] c_8;
+  wire [10:0] c$case_False_14;
+  wire  c$app_arg_95;
+  wire [5:0] i_5;
+  wire [4:0] c_14;
   wire  prepares;
-  wire [9:0] t_0;
-  wire  a1_7;
-  wire [8:0] b1_2;
-  wire [0:0] c$app_arg_72;
-  wire  b_7;
-  reg [23:0] now_0 = {1'b0,   1'b0,   9'd0,   5'd0,   5'd0,   3'd0};
+  wire [9:0] t_5;
+  wire  a1_14;
+  wire [8:0] b1_8;
+  wire [0:0] c$app_arg_96;
+  wire  b_14;
+  reg [23:0] now_1 = {1'b0,   1'b0,   9'd0,   5'd0,   5'd0,   3'd0};
   wire [23:0] c$now_app_arg;
   wire  frame;
   wire [23:0] c$now_case_False_1;
@@ -468,97 +1028,169 @@ module Core_topEntity_theScreen
   wire [4:0] c$now_line;
   wire  c$now_case_scrut;
   wire [23:0] c$now_case_False_3;
-  wire [13:0] c$app_arg_73;
+  wire [13:0] c$app_arg_97;
   wire [13:0] c$case_alt_1;
   wire [0:0] c$case_Place;
   wire [0:0] c$case_Place_0;
-  wire [1:0] c$app_arg_74;
-  reg [12:0] c$app_arg_75 = {{2'd0,   1'b0},   {2'b00,8'bxxxxxxxx}};
-  wire [12:0] result_85;
+  wire [1:0] c$app_arg_98;
+  reg [12:0] c$app_arg_99 = {{2'd0,   1'b0},   {2'b00,8'bxxxxxxxx}};
+  wire [12:0] result_105;
+  wire [12:0] t_6;
   wire [12:0] c$case_Three;
   wire [12:0] c$case_Three_0;
-  wire signed [7:0] c$app_arg_76;
-  wire signed [7:0] result_86;
+  wire signed [7:0] c$app_arg_100;
+  wire signed [7:0] c$case_True_2;
+  wire signed [7:0] result_106;
   wire  w_5;
   wire [12:0] c$case_Place_1;
-  wire [12:0] c$case_False_5;
-  wire [9:0] c$app_arg_77;
-  wire [9:0] c$case_True_0;
-  wire signed [7:0] c$app_arg_78;
-  wire [12:0] c$case_False_6;
-  wire [12:0] c$case_False_7;
-  wire signed [7:0] result_87;
+  wire [12:0] c$case_False_15;
+  wire [9:0] c$case_False_16;
+  wire [9:0] c$case_False_17;
+  wire signed [7:0] c$app_arg_101;
+  wire [9:0] result_107;
+  wire [12:0] c$case_False_18;
+  wire [9:0] c$app_arg_102;
+  wire [9:0] c$case_False_19;
+  wire [9:0] c$case_False_20;
+  wire signed [7:0] c$app_arg_103;
+  wire signed [7:0] c$app_arg_104;
+  wire [12:0] c$case_False_21;
+  wire signed [7:0] result_108;
   wire  w_6;
-  wire [9:0] c$app_arg_79;
-  wire signed [7:0] result_88;
-  wire  c$faint;
-  wire signed [7:0] result_89;
+  wire [12:0] c$case_False_22;
+  wire signed [7:0] result_109;
   wire signed [7:0] l_4;
-  wire  c$case_scrut_3;
   wire signed [7:0] c$l_case_False;
-  reg [29:0] c$tone_t = {{{2 {1'bx}},   {2 {1'bx}},   {2 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},
+  wire [9:0] c$app_arg_105;
+  wire signed [7:0] result_110;
+  wire signed [7:0] result_111;
+  wire signed [7:0] l_5;
+  wire  c$case_scrut_5;
+  wire signed [7:0] c$l_case_False_0;
+  wire  c$app_arg_106;
+  wire [1:0] c$tone_$j_arg2;
+  wire signed [7:0] x1_3;
+  reg  c$tone_isWall = ({1 {1'bx}});
+  wire [1:0] a_9;
+  wire [14:0] c$app_arg_107;
+  wire [12:0] a1_15;
+  wire [10:0] w_7;
+  wire [1:0] a_10;
+  wire [11:0] x_11;
+  wire  a1_16;
+  wire [10:0] b1_9;
+  wire  a1_17;
+  wire [9:0] b1_10;
+  wire [9:0] x_12;
+  wire [9:0] y_17;
+  wire [11:0] x_13;
+  wire  a1_18;
+  wire [10:0] b1_11;
+  wire  a1_19;
+  wire [9:0] b1_12;
+  wire [0:0] c$x_app_arg_3;
+  wire [11:0] c$app_arg_108;
+  wire [2:0] result_112;
+  wire [8:0] s_13;
+  reg signed [7:0] result_113;
+  wire signed [7:0] tone;
+  wire  e;
+  wire signed [63:0] \b#_2 ;
+  wire signed [63:0] \a#_2 ;
+  wire signed [7:0] c$tone_case_True;
+  wire signed [7:0] c$tone_case_False;
+  wire  r_17;
+  wire signed [7:0] c$tone_case_True_0;
+  wire  pale_0;
+  wire signed [7:0] c$tone_case_False_0;
+  wire signed [7:0] c$tone_case_True_1;
+  wire signed [7:0] c$tone_case_False_1;
+  wire signed [7:0] c$tone_case_False_2;
+  wire signed [7:0] c$tone_case_False_3;
+  wire  c$tone_case_scrut;
+  wire  c$tone_case_scrut_0;
+  wire [1:0] ink;
+  wire signed [7:0] c$tone_case_False_4;
+  wire  \on' ;
+  reg [33:0] s3_0 = {{{2 {1'bx}},   {2 {1'bx}},   {2 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},
   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
   {1 {1'bx}}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
  {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
- {1 {1'bx}}};
-  wire  c$app_arg_80;
+ {1 {1'bx}},   {2 {1'bx}},   {2 {1'bx}}};
+  wire [1:0] result_114;
+  wire [1:0] c$case_True_3;
+  wire [39:0] eta_2;
+  wire [4:0] eta1;
+  wire [1:0] c$written;
+  wire [1:0] result_115;
+  wire [1:0] c$case_True_4;
+  wire [19:0] eta_3;
+  wire [3:0] eta1_0;
+  wire  w_8;
+  wire  u_1;
+  wire  r_18;
+  wire  l_6;
+  wire  c$app_arg_109;
   wire [9:0] inner;
   wire signed [5:0] \b' ;
   wire signed [5:0] \a' ;
-  wire  c$app_arg_81;
-  wire signed [63:0] ds12;
-  wire signed [63:0] c$ds12_app_arg;
-  wire [34:0] c$app_arg_82;
-  wire  c$app_arg_83;
-  wire signed [63:0] ds12_0;
-  wire signed [63:0] c$ds12_app_arg_0;
-  wire [27:0] c$app_arg_84;
   wire [9:0] outer;
-  wire [9:0] d_3;
-  wire signed [5:0] b_8;
-  wire signed [5:0] a_4;
+  wire [9:0] d_12;
+  wire  c$case_Place_2;
+  wire signed [5:0] b_15;
+  wire signed [5:0] a_11;
+  wire [3:0] c$toLeft_toRight_toUp_toDown_case_Place;
+  wire [3:0] c$toLeft_toRight_toUp_toDown_case_True;
+  wire  c$toLeft_toRight_toUp_toDown_case_scrut;
+  wire [0:0] b1_13;
+  wire [0:0] a1_20;
+  wire [0:0] a3;
+  wire [0:0] a4;
+  wire [1:0] c$a1_b1_case_alt;
+  wire [1:0] b1_14;
+  wire [2:0] c$a3_b1_case_alt;
+  wire [2:0] b1_15;
+  wire [3:0] a4_b1;
   wire [19:0] c$outer_inner_case_Place;
   wire [19:0] c$outer_inner_case_False;
   wire [19:0] c$outer_inner_case_False_0;
-  wire [19:0] c$outer_inner_case_False_1;
   wire  c$outer_inner_case_scrut;
-  wire [19:0] c$outer_inner_case_False_2;
+  wire [19:0] c$outer_inner_case_False_1;
   wire  c$outer_inner_case_scrut_0;
-  reg  c$tone_isWall = ({1 {1'bx}});
-  reg [74:0] s2 = {{{2 {1'bx}},   {2 {1'bx}},   {2 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},
+  wire [19:0] c$outer_inner_case_False_2;
+  reg [62:0] s2_0 = {{{2 {1'bx}},   {2 {1'bx}},   {2 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},
   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
   {1 {1'bx}}},   {6 {1'bx}},   {6 {1'bx}},   {10 {1'bx}},   {10 {1'bx}},
- {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}},   {5 {1'bx}},   {6 {1'bx}},
- {6 {1'bx}}};
-  wire [5:0] result_90;
-  wire [5:0] r_4;
-  wire signed [5:0] t_1;
-  wire signed [5:0] s_3;
-  wire [4:0] result_91;
-  wire [4:0] c$app_arg_85;
-  wire [4:0] c$app_arg_86;
-  wire signed [5:0] v_1;
-  wire signed [5:0] u_1;
+ {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}},   {5 {1'bx}}};
+  reg [39:0] c$three_letter;
+  wire [4:0] b1_16;
+  wire [4:0] a1_21;
+  wire [9:0] x1_4;
+  reg [19:0] c$three_digit;
+  wire [4:0] b1_17;
+  wire [3:0] a1_22;
+  wire [8:0] x1_5;
+  wire [3:0] c$x1_app_arg;
+  wire [4:0] result_116;
+  wire signed [5:0] s_14;
+  wire [3:0] result_117;
+  wire signed [5:0] u_2;
   wire signed [5:0] c$u_app_arg;
-  wire signed [5:0] c$u_case_False;
-  wire [3:0] c$digit;
-  wire  \left' ;
-  wire  double;
-  reg [73:0] c$two_o = {{{2 {1'bx}},   {2 {1'bx}},   {2 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},
+  wire signed [5:0] c$u_case_One;
+  reg [73:0] s1_0 = {{{2 {1'bx}},   {2 {1'bx}},   {2 {1'bx}},   {4 {1'bx}},   {4 {1'bx}},
   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},
   {1 {1'bx}}},   {6 {1'bx}},   {6 {1'bx}},   {10 {1'bx}},   {10 {1'bx}},
  {10 {1'bx}},   {10 {1'bx}},   {1 {1'bx}},   {1 {1'bx}}};
-  wire  breath;
   wire  c$case_Beam;
   wire [4:0] a2;
-  wire [4:0] a1_8;
+  wire [4:0] a1_23;
   wire  c$case_Beam_0;
   wire [4:0] a2_0;
-  wire [4:0] a1_9;
-  wire [9:0] result_92;
-  wire signed [5:0] x1_3;
-  wire [9:0] result_93;
-  wire signed [5:0] x1_4;
+  wire [4:0] a1_24;
+  wire [9:0] result_118;
+  wire signed [5:0] x1_6;
+  wire [9:0] result_119;
+  wire signed [5:0] x1_7;
   wire [9:0] c$jj;
   wire [9:0] c$ii;
   wire [19:0] c$p1;
@@ -566,249 +1198,3033 @@ module Core_topEntity_theScreen
   wire  up1;
   wire  right1;
   wire  left1;
-  wire  along1;
-  wire  across1;
+  wire  \free'1 ;
+  wire  room1;
   wire [3:0] ones1;
   wire [3:0] tens1;
   wire [1:0] \on'1 ;
   wire signed [5:0] tilt;
+  wire  breath;
   wire [19:0] front_back;
   wire [19:0] p_4;
-  wire [0:0] back;
+  wire [0:0] back_7;
   wire [0:0] front;
   wire [0:0] front_0;
-  wire [0:0] back_0;
+  wire [0:0] back_8;
   wire [0:0] front_1;
   wire [0:0] front_2;
-  wire [3:0] back_1;
+  wire [3:0] back_9;
   wire [3:0] front_3;
   wire [1:0] front_4;
-  wire [1:0] back_2;
+  wire [1:0] back_10;
   wire [1:0] front_5;
-  wire [1:0] back_3;
+  wire [1:0] back_11;
   wire [1:0] c$front_back_case_alt;
-  wire [2:0] back_4;
+  wire [2:0] back_12;
   wire [2:0] c$front_back_case_alt_0;
-  wire [1:0] back_5;
+  wire [1:0] back_13;
   wire [1:0] c$front_back_case_alt_1;
   wire [2:0] front_6;
   wire [2:0] c$front_back_case_alt_2;
-  wire [5:0] back_6;
+  wire [5:0] back_14;
   wire [5:0] c$front_back_case_alt_3;
-  wire [7:0] back_7;
+  wire [7:0] back_15;
   wire [7:0] c$front_back_case_alt_4;
-  wire [9:0] back_8;
+  wire [9:0] back_16;
   wire [9:0] c$front_back_case_alt_5;
   wire [3:0] front_7;
   wire [3:0] c$front_back_case_alt_6;
   wire [13:0] front_8;
   wire [13:0] c$front_back_case_alt_7;
-  wire [19:0] b_9;
+  wire [19:0] b_16;
   wire [30:0] c$eta10_app_arg;
-  wire [19:0] packedFields;
-  wire [1:0] g1;
-  wire [1:0] g2;
-  wire [1:0] g3;
-  wire [3:0] g4;
-  wire [3:0] g5;
-  wire  g6;
-  wire  g7;
-  wire  g8;
-  wire  g9;
+  wire [19:0] packedFields_0;
+  wire [1:0] g1_0;
+  wire [1:0] g2_0;
+  wire [1:0] g3_0;
+  wire [3:0] g4_0;
+  wire [3:0] g5_0;
+  wire  g6_0;
+  wire  g7_0;
+  wire  g8_0;
+  wire  g9_0;
   wire  g10;
   wire  g11;
-  wire [0:0] c$packedFields_app_arg;
-  wire [0:0] c$packedFields_app_arg_0;
-  wire [0:0] c$packedFields_app_arg_1;
-  wire [0:0] c$packedFields_app_arg_2;
-  wire [0:0] c$packedFields_app_arg_3;
   wire [0:0] c$packedFields_app_arg_4;
-  wire [19:0] v_2;
-  wire [8:0] b1_3;
-  wire  a1_10;
-  wire [9:0] x1_5;
-  wire [8:0] c$x1_app_arg;
-  wire [4:0] c_9;
+  wire [0:0] c$packedFields_app_arg_5;
+  wire [0:0] c$packedFields_app_arg_6;
+  wire [0:0] c$packedFields_app_arg_7;
+  wire [0:0] c$packedFields_app_arg_8;
+  wire [0:0] c$packedFields_app_arg_9;
+  wire [19:0] v_7;
+  wire [8:0] b1_18;
+  wire  a1_25;
+  wire [9:0] x1_8;
   wire [8:0] c$x1_app_arg_0;
-  wire [4:0] r_5;
-  wire [29:0] a1_11;
+  wire [4:0] c_15;
+  wire [8:0] c$x1_app_arg_1;
+  wire [4:0] r_19;
+  wire [29:0] a1_26;
   reg [30:0] told = {1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
-  wire [8:0] b1_4;
-  wire  a1_12;
-  wire  turns;
-  wire  t_2;
-  reg  page = 1'b0;
-  wire  c$eta8_app_arg;
+  wire [8:0] b1_19;
+  wire  c$breath_app_arg;
   reg [4:0] tick = 5'd0;
   wire [4:0] c$tick_app_arg;
   wire  c$tick_app_arg_0;
   reg [21:0] scene = {{5'd31,   5'd0},   {5'd31,   5'd0},   1'b0,   1'b0};
-  wire  c$scene_app_arg;
-  wire  c$scene_case_Nothing;
+  wire  takes;
+  wire  waits;
+  wire  c$takes_case_Nothing;
+  wire  a1_27;
+  wire  turns;
+  wire  t_7;
+  reg  page = 1'b0;
   wire  c$waits_case_Just;
   wire  a2_1;
-  reg [1:0] waits = {1'b0,1'bx};
-  wire [1:0] result_94;
+  reg [1:0] waits_0 = {1'b0,1'bx};
+  wire [1:0] result_120;
   wire  p_5;
-  wire [1:0] t_3;
+  wire [1:0] t_8;
   wire  c$waits_app_arg;
   wire  c$waits_case_Just_0;
   wire [1:0] c$waits_case_Nothing;
   wire  \over' ;
   wire [51:0] c$case_Beam_1;
-  wire [51:0] c$case_True_1;
-  wire [51:0] c$case_False_8;
-  wire [51:0] c$case_False_9;
-  wire [5:0] r_6;
-  wire [4:0] result_95;
+  wire [51:0] c$case_True_5;
+  wire [51:0] c$case_False_23;
+  wire [51:0] c$case_False_24;
+  wire [5:0] r_20;
+  wire [4:0] result_121;
   wire [9:0] c$y;
-  wire [51:0] c$case_False_10;
-  wire [51:0] c$case_False_11;
-  wire [51:0] c$case_False_12;
-  wire [51:0] c$case_False_13;
-  wire signed [5:0] result_96;
-  wire signed [5:0] c$case_False_14;
+  wire [51:0] c$case_False_25;
+  wire [51:0] c$case_False_26;
+  wire [51:0] c$case_False_27;
+  wire [51:0] c$case_False_28;
+  wire signed [5:0] result_122;
+  wire signed [5:0] c$case_False_29;
   wire [5:0] \r' ;
   wire [6:0] \c$r'_app_arg ;
-  wire signed [6:0] r_7;
+  wire signed [6:0] r_21;
   wire [9:0] c$x;
-  reg [51:0] now_1 = {10'd0,   10'd0,   5'd0,   5'd0,   -6'sd18,   -6'sd18,   1'b0,   9'd0};
+  reg [51:0] now_2 = {10'd0,   10'd0,   5'd0,   5'd0,   -6'sd18,   -6'sd18,   1'b0,   9'd0};
   wire [51:0] next_0;
   wire [23:0] c$vec;
-  wire [23:0] c$vec_0;
-  wire [23:0] c$vec_1;
-  wire [9:0] c$bv_0;
-  wire [9:0] c$bv_1;
-  wire signed [7:0] c$s;
-  wire [9:0] c$bv_2;
-  wire [23:0] c$vec_2;
-  wire [23:0] c$vec_3;
-  wire [23:0] c$vec_4;
-  wire signed [19:0] c$s_0;
-  wire signed [19:0] c$s_1;
-  wire [7:0] c$bv_3;
-  wire [7:0] c$bv_4;
-  wire [7:0] c$bv_5;
-  wire [7:0] c$bv_6;
-  wire [7:0] c$bv_7;
-  wire [7:0] c$bv_8;
-  wire [7:0] c$bv_9;
-  wire [7:0] c$bv_10;
-  wire [7:0] c$bv_11;
-  wire [7:0] c$bv_12;
-  wire [7:0] c$bv_13;
-  wire [7:0] c$bv_14;
-  wire [7:0] c$bv_15;
-  wire [7:0] c$bv_16;
-  wire [7:0] c$bv_17;
-  wire [7:0] c$bv_18;
-  wire [7:0] c$bv_19;
-  wire [7:0] c$bv_20;
-  wire [7:0] c$bv_21;
-  wire [7:0] c$bv_22;
-  wire [7:0] c$bv_23;
-  wire [7:0] c$bv_24;
-  wire [7:0] c$bv_25;
-  wire [7:0] c$bv_26;
+  wire [3:0] c$bv_0;
+  wire [23:0] c$vec1;
+  wire [32:0] c$vec_4;
+  wire [159:0] c$vecFlat;
+  wire [11:0] c$bv_5;
+  wire [8:0] c$bv_6;
+  wire [4:0] c$bv_7;
+  wire [9:0] c$bv_8;
+  wire [5:0] c$bv_9;
+  wire [7:0] result_fun_arg;
+  wire [18:0] result_fun_arg_0;
+  wire [4:0] c$bv_10;
+  wire [5:0] c$bv_11;
+  wire [31:0] c$vec_5;
+  wire [31:0] c$vec1_0;
+  wire [31:0] c$vec2;
+  wire [31:0] c$vec_6;
+  wire [31:0] c$vec_7;
+  wire [31:0] c$vec1_1;
+  wire [31:0] c$vec2_0;
+  wire [31:0] c$vec_8;
+  wire [31:0] c$vec_9;
+  wire [63:0] c$vec2_1;
+  wire [31:0] c$vec_10;
+  wire [159:0] c$vec_11;
+  wire [159:0] c$vec_12;
+  wire [31:0] c$vec1_2;
+  wire [31:0] c$vec1_3;
+  wire [159:0] c$vec_13;
+  wire [159:0] c$vec_14;
+  wire [159:0] c$vec_15;
+  wire [159:0] c$vec_16;
+  wire [159:0] c$vec_17;
+  wire [159:0] c$vec_18;
+  wire [7:0] c$i_390;
+  wire [11:0] c$bv_13;
+  wire [7:0] c$i_395;
+  wire [11:0] c$bv_14;
+  wire [4:0] c$bv_15;
+  wire [5:0] c$bv_16;
+  wire signed [63:0] pale_selection_res;
+  wire  c$dtt_rhs_4;
+  wire  c$dtt_rhs_8;
+  wire [11:0] c$bv_17;
+  wire [11:0] c$bv_18;
+  wire [11:0] c$bv_19;
+  wire [11:0] c$bv_20;
+  wire [11:0] c$bv_21;
+  wire [11:0] c$bv_22;
+  wire [11:0] c$bv_23;
+  wire [5:0] c$i_584;
+  wire [1:0] c$bv_24;
+  wire [4:0] c$bv_25;
+  wire [5:0] c$bv_26;
   wire [7:0] c$bv_27;
-  wire [7:0] c$bv_28;
-  wire [7:0] c$bv_29;
-  wire [7:0] c$bv_30;
-  wire [7:0] c$bv_31;
-  wire [7:0] c$bv_32;
-  wire [7:0] c$bv_33;
-  wire [7:0] c$bv_34;
-  wire [119:0] four_1;
-  wire [5:0] result_fun_arg;
+  wire [5:0] c$i_727;
+  wire [4:0] c$bv_28;
+  wire [4:0] c$bv_29;
+  wire signed [8:0] c$s;
+  wire [3:0] c$bv_30;
+  wire [4:0] c$bv_31;
+  wire [11:0] c$vec_19;
+  wire [11:0] c$vec_20;
+  wire [11:0] c$vec_21;
+  wire [6:0] c$bv_32;
+  wire [10:0] b_fun_arg;
+  wire [40:0] c$arg_tile;
+  wire [4:0] c$bv_33;
+  wire [9:0] c$bv_34;
+  wire [4:0] c$bv_35;
+  wire [23:0] c$vec_22;
+  wire [23:0] c$vec_23;
+  wire [23:0] c$vec_24;
+  wire [9:0] c$bv_37;
+  wire [9:0] c$bv_38;
+  wire signed [7:0] c$s_0;
+  wire [9:0] c$bv_39;
+  wire [23:0] c$vec_25;
+  wire [23:0] c$vec_26;
+  wire [23:0] c$vec_27;
+  wire signed [19:0] c$s_1;
   wire signed [19:0] c$s_2;
-  wire signed [19:0] c$s_3;
-  wire [7:0] c$bv_35;
-  wire [7:0] c$bv_36;
-  wire [7:0] c$bv_37;
-  wire [7:0] c$bv_38;
-  wire [7:0] c$bv_39;
   wire [7:0] c$bv_40;
   wire [7:0] c$bv_41;
   wire [7:0] c$bv_42;
-  wire signed [63:0] a1_selection_res;
-  wire  c$dtt_rhs_1;
-  wire [9:0] c$bv_43;
-  wire signed [19:0] c$s_4;
+  wire [7:0] c$bv_43;
   wire [7:0] c$bv_44;
-  wire signed [11:0] c$s_5;
   wire [7:0] c$bv_45;
-  wire signed [11:0] c$s_6;
   wire [7:0] c$bv_46;
-  wire signed [11:0] c$s_7;
   wire [7:0] c$bv_47;
-  wire signed [11:0] c$s_8;
   wire [7:0] c$bv_48;
-  wire signed [11:0] c$s_9;
   wire [7:0] c$bv_49;
-  wire signed [11:0] c$s_10;
   wire [7:0] c$bv_50;
-  wire signed [11:0] c$s_11;
   wire [7:0] c$bv_51;
-  wire signed [11:0] c$s_12;
   wire [7:0] c$bv_52;
-  wire signed [11:0] c$s_13;
   wire [7:0] c$bv_53;
-  wire signed [11:0] c$s_14;
   wire [7:0] c$bv_54;
-  wire signed [11:0] c$s_15;
   wire [7:0] c$bv_55;
-  wire signed [11:0] c$s_16;
   wire [7:0] c$bv_56;
-  wire signed [11:0] c$s_17;
   wire [7:0] c$bv_57;
-  wire signed [11:0] c$s_18;
   wire [7:0] c$bv_58;
-  wire signed [11:0] c$s_19;
   wire [7:0] c$bv_59;
+  wire [7:0] c$bv_60;
+  wire [7:0] c$bv_61;
+  wire [7:0] c$bv_62;
+  wire [7:0] c$bv_63;
+  wire [7:0] c$bv_64;
+  wire [7:0] c$bv_65;
+  wire [7:0] c$bv_66;
+  wire [7:0] c$bv_67;
+  wire [7:0] c$bv_68;
+  wire [7:0] c$bv_69;
+  wire [7:0] c$bv_70;
+  wire [7:0] c$bv_71;
+  wire [119:0] four_1;
+  wire [5:0] result_fun_arg_1;
+  wire signed [19:0] c$s_3;
+  wire signed [19:0] c$s_4;
+  wire [7:0] c$bv_72;
+  wire [7:0] c$bv_73;
+  wire [7:0] c$bv_74;
+  wire [7:0] c$bv_75;
+  wire [7:0] c$bv_76;
+  wire [7:0] c$bv_77;
+  wire [7:0] c$bv_78;
+  wire [7:0] c$bv_79;
+  wire signed [63:0] a1_selection_res;
+  wire  c$dtt_rhs_11;
+  wire [9:0] c$bv_80;
+  wire signed [19:0] c$s_5;
+  wire [7:0] c$bv_81;
+  wire signed [11:0] c$s_6;
+  wire [7:0] c$bv_82;
+  wire signed [11:0] c$s_7;
+  wire [7:0] c$bv_83;
+  wire signed [11:0] c$s_8;
+  wire [7:0] c$bv_84;
+  wire signed [11:0] c$s_9;
+  wire [7:0] c$bv_85;
+  wire signed [11:0] c$s_10;
+  wire [7:0] c$bv_86;
+  wire signed [11:0] c$s_11;
+  wire [7:0] c$bv_87;
+  wire signed [11:0] c$s_12;
+  wire [7:0] c$bv_88;
+  wire signed [11:0] c$s_13;
+  wire [7:0] c$bv_89;
+  wire signed [11:0] c$s_14;
+  wire [7:0] c$bv_90;
+  wire signed [11:0] c$s_15;
+  wire [7:0] c$bv_91;
+  wire signed [11:0] c$s_16;
+  wire [7:0] c$bv_92;
+  wire signed [11:0] c$s_17;
+  wire [7:0] c$bv_93;
+  wire signed [11:0] c$s_18;
+  wire [7:0] c$bv_94;
+  wire signed [11:0] c$s_19;
+  wire [7:0] c$bv_95;
   wire signed [11:0] c$s_20;
-  wire signed [15:0] c$s_21;
-  wire signed [17:0] c$s_22;
-  wire [4:0] c$i_613;
-  wire [4:0] c$i_634;
-  wire [4:0] c$i_635;
-  wire [8:0] b_fun_arg;
-  wire [5:0] c$i_743;
-  wire [9:0] c$bv_60;
+  wire [7:0] c$bv_96;
+  wire signed [11:0] c$s_21;
+  wire signed [15:0] c$s_22;
+  wire signed [17:0] c$s_23;
+  wire [4:0] c$i_1514;
+  wire [4:0] c$i_1535;
+  wire [4:0] c$i_1536;
+  wire [8:0] b_fun_arg_0;
+  wire [5:0] c$i_1644;
+  wire [9:0] c$bv_97;
   wire [10:0] c$arg_heard;
   wire [9:0] n_fun_arg;
   wire [25:0] c$arg_lands;
-  wire signed [63:0] result_selection_res;
+  wire signed [63:0] result_selection_res_0;
   wire [10:0] c$arg_heard_0;
-  wire [6:0] c$bv_61;
-  wire signed [6:0] c$s_23;
-  wire [5:0] c$i_987;
-  wire [5:0] c$i_1052;
-  wire [4:0] c$i_1053;
-  wire [3:0] c$i_1070;
-  wire [7:0] c$bv_62;
-  wire [5:0] c$bv_63;
-  wire [2:0] c$bv_64;
-  wire [5:0] c$bv_65;
-  wire [2:0] c$bv_66;
-  wire [5:0] c$bv_67;
-  wire [4:0] c$i_1132;
-  wire [5:0] c$bv_68;
-  wire [4:0] c$i_1165;
-  wire [5:0] c$i_1236;
-  wire [5:0] c$i_1301;
-  wire [5:0] c$i_1366;
-  wire [5:0] c$i_1431;
-  wire [9:0] b_fun_arg_0;
-  wire [4:0] c$bv_69;
-  wire [4:0] c$bv_70;
-  wire [5:0] c$bv_71;
-  wire [5:0] c$bv_72;
-  wire [5:0] c$bv_73;
+  wire [6:0] c$bv_98;
+  wire signed [6:0] c$s_24;
+  wire [11:0] a_fun_arg;
+  wire [13:0] c$arg_cut;
+  wire signed [63:0] result_selection_res_1;
+  wire  c$dtt_rhs_14;
+  wire [39:0] c$vec_28;
+  wire [19:0] c$vec_29;
+  wire [9:0] c$i_1958;
+  wire [7:0] c$bv_99;
+  wire [5:0] c$bv_100;
+  wire [8:0] c$i_1960;
+  wire [5:0] c$bv_101;
+  wire [5:0] c$bv_102;
+  wire [5:0] c$bv_103;
+  wire [5:0] c$i_2042;
+  wire [5:0] c$i_2107;
+  wire [5:0] c$i_2172;
+  wire [5:0] c$i_2237;
+  wire [9:0] b_fun_arg_1;
+  wire [4:0] c$bv_104;
+  wire [4:0] c$bv_105;
+  wire [5:0] c$bv_106;
+  wire [5:0] c$bv_107;
+  wire [5:0] c$bv_108;
   wire [6:0] \r'_projection ;
 
-  assign result = {result_0,
-                   c$app_arg_0[1-1:0],   c$app_arg[1-1:0],
-                   c$scene_app_arg};
+  assign result = {result_0,   seen,   first,
+                   waits};
+
+  // register begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : now_register
+    if ( c$rgb_seen_first1_showing_bindCsr_0) begin
+      now <= {{{5'd31,   5'd0},   {5'd31,   5'd0},   1'b0,   1'b0},   1'b0,   {{4'd0,
+                                                                     4'd0,
+                                                                     4'd0},
+                                                                    5'd0,
+                                                                    10'd0,
+                                                                    1'b0,   2'd0}};
+    end else if (takes) begin
+      now <= c$arg_0;
+    end
+  end
+  // register end
+
+  assign b = now[30:30];
+
+  assign result_0 = b ? t : plain;
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : t_delay
+    t <= result_1;
+  end
+  // delay end
+
+  assign result_1 = now[2:2] ? (~ karg) : karg;
+
+  assign karg = c$karg_app_arg;
+
+  assign c$vec = (c);
+
+  // map begin
+  genvar i_6;
+  generate
+  for (i_6=0; i_6 < 3; i_6 = i_6 + 1) begin : map
+    localparam vec_index = 2 - i_6;
+    wire [7:0] map_in;
+    assign map_in = c$vec[vec_index*8+:8];
+    wire [7:0] map_out;
+    assign map_out = (map_in);
+
+
+    assign c$karg_app_arg[vec_index*8+:8] = map_out;
+  end
+  endgenerate
+  // map end
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c_delay
+    c <= c$c_case_alt;
+  end
+  // delay end
+
+  // map begin
+  genvar i_9;
+  generate
+  for (i_9=0; i_9 < 3; i_9 = i_9 + 1) begin : map_1
+    localparam vec_index_2 = 2 - i_9;
+    wire [7:0] map_in_2;
+    assign map_in_2 = c_0[vec_index_2*8+:8];
+    wire [7:0] map_out_2;
+    wire [7:0] result_124;
+    wire signed [14:0] result_125;
+    wire [74:0] c$app_arg_110;
+    wire signed [8:0] gap;
+    wire [4:0] c$app_arg_111;
+    wire signed [8:0] c$app_arg_112;
+    wire [14:0] c$bv;
+    wire [4:0] c$vec_0;
+    assign map_out_2 = result_124;
+
+    assign c$bv = ((($unsigned((($signed({{(15-9) {c$app_arg_112[9-1]}},c$app_arg_112})) + (result_125 >>> (64'sd4)))))));
+
+    assign result_124 = c$bv[0+:8];
+
+    wire [74:0] vec_15;
+    wire signed [14:0] acc_3_0_76;
+    wire signed [14:0] acc_0_122;
+    wire signed [14:0] acc_0_123;
+    wire signed [14:0] acc_0_124;
+    wire signed [14:0] acc_0_125;
+    wire signed [14:0] acc_1_0_73;
+    wire signed [14:0] acc_1_1_74;
+    wire signed [14:0] acc_2_0_75;
+    wire signed [14:0] acc_0_126;
+    assign result_125 = acc_3_0_76;
+
+    assign vec_15 = c$app_arg_110;
+
+    assign acc_0_122 = $signed(vec_15[74:60]);
+
+    assign acc_0_123 = $signed(vec_15[59:45]);
+
+    assign acc_0_124 = $signed(vec_15[44:30]);
+
+    assign acc_0_125 = $signed(vec_15[29:15]);
+
+    assign acc_0_126 = $signed(vec_15[14:0]);
+
+    assign acc_1_0_73 = acc_0_122 + acc_0_123;
+
+
+
+    assign acc_1_1_74 = acc_0_124 + acc_0_125;
+
+
+
+    assign acc_2_0_75 = acc_1_0_73 + acc_1_1_74;
+
+
+
+    assign acc_3_0_76 = acc_2_0_75 + acc_0_126;
+
+
+
+
+
+    // imap begin
+    genvar i_7;
+
+    for (i_7=0; i_7 < 5; i_7 = i_7 + 1) begin : imap
+      localparam vec_index_0 = 4 - i_7;
+      wire [3-1:0] map_index;
+      wire  map_in_0;
+      assign map_in_0 = c$app_arg_111[vec_index_0*1+:1];
+      wire signed [14:0] map_out_0;
+
+      assign map_index = i_7[0+:3];
+      wire signed [63:0] ds;
+    wire signed [63:0] c$ds_app_arg;
+    wire signed [14:0] result_126;
+    assign map_out_0 = result_126;
+
+    assign ds = $signed(c$ds_app_arg);
+
+    assign c$ds_app_arg = $unsigned({{(64-3) {1'b0}},map_index});
+
+    assign result_126 = map_in_0 ? (($signed({{(15-9) {gap[9-1]}},gap})) <<< ((64'sd4 - ds))) : 15'sd0;
+
+
+      assign c$app_arg_110[vec_index_0*15+:15] = map_out_0;
+    end
+
+    // imap end
+
+    assign gap = ($signed(((({{(9-8) {1'b0}},b_0}))))) - c$app_arg_112;
+
+    assign c$vec_0 = (((c$blend_k)));
+
+    // map begin
+    genvar i_8;
+
+    for (i_8=0; i_8 < 5; i_8 = i_8 + 1) begin : map_0
+      localparam vec_index_1 = 4 - i_8;
+      wire [0:0] map_in_1;
+      assign map_in_1 = c$vec_0[vec_index_1*1+:1];
+      wire  map_out_1;
+      assign map_out_1 = map_in_1 == 1'b1;
+
+
+      assign c$app_arg_111[vec_index_1*1+:1] = map_out_1;
+    end
+
+    // map end
+
+    assign c$app_arg_112 = $signed(((({{(9-8) {1'b0}},map_in_2}))));
+
+
+    assign c$c_case_alt[vec_index_2*8+:8] = map_out_2;
+  end
+  endgenerate
+  // map end
+
+  assign c_0 = c_v[27:4];
+
+  assign c$blend_k = (v >= 4'd12) ? 5'd8 : c$c_case_False;
+
+  assign c$c_case_False = (v >= 4'd8) ? 5'd16 : 5'd0;
+
+  assign b_0 = (ds1 == 2'b00) ? 8'd70 : c$c_case_False_0;
+
+  assign c$c_case_False_0 = (ds1 == 2'b01) ? 8'd14 : c$c_case_False_1;
+
+  assign c$c_case_False_1 = (ds1 == 2'b10) ? 8'd185 : 8'd241;
+
+  assign c$bv_0 = ((v));
+
+  assign ds1 = c$bv_0[1 : 0];
+
+  assign v = c_v[3:0];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c_v_delay
+    c_v <= {c$c_v_app_arg,   v_0};
+  end
+  // delay end
+
+  assign c$vec1 = {8'd0,   8'd131,   8'd240};
+
+  // zipWith start
+  genvar i_12;
+  generate
+  for (i_12 = 0; i_12 < 3; i_12 = i_12 + 1) begin : zipWith
+    localparam vec_index_5 = 2 - i_12;
+    wire [7:0] zipWith_in1;
+    assign zipWith_in1 = c$vec1[vec_index_5*8+:8];
+    wire [7:0] zipWith_in2;
+    assign zipWith_in2 = c_1[vec_index_5*8+:8];
+    wire [7:0] zip_out;
+    wire [4:0] c$blend_k_3;
+    wire [4:0] c$case_False_30;
+    wire [4:0] c$case_False_31;
+    wire [7:0] result_127;
+    wire signed [14:0] result_128;
+    wire [74:0] c$app_arg_113;
+    wire signed [8:0] gap_0;
+    wire [4:0] c$app_arg_114;
+    wire signed [8:0] c$app_arg_115;
+    wire [14:0] c$bv_1;
+    wire [4:0] c$vec_1;
+    assign zip_out = result_127;
+
+    assign c$blend_k_3 = (v_0 == 4'd2) ? 5'd7 : c$case_False_30;
+
+    assign c$case_False_30 = (v_0 == 4'd3) ? 5'd12 : c$case_False_31;
+
+    assign c$case_False_31 = (v_0 == 4'd1) ? 5'd5 : 5'd0;
+
+    assign c$bv_1 = ((($unsigned((($signed({{(15-9) {c$app_arg_115[9-1]}},c$app_arg_115})) + (result_128 >>> (64'sd4)))))));
+
+    assign result_127 = c$bv_1[0+:8];
+
+    wire [74:0] vec_16;
+    wire signed [14:0] acc_3_0_80;
+    wire signed [14:0] acc_0_128;
+    wire signed [14:0] acc_0_129;
+    wire signed [14:0] acc_0_130;
+    wire signed [14:0] acc_0_131;
+    wire signed [14:0] acc_1_0_77;
+    wire signed [14:0] acc_1_1_78;
+    wire signed [14:0] acc_2_0_79;
+    wire signed [14:0] acc_0_132;
+    assign result_128 = acc_3_0_80;
+
+    assign vec_16 = c$app_arg_113;
+
+    assign acc_0_128 = $signed(vec_16[74:60]);
+
+    assign acc_0_129 = $signed(vec_16[59:45]);
+
+    assign acc_0_130 = $signed(vec_16[44:30]);
+
+    assign acc_0_131 = $signed(vec_16[29:15]);
+
+    assign acc_0_132 = $signed(vec_16[14:0]);
+
+    assign acc_1_0_77 = acc_0_128 + acc_0_129;
+
+
+
+    assign acc_1_1_78 = acc_0_130 + acc_0_131;
+
+
+
+    assign acc_2_0_79 = acc_1_0_77 + acc_1_1_78;
+
+
+
+    assign acc_3_0_80 = acc_2_0_79 + acc_0_132;
+
+
+
+
+
+    // imap begin
+    genvar i_10;
+
+    for (i_10=0; i_10 < 5; i_10 = i_10 + 1) begin : imap_0
+      localparam vec_index_3 = 4 - i_10;
+      wire [3-1:0] map_index_0;
+      wire  map_in_3;
+      assign map_in_3 = c$app_arg_114[vec_index_3*1+:1];
+      wire signed [14:0] map_out_3;
+
+      assign map_index_0 = i_10[0+:3];
+      wire signed [63:0] ds_0;
+    wire signed [63:0] c$ds_app_arg_0;
+    wire signed [14:0] result_129;
+    assign map_out_3 = result_129;
+
+    assign ds_0 = $signed(c$ds_app_arg_0);
+
+    assign c$ds_app_arg_0 = $unsigned({{(64-3) {1'b0}},map_index_0});
+
+    assign result_129 = map_in_3 ? (($signed({{(15-9) {gap_0[9-1]}},gap_0})) <<< ((64'sd4 - ds_0))) : 15'sd0;
+
+
+      assign c$app_arg_113[vec_index_3*15+:15] = map_out_3;
+    end
+
+    // imap end
+
+    assign gap_0 = ($signed(((({{(9-8) {1'b0}},zipWith_in1}))))) - c$app_arg_115;
+
+    assign c$vec_1 = (((c$blend_k_3)));
+
+    // map begin
+    genvar i_11;
+
+    for (i_11=0; i_11 < 5; i_11 = i_11 + 1) begin : map_2
+      localparam vec_index_4 = 4 - i_11;
+      wire [0:0] map_in_4;
+      assign map_in_4 = c$vec_1[vec_index_4*1+:1];
+      wire  map_out_4;
+      assign map_out_4 = map_in_4 == 1'b1;
+
+
+      assign c$app_arg_114[vec_index_4*1+:1] = map_out_4;
+    end
+
+    // map end
+
+    assign c$app_arg_115 = $signed(((({{(9-8) {1'b0}},zipWith_in2}))));
+
+
+    assign c$c_v_app_arg[vec_index_5*8+:8] = zip_out;
+  end
+  endgenerate
+  // zipWith end
+
+  assign v_0 = c_v_0[3:0];
+
+  assign c_1 = c_v_0[27:4];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c_v_0_delay
+    c_v_0 <= {c$c_v_app_arg_0,   v_1};
+  end
+  // delay end
+
+  assign v_1 = c_far_v[3:0];
+
+  // map begin
+  genvar i_15;
+  generate
+  for (i_15=0; i_15 < 3; i_15 = i_15 + 1) begin : map_4
+    localparam vec_index_8 = 2 - i_15;
+    wire [7:0] map_in_7;
+    assign map_in_7 = c_2[vec_index_8*8+:8];
+    wire [7:0] map_out_7;
+    wire [7:0] result_130;
+    wire signed [14:0] result_131;
+    wire [74:0] c$app_arg_116;
+    wire signed [8:0] gap_1;
+    wire [4:0] c$app_arg_117;
+    wire signed [8:0] c$app_arg_118;
+    wire [14:0] c$bv_2;
+    wire [4:0] c$vec_2;
+    assign map_out_7 = result_130;
+
+    assign c$bv_2 = ((($unsigned((($signed({{(15-9) {c$app_arg_118[9-1]}},c$app_arg_118})) + (result_131 >>> (64'sd4)))))));
+
+    assign result_130 = c$bv_2[0+:8];
+
+    wire [74:0] vec_17;
+    wire signed [14:0] acc_3_0_84;
+    wire signed [14:0] acc_0_134;
+    wire signed [14:0] acc_0_135;
+    wire signed [14:0] acc_0_136;
+    wire signed [14:0] acc_0_137;
+    wire signed [14:0] acc_1_0_81;
+    wire signed [14:0] acc_1_1_82;
+    wire signed [14:0] acc_2_0_83;
+    wire signed [14:0] acc_0_138;
+    assign result_131 = acc_3_0_84;
+
+    assign vec_17 = c$app_arg_116;
+
+    assign acc_0_134 = $signed(vec_17[74:60]);
+
+    assign acc_0_135 = $signed(vec_17[59:45]);
+
+    assign acc_0_136 = $signed(vec_17[44:30]);
+
+    assign acc_0_137 = $signed(vec_17[29:15]);
+
+    assign acc_0_138 = $signed(vec_17[14:0]);
+
+    assign acc_1_0_81 = acc_0_134 + acc_0_135;
+
+
+
+    assign acc_1_1_82 = acc_0_136 + acc_0_137;
+
+
+
+    assign acc_2_0_83 = acc_1_0_81 + acc_1_1_82;
+
+
+
+    assign acc_3_0_84 = acc_2_0_83 + acc_0_138;
+
+
+
+
+
+    // imap begin
+    genvar i_13;
+
+    for (i_13=0; i_13 < 5; i_13 = i_13 + 1) begin : imap_1
+      localparam vec_index_6 = 4 - i_13;
+      wire [3-1:0] map_index_1;
+      wire  map_in_5;
+      assign map_in_5 = c$app_arg_117[vec_index_6*1+:1];
+      wire signed [14:0] map_out_5;
+
+      assign map_index_1 = i_13[0+:3];
+      wire signed [63:0] ds_1;
+    wire signed [63:0] c$ds_app_arg_1;
+    wire signed [14:0] result_132;
+    assign map_out_5 = result_132;
+
+    assign ds_1 = $signed(c$ds_app_arg_1);
+
+    assign c$ds_app_arg_1 = $unsigned({{(64-3) {1'b0}},map_index_1});
+
+    assign result_132 = map_in_5 ? (($signed({{(15-9) {gap_1[9-1]}},gap_1})) <<< ((64'sd4 - ds_1))) : 15'sd0;
+
+
+      assign c$app_arg_116[vec_index_6*15+:15] = map_out_5;
+    end
+
+    // imap end
+
+    assign gap_1 = 9'sd173 - c$app_arg_118;
+
+    assign c$vec_2 = (((far)));
+
+    // map begin
+    genvar i_14;
+
+    for (i_14=0; i_14 < 5; i_14 = i_14 + 1) begin : map_3
+      localparam vec_index_7 = 4 - i_14;
+      wire [0:0] map_in_6;
+      assign map_in_6 = c$vec_2[vec_index_7*1+:1];
+      wire  map_out_6;
+      assign map_out_6 = map_in_6 == 1'b1;
+
+
+      assign c$app_arg_117[vec_index_7*1+:1] = map_out_6;
+    end
+
+    // map end
+
+    assign c$app_arg_118 = $signed(((({{(9-8) {1'b0}},map_in_7}))));
+
+
+    assign c$c_v_app_arg_0[vec_index_8*8+:8] = map_out_7;
+  end
+  endgenerate
+  // map end
+
+  assign far = c_far_v[8:4];
+
+  assign c_2 = c_far_v[32:9];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c_far_v_delay
+    c_far_v <= {c$c_far_v_app_arg,   far_0,   v_2};
+  end
+  // delay end
+
+  assign v_2 = c_dark_far_v[3:0];
+
+  assign far_0 = c_dark_far_v[8:4];
+
+  // map begin
+  genvar i_18;
+  generate
+  for (i_18=0; i_18 < 3; i_18 = i_18 + 1) begin : map_6
+    localparam vec_index_11 = 2 - i_18;
+    wire [7:0] map_in_10;
+    assign map_in_10 = c_3[vec_index_11*8+:8];
+    wire [7:0] map_out_10;
+    wire [7:0] result_133;
+    wire signed [14:0] result_134;
+    wire [74:0] c$app_arg_119;
+    wire signed [8:0] gap_2;
+    wire [4:0] c$app_arg_120;
+    wire signed [8:0] c$app_arg_121;
+    wire [14:0] c$bv_3;
+    wire [4:0] c$vec_3;
+    assign map_out_10 = result_133;
+
+    assign c$bv_3 = ((($unsigned((($signed({{(15-9) {c$app_arg_121[9-1]}},c$app_arg_121})) + (result_134 >>> (64'sd4)))))));
+
+    assign result_133 = c$bv_3[0+:8];
+
+    wire [74:0] vec_18;
+    wire signed [14:0] acc_3_0_88;
+    wire signed [14:0] acc_0_140;
+    wire signed [14:0] acc_0_141;
+    wire signed [14:0] acc_0_142;
+    wire signed [14:0] acc_0_143;
+    wire signed [14:0] acc_1_0_85;
+    wire signed [14:0] acc_1_1_86;
+    wire signed [14:0] acc_2_0_87;
+    wire signed [14:0] acc_0_144;
+    assign result_134 = acc_3_0_88;
+
+    assign vec_18 = c$app_arg_119;
+
+    assign acc_0_140 = $signed(vec_18[74:60]);
+
+    assign acc_0_141 = $signed(vec_18[59:45]);
+
+    assign acc_0_142 = $signed(vec_18[44:30]);
+
+    assign acc_0_143 = $signed(vec_18[29:15]);
+
+    assign acc_0_144 = $signed(vec_18[14:0]);
+
+    assign acc_1_0_85 = acc_0_140 + acc_0_141;
+
+
+
+    assign acc_1_1_86 = acc_0_142 + acc_0_143;
+
+
+
+    assign acc_2_0_87 = acc_1_0_85 + acc_1_1_86;
+
+
+
+    assign acc_3_0_88 = acc_2_0_87 + acc_0_144;
+
+
+
+
+
+    // imap begin
+    genvar i_16;
+
+    for (i_16=0; i_16 < 5; i_16 = i_16 + 1) begin : imap_2
+      localparam vec_index_9 = 4 - i_16;
+      wire [3-1:0] map_index_2;
+      wire  map_in_8;
+      assign map_in_8 = c$app_arg_120[vec_index_9*1+:1];
+      wire signed [14:0] map_out_8;
+
+      assign map_index_2 = i_16[0+:3];
+      wire signed [63:0] ds_2;
+    wire signed [63:0] c$ds_app_arg_2;
+    wire signed [14:0] result_135;
+    assign map_out_8 = result_135;
+
+    assign ds_2 = $signed(c$ds_app_arg_2);
+
+    assign c$ds_app_arg_2 = $unsigned({{(64-3) {1'b0}},map_index_2});
+
+    assign result_135 = map_in_8 ? (($signed({{(15-9) {gap_2[9-1]}},gap_2})) <<< ((64'sd4 - ds_2))) : 15'sd0;
+
+
+      assign c$app_arg_119[vec_index_9*15+:15] = map_out_8;
+    end
+
+    // imap end
+
+    assign gap_2 = 9'sd60 - c$app_arg_121;
+
+    assign c$vec_3 = (((dark)));
+
+    // map begin
+    genvar i_17;
+
+    for (i_17=0; i_17 < 5; i_17 = i_17 + 1) begin : map_5
+      localparam vec_index_10 = 4 - i_17;
+      wire [0:0] map_in_9;
+      assign map_in_9 = c$vec_3[vec_index_10*1+:1];
+      wire  map_out_9;
+      assign map_out_9 = map_in_9 == 1'b1;
+
+
+      assign c$app_arg_120[vec_index_10*1+:1] = map_out_9;
+    end
+
+    // map end
+
+    assign c$app_arg_121 = $signed(((({{(9-8) {1'b0}},map_in_10}))));
+
+
+    assign c$c_far_v_app_arg[vec_index_11*8+:8] = map_out_10;
+  end
+  endgenerate
+  // map end
+
+  assign dark = c_dark_far_v[13:9];
+
+  assign c_3 = c_dark_far_v[37:14];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c_dark_far_v_delay
+    c_dark_far_v <= {c$c_dark_far_v_app_arg,   dark_0,   far_1,   v_3};
+  end
+  // delay end
+
+  assign v_3 = o_f_dark_far_t_v[3:0];
+
+  assign far_1 = o_f_dark_far_t_v[9:5];
+
+  assign dark_0 = o_f_dark_far_t_v[14:10];
+
+  assign c$c_dark_far_v_app_arg = t_0 ? result_2 : ({3 {8'd173}});
+
+  assign t_0 = o_f_dark_far_t_v[4:4];
+
+  assign \f'  = $signed({{(11-8) {f[8-1]}},f});
+
+  assign \o'  = $signed({{(11-8) {o[8-1]}},o});
+
+  assign c$vec_4 = {(11'sd127 - \o' ) - \f' ,
+                    (11'sd127 - (\o'  >>> (64'sd1))) + \f' ,
+                    11'sd128 + \o' };
+
+  // map begin
+  genvar i_19;
+  generate
+  for (i_19=0; i_19 < 3; i_19 = i_19 + 1) begin : map_7
+    localparam vec_index_12 = 2 - i_19;
+    wire signed [10:0] map_in_11;
+    assign map_in_11 = c$vec_4[vec_index_12*11+:11];
+    wire [7:0] map_out_11;
+    wire [7:0] c$case_False_32;
+    wire [7:0] result_136;
+    wire [10:0] c$bv_4;
+    assign map_out_11 = result_136;
+
+    assign c$bv_4 = ((($unsigned(map_in_11))));
+
+    assign c$case_False_32 = (map_in_11 > 11'sd255) ? 8'd255 : (c$bv_4[0+:8]);
+
+    assign result_136 = (map_in_11 < 11'sd0) ? 8'd0 : c$case_False_32;
+
+
+    assign result_2[vec_index_12*8+:8] = map_out_11;
+  end
+  endgenerate
+  // map end
+
+  assign f = $signed(o_f_dark_far_t_v[22:15]);
+
+  assign o = $signed(o_f_dark_far_t_v[30:23]);
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : o_f_dark_far_t_v_delay
+    o_f_dark_far_t_v <= {o_0,   (o_0 >>> (64'sd1)) - (o_0 >>> (64'sd5)),
+   c$o_f_dark_far_t_v_case_Dot_0,   c$o_f_dark_far_t_v_case_Dot,   d[6:6],
+   d[3:0]};
+  end
+  // delay end
+
+  assign c$o_f_dark_far_t_v_case_Dot = d[5:5] ? c$o_f_dark_far_t_v_case_True : 5'd0;
+
+  assign c$vecFlat = {5'd0,   5'd0,   5'd0,
+                      5'd1,   5'd2,   5'd3,   5'd4,   5'd5,   5'd6,
+                      5'd7,   5'd8,   5'd10,   5'd11,   5'd13,
+                      5'd14,   5'd15,   5'd16,   5'd16,   5'd16,
+                      5'd16,   5'd16,   5'd16,   5'd16,   5'd16,
+                      5'd16,   5'd16,   5'd16,   5'd16,   5'd16,
+                      5'd16,   5'd16,   5'd16};
+
+  // index begin
+  wire [4:0] vecArray [0:32-1];
+  genvar i_20;
+  generate
+  for (i_20=0; i_20 < 32; i_20=i_20+1) begin : mk_array
+    assign vecArray[(32-1)-i_20] = c$vecFlat[i_20*5+:5];
+  end
+  endgenerate
+  assign c$o_f_dark_far_t_v_case_True = vecArray[($unsigned({{(64-5) {1'b0}},k}))];
+  // index end
+
+  assign k = r_k_start_tenth_d[30:26];
+
+  assign c$o_f_dark_far_t_v_case_Dot_0 = d[5:5] ? (c$o_f_dark_far_t_v_app_arg + (5'd2 * ({{(5-2) {1'b0}},line}))) : c$o_f_dark_far_t_v_case_False;
+
+  assign c$o_f_dark_far_t_v_case_False = d[6:6] ? (c$o_f_dark_far_t_v_app_arg_1 + c$o_f_dark_far_t_v_app_arg_0) : 5'd0;
+
+  assign d = r_k_start_tenth_d[12:0];
+
+  assign line = b1;
+
+  assign c$o_f_dark_far_t_v_app_arg = r ? 5'd4 : 5'd8;
+
+  assign c$o_f_dark_far_t_v_app_arg_0 = tenth ? 5'd3 : 5'd0;
+
+  assign tenth = r_k_start_tenth_d[13:13];
+
+  assign c$o_f_dark_far_t_v_app_arg_1 = ((start == 12'sd0) & (~ r)) ? 5'd5 : 5'd0;
+
+  assign r = r_k_start_tenth_d[31:31];
+
+  assign start = $signed(r_k_start_tenth_d[25:14]);
+
+  assign c$bv_5 = ((($unsigned((c$r_k_start_tenth_d_app_arg >>> (64'sd3))))));
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : r_k_start_tenth_d_delay
+    r_k_start_tenth_d <= {r_0,   c$bv_5[0+:5],   deep + ($signed(((({{(12-5) {1'b0}},m}))))),   tenth_0,
+   d_0};
+  end
+  // delay end
+
+  assign o_0 = $signed(a1);
+
+  assign b1 = a1_b1[1:0];
+
+  assign a1 = a1_b1[9:2];
+
+  assign a1_b1 = eta5;
+
+  assign c$bv_6 = (c$eta5_case_Dot);
+
+  // romBlob begin
+  reg [9:0] ROM [0:512-1];
+
+  reg [5119:0] rom_init;
+  integer i_21;
+  initial begin
+    rom_init = {10'b0000000110,   10'b0000010000,   10'b0000011000,   10'b0000100000,
+   10'b0000101100,   10'b0000110100,   10'b0000111100,   10'b0001001000,
+   10'b0001010000,   10'b0001011000,   10'b0001100000,   10'b0001101100,
+   10'b0001110100,   10'b0001111100,   10'b0010000100,   10'b0010001100,
+   10'b0010011000,   10'b0010100000,   10'b0010101001,   10'b0010110100,
+   10'b0011000000,   10'b0011001000,   10'b0011010100,   10'b0011100000,
+   10'b0011101000,   10'b0011110100,   10'b0011111100,   10'b0100000100,
+   10'b0100010000,   10'b0100011000,   10'b0100100000,   10'b0100101000,
+   10'b0100110000,   10'b0100111000,   10'b0101000000,   10'b0101001000,
+   10'b0101010001,   10'b0101011000,   10'b0101100000,   10'b0101101000,
+   10'b0101110000,   10'b0101111000,   10'b0110000000,   10'b0110000100,
+   10'b0110001100,   10'b0110010000,   10'b0110011000,   10'b0110011100,
+   10'b0110100000,   10'b0110101000,   10'b0110101100,   10'b0110110000,
+   10'b0110110100,   10'b0110111000,   10'b0110111101,   10'b0111000000,
+   10'b0111000100,   10'b0111001000,   10'b0111001100,   10'b0111010000,
+   10'b0111010100,   10'b0111010100,   10'b0111011000,   10'b0111011100,
+   10'b0111011100,   10'b0111100000,   10'b0111100000,   10'b0111100100,
+   10'b0111100100,   10'b0111101000,   10'b0111101000,   10'b0111101000,
+   10'b0111101101,   10'b0111101100,   10'b0111101100,   10'b0111110000,
+   10'b0111110000,   10'b0111110000,   10'b0111110000,   10'b0111110100,
+   10'b0111110100,   10'b0111110100,   10'b0111110100,   10'b0111110100,
+   10'b0111110100,   10'b0111111000,   10'b0111111000,   10'b0111111000,
+   10'b0111111000,   10'b0111111000,   10'b0111111001,   10'b0111111000,
+   10'b0111111000,   10'b0111111000,   10'b0111111000,   10'b0111111000,
+   10'b0111111000,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111101,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111101,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111101,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111101,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111101,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111101,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111101,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111101,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111100,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b0111111101,   10'b0111111100,   10'b0111111100,   10'b0111111100,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000001,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000001,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000001,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000001,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000001,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000001,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000001,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000001,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000001,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000000,
+   10'b1000000000,   10'b1000000000,   10'b1000000000,   10'b1000000100,
+   10'b1000000100,   10'b1000000100,   10'b1000000100,   10'b1000000100,
+   10'b1000000100,   10'b1000000100,   10'b1000000101,   10'b1000000100,
+   10'b1000000100,   10'b1000000100,   10'b1000000100,   10'b1000001000,
+   10'b1000001000,   10'b1000001000,   10'b1000001000,   10'b1000001000,
+   10'b1000001000,   10'b1000001100,   10'b1000001100,   10'b1000001100,
+   10'b1000001100,   10'b1000010000,   10'b1000010000,   10'b1000010000,
+   10'b1000010101,   10'b1000010100,   10'b1000010100,   10'b1000011000,
+   10'b1000011000,   10'b1000011100,   10'b1000011100,   10'b1000100000,
+   10'b1000100000,   10'b1000100100,   10'b1000101000,   10'b1000101000,
+   10'b1000101100,   10'b1000110000,   10'b1000110100,   10'b1000111000,
+   10'b1000111100,   10'b1001000000,   10'b1001000101,   10'b1001001000,
+   10'b1001001100,   10'b1001010000,   10'b1001010100,   10'b1001011100,
+   10'b1001100000,   10'b1001100100,   10'b1001101100,   10'b1001110000,
+   10'b1001111000,   10'b1001111100,   10'b1010000100,   10'b1010001100,
+   10'b1010010100,   10'b1010011100,   10'b1010100100,   10'b1010101100,
+   10'b1010110101,   10'b1010111100,   10'b1011000100,   10'b1011001100,
+   10'b1011010100,   10'b1011011100,   10'b1011100100,   10'b1011101100,
+   10'b1011111000,   10'b1100000000,   10'b1100001000,   10'b1100010100,
+   10'b1100011100,   10'b1100101000,   10'b1100110100,   10'b1100111100,
+   10'b1101001000,   10'b1101010100,   10'b1101011101,   10'b1101100100,
+   10'b1101110000,   10'b1101111000,   10'b1110000000,   10'b1110001000,
+   10'b1110010000,   10'b1110011100,   10'b1110100100,   10'b1110101100,
+   10'b1110110100,   10'b1111000000,   10'b1111001000,   10'b1111010000,
+   10'b1111011100,   10'b1111100100,   10'b1111101100,   10'b1111111010};
+    for (i_21=0; i_21 < 512; i_21 = i_21 + 1) begin
+      ROM[512-1-i_21] = rom_init[i_21*10+:10];
+    end
+  end
+
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : Core_topEntity_theScreen_rom
+    eta5 <= ROM[($unsigned({{(64-9) {1'b0}},c$bv_6}))];
+  end
+  // romBlob end
+
+  assign c$eta5_case_Dot = d_0[5:5] ? ($unsigned(($signed(result_3[0+:9])))) : ($unsigned(h));
+
+  assign result_3 = (-12'sd256 <= y) ? c$eta5_case_True : -12'sd256;
+
+  assign c$eta5_case_True = (12'sd255 <= y) ? 12'sd255 : y;
+
+  assign y = ~ b_1;
+
+  assign d_0 = p3[12:0];
+
+  assign tenth_0 = p3[13:13];
+
+  assign r_0 = p3[40:40];
+
+  assign m = p3[39:35];
+
+  assign c$r_k_start_tenth_d_app_arg = (12'sd0 <= deep) ? deep : 12'sd0;
+
+  assign deep = b_1 + ($signed({{(12-9) {h[9-1]}},h}));
+
+  assign b_1 = $signed(p3[34:23]);
+
+  assign h = $signed(p3[22:14]);
+
+  assign c$bv_7 = (m_0 >> (64'sd1));
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : p3_delay
+    p3 <= {r_1,   m_0,   b_2 - ($signed(((({{(12-5) {1'b0}},(m_0 >> (64'sd1))}))))),
+   h_0,   tenth_1,   d_1};
+  end
+  // delay end
+
+  assign tenth_1 = result_4[0:0];
+
+  assign h_0 = $signed(result_4[9:1]);
+
+  assign d_1 = r_m_b_d[12:0];
+
+  assign r_1 = r_m_b_d[30:30];
+
+  assign b_2 = $signed(r_m_b_d[24:13]);
+
+  assign m_0 = r_m_b_d[29:25];
+
+  assign c$bv_8 = now[12:3];
+
+  assign c$bv_9 = d_2[12:7];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : r_m_b_d_delay
+    r_m_b_d <= {r_2,   c$r_m_b_d_app_arg,
+   ((($signed(((({{(12-10) {1'b0}},y_0}))))) + ($signed(((({{(12-10) {1'b0}},now[12:3]})))))) - 12'sd16) - (($signed(((({{(12-6) {1'b0}},d_2[12:7]}))))) <<< (64'sd4)),
+   d_2};
+  end
+  // delay end
+
+  assign result_fun_arg = (({(((s[0+:2]))),((d_2[12:7]))}));
+
+  assign result_fun_arg_0 = {1'b1,{(({(((s_5[0+:2]))),((d_5))})),
+                                   {$signed(tile3[27:19]),   o_2 == 4'd0}}};
+
+  Core_topEntity_ram_8 Core_topEntity_ram_8_result_4
+    ( .result (result_4)
+    , .c$h_tenth_bindCsr (c$rgb_seen_first1_showing_bindCsr)
+    , .c$h_tenth_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
+    , .eta2 (result_fun_arg)
+    , .eta3 (result_fun_arg_0) );
+
+  assign y_0 = p1[22:13];
+
+  assign c$r_m_b_d_app_arg = r_2 ? (~ i) : i;
+
+  assign c$bv_10 = ((s));
+
+  assign c$bv_11 = ((d_2[12:7]));
+
+  assign r_2 = ( c$bv_10[0] ) == ( c$bv_11[0] );
+
+  assign i = p1[27:23];
+
+  assign d_2 = p1[12:0];
+
+  assign s = p1[32:28];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : p1_delay
+    p1 <= {s_0,   i_0,   y_1,   c$p1_app_arg};
+  end
+  // delay end
+
+  assign y_1 = s_i_y[9:0];
+
+  assign s_0 = s_i_y[19:15];
+
+  // index begin
+  wire [12:0] vecArray_0 [0:32-1];
+  genvar i_23;
+  generate
+  for (i_23=0; i_23 < 32; i_23=i_23+1) begin : mk_array_0
+    assign vecArray_0[(32-1)-i_23] = result_5[i_23*13+:13];
+  end
+  endgenerate
+  assign c$p1_app_arg = vecArray_0[($unsigned({{(64-5) {1'b0}},i_0}))];
+  // index end
+
+  assign i_0 = s_i_y[14:10];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s_i_y_delay
+    s_i_y <= {(c$s_i_y_app_arg[9 : 5]),   (c$s_i_y_app_arg[4 : 0]),   result_18[9:0]};
+  end
+  // delay end
+
+  // register begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : result_5_register
+    if ( c$rgb_seen_first1_showing_bindCsr_0) begin
+      result_5 <= {{{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}},
+   {{6 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {1 {1'bx}},   {4 {1'bx}}}};
+    end else if ((d_3 == 6'd0) & (s_1 != 5'd0)) begin
+      result_5 <= strips;
+    end
+  end
+  // register end
+
+  assign s_1 = to8[10:6];
+
+  // zipWith start
+  genvar i_24;
+  generate
+  for (i_24 = 0; i_24 < 32; i_24 = i_24 + 1) begin : zipWith_0
+    localparam vec_index_13 = 31 - i_24;
+    wire [7:0] zipWith_in1_0;
+    assign zipWith_in1_0 = ss[vec_index_13*8+:8];
+    wire [12:0] zipWith_in2_0;
+    assign zipWith_in2_0 = strips[vec_index_13*13+:13];
+    wire [12:0] zip_out_0;
+    wire [12:0] result_137;
+    wire [3:0] c$over;
+    wire [3:0] c$case_False_33;
+    wire  c$stays;
+    wire  w_9;
+    wire  c$wall;
+    wire [5:0] c$front;
+    wire  g_2;
+    wire  free;
+    wire [12:0] b_18;
+    assign zip_out_0 = result_137;
+
+    assign result_137 = {c$front,
+                         g_2 | b_18[6:6],   c$wall,   c$stays,
+                         c$over};
+
+    assign c$over = w_9 ? zipWith_in1_0[3:0] : c$case_False_33;
+
+    assign c$case_False_33 = g_2 ? 4'd0 : b_18[3:0];
+
+    assign c$stays = (g_2 | w_9) ? (zipWith_in1_0[4:4] & (w_9 | (~ zipWith_in1_0[6:6]))) : b_18[4:4];
+
+    assign w_9 = zipWith_in1_0[5:5] & free;
+
+    assign c$wall = g_2 ? zipWith_in1_0[6:6] : b_18[5:5];
+
+    assign c$front = g_2 ? d_3 : b_18[12:7];
+
+    assign g_2 = zipWith_in1_0[7:7] & free;
+
+    assign free = zipWith_in1_0[4:4] | (~ b_18[4:4]);
+
+    assign b_18 = (d_3 == 6'd0) ? {zipWith_in2_0[12:7],
+                                   1'b0,   1'b0,   1'b0,   4'd0} : zipWith_in2_0;
+
+
+    assign c$strips_case_alt[vec_index_13*13+:13] = zip_out_0;
+  end
+  endgenerate
+  // zipWith end
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : strips_delay
+    strips <= c$strips_case_alt;
+  end
+  // delay end
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : ss_delay
+    ss <= result_7;
+  end
+  // delay end
+
+  assign d_3 = to8[5:0];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : to8_delay
+    to8 <= c$to8_app_arg;
+  end
+  // delay end
+
+  assign c$strokes_$j_arg9 = c$strokes_p[265:265] ? c$strokes_$j_arg9_case_True : c$strokes_p[263:232];
+
+  // zipWith start
+  genvar i_25;
+  generate
+  for (i_25 = 0; i_25 < 32; i_25 = i_25 + 1) begin : zipWith_1
+    localparam vec_index_14 = 31 - i_25;
+    wire [2:0] zipWith_in1_1;
+    assign zipWith_in1_1 = c$app_arg_0[vec_index_14*3+:3];
+    wire [2:0] zipWith_in2_1;
+    assign zipWith_in2_1 = result_6[vec_index_14*3+:3];
+    wire [5:0] zip_out_1;
+    assign zip_out_1 = {zipWith_in1_1,   zipWith_in2_1};
+
+
+    assign c$app_arg[vec_index_14*6+:6] = zip_out_1;
+  end
+  endgenerate
+  // zipWith end
+
+  assign karg_0 = c$strokes_p[265:265] ? c$karg_case_True : c$karg_case_False;
+
+  assign c$zipWith_arg5 = c$strokes_p[265:265] ? c$zipWith_arg5_case_True : c$strokes_p[199:168];
+
+  // zipWith start
+  genvar i_26;
+  generate
+  for (i_26 = 0; i_26 < 32; i_26 = i_26 + 1) begin : zipWith_2
+    localparam vec_index_15 = 31 - i_26;
+    wire  zipWith_in1_2;
+    assign zipWith_in1_2 = c$zipWith_arg5[vec_index_15*1+:1];
+    wire [1:0] zipWith_in2_2;
+    assign zipWith_in2_2 = karg_0[vec_index_15*2+:2];
+    wire [2:0] zip_out_2;
+    wire  b1_21;
+    wire  c1;
+    wire [2:0] c$case_alt_2;
+    assign zip_out_2 = c$case_alt_2;
+
+    assign b1_21 = zipWith_in2_2[1:1];
+
+    assign c1 = zipWith_in2_2[0:0];
+
+    assign c$case_alt_2 = {zipWith_in1_2,   b1_21,
+                           c1};
+
+
+    assign result_6[vec_index_15*3+:3] = zip_out_2;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_5 = c$strokes_p[199:168];
+
+  // reverse begin
+  genvar i_27;
+  generate
+  for (i_27 = 0; i_27 < 32; i_27 = i_27 + 1) begin : reverse
+    assign c$zipWith_arg5_case_True[(32 - 1 - i_27)*1+:1] = c$vec_5[i_27*1+:1];
+  end
+  endgenerate
+  // reverse end
+
+  // zipWith start
+  genvar i_28;
+  generate
+  for (i_28 = 0; i_28 < 32; i_28 = i_28 + 1) begin : zipWith_3
+    localparam vec_index_16 = 31 - i_28;
+    wire  zipWith_in1_3;
+    assign zipWith_in1_3 = c$karg_app_arg_1[vec_index_16*1+:1];
+    wire  zipWith_in2_3;
+    assign zipWith_in2_3 = c$karg_app_arg_0[vec_index_16*1+:1];
+    wire [1:0] zip_out_3;
+    assign zip_out_3 = {zipWith_in1_3,   zipWith_in2_3};
+
+
+    assign c$karg_case_True[vec_index_16*2+:2] = zip_out_3;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec1_0 = c$strokes_p[135:104];
+
+  assign c$vec2 = c$strokes_p[103:72];
+
+  // zipWith start
+  genvar i_29;
+  generate
+  for (i_29 = 0; i_29 < 32; i_29 = i_29 + 1) begin : zipWith_4
+    localparam vec_index_17 = 31 - i_29;
+    wire  zipWith_in1_4;
+    assign zipWith_in1_4 = c$vec1_0[vec_index_17*1+:1];
+    wire  zipWith_in2_4;
+    assign zipWith_in2_4 = c$vec2[vec_index_17*1+:1];
+    wire [1:0] zip_out_4;
+    assign zip_out_4 = {zipWith_in1_4,   zipWith_in2_4};
+
+
+    assign c$karg_case_False[vec_index_17*2+:2] = zip_out_4;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_6 = c$strokes_p[103:72];
+
+  // reverse begin
+  genvar i_30;
+  generate
+  for (i_30 = 0; i_30 < 32; i_30 = i_30 + 1) begin : reverse_0
+    assign c$karg_app_arg_0[(32 - 1 - i_30)*1+:1] = c$vec_6[i_30*1+:1];
+  end
+  endgenerate
+  // reverse end
+
+  assign c$vec_7 = c$strokes_p[135:104];
+
+  // reverse begin
+  genvar i_31;
+  generate
+  for (i_31 = 0; i_31 < 32; i_31 = i_31 + 1) begin : reverse_1
+    assign c$karg_app_arg_1[(32 - 1 - i_31)*1+:1] = c$vec_7[i_31*1+:1];
+  end
+  endgenerate
+  // reverse end
+
+  // zipWith start
+  genvar i_32;
+  generate
+  for (i_32 = 0; i_32 < 32; i_32 = i_32 + 1) begin : zipWith_5
+    localparam vec_index_18 = 31 - i_32;
+    wire  zipWith_in1_5;
+    assign zipWith_in1_5 = c$strokes_$j_arg9[vec_index_18*1+:1];
+    wire [1:0] zipWith_in2_5;
+    assign zipWith_in2_5 = c$app_arg_1[vec_index_18*2+:2];
+    wire [2:0] zip_out_5;
+    wire  b1_22;
+    wire  c1_1;
+    wire [2:0] c$case_alt_3;
+    assign zip_out_5 = c$case_alt_3;
+
+    assign b1_22 = zipWith_in2_5[1:1];
+
+    assign c1_1 = zipWith_in2_5[0:0];
+
+    assign c$case_alt_3 = {zipWith_in1_5,   b1_22,
+                           c1_1};
+
+
+    assign c$app_arg_0[vec_index_18*3+:3] = zip_out_5;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$app_arg_1 = c$strokes_p[265:265] ? c$case_True : c$case_False;
+
+  // zipWith start
+  genvar i_33;
+  generate
+  for (i_33 = 0; i_33 < 32; i_33 = i_33 + 1) begin : zipWith_6
+    localparam vec_index_19 = 31 - i_33;
+    wire  zipWith_in1_6;
+    assign zipWith_in1_6 = c$app_arg_3[vec_index_19*1+:1];
+    wire  zipWith_in2_6;
+    assign zipWith_in2_6 = c$app_arg_2[vec_index_19*1+:1];
+    wire [1:0] zip_out_6;
+    assign zip_out_6 = {zipWith_in1_6,   zipWith_in2_6};
+
+
+    assign c$case_True[vec_index_19*2+:2] = zip_out_6;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec1_1 = c$strokes_p[167:136];
+
+  assign c$vec2_0 = c$strokes_p[231:200];
+
+  // zipWith start
+  genvar i_34;
+  generate
+  for (i_34 = 0; i_34 < 32; i_34 = i_34 + 1) begin : zipWith_7
+    localparam vec_index_20 = 31 - i_34;
+    wire  zipWith_in1_7;
+    assign zipWith_in1_7 = c$vec1_1[vec_index_20*1+:1];
+    wire  zipWith_in2_7;
+    assign zipWith_in2_7 = c$vec2_0[vec_index_20*1+:1];
+    wire [1:0] zip_out_7;
+    assign zip_out_7 = {zipWith_in1_7,   zipWith_in2_7};
+
+
+    assign c$case_False[vec_index_20*2+:2] = zip_out_7;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_8 = c$strokes_p[231:200];
+
+  // reverse begin
+  genvar i_35;
+  generate
+  for (i_35 = 0; i_35 < 32; i_35 = i_35 + 1) begin : reverse_2
+    assign c$app_arg_2[(32 - 1 - i_35)*1+:1] = c$vec_8[i_35*1+:1];
+  end
+  endgenerate
+  // reverse end
+
+  assign c$vec_9 = c$strokes_p[167:136];
+
+  // reverse begin
+  genvar i_36;
+  generate
+  for (i_36 = 0; i_36 < 32; i_36 = i_36 + 1) begin : reverse_3
+    assign c$app_arg_3[(32 - 1 - i_36)*1+:1] = c$vec_9[i_36*1+:1];
+  end
+  endgenerate
+  // reverse end
+
+  assign c$vec2_1 = c$strokes_p[71:8];
+
+  // zipWith start
+  genvar i_37;
+  generate
+  for (i_37 = 0; i_37 < 32; i_37 = i_37 + 1) begin : zipWith_8
+    localparam vec_index_21 = 31 - i_37;
+    wire [5:0] zipWith_in1_8;
+    assign zipWith_in1_8 = c$app_arg[vec_index_21*6+:6];
+    wire [1:0] zipWith_in2_8;
+    assign zipWith_in2_8 = c$vec2_1[vec_index_21*2+:2];
+    wire [7:0] zip_out_8;
+    wire [7:0] c$case_alt_4;
+    wire  g_3;
+    wire [3:0] c$what;
+    wire  t_9;
+    wire [3:0] c$case_True_6;
+    wire [3:0] c$case_False_38;
+    wire  a3_0;
+    wire  a4_0;
+    wire  a5;
+    wire [0:0] c$app_arg_122;
+    wire [0:0] c$app_arg_123;
+    wire [0:0] c$app_arg_124;
+    wire [2:0] b1_23;
+    wire [0:0] c$app_arg_125;
+    wire  a1_29;
+    wire [3:0] x_14;
+    reg  result_138;
+    wire signed [63:0] \b#_3 ;
+    wire signed [63:0] \a#_3 ;
+    wire  \c$a#_app_arg_1 ;
+    wire [3:0] x_15;
+    wire [3:0] c$case_False_39;
+    wire  e_0;
+    wire [3:0] c$case_False_40;
+    wire  s_16;
+    wire  b_19;
+    wire  c_16;
+    wire signed [63:0] result_selection_res;
+    wire  c$dtt_rhs;
+    wire  c$dtt_rhs_0;
+    wire [3:0] c$bv_12;
+    assign zip_out_8 = c$case_alt_4;
+
+    assign c$case_alt_4 = {g_3,   s_16,
+                           b_19 | c_16,
+                           c$strokes_p[264:264] & (b_19 | (~ c_16)),
+                           c$what};
+
+    assign g_3 = zipWith_in1_8[5:5];
+
+    assign c$what = t_9 ? c$case_True_6 : c$case_False_38;
+
+    assign t_9 = zipWith_in1_8[1:1];
+
+    assign c$case_True_6 = (zipWith_in2_8 == 2'd0) ? x_15 : ((({(c$app_arg_125),(({(c$app_arg_124),(({(c$app_arg_123),(c$app_arg_122)}))}))})));
+
+    assign c$case_False_38 = b_19 ? c$strokes_p[3:0] : c$case_False_39;
+
+    assign a3_0 = b1_23[2:2];
+
+    assign a4_0 = b1_23[1:1];
+
+    assign a5 = b1_23[0:0];
+
+    assign c$app_arg_122 = a5 ? 1'b1 : 1'b0;
+
+    assign c$app_arg_123 = a4_0 ? 1'b1 : 1'b0;
+
+    assign c$app_arg_124 = a3_0 ? 1'b1 : 1'b0;
+
+    assign b1_23 = x_14[2:0];
+
+    assign c$app_arg_125 = a1_29 ? 1'b1 : 1'b0;
+
+    assign a1_29 = x_14[3:3];
+
+    assign x_14 = {1'b1,   {1'b0,   result_138,
+                            zipWith_in2_8 == 2'd3}};
+
+    assign result_selection_res = (\a#_3  == \b#_3 ) ? 64'sd1 : 64'sd0;
+
+    always @(*) begin
+      case(result_selection_res)
+        64'sd1 : result_138 = 1'b0;
+        default : result_138 = 1'b1;
+      endcase
+    end
+
+    assign c$dtt_rhs = zipWith_in2_8 >= 2'd2;
+
+    assign \b#_3  = $unsigned({{63 {1'b0}},
+                               c$dtt_rhs});
+
+    assign c$dtt_rhs_0 = \c$a#_app_arg_1  == (1'b1);
+
+    assign \a#_3  = $unsigned({{63 {1'b0}},
+                               c$dtt_rhs_0});
+
+    assign c$bv_12 = ((x_15));
+
+    assign \c$a#_app_arg_1  = c$bv_12[1];
+
+    assign x_15 = c$strokes_p[7:4];
+
+    assign c$case_False_39 = e_0 ? 4'd3 : c$case_False_40;
+
+    assign e_0 = zipWith_in1_8[2:2];
+
+    assign c$case_False_40 = s_16 ? 4'd1 : 4'd2;
+
+    assign s_16 = zipWith_in1_8[4:4];
+
+    assign b_19 = zipWith_in1_8[0:0];
+
+    assign c_16 = zipWith_in1_8[3:3];
+
+
+    assign result_7[vec_index_21*8+:8] = zip_out_8;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_10 = c$strokes_p[263:232];
+
+  // reverse begin
+  genvar i_38;
+  generate
+  for (i_38 = 0; i_38 < 32; i_38 = i_38 + 1) begin : reverse_4
+    assign c$strokes_$j_arg9_case_True[(32 - 1 - i_38)*1+:1] = c$vec_10[i_38*1+:1];
+  end
+  endgenerate
+  // reverse end
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$strokes_p_delay
+    c$strokes_p <= {c$parts_e[58:53],   c$parts_e[52:52],   c$parts_e[51:51],   c$ground,
+   c$clear,   c$edge,   h_1,   c$top7,   c$body7,   result_8,   c$parts_e[8:1]};
+  end
+  // delay end
+
+  assign result_8 = c$parts_e[52:52] ? c$case_True_0 : ({({20 {2'd0}}),c$app_arg_4});
+
+  assign c$case_True_0 = c$parts_e[0:0] ? ({({c$app_arg_6,({4 {2'd0}})}),({20 {2'd0}})}) : ({({y_2,c$app_arg_6}),({20 {2'd0}})});
+
+  assign y_2 = c$case_scrut[7:0];
+
+  assign c$app_arg_4 = c$parts_e[0:0] ? ({({4 {2'd0}}),c$app_arg_6}) : ({c$app_arg_6,c$case_scrut[15:8]});
+
+  assign c$case_scrut = c$app_arg_5;
+
+  // reverse begin
+  genvar i_39;
+  generate
+  for (i_39 = 0; i_39 < 8; i_39 = i_39 + 1) begin : reverse_5
+    assign c$app_arg_5[(8 - 1 - i_39)*2+:2] = c$map_out[i_39*2+:2];
+  end
+  endgenerate
+  // reverse end
+
+  // reverse begin
+  genvar i_40;
+  generate
+  for (i_40 = 0; i_40 < 8; i_40 = i_40 + 1) begin : reverse_6
+    assign c$app_arg_6[(8 - 1 - i_40)*2+:2] = result_9[i_40*2+:2];
+  end
+  endgenerate
+  // reverse end
+
+  // map begin
+  genvar i_41;
+  generate
+  for (i_41=0; i_41 < 8; i_41 = i_41 + 1) begin : map_8
+    localparam vec_index_22 = 7 - i_41;
+    wire [1:0] map_in_12;
+    assign map_in_12 = c$map_arg4_case_False[vec_index_22*2+:2];
+    wire [1:0] map_out_12;
+    assign map_out_12 = map_in_12;
+
+
+    assign result_9[vec_index_22*2+:2] = map_out_12;
+  end
+  endgenerate
+  // map end
+
+  assign c$vec_11 = {5'd31,   5'd30,   5'd29,
+                     5'd28,   5'd27,   5'd26,   5'd25,   5'd24,
+                     5'd23,   5'd22,   5'd21,   5'd20,   5'd19,
+                     5'd18,   5'd17,   5'd16,   5'd15,   5'd14,
+                     5'd13,   5'd12,   5'd11,   5'd10,   5'd9,
+                     5'd8,   5'd7,   5'd6,   5'd5,   5'd4,   5'd3,
+                     5'd2,   5'd1,   5'd0};
+
+  // map begin
+  genvar i_42;
+  generate
+  for (i_42=0; i_42 < 32; i_42 = i_42 + 1) begin : map_9
+    localparam vec_index_23 = 31 - i_42;
+    wire [4:0] map_in_13;
+    assign map_in_13 = c$vec_11[vec_index_23*5+:5];
+    wire  map_out_13;
+    assign map_out_13 = map_in_13 < c$parts_e[13:9];
+
+
+    assign c$body7[vec_index_23*1+:1] = map_out_13;
+  end
+  endgenerate
+  // map end
+
+  assign c$vec_12 = {5'd31,   5'd30,   5'd29,
+                     5'd28,   5'd27,   5'd26,   5'd25,   5'd24,
+                     5'd23,   5'd22,   5'd21,   5'd20,   5'd19,
+                     5'd18,   5'd17,   5'd16,   5'd15,   5'd14,
+                     5'd13,   5'd12,   5'd11,   5'd10,   5'd9,
+                     5'd8,   5'd7,   5'd6,   5'd5,   5'd4,   5'd3,
+                     5'd2,   5'd1,   5'd0};
+
+  // map begin
+  genvar i_43;
+  generate
+  for (i_43=0; i_43 < 32; i_43 = i_43 + 1) begin : map_10
+    localparam vec_index_24 = 31 - i_43;
+    wire [4:0] map_in_14;
+    assign map_in_14 = c$vec_12[vec_index_24*5+:5];
+    wire  map_out_14;
+    assign map_out_14 = map_in_14 < c$parts_e[18:14];
+
+
+    assign c$top7[vec_index_24*1+:1] = map_out_14;
+  end
+  endgenerate
+  // map end
+
+  // zipWith start
+  genvar i_44;
+  generate
+  for (i_44 = 0; i_44 < 32; i_44 = i_44 + 1) begin : zipWith_9
+    localparam vec_index_25 = 31 - i_44;
+    wire  zipWith_in1_9;
+    assign zipWith_in1_9 = c$app_arg_12[vec_index_25*1+:1];
+    wire  zipWith_in2_9;
+    assign zipWith_in2_9 = c$app_arg_7[vec_index_25*1+:1];
+    wire  zip_out_9;
+    assign zip_out_9 = zipWith_in1_9 | zipWith_in2_9;
+
+
+    assign c$edge[vec_index_25*1+:1] = zip_out_9;
+  end
+  endgenerate
+  // zipWith end
+
+  // zipWith start
+  genvar i_45;
+  generate
+  for (i_45 = 0; i_45 < 32; i_45 = i_45 + 1) begin : zipWith_10
+    localparam vec_index_26 = 31 - i_45;
+    wire  zipWith_in1_10;
+    assign zipWith_in1_10 = c$app_arg_11[vec_index_26*1+:1];
+    wire  zipWith_in2_10;
+    assign zipWith_in2_10 = c$app_arg_8[vec_index_26*1+:1];
+    wire  zip_out_10;
+    assign zip_out_10 = zipWith_in1_10 | zipWith_in2_10;
+
+
+    assign c$app_arg_7[vec_index_26*1+:1] = zip_out_10;
+  end
+  endgenerate
+  // zipWith end
+
+  // zipWith start
+  genvar i_46;
+  generate
+  for (i_46 = 0; i_46 < 32; i_46 = i_46 + 1) begin : zipWith_11
+    localparam vec_index_27 = 31 - i_46;
+    wire  zipWith_in1_11;
+    assign zipWith_in1_11 = c$app_arg_10[vec_index_27*1+:1];
+    wire  zipWith_in2_11;
+    assign zipWith_in2_11 = c$app_arg_9[vec_index_27*1+:1];
+    wire  zip_out_11;
+    assign zip_out_11 = zipWith_in1_11 | zipWith_in2_11;
+
+
+    assign c$app_arg_8[vec_index_27*1+:1] = zip_out_11;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec1_2 = ({({31 {1'b0}}),1'b1});
+
+  // zipWith start
+  genvar i_47;
+  generate
+  for (i_47 = 0; i_47 < 32; i_47 = i_47 + 1) begin : zipWith_12
+    localparam vec_index_28 = 31 - i_47;
+    wire  zipWith_in1_12;
+    assign zipWith_in1_12 = c$vec1_2[vec_index_28*1+:1];
+    wire  zipWith_in2_12;
+    assign zipWith_in2_12 = h_1[vec_index_28*1+:1];
+    wire  zip_out_12;
+    assign zip_out_12 = zipWith_in1_12 & zipWith_in2_12;
+
+
+    assign c$app_arg_9[vec_index_28*1+:1] = zip_out_12;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec1_3 = {1'b1,   {31 {1'b0}}};
+
+  // zipWith start
+  genvar i_48;
+  generate
+  for (i_48 = 0; i_48 < 32; i_48 = i_48 + 1) begin : zipWith_13
+    localparam vec_index_29 = 31 - i_48;
+    wire  zipWith_in1_13;
+    assign zipWith_in1_13 = c$vec1_3[vec_index_29*1+:1];
+    wire  zipWith_in2_13;
+    assign zipWith_in2_13 = h_1[vec_index_29*1+:1];
+    wire  zip_out_13;
+    assign zip_out_13 = zipWith_in1_13 & zipWith_in2_13;
+
+
+    assign c$app_arg_10[vec_index_29*1+:1] = zip_out_13;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_13 = {5'd0,   5'd1,   5'd1,
+                     5'd2,   5'd2,   5'd3,   5'd3,   5'd4,   5'd4,
+                     5'd5,   5'd5,   5'd6,   5'd6,   5'd7,   5'd7,
+                     5'd8,   5'd8,   5'd9,   5'd9,   5'd10,
+                     5'd10,   5'd11,   5'd11,   5'd12,   5'd12,
+                     5'd13,   5'd13,   5'd14,   5'd14,   5'd15,
+                     5'd15,   5'd16};
+
+  // map begin
+  genvar i_49;
+  generate
+  for (i_49=0; i_49 < 32; i_49 = i_49 + 1) begin : map_11
+    localparam vec_index_30 = 31 - i_49;
+    wire [4:0] map_in_15;
+    assign map_in_15 = c$vec_13[vec_index_30*5+:5];
+    wire  map_out_15;
+    assign map_out_15 = c$parts_e[23:19] > map_in_15;
+
+
+    assign c$app_arg_11[vec_index_30*1+:1] = map_out_15;
+  end
+  endgenerate
+  // map end
+
+  // zipWith start
+  genvar i_50;
+  generate
+  for (i_50 = 0; i_50 < 32; i_50 = i_50 + 1) begin : zipWith_14
+    localparam vec_index_31 = 31 - i_50;
+    wire  zipWith_in1_14;
+    assign zipWith_in1_14 = c$app_arg_15[vec_index_31*1+:1];
+    wire  zipWith_in2_14;
+    assign zipWith_in2_14 = c$app_arg_13[vec_index_31*1+:1];
+    wire  zip_out_14;
+    assign zip_out_14 = zipWith_in1_14 | zipWith_in2_14;
+
+
+    assign c$app_arg_12[vec_index_31*1+:1] = zip_out_14;
+  end
+  endgenerate
+  // zipWith end
+
+  // zipWith start
+  genvar i_51;
+  generate
+  for (i_51 = 0; i_51 < 32; i_51 = i_51 + 1) begin : zipWith_15
+    localparam vec_index_32 = 31 - i_51;
+    wire  zipWith_in1_15;
+    assign zipWith_in1_15 = h_1[vec_index_32*1+:1];
+    wire  zipWith_in2_15;
+    assign zipWith_in2_15 = c$app_arg_14[vec_index_32*1+:1];
+    wire  zip_out_15;
+    assign zip_out_15 = zipWith_in1_15 & (~ zipWith_in2_15);
+
+
+    assign c$app_arg_13[vec_index_32*1+:1] = zip_out_15;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_14 = {5'd0,   5'd1,   5'd1,
+                     5'd2,   5'd2,   5'd3,   5'd3,   5'd4,   5'd4,
+                     5'd5,   5'd5,   5'd6,   5'd6,   5'd7,   5'd7,
+                     5'd8,   5'd8,   5'd9,   5'd9,   5'd10,
+                     5'd10,   5'd11,   5'd11,   5'd12,   5'd12,
+                     5'd13,   5'd13,   5'd14,   5'd14,   5'd15,
+                     5'd15,   5'd16};
+
+  // map begin
+  genvar i_52;
+  generate
+  for (i_52=0; i_52 < 32; i_52 = i_52 + 1) begin : map_12
+    localparam vec_index_33 = 31 - i_52;
+    wire [4:0] map_in_16;
+    assign map_in_16 = c$vec_14[vec_index_33*5+:5];
+    wire  map_out_16;
+    assign map_out_16 = c$parts_e[38:34] > map_in_16;
+
+
+    assign h_1[vec_index_33*1+:1] = map_out_16;
+  end
+  endgenerate
+  // map end
+
+  assign c$vec_15 = {5'd0,   5'd1,   5'd1,
+                     5'd2,   5'd2,   5'd3,   5'd3,   5'd4,   5'd4,
+                     5'd5,   5'd5,   5'd6,   5'd6,   5'd7,   5'd7,
+                     5'd8,   5'd8,   5'd9,   5'd9,   5'd10,
+                     5'd10,   5'd11,   5'd11,   5'd12,   5'd12,
+                     5'd13,   5'd13,   5'd14,   5'd14,   5'd15,
+                     5'd15,   5'd16};
+
+  // map begin
+  genvar i_53;
+  generate
+  for (i_53=0; i_53 < 32; i_53 = i_53 + 1) begin : map_13
+    localparam vec_index_34 = 31 - i_53;
+    wire [4:0] map_in_17;
+    assign map_in_17 = c$vec_15[vec_index_34*5+:5];
+    wire  map_out_17;
+    assign map_out_17 = c$parts_e[33:29] > map_in_17;
+
+
+    assign c$app_arg_14[vec_index_34*1+:1] = map_out_17;
+  end
+  endgenerate
+  // map end
+
+  // zipWith start
+  genvar i_54;
+  generate
+  for (i_54 = 0; i_54 < 32; i_54 = i_54 + 1) begin : zipWith_16
+    localparam vec_index_35 = 31 - i_54;
+    wire  zipWith_in1_16;
+    assign zipWith_in1_16 = g[vec_index_35*1+:1];
+    wire  zipWith_in2_16;
+    assign zipWith_in2_16 = c$app_arg_16[vec_index_35*1+:1];
+    wire  zip_out_16;
+    assign zip_out_16 = zipWith_in1_16 & (~ zipWith_in2_16);
+
+
+    assign c$app_arg_15[vec_index_35*1+:1] = zip_out_16;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_16 = {5'd16,   5'd15,   5'd15,
+                     5'd14,   5'd14,   5'd13,   5'd13,   5'd12,
+                     5'd12,   5'd11,   5'd11,   5'd10,   5'd10,
+                     5'd9,   5'd9,   5'd8,   5'd8,   5'd7,   5'd7,
+                     5'd6,   5'd6,   5'd5,   5'd5,   5'd4,   5'd4,
+                     5'd3,   5'd3,   5'd2,   5'd2,   5'd1,   5'd1,
+                     5'd0};
+
+  // map begin
+  genvar i_55;
+  generate
+  for (i_55=0; i_55 < 32; i_55 = i_55 + 1) begin : map_14
+    localparam vec_index_36 = 31 - i_55;
+    wire [4:0] map_in_18;
+    assign map_in_18 = c$vec_16[vec_index_36*5+:5];
+    wire  map_out_18;
+    assign map_out_18 = c$parts_e[43:39] > map_in_18;
+
+
+    assign c$app_arg_16[vec_index_36*1+:1] = map_out_18;
+  end
+  endgenerate
+  // map end
+
+  // zipWith start
+  genvar i_56;
+  generate
+  for (i_56 = 0; i_56 < 32; i_56 = i_56 + 1) begin : zipWith_17
+    localparam vec_index_37 = 31 - i_56;
+    wire  zipWith_in1_17;
+    assign zipWith_in1_17 = g[vec_index_37*1+:1];
+    wire  zipWith_in2_17;
+    assign zipWith_in2_17 = c$app_arg_17[vec_index_37*1+:1];
+    wire  zip_out_17;
+    assign zip_out_17 = zipWith_in1_17 & ((~ zipWith_in2_17) & c$parts_e[49:49]);
+
+
+    assign c$clear[vec_index_37*1+:1] = zip_out_17;
+  end
+  endgenerate
+  // zipWith end
+
+  assign c$vec_17 = {5'd0,   5'd1,   5'd1,
+                     5'd2,   5'd2,   5'd3,   5'd3,   5'd4,   5'd4,
+                     5'd5,   5'd5,   5'd6,   5'd6,   5'd7,   5'd7,
+                     5'd8,   5'd8,   5'd9,   5'd9,   5'd10,
+                     5'd10,   5'd11,   5'd11,   5'd12,   5'd12,
+                     5'd13,   5'd13,   5'd14,   5'd14,   5'd15,
+                     5'd15,   5'd16};
+
+  // map begin
+  genvar i_57;
+  generate
+  for (i_57=0; i_57 < 32; i_57 = i_57 + 1) begin : map_15
+    localparam vec_index_38 = 31 - i_57;
+    wire [4:0] map_in_19;
+    assign map_in_19 = c$vec_17[vec_index_38*5+:5];
+    wire  map_out_19;
+    assign map_out_19 = c$parts_e[28:24] > map_in_19;
+
+
+    assign c$app_arg_17[vec_index_38*1+:1] = map_out_19;
+  end
+  endgenerate
+  // map end
+
+  // map begin
+  genvar i_58;
+  generate
+  for (i_58=0; i_58 < 32; i_58 = i_58 + 1) begin : map_16
+    localparam vec_index_39 = 31 - i_58;
+    wire  map_in_20;
+    assign map_in_20 = g[vec_index_39*1+:1];
+    wire  map_out_20;
+    assign map_out_20 = map_in_20 & v_4;
+
+
+    assign c$ground[vec_index_39*1+:1] = map_out_20;
+  end
+  endgenerate
+  // map end
+
+  assign v_4 = c$parts_e[50:50];
+
+  assign c$vec_18 = {5'd16,   5'd15,   5'd15,
+                     5'd14,   5'd14,   5'd13,   5'd13,   5'd12,
+                     5'd12,   5'd11,   5'd11,   5'd10,   5'd10,
+                     5'd9,   5'd9,   5'd8,   5'd8,   5'd7,   5'd7,
+                     5'd6,   5'd6,   5'd5,   5'd5,   5'd4,   5'd4,
+                     5'd3,   5'd3,   5'd2,   5'd2,   5'd1,   5'd1,
+                     5'd0};
+
+  // map begin
+  genvar i_59;
+  generate
+  for (i_59=0; i_59 < 32; i_59 = i_59 + 1) begin : map_17
+    localparam vec_index_40 = 31 - i_59;
+    wire [4:0] map_in_21;
+    assign map_in_21 = c$vec_18[vec_index_40*5+:5];
+    wire  map_out_21;
+    assign map_out_21 = c$parts_e[48:44] > map_in_21;
+
+
+    assign g[vec_index_40*1+:1] = map_out_21;
+  end
+  endgenerate
+  // map end
+
+  // map begin
+  genvar i_60;
+  generate
+  for (i_60=0; i_60 < 8; i_60 = i_60 + 1) begin : map_18
+    localparam vec_index_41 = 7 - i_60;
+    wire [1:0] map_in_22;
+    assign map_in_22 = c$map_arg4_case_True[vec_index_41*2+:2];
+    wire [1:0] map_out_22;
+    assign map_out_22 = map_in_22;
+
+
+    assign c$map_out[vec_index_41*2+:2] = map_out_22;
+  end
+  endgenerate
+  // map end
+
+  assign c$map_arg4_case_False = c$parts_e[0:0] ? c$map_arg4_case_True : (c$parts_o);
+
+  assign c$map_arg4_case_True = c$parts_i;
+
+  assign c$i_390 = ((({((a1_0)),((b1_0))})));
+
+  // romBlob begin
+  reg [15:0] ROM_0 [0:256-1];
+
+  reg [4095:0] rom_init_0;
+  integer i_61;
+  initial begin
+    rom_init_0 = {16'b0000011111010000,   16'b0001111111110100,   16'b0011111010111100,
+   16'b0111110000111101,   16'b1011100000101110,   16'b1111010000011111,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1111010000011111,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1011100000101110,
+   16'b0111110000111101,   16'b0011111010111100,   16'b0001111111110100,
+   16'b0000011111010000,   16'b0000011110000000,   16'b0000101111100000,
+   16'b0000101111111000,   16'b0000101111111101,   16'b0000101110101101,
+   16'b0000101110000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000101110000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000101110000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000101110000000,   16'b0000011110000000,   16'b0000101111100000,
+   16'b0010111111111000,   16'b0111111010111101,   16'b1011100000101110,
+   16'b1111100000011110,   16'b1111100000000100,   16'b1011100000000000,
+   16'b0111110100000000,   16'b0011111000000000,   16'b0001111110000000,
+   16'b0000101111010000,   16'b0000001011110000,   16'b0000000011111000,
+   16'b0101010110111101,   16'b1111111111111111,   16'b1011111111111110,
+   16'b0000011111100000,   16'b0010111111111100,   16'b0011111001111110,
+   16'b0111110000101110,   16'b1011100000000000,   16'b1011100000000000,
+   16'b0111110101000000,   16'b0010111111010000,   16'b0011111111010000,
+   16'b1011110101000000,   16'b1111010000000000,   16'b1111010000000000,
+   16'b1011100000001110,   16'b1011111001101111,   16'b0010111111111101,
+   16'b0000101111100100,   16'b0000111000000000,   16'b0001111101000000,
+   16'b0001111110000000,   16'b0001111111000000,   16'b0001111111100000,
+   16'b0001111111110000,   16'b0001111111110100,   16'b0001111110111000,
+   16'b0001111101111101,   16'b0110111110111110,   16'b1111111111111111,
+   16'b1010111110101010,   16'b0001111100000000,   16'b0001111100000000,
+   16'b0001111100000000,   16'b0000111000000000,   16'b0111111111111100,
+   16'b1011111111111101,   16'b0001010101111101,   16'b0000000000111110,
+   16'b0000000101101110,   16'b0000101111111110,   16'b0010111111111110,
+   16'b0111110100101110,   16'b1011100000011001,   16'b1111010000000000,
+   16'b1111010000000000,   16'b1111100000000101,   16'b1011110000011111,
+   16'b0111111001111110,   16'b0010111111111100,   16'b0000101111100000,
+   16'b0001101000000000,   16'b0010111110000000,   16'b0000101111100000,
+   16'b0000000111110100,   16'b0000000010111100,   16'b0000101111111101,
+   16'b0010111111111110,   16'b0111110101111110,   16'b1011100000101111,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1111010000011111,
+   16'b1011100000101110,   16'b0111111010111101,   16'b0010111111111000,
+   16'b0000101111100000,   16'b1011111111111110,   16'b1111111111111111,
+   16'b1011100101010101,   16'b1011110000000000,   16'b0111110100000000,
+   16'b0011110100000000,   16'b0010111000000000,   16'b0001111100000000,
+   16'b0000111101000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000011111000000,   16'b0000001111010000,   16'b0000001011100000,
+   16'b0000000111110000,   16'b0000000011100000,   16'b0000101111100000,
+   16'b0010111111111000,   16'b0111111010111101,   16'b1011110000111110,
+   16'b1011100000101110,   16'b1011100000101110,   16'b0111110101111101,
+   16'b0011111111111100,   16'b0111111111111101,   16'b1011100101101110,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1111100000101111,
+   16'b1011111010111110,   16'b0011111111111100,   16'b0000101111100000,
+   16'b0000101111100000,   16'b0010111111111000,   16'b0111111010111101,
+   16'b1011100000101110,   16'b1111010000011111,   16'b1111010000011111,
+   16'b1111010000011111,   16'b1111100000101110,   16'b1011110101111101,
+   16'b1011111111111000,   16'b0111111111100000,   16'b0011111000000000,
+   16'b0001111101000000,   16'b0000101111100000,   16'b0000001011111000,
+   16'b0000000010100100,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000101000000,   16'b0000001111000000,   16'b0000011111010000,
+   16'b0000011111010000,   16'b0001011111010100,   16'b1111111111111111,
+   16'b1111111111111111,   16'b0001011111010100,   16'b0000011111010000,
+   16'b0000011111010000,   16'b0000001111000000,   16'b0000000101000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000};
+    for (i_61=0; i_61 < 256; i_61 = i_61 + 1) begin
+      ROM_0[256-1-i_61] = rom_init_0[i_61*16+:16];
+    end
+  end
+
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : Core_topEntity_theScreen_rom_0
+    c$parts_o <= ROM_0[($unsigned({{(64-8) {1'b0}},c$i_390}))];
+  end
+  // romBlob end
+
+  assign r_3 = $signed(s5[20:9]) - 12'sd3;
+
+  assign c$bv_13 = ((($unsigned(r_3))));
+
+  assign x = {c$x_app_arg,   c$bv_13[0+:4]};
+
+  assign a1_0 = x[7:4];
+
+  assign b1_0 = x[3:0];
+
+  assign c$x_app_arg = ((r_3 >= 12'sd0) & (r_3 < 12'sd16)) ? s5[4:1] : 4'd11;
+
+  assign c$i_395 = ((({((a1_1)),((b1_1))})));
+
+  // romBlob begin
+  reg [15:0] ROM_1 [0:256-1];
+
+  reg [4095:0] rom_init_1;
+  integer i_62;
+  initial begin
+    rom_init_1 = {16'b0000011111010000,   16'b0001111111110100,   16'b0011111010111100,
+   16'b0111110000111101,   16'b1011100000101110,   16'b1111010000011111,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1111010000011111,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1011100000101110,
+   16'b0111110000111101,   16'b0011111010111100,   16'b0001111111110100,
+   16'b0000011111010000,   16'b0000011110000000,   16'b0000101111100000,
+   16'b0000101111111000,   16'b0000101111111101,   16'b0000101110101101,
+   16'b0000101110000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000101110000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000101110000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000101110000000,   16'b0000011110000000,   16'b0000101111100000,
+   16'b0010111111111000,   16'b0111111010111101,   16'b1011100000101110,
+   16'b1111100000011110,   16'b1111100000000100,   16'b1011100000000000,
+   16'b0111110100000000,   16'b0011111000000000,   16'b0001111110000000,
+   16'b0000101111010000,   16'b0000001011110000,   16'b0000000011111000,
+   16'b0101010110111101,   16'b1111111111111111,   16'b1011111111111110,
+   16'b0000011111100000,   16'b0010111111111100,   16'b0011111001111110,
+   16'b0111110000101110,   16'b1011100000000000,   16'b1011100000000000,
+   16'b0111110101000000,   16'b0010111111010000,   16'b0011111111010000,
+   16'b1011110101000000,   16'b1111010000000000,   16'b1111010000000000,
+   16'b1011100000001110,   16'b1011111001101111,   16'b0010111111111101,
+   16'b0000101111100100,   16'b0000111000000000,   16'b0001111101000000,
+   16'b0001111110000000,   16'b0001111111000000,   16'b0001111111100000,
+   16'b0001111111110000,   16'b0001111111110100,   16'b0001111110111000,
+   16'b0001111101111101,   16'b0110111110111110,   16'b1111111111111111,
+   16'b1010111110101010,   16'b0001111100000000,   16'b0001111100000000,
+   16'b0001111100000000,   16'b0000111000000000,   16'b0111111111111100,
+   16'b1011111111111101,   16'b0001010101111101,   16'b0000000000111110,
+   16'b0000000101101110,   16'b0000101111111110,   16'b0010111111111110,
+   16'b0111110100101110,   16'b1011100000011001,   16'b1111010000000000,
+   16'b1111010000000000,   16'b1111100000000101,   16'b1011110000011111,
+   16'b0111111001111110,   16'b0010111111111100,   16'b0000101111100000,
+   16'b0001101000000000,   16'b0010111110000000,   16'b0000101111100000,
+   16'b0000000111110100,   16'b0000000010111100,   16'b0000101111111101,
+   16'b0010111111111110,   16'b0111110101111110,   16'b1011100000101111,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1111010000011111,
+   16'b1011100000101110,   16'b0111111010111101,   16'b0010111111111000,
+   16'b0000101111100000,   16'b1011111111111110,   16'b1111111111111111,
+   16'b1011100101010101,   16'b1011110000000000,   16'b0111110100000000,
+   16'b0011110100000000,   16'b0010111000000000,   16'b0001111100000000,
+   16'b0000111101000000,   16'b0000101110000000,   16'b0000101110000000,
+   16'b0000011111000000,   16'b0000001111010000,   16'b0000001011100000,
+   16'b0000000111110000,   16'b0000000011100000,   16'b0000101111100000,
+   16'b0010111111111000,   16'b0111111010111101,   16'b1011110000111110,
+   16'b1011100000101110,   16'b1011100000101110,   16'b0111110101111101,
+   16'b0011111111111100,   16'b0111111111111101,   16'b1011100101101110,
+   16'b1111010000011111,   16'b1111010000011111,   16'b1111100000101111,
+   16'b1011111010111110,   16'b0011111111111100,   16'b0000101111100000,
+   16'b0000101111100000,   16'b0010111111111000,   16'b0111111010111101,
+   16'b1011100000101110,   16'b1111010000011111,   16'b1111010000011111,
+   16'b1111010000011111,   16'b1111100000101110,   16'b1011110101111101,
+   16'b1011111111111000,   16'b0111111111100000,   16'b0011111000000000,
+   16'b0001111101000000,   16'b0000101111100000,   16'b0000001011111000,
+   16'b0000000010100100,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000101000000,   16'b0000001111000000,   16'b0000011111010000,
+   16'b0000011111010000,   16'b0001011111010100,   16'b1111111111111111,
+   16'b1111111111111111,   16'b0001011111010100,   16'b0000011111010000,
+   16'b0000011111010000,   16'b0000001111000000,   16'b0000000101000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000,   16'b0000000000000000,   16'b0000000000000000,
+   16'b0000000000000000};
+    for (i_62=0; i_62 < 256; i_62 = i_62 + 1) begin
+      ROM_1[256-1-i_62] = rom_init_1[i_62*16+:16];
+    end
+  end
+
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : Core_topEntity_theScreen_rom_1
+    c$parts_i <= ROM_1[($unsigned({{(64-8) {1'b0}},c$i_395}))];
+  end
+  // romBlob end
+
+  assign r_4 = $signed(s5[20:9]) - 12'sd3;
+
+  assign c$bv_14 = ((($unsigned(r_4))));
+
+  assign x_0 = {c$x_app_arg_0,   c$bv_14[0+:4]};
+
+  assign a1_1 = x_0[7:4];
+
+  assign b1_1 = x_0[3:0];
+
+  assign c$x_app_arg_0 = ((r_4 >= 12'sd0) & (r_4 < 12'sd16)) ? s5[8:5] : 4'd11;
+
+  assign c$bv_15 = ((s5[73:69]));
+
+  assign c$bv_16 = ((s5[68:63]));
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$parts_e_delay
+    c$parts_e <= {s5[68:63],   ( c$bv_15[0] ) == ( c$bv_16[0] ),   s5[61:61],
+   s5[62:62] & ($signed(s5[32:21]) < 12'sd160),
+   (~ s5[62:62]) & (s5[42:35] != 8'd0),   result_15,   result_14,   result_13,
+   result_12,   result_11,   result_10,   widths[9:5],   widths[4:0],   c$code6,
+   s5[0:0]};
+  end
+  // delay end
+
+  assign c$code6 = arrow ? {4'd9,
+                            4'd11} : {(({(1'b1),(({(c$app_arg_21),(({(c$app_arg_20),(1'b1)}))}))})),
+                                      (({(1'b1),(({(c$app_arg_19),(({(c$app_arg_18),(1'b0)}))}))}))};
+
+  assign c$app_arg_18 = pale ? 1'b1 : 1'b0;
+
+  assign c$app_arg_19 = s5[49:49] ? 1'b1 : 1'b0;
+
+  assign c$app_arg_20 = pale ? 1'b1 : 1'b0;
+
+  assign c$app_arg_21 = s5[49:49] ? 1'b1 : 1'b0;
+
+  assign pale_selection_res = (\a#  == \b# ) ? 64'sd1 : 64'sd0;
+
+  always @(*) begin
+    case(pale_selection_res)
+      64'sd1 : pale = 1'b0;
+      default : pale = 1'b1;
+    endcase
+  end
+
+  assign c$dtt_rhs_4 = now[2:2];
+
+  assign \b#  = $unsigned({{63 {1'b0}},
+                           c$dtt_rhs_4});
+
+  assign c$dtt_rhs_8 = s5[51:50] == 2'd2;
+
+  assign \a#  = $unsigned({{63 {1'b0}},
+                           c$dtt_rhs_8});
+
+  assign r_5 = $signed(s5[32:21]) - 12'sd15;
+
+  assign c$bv_17 = ((($unsigned(r_5))));
+
+  assign c$case_False_0 = (r_5 > 12'sd15) ? 5'd17 : ((c$bv_17[0+:5]) + 5'd1);
+
+  assign result_10 = (r_5 < 12'sd0) ? 5'd0 : c$case_False_0;
+
+  assign r_6 = $signed(s5[32:21]) - 12'sd16;
+
+  assign c$bv_18 = ((($unsigned(r_6))));
+
+  assign c$case_False_1 = (r_6 > 12'sd15) ? 5'd17 : ((c$bv_18[0+:5]) + 5'd1);
+
+  assign result_11 = (r_6 < 12'sd0) ? 5'd0 : c$case_False_1;
+
+  assign r_7 = r_10 - 12'sd17;
+
+  assign c$bv_19 = ((($unsigned(r_7))));
+
+  assign c$case_False_2 = (r_7 > 12'sd15) ? 5'd17 : ((c$bv_19[0+:5]) + 5'd1);
+
+  assign result_12 = (r_7 < 12'sd0) ? 5'd0 : c$case_False_2;
+
+  assign r_8 = r_10 - 12'sd16;
+
+  assign c$bv_20 = ((($unsigned(r_8))));
+
+  assign c$case_False_3 = (r_8 > 12'sd15) ? 5'd17 : ((c$bv_20[0+:5]) + 5'd1);
+
+  assign result_13 = (r_8 < 12'sd0) ? 5'd0 : c$case_False_3;
+
+  assign r_9 = r_10 - 12'sd1;
+
+  assign c$bv_21 = ((($unsigned(r_9))));
+
+  assign c$case_False_4 = (r_9 > 12'sd15) ? 5'd17 : ((c$bv_21[0+:5]) + 5'd1);
+
+  assign result_14 = (r_9 < 12'sd0) ? 5'd0 : c$case_False_4;
+
+  assign c$bv_22 = ((($unsigned(r_10))));
+
+  assign c$case_False_5 = (r_10 > 12'sd15) ? 5'd17 : ((c$bv_22[0+:5]) + 5'd1);
+
+  assign result_15 = (r_10 < 12'sd0) ? 5'd0 : c$case_False_5;
+
+  assign widths = ((i_1 >= 12'sd0) & ((i_1 < 12'sd64) & c$widths_app_arg)) ? c$widths_case_True : {5'd0,
+                                                                                                   5'd0};
+
+  assign c$bv_23 = ((($unsigned(i_1))));
+
+  assign c$i_584 = (c$bv_23[0+:6]);
+
+  // asyncRom begin
+  wire [9:0] ROM_2 [0:64-1];
+
+  wire [639:0] romflat;
+  assign romflat = {{5'd0,   5'd0},   {5'd3,   5'd3},   {5'd9,   5'd9},   {5'd12,   5'd12},
+   {5'd14,   5'd14},   {5'd16,   5'd16},   {5'd17,   5'd17},   {5'd18,   5'd18},
+   {5'd18,   5'd18},   {5'd19,   5'd19},   {5'd19,   5'd19},   {5'd19,   5'd19},
+   {5'd19,   5'd19},   {5'd18,   5'd19},   {5'd18,   5'd19},   {5'd17,   5'd19},
+   {5'd16,   5'd19},   {5'd14,   5'd19},   {5'd12,   5'd18},   {5'd9,   5'd18},
+   {5'd3,   5'd17},   {5'd0,   5'd16},   {5'd0,   5'd14},   {5'd0,   5'd12},
+   {5'd0,   5'd9},   {5'd0,   5'd3},   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,
+                                                                            5'd0},
+   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,
+                                                                            5'd0},
+   {5'd0,   5'd1},   {5'd0,   5'd2},   {5'd0,   5'd3},   {5'd1,   5'd4},   {5'd2,
+                                                                            5'd5},
+   {5'd3,   5'd6},   {5'd4,   5'd7},   {5'd5,   5'd8},   {5'd6,   5'd9},   {5'd7,
+                                                                            5'd10},
+   {5'd8,   5'd11},   {5'd9,   5'd12},   {5'd10,   5'd13},   {5'd11,   5'd14},
+   {5'd12,   5'd15},   {5'd13,   5'd16},   {5'd14,   5'd17},   {5'd15,   5'd18},
+   {5'd0,   5'd19},   {5'd0,   5'd20},   {5'd0,   5'd0},   {5'd0,   5'd0},
+   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,
+                                                                            5'd0},
+   {5'd0,   5'd0},   {5'd0,   5'd0},   {5'd0,   5'd0}};
+  genvar i_63;
+  generate
+  for (i_63=0; i_63 < 64; i_63=i_63+1) begin : mk_array_1
+    assign ROM_2[(64-1)-i_63] = romflat[i_63*10+:10];
+  end
+  endgenerate
+
+  assign c$widths_case_True = ROM_2[($unsigned({{(64-6) {1'b0}},c$i_584}))];
+  // asyncRom end
+
+  assign c$widths_app_arg = arrow ? s5[34:34] : (s5[51:50] != 2'd0);
+
+  assign c$bv_24 = now[1:0];
+
+  assign i_1 = arrow ? (r_10 - ($signed(((({{(12-2) {1'b0}},now[1:0]})))))) : r_10;
+
+  assign arrow = r_10 >= 12'sd32;
+
+  assign r_10 = $signed(s5[20:9]);
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$to8_app_arg_delay
+    c$to8_app_arg <= c$to8_app_arg_0;
+  end
+  // delay end
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$to8_app_arg_0_delay
+    c$to8_app_arg_0 <= {s5[73:69],   s5[68:63]};
+  end
+  // delay end
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s5_delay
+    s5 <= {s_2,   d_4,   t_1,   r_11,   c$case_Tile_0,   c$case_Tile,   c$outer,
+   c$app_arg_22 & (b_3 != 4'd11)};
+  end
+  // delay end
+
+  assign c$outer = (c$case_scrut_0 | c$app_arg_22) ? 4'd11 : c$case_False_6;
+
+  assign c$case_False_6 = right ? c_4 : a;
+
+  assign c$app_arg_22 = a == 4'd11;
+
+  assign c$case_Tile = c$case_scrut_0 ? 4'd11 : c$case_False_7;
+
+  assign c$case_False_7 = (a != 4'd11) ? b_3 : c$case_False_8;
+
+  assign c$case_scrut_0 = t_1[18:17] == 2'd0;
+
+  assign c$case_False_8 = (right | (b_3 == 4'd11)) ? c_4 : b_3;
+
+  assign c_4 = a1_b_c[3:0];
+
+  assign a = a1_b_c[11:8];
+
+  assign c$bv_25 = ((s_2));
+
+  assign c$bv_26 = ((d_4));
+
+  assign right = ( c$bv_25[0] ) == ( c$bv_26[0] );
+
+  assign b_3 = a1_b_c[7:4];
+
+  assign a1_b_c = (~ t_1[29:29]) ? c$a1_b_c_case_alt : c$a1_b_c_case_False;
+
+  assign c$bv_27 = t_1[9:2];
+
+  assign c$case_Tile_0 = t_1[29:29] ? r_11 : (r_11 + ($signed(((({{(12-8) {1'b0}},t_1[9:2]}))))));
+
+  assign r_11 = $signed(c$s5_app_arg_0[41:30]);
+
+  assign d_4 = c$s5_app_arg_0[47:42];
+
+  assign s_2 = c$s5_app_arg_0[52:48];
+
+  assign c$a1_b_c_case_False = (h_2 != 4'd0) ? c$s5_app_arg : c$a1_b_c_case_False_0;
+
+  assign c$a1_b_c_case_alt = (c$a1_b_c_case_scrut[7:4] == 4'd0) ? {4'd11,
+                                                                   4'd10,   ones} : {4'd10,
+                                                                                     c$a1_b_c_case_scrut[7:4],   ones};
+
+  assign ones = c$a1_b_c_case_scrut[3:0];
+
+  assign c$i_727 = t_1[15:10];
+
+  // asyncRom begin
+  wire [7:0] ROM_3 [0:64-1];
+
+  wire [511:0] romflat_0;
+  assign romflat_0 = {{4'd0,   4'd0},   {4'd0,   4'd1},   {4'd0,   4'd2},   {4'd0,   4'd3},   {4'd0,
+                                                                            4'd4},
+   {4'd0,   4'd5},   {4'd0,   4'd6},   {4'd0,   4'd7},   {4'd0,   4'd8},   {4'd0,
+                                                                            4'd9},
+   {4'd1,   4'd0},   {4'd1,   4'd1},   {4'd1,   4'd2},   {4'd1,   4'd3},   {4'd1,
+                                                                            4'd4},
+   {4'd1,   4'd5},   {4'd1,   4'd6},   {4'd1,   4'd7},   {4'd1,   4'd8},   {4'd1,
+                                                                            4'd9},
+   {4'd2,   4'd0},   {4'd2,   4'd1},   {4'd2,   4'd2},   {4'd2,   4'd3},   {4'd2,
+                                                                            4'd4},
+   {4'd2,   4'd5},   {4'd2,   4'd6},   {4'd2,   4'd7},   {4'd2,   4'd8},   {4'd2,
+                                                                            4'd9},
+   {4'd3,   4'd0},   {4'd3,   4'd1},   {4'd3,   4'd2},   {4'd3,   4'd3},   {4'd3,
+                                                                            4'd4},
+   {4'd3,   4'd5},   {4'd3,   4'd6},   {4'd3,   4'd7},   {4'd3,   4'd8},   {4'd3,
+                                                                            4'd9},
+   {4'd4,   4'd0},   {4'd4,   4'd1},   {4'd4,   4'd2},   {4'd4,   4'd3},   {4'd4,
+                                                                            4'd4},
+   {4'd4,   4'd5},   {4'd4,   4'd6},   {4'd4,   4'd7},   {4'd4,   4'd8},   {4'd4,
+                                                                            4'd9},
+   {4'd5,   4'd0},   {4'd5,   4'd1},   {4'd5,   4'd2},   {4'd5,   4'd3},   {4'd5,
+                                                                            4'd4},
+   {4'd5,   4'd5},   {4'd5,   4'd6},   {4'd5,   4'd7},   {4'd5,   4'd8},   {4'd5,
+                                                                            4'd9},
+   {4'd6,   4'd0},   {4'd6,   4'd1},   {4'd6,   4'd2},   {4'd6,   4'd3}};
+  genvar i_64;
+  generate
+  for (i_64=0; i_64 < 64; i_64=i_64+1) begin : mk_array_2
+    assign ROM_3[(64-1)-i_64] = romflat_0[i_64*8+:8];
+  end
+  endgenerate
+
+  assign c$a1_b_c_case_scrut = ROM_3[($unsigned({{(64-6) {1'b0}},c$i_727}))];
+  // asyncRom end
+
+  assign c$a1_b_c_case_False_0 = (n != 4'd0) ? {4'd11,
+                                                n,   o_1} : {4'd11,   4'd11,   o_1};
+
+  assign h_2 = c$s5_app_arg[11:8];
+
+  assign o_1 = c$s5_app_arg[3:0];
+
+  assign n = c$s5_app_arg[7:4];
+
+  assign t_1 = c$s5_app_arg_0[29:0];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$s5_app_arg_delay
+    c$s5_app_arg <= {result_16[4:1],   result_17[4:1],   o_2};
+  end
+  // delay end
+
+  assign o_2 = n3[4:1];
+
+  assign s_3 = (({{(5-4) {1'b0}},h_3}) + 5'd0) + c$s_app_arg;
+
+  assign c$bv_28 = (s_3 - 5'd10);
+
+  assign result_16 = (s_3 > 5'd9) ? {c$bv_28[0+:4],
+                                     1'b1} : {s_3[0+:4],   1'b0};
+
+  assign c$s_app_arg = result_17[0:0] ? 5'd1 : 5'd0;
+
+  assign h_3 = n3[16:13];
+
+  assign s_4 = (({{(5-4) {1'b0}},n_0}) + ({{(5-4) {1'b0}},t_2})) + c$s_app_arg_0;
+
+  assign c$bv_29 = (s_4 - 5'd10);
+
+  assign result_17 = (s_4 > 5'd9) ? {c$bv_29[0+:4],
+                                     1'b1} : {s_4[0+:4],   1'b0};
+
+  assign c$s_app_arg_0 = more ? 5'd1 : 5'd0;
+
+  assign more = n3[0:0];
+
+  assign t_2 = n3[8:5];
+
+  assign n_0 = n3[12:9];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : n3_delay
+    n3 <= {c$n3_case_View_0,   c$n3_case_View,   t_o[7:4],   result_19[4:1],
+   result_19[0:0]};
+  end
+  // delay end
+
+  assign c$s = $signed(tile3[27:19]);
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$s5_app_arg_0_delay
+    c$s5_app_arg_0 <= {s_5,   d_5,   b_4 + ($signed({{(12-9) {c$s[9-1]}},c$s})),   tile3};
+  end
+  // delay end
+
+  assign d_5 = s3[17:12];
+
+  assign s_5 = s3[22:18];
+
+  assign b_4 = $signed(s3[11:0]);
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s3_delay
+    s3 <= {s_7,   d_6,
+   ($signed(((({{(12-11) {1'b0}},y_3}))))) - (($signed(((({{(12-6) {1'b0}},d_6}))))) <<< (64'sd4))};
+  end
+  // delay end
+
+  assign front1_back = b_5;
+
+  assign tile3 = {front1_3 == 1'b1,
+                  back_2 == 1'b1,   $signed(front1_2),   back_1,
+                  front1_1 == 1'b1,   back_0,   front1_0,
+                  front1 == 1'b1,   back == 1'b1};
+
+  assign back = c$front1_back_case_alt[0:0];
+
+  assign front1 = c$front1_back_case_alt[1:1];
+
+  assign front1_0 = c$front1_back_case_alt_0[9:2];
+
+  assign back_0 = c$front1_back_case_alt_1[5:0];
+
+  assign front1_1 = c$front1_back_case_alt_1[6:6];
+
+  assign back_1 = c$front1_back_case_alt_3[1:0];
+
+  assign front1_2 = c$front1_back_case_alt_3[10:2];
+
+  assign back_2 = c$front1_back_case_alt_4[0:0];
+
+  assign front1_3 = c$front1_back_case_alt_4[1:1];
+
+  assign back_3 = c$front1_back_case_alt_0[1:0];
+
+  assign c$front1_back_case_alt = back_3;
+
+  assign back_4 = c$front1_back_case_alt_2[9:0];
+
+  assign c$front1_back_case_alt_0 = back_4;
+
+  assign front1_4 = c$front1_back_case_alt_2[16:10];
+
+  assign c$front1_back_case_alt_1 = front1_4;
+
+  assign back_5 = front1_back[16:0];
+
+  assign c$front1_back_case_alt_2 = back_5;
+
+  assign back_6 = c$front1_back_case_alt_5[10:0];
+
+  assign c$front1_back_case_alt_3 = back_6;
+
+  assign front1_5 = c$front1_back_case_alt_5[12:11];
+
+  assign c$front1_back_case_alt_4 = front1_5;
+
+  assign front1_6 = front1_back[29:17];
+
+  assign c$front1_back_case_alt_5 = front1_6;
+
+  assign c$s_i_y_app_arg = (a_0);
+
+  assign a_0 = result_18[19:10] + c$n_app_arg;
+
+  assign result_18 = (a_1 >= 10'd840) ? {a_1 - 10'd840,
+                                         c$x1_y_app_arg} : {a_1,   y_5};
+
+  assign a_1 = x_4 + 10'd3;
+
+  assign y_3 = s2[10:0];
+
+  assign c$bv_30 = t_o[3:0];
+
+  assign s_6 = (({{(5-4) {1'b0}},\c$o'_more_case_View }) + ({{(5-4) {1'b0}},t_o[3:0]})) + 5'd0;
+
+  assign c$bv_31 = (s_6 - 5'd10);
+
+  assign result_19 = (s_6 > 5'd9) ? {c$bv_31[0+:4],
+                                     1'b1} : {s_6[0+:4],   1'b0};
+
+  assign c$vec_19 = now[29:18];
+
+  // index lit begin
+  assign c$n3_case_View = c$vec_19[12-1-1*4 -: 4];
+  // index lit end
+
+  assign c$vec_20 = now[29:18];
+
+  // index lit begin
+  assign c$n3_case_View_0 = c$vec_20[12-1-0*4 -: 4];
+  // index lit end
+
+  // asyncRom begin
+  wire [7:0] ROM_4 [0:64-1];
+
+  wire [511:0] romflat_1;
+  assign romflat_1 = {{4'd0,   4'd0},   {4'd0,   4'd1},   {4'd0,   4'd2},   {4'd0,   4'd3},   {4'd0,
+                                                                            4'd4},
+   {4'd0,   4'd5},   {4'd0,   4'd6},   {4'd0,   4'd7},   {4'd0,   4'd8},   {4'd0,
+                                                                            4'd9},
+   {4'd1,   4'd0},   {4'd1,   4'd1},   {4'd1,   4'd2},   {4'd1,   4'd3},   {4'd1,
+                                                                            4'd4},
+   {4'd1,   4'd5},   {4'd1,   4'd6},   {4'd1,   4'd7},   {4'd1,   4'd8},   {4'd1,
+                                                                            4'd9},
+   {4'd2,   4'd0},   {4'd2,   4'd1},   {4'd2,   4'd2},   {4'd2,   4'd3},   {4'd2,
+                                                                            4'd4},
+   {4'd2,   4'd5},   {4'd2,   4'd6},   {4'd2,   4'd7},   {4'd2,   4'd8},   {4'd2,
+                                                                            4'd9},
+   {4'd3,   4'd0},   {4'd3,   4'd1},   {4'd3,   4'd2},   {4'd3,   4'd3},   {4'd3,
+                                                                            4'd4},
+   {4'd3,   4'd5},   {4'd3,   4'd6},   {4'd3,   4'd7},   {4'd3,   4'd8},   {4'd3,
+                                                                            4'd9},
+   {4'd4,   4'd0},   {4'd4,   4'd1},   {4'd4,   4'd2},   {4'd4,   4'd3},   {4'd4,
+                                                                            4'd4},
+   {4'd4,   4'd5},   {4'd4,   4'd6},   {4'd4,   4'd7},   {4'd4,   4'd8},   {4'd4,
+                                                                            4'd9},
+   {4'd5,   4'd0},   {4'd5,   4'd1},   {4'd5,   4'd2},   {4'd5,   4'd3},   {4'd5,
+                                                                            4'd4},
+   {4'd5,   4'd5},   {4'd5,   4'd6},   {4'd5,   4'd7},   {4'd5,   4'd8},   {4'd5,
+                                                                            4'd9},
+   {4'd6,   4'd0},   {4'd6,   4'd1},   {4'd6,   4'd2},   {4'd6,   4'd3}};
+  genvar i_65;
+  generate
+  for (i_65=0; i_65 < 64; i_65=i_65+1) begin : mk_array_3
+    assign ROM_4[(64-1)-i_65] = romflat_1[i_65*8+:8];
+  end
+  endgenerate
+
+  assign t_o = ROM_4[($unsigned({{(64-6) {1'b0}},n_1}))];
+  // asyncRom end
+
+  assign c$vec_21 = now[29:18];
+
+  // index lit begin
+  assign \c$o'_more_case_View  = c$vec_21[12-1-2*4 -: 4];
+  // index lit end
+
+  assign c$bv_32 = (((({{(7-5) {1'b0}},s_8}) + ({{(7-6) {1'b0}},d_7})) + 7'd1) >> (64'sd1));
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : n_1_delay
+    n_1 <= (c$bv_32[0+:6]);
+  end
+  // delay end
+
+  assign b_fun_arg = (({((a1_5)),(({((a1_4)),(b1_3)}))}));
+
+  Core_topEntity_ram_7 Core_topEntity_ram_7_b_5
+    ( .result (b_5)
+    , .c$tile3_bindCsr (c$rgb_seen_first1_showing_bindCsr)
+    , .c$tile3_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
+    , .eta2 (b_fun_arg)
+    , .eta3 (c$tile3_app_arg) );
+
+  assign c$arg_tile = c$arg_1[40:0];
+
+  assign c$tile3_app_arg = c$arg_tile[40:40] ? {1'b1,{(({((a1_2)),((b1_2))})),
+                                                      (packedFields)}} : {1'b0,41'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+
+  assign packedFields = ({(({(({(c$packedFields_app_arg_3),(c$packedFields_app_arg_2)})),(({(($unsigned(g3))),((g4))}))})),(({(({(c$packedFields_app_arg_1),((g6))})),(({((g7)),(({(c$packedFields_app_arg_0),(c$packedFields_app_arg)}))}))}))});
+
+  assign g1 = t_3[29:29];
+
+  assign g2 = t_3[28:28];
+
+  assign g3 = $signed(t_3[27:19]);
+
+  assign g4 = t_3[18:17];
+
+  assign g5 = t_3[16:16];
+
+  assign g6 = t_3[15:10];
+
+  assign g7 = t_3[9:2];
+
+  assign g8 = t_3[1:1];
+
+  assign g9 = t_3[0:0];
+
+  assign c$packedFields_app_arg = g9 ? 1'b1 : 1'b0;
+
+  assign c$packedFields_app_arg_0 = g8 ? 1'b1 : 1'b0;
+
+  assign c$packedFields_app_arg_1 = g5 ? 1'b1 : 1'b0;
+
+  assign c$packedFields_app_arg_2 = g2 ? 1'b1 : 1'b0;
+
+  assign c$packedFields_app_arg_3 = g1 ? 1'b1 : 1'b0;
+
+  assign t_3 = a1_3[29:0];
+
+  assign b1_2 = x_1[9:0];
+
+  assign a1_2 = x_1[10:10];
+
+  assign x_1 = {~ page,   a_2};
+
+  assign a_2 = a1_3[39:30];
+
+  assign a1_3 = c$arg_1[39:0];
+
+  assign b1_3 = b1_4[4:0];
+
+  assign a1_4 = b1_4[9:5];
+
+  assign b1_4 = x_2[9:0];
+
+  assign a1_5 = x_2[10:10];
+
+  assign x_2 = {page,   {c$x_app_arg_1,
+                         c$x_app_arg_2[5 : 1]}};
+
+  assign c$bv_33 = ((s_7));
+
+  assign c$x_app_arg_1 = (( c$bv_33[0] ) == ( c$x_app_arg_2[0] )) ? s_7 : (s_7 + 5'd1);
+
+  assign c$x_app_arg_2 = (d_6);
+
+  assign d_6 = s2[16:11];
+
+  assign s_7 = s2[21:17];
+
+  assign c$bv_34 = now[12:3];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s2_delay
+    s2 <= {s_8,   d_7,   ({{(11-10) {1'b0}},y_4}) + ({{(11-10) {1'b0}},now[12:3]})};
+  end
+  // delay end
+
+  assign d_7 = s1[15:10];
+
+  assign s_8 = s1[20:16];
+
+  assign y_4 = s1[9:0];
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s1_delay
+    s1 <= {(c$s1_app_arg_0[9 : 5]),   (({((c$s1_app_arg_0[4 : 0])),(c$s1_app_arg)})),
+   result_20[9:0]};
+  end
+  // delay end
+
+  assign c$s1_app_arg = c$arg ? 1'b1 : 1'b0;
+
+  assign c$s1_app_arg_0 = (x_3);
+
+  assign x_3 = result_20[19:10];
+
+  assign result_20 = (a_3 >= 10'd840) ? {a_3 - 10'd840,
+                                         c$x1_y_app_arg} : {a_3,   y_5};
+
+  assign c$x1_y_app_arg = (y_5 == 10'd735) ? 10'd0 : (y_5 + 10'd1);
+
+  assign y_5 = beam[9:0];
+
+  assign a_3 = x_4 + n_2;
+
+  assign x_4 = beam[19:10];
+
+  assign n_2 = 10'd39 + c$n_app_arg;
+
+  assign c$bv_35 = now[17:13];
+
+  assign c$n_app_arg = {{(10-5) {1'b0}},now[17:13]};
+
+  assign seen = c$app_arg_24[1-1:0];
+
+  assign first = c$app_arg_23[1-1:0];
+
+  assign beam = {now_2[51:42],   now_2[41:32]};
 
   wire  iterateI_ho1_0_res_11;
   wire  iterateI_ho1_1_res_11;
@@ -906,15 +4322,15 @@ module Core_topEntity_theScreen
 
 
 
-  assign c$app_arg = {c$tick_app_arg_0,
-                      iterateI_ho1_0_res_11,
-                      iterateI_ho1_1_res_11,   iterateI_ho1_2_res_9,
-                      iterateI_ho1_3_res_8,   iterateI_ho1_4_res_8,
-                      iterateI_ho1_5_res_3};
+  assign c$app_arg_23 = {c$tick_app_arg_0,
+                         iterateI_ho1_0_res_11,
+                         iterateI_ho1_1_res_11,   iterateI_ho1_2_res_9,
+                         iterateI_ho1_3_res_8,   iterateI_ho1_4_res_8,
+                         iterateI_ho1_5_res_3};
 
 
 
-  assign x = (now_1[51:42] < 10'd800) & (now_1[41:32] < 10'd720);
+  assign x_5 = (now_2[51:42] < 10'd800) & (now_2[41:32] < 10'd720);
 
   wire  iterateI_ho1_0_res_12;
   wire  iterateI_ho1_1_res_12;
@@ -928,7 +4344,7 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       c$bb_res_res_5 <= 1'b0;
     end else begin
-      c$bb_res_res_5 <= x;
+      c$bb_res_res_5 <= x_5;
     end
   end
   // register end
@@ -1012,546 +4428,546 @@ module Core_topEntity_theScreen
 
 
 
-  assign c$app_arg_0 = {x,
-                        iterateI_ho1_0_res_12,
-                        iterateI_ho1_1_res_12,
-                        iterateI_ho1_2_res_10,   iterateI_ho1_3_res_9,
-                        iterateI_ho1_4_res_9,   iterateI_ho1_5_res_4};
+  assign c$app_arg_24 = {x_5,
+                         iterateI_ho1_0_res_12,
+                         iterateI_ho1_1_res_12,
+                         iterateI_ho1_2_res_10,   iterateI_ho1_3_res_9,
+                         iterateI_ho1_4_res_9,   iterateI_ho1_5_res_4};
 
 
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : result_0_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : plain_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      result_0 <= 24'b000000000000000000000000;
+      plain <= 24'b000000000000000000000000;
     end else begin
-      result_0 <= result_1;
+      plain <= result_21;
     end
   end
   // register end
 
   always @(*) begin
-    case(o[9:8])
-      2'b00 : result_1 = c$app_arg_4; // Clear
-      2'b01 : result_1 = ({c$app_arg_3,(({c$app_arg_3,c$app_arg_3}))}); // Grey
-      default : result_1 = c$app_arg_1; // Veil
+    case(o_3[9:8])
+      2'b00 : result_21 = c$app_arg_28; // Clear
+      2'b01 : result_21 = ({c$app_arg_27,(({c$app_arg_27,c$app_arg_27}))}); // Grey
+      default : result_21 = c$app_arg_25; // Veil
     endcase
   end
 
-  assign c$vec = (c$app_arg_2);
+  assign c$vec_22 = (c$app_arg_26);
 
   // map begin
-  genvar i_3;
+  genvar i_66;
   generate
-  for (i_3=0; i_3 < 3; i_3 = i_3 + 1) begin : map
-    localparam vec_index = 2 - i_3;
-    wire [7:0] map_in;
-    assign map_in = c$vec[vec_index*8+:8];
-    wire [7:0] map_out;
-    assign map_out = (map_in);
+  for (i_66=0; i_66 < 3; i_66 = i_66 + 1) begin : map_19
+    localparam vec_index_42 = 2 - i_66;
+    wire [7:0] map_in_23;
+    assign map_in_23 = c$vec_22[vec_index_42*8+:8];
+    wire [7:0] map_out_23;
+    assign map_out_23 = (map_in_23);
 
 
-    assign c$app_arg_1[vec_index*8+:8] = map_out;
+    assign c$app_arg_25[vec_index_42*8+:8] = map_out_23;
   end
   endgenerate
   // map end
 
   // map begin
-  genvar i_4;
+  genvar i_67;
   generate
-  for (i_4=0; i_4 < 3; i_4 = i_4 + 1) begin : map_0
-    localparam vec_index_0 = 2 - i_4;
-    wire [7:0] map_in_0;
-    assign map_in_0 = c[vec_index_0*8+:8];
-    wire [7:0] map_out_0;
-    wire [7:0] result_98;
-    wire [10:0] c$app_arg_87;
-    wire [10:0] c$case_True_2;
-    wire [10:0] c$case_False_15;
-    wire signed [63:0] c$app_arg_88;
-    wire [10:0] c$app_arg_89;
-    wire [10:0] c$bv;
-    assign map_out_0 = result_98;
+  for (i_67=0; i_67 < 3; i_67 = i_67 + 1) begin : map_20
+    localparam vec_index_43 = 2 - i_67;
+    wire [7:0] map_in_24;
+    assign map_in_24 = c_5[vec_index_43*8+:8];
+    wire [7:0] map_out_24;
+    wire [7:0] result_139;
+    wire [10:0] c$app_arg_126;
+    wire [10:0] c$case_True_7;
+    wire [10:0] c$case_False_41;
+    wire signed [63:0] c$app_arg_127;
+    wire [10:0] c$app_arg_128;
+    wire [10:0] c$bv_36;
+    assign map_out_24 = result_139;
 
-    assign c$bv = (((c$app_arg_89 + (c$app_arg_89 << c$app_arg_88)) + c$app_arg_87) >> (64'sd3));
+    assign c$bv_36 = (((c$app_arg_128 + (c$app_arg_128 << c$app_arg_127)) + c$app_arg_126) >> (64'sd3));
 
-    assign result_98 = c$bv[0+:8];
+    assign result_139 = c$bv_36[0+:8];
 
-    assign c$app_arg_87 = f ? c$case_True_2 : c$case_False_15;
+    assign c$app_arg_126 = f_0 ? c$case_True_7 : c$case_False_41;
 
-    assign c$case_True_2 = w ? 11'd726 : 11'd46;
+    assign c$case_True_7 = w ? 11'd726 : 11'd46;
 
-    assign c$case_False_15 = w ? 11'd1208 : 11'd74;
+    assign c$case_False_41 = w ? 11'd1208 : 11'd74;
 
-    assign c$app_arg_88 = f ? (64'sd2) : (64'sd1);
+    assign c$app_arg_127 = f_0 ? (64'sd2) : (64'sd1);
 
-    assign c$app_arg_89 = {{(11-8) {1'b0}},map_in_0};
+    assign c$app_arg_128 = {{(11-8) {1'b0}},map_in_24};
 
 
-    assign c$app_arg_2[vec_index_0*8+:8] = map_out_0;
+    assign c$app_arg_26[vec_index_43*8+:8] = map_out_24;
   end
   endgenerate
   // map end
 
-  assign w = o[6:6];
+  assign w = o_3[6:6];
 
-  assign f = o[7:7];
+  assign f_0 = o_3[7:7];
 
-  assign c$app_arg_3 = ($unsigned(a));
+  assign c$app_arg_27 = ($unsigned(a_4));
 
-  assign a = $signed(o[7:0]);
+  assign a_4 = $signed(o_3[7:0]);
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : o_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : o_3_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      o <= {2'b00,8'bxxxxxxxx};
+      o_3 <= {2'b00,8'bxxxxxxxx};
     end else begin
-      o <= c$app_arg_75[9:0];
+      o_3 <= c$app_arg_99[9:0];
     end
   end
   // register end
 
-  assign c$vec_0 = (c);
+  assign c$vec_23 = (c_5);
 
   // map begin
-  genvar i_5;
+  genvar i_68;
   generate
-  for (i_5=0; i_5 < 3; i_5 = i_5 + 1) begin : map_1
-    localparam vec_index_1 = 2 - i_5;
-    wire [7:0] map_in_1;
-    assign map_in_1 = c$vec_0[vec_index_1*8+:8];
-    wire [7:0] map_out_1;
-    assign map_out_1 = (map_in_1);
+  for (i_68=0; i_68 < 3; i_68 = i_68 + 1) begin : map_21
+    localparam vec_index_44 = 2 - i_68;
+    wire [7:0] map_in_25;
+    assign map_in_25 = c$vec_23[vec_index_44*8+:8];
+    wire [7:0] map_out_25;
+    assign map_out_25 = (map_in_25);
 
 
-    assign c$app_arg_4[vec_index_1*8+:8] = map_out_1;
+    assign c$app_arg_28[vec_index_44*8+:8] = map_out_25;
   end
   endgenerate
   // map end
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c_5_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      c <= {8'd0,   8'd0,   8'd0};
+      c_5 <= {8'd0,   8'd0,   8'd0};
     end else begin
-      c <= c$c_case_Under;
+      c_5 <= c$c_case_Under;
     end
   end
   // register end
 
-  assign c$c_case_Under = (x1[2:1] == 2'd0) ? c$c_case_True : c$c_case_False;
+  assign c$c_case_Under = (x1[2:1] == 2'd0) ? c$c_case_True : c$c_case_False_2;
 
-  assign c$vec_1 = {result_4,   result_3,
-                    result_2};
+  assign c$vec_24 = {result_24,   result_23,
+                     result_22};
 
   // map begin
-  genvar i_6;
+  genvar i_69;
   generate
-  for (i_6=0; i_6 < 3; i_6 = i_6 + 1) begin : map_2
-    localparam vec_index_2 = 2 - i_6;
-    wire [7:0] map_in_2;
-    assign map_in_2 = c$vec_1[vec_index_2*8+:8];
-    wire [7:0] map_out_2;
-    wire [7:0] result_99;
-    assign map_out_2 = result_99;
+  for (i_69=0; i_69 < 3; i_69 = i_69 + 1) begin : map_22
+    localparam vec_index_45 = 2 - i_69;
+    wire [7:0] map_in_26;
+    assign map_in_26 = c$vec_24[vec_index_45*8+:8];
+    wire [7:0] map_out_26;
+    wire [7:0] result_140;
+    assign map_out_26 = result_140;
 
-    assign result_99 = x1[0:0] ? (map_in_2 >> (64'sd1)) : map_in_2;
+    assign result_140 = x1[0:0] ? (map_in_26 >> (64'sd1)) : map_in_26;
 
 
-    assign c$c_case_True[vec_index_2*8+:8] = map_out_2;
+    assign c$c_case_True[vec_index_45*8+:8] = map_out_26;
   end
   endgenerate
   // map end
 
-  assign c$c_case_False = (x1[2:1] == 2'd1) ? c$c_case_True_0 : c$c_case_False_0;
+  assign c$c_case_False_2 = (x1[2:1] == 2'd1) ? c$c_case_True_0 : c$c_case_False_3;
 
-  assign result_2 = (eta < 10'sd0) ? 8'd0 : c$case_False;
+  assign result_22 = (eta < 10'sd0) ? 8'd0 : c$case_False_9;
 
-  assign c$bv_0 = ((($unsigned(eta))));
+  assign c$bv_37 = ((($unsigned(eta))));
 
-  assign c$case_False = (eta > 10'sd255) ? 8'd255 : (c$bv_0[0+:8]);
+  assign c$case_False_9 = (eta > 10'sd255) ? 8'd255 : (c$bv_37[0+:8]);
 
   assign eta = 10'sd128 + c$eta_app_arg_0;
 
-  assign result_3 = (eta_0 < 10'sd0) ? 8'd0 : c$case_False_0;
+  assign result_23 = (eta_0 < 10'sd0) ? 8'd0 : c$case_False_10;
 
-  assign c$bv_1 = ((($unsigned(eta_0))));
+  assign c$bv_38 = ((($unsigned(eta_0))));
 
-  assign c$case_False_0 = (eta_0 > 10'sd255) ? 8'd255 : (c$bv_1[0+:8]);
+  assign c$case_False_10 = (eta_0 > 10'sd255) ? 8'd255 : (c$bv_38[0+:8]);
 
-  assign c$s = (o_0 >>> (64'sd1));
+  assign c$s_0 = (o_4 >>> (64'sd1));
 
-  assign eta_0 = (10'sd127 - ($signed({{(10-8) {c$s[8-1]}},c$s}))) + c$eta_app_arg;
+  assign eta_0 = (10'sd127 - ($signed({{(10-8) {c$s_0[8-1]}},c$s_0}))) + c$eta_app_arg;
 
-  assign result_4 = (eta_1 < 10'sd0) ? 8'd0 : c$case_False_1;
+  assign result_24 = (eta_1 < 10'sd0) ? 8'd0 : c$case_False_11;
 
-  assign c$bv_2 = ((($unsigned(eta_1))));
+  assign c$bv_39 = ((($unsigned(eta_1))));
 
-  assign c$case_False_1 = (eta_1 > 10'sd255) ? 8'd255 : (c$bv_2[0+:8]);
+  assign c$case_False_11 = (eta_1 > 10'sd255) ? 8'd255 : (c$bv_39[0+:8]);
 
   assign eta_1 = (10'sd127 - c$eta_app_arg_0) - c$eta_app_arg;
 
-  assign c$eta_app_arg = $signed({{(10-8) {f_0[8-1]}},f_0});
+  assign c$eta_app_arg = $signed({{(10-8) {f_1[8-1]}},f_1});
 
-  assign f_0 = $signed(result_5[7:0]);
+  assign f_1 = $signed(result_25[7:0]);
 
-  assign c$eta_app_arg_0 = $signed({{(10-8) {o_0[8-1]}},o_0});
+  assign c$eta_app_arg_0 = $signed({{(10-8) {o_4[8-1]}},o_4});
 
-  assign o_0 = $signed(result_5[15:8]);
+  assign o_4 = $signed(result_25[15:8]);
 
-  assign c$vec_2 = ({3 {8'd82}});
+  assign c$vec_25 = ({3 {8'd82}});
 
   // map begin
-  genvar i_7;
+  genvar i_70;
   generate
-  for (i_7=0; i_7 < 3; i_7 = i_7 + 1) begin : map_3
-    localparam vec_index_3 = 2 - i_7;
-    wire [7:0] map_in_3;
-    assign map_in_3 = c$vec_2[vec_index_3*8+:8];
-    wire [7:0] map_out_3;
-    wire [7:0] result_100;
-    assign map_out_3 = result_100;
+  for (i_70=0; i_70 < 3; i_70 = i_70 + 1) begin : map_23
+    localparam vec_index_46 = 2 - i_70;
+    wire [7:0] map_in_27;
+    assign map_in_27 = c$vec_25[vec_index_46*8+:8];
+    wire [7:0] map_out_27;
+    wire [7:0] result_141;
+    assign map_out_27 = result_141;
 
-    assign result_100 = x1[0:0] ? (map_in_3 >> (64'sd1)) : map_in_3;
+    assign result_141 = x1[0:0] ? (map_in_27 >> (64'sd1)) : map_in_27;
 
 
-    assign c$c_case_True_0[vec_index_3*8+:8] = map_out_3;
+    assign c$c_case_True_0[vec_index_46*8+:8] = map_out_27;
   end
   endgenerate
   // map end
 
-  assign c$c_case_False_0 = (x1[2:1] == 2'd2) ? c$c_case_True_1 : c$c_case_False_1;
+  assign c$c_case_False_3 = (x1[2:1] == 2'd2) ? c$c_case_True_1 : c$c_case_False_4;
 
-  assign c$vec_3 = ({3 {8'd127}});
+  assign c$vec_26 = ({3 {8'd127}});
 
   // map begin
-  genvar i_8;
+  genvar i_71;
   generate
-  for (i_8=0; i_8 < 3; i_8 = i_8 + 1) begin : map_4
-    localparam vec_index_4 = 2 - i_8;
-    wire [7:0] map_in_4;
-    assign map_in_4 = c$vec_3[vec_index_4*8+:8];
-    wire [7:0] map_out_4;
-    wire [7:0] result_101;
-    assign map_out_4 = result_101;
+  for (i_71=0; i_71 < 3; i_71 = i_71 + 1) begin : map_24
+    localparam vec_index_47 = 2 - i_71;
+    wire [7:0] map_in_28;
+    assign map_in_28 = c$vec_26[vec_index_47*8+:8];
+    wire [7:0] map_out_28;
+    wire [7:0] result_142;
+    assign map_out_28 = result_142;
 
-    assign result_101 = x1[0:0] ? (map_in_4 >> (64'sd1)) : map_in_4;
+    assign result_142 = x1[0:0] ? (map_in_28 >> (64'sd1)) : map_in_28;
 
 
-    assign c$c_case_True_1[vec_index_4*8+:8] = map_out_4;
+    assign c$c_case_True_1[vec_index_47*8+:8] = map_out_28;
   end
   endgenerate
   // map end
 
-  assign c$vec_4 = ({3 {8'd173}});
+  assign c$vec_27 = ({3 {8'd173}});
 
   // map begin
-  genvar i_9;
+  genvar i_72;
   generate
-  for (i_9=0; i_9 < 3; i_9 = i_9 + 1) begin : map_5
-    localparam vec_index_5 = 2 - i_9;
-    wire [7:0] map_in_5;
-    assign map_in_5 = c$vec_4[vec_index_5*8+:8];
-    wire [7:0] map_out_5;
-    wire [7:0] result_102;
-    assign map_out_5 = result_102;
+  for (i_72=0; i_72 < 3; i_72 = i_72 + 1) begin : map_25
+    localparam vec_index_48 = 2 - i_72;
+    wire [7:0] map_in_29;
+    assign map_in_29 = c$vec_27[vec_index_48*8+:8];
+    wire [7:0] map_out_29;
+    wire [7:0] result_143;
+    assign map_out_29 = result_143;
 
-    assign result_102 = x1[0:0] ? (map_in_5 >> (64'sd1)) : map_in_5;
+    assign result_143 = x1[0:0] ? (map_in_29 >> (64'sd1)) : map_in_29;
 
 
-    assign c$c_case_False_1[vec_index_5*8+:8] = map_out_5;
+    assign c$c_case_False_4[vec_index_48*8+:8] = map_out_29;
   end
   endgenerate
   // map end
 
-  assign x1 = c$app_arg_75[12:10];
+  assign x1 = c$app_arg_99[12:10];
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : result_5_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : result_25_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      result_5 <= {8'sd0,   8'sd0};
-    end else if (c$app_arg_50) begin
-      result_5 <= result_6;
+      result_25 <= {8'sd0,   8'sd0};
+    end else if (c$app_arg_74) begin
+      result_25 <= result_26;
     end
   end
   // register end
 
-  assign c$s_0 = ((sums + c$app_arg_5) >>> (64'sd10));
+  assign c$s_1 = ((sums + c$app_arg_29) >>> (64'sd10));
 
-  assign result_6 = begun ? {o_1,
-                             $signed(c$s_0[0+:8])} : {8'sd0,   8'sd0};
+  assign result_26 = begun ? {o_5,
+                              $signed(c$s_1[0+:8])} : {8'sd0,   8'sd0};
 
-  assign c$s_1 = ((sums + 20'sd127) >>> (64'sd10));
+  assign c$s_2 = ((sums + 20'sd127) >>> (64'sd10));
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : o_1_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : o_5_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      o_1 <= 8'sd0;
+      o_5 <= 8'sd0;
     end else if (summed) begin
-      o_1 <= ($signed(c$s_1[0+:8]));
+      o_5 <= ($signed(c$s_2[0+:8]));
     end
   end
   // register end
 
-  assign c$app_arg_5 = (sums < 20'sd0) ? 20'sd512 : 20'sd511;
+  assign c$app_arg_29 = (sums < 20'sd0) ? 20'sd512 : 20'sd511;
 
-  assign sums = (a_0 + b) + (c_0 + d);
+  assign sums = (a_5 + b_6) + (c_6 + d_8);
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : d_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : d_8_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      d <= 20'sd0;
+      d_8 <= 20'sd0;
     end else begin
-      d <= (((result_14 + result_13) + (result_12 + result_11)) + ((result_10 + result_9) + (result_8 + result_7)));
+      d_8 <= (((result_34 + result_33) + (result_32 + result_31)) + ((result_30 + result_29) + (result_28 + result_27)));
     end
   end
   // register end
 
-  assign c$bv_3 = ((c$by_w));
+  assign c$bv_40 = ((c$by_w));
 
-  assign c$app_arg_6 = c$bv_3[7];
+  assign c$app_arg_30 = c$bv_40[7];
 
-  assign result_7 = (c$app_arg_6 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd7)) : 20'sd0;
+  assign result_27 = (c$app_arg_30 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd7)) : 20'sd0;
 
-  assign c$bv_4 = ((c$by_w));
+  assign c$bv_41 = ((c$by_w));
 
-  assign c$app_arg_7 = c$bv_4[6];
+  assign c$app_arg_31 = c$bv_41[6];
 
-  assign result_8 = (c$app_arg_7 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd6)) : 20'sd0;
+  assign result_28 = (c$app_arg_31 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd6)) : 20'sd0;
 
-  assign c$bv_5 = ((c$by_w));
+  assign c$bv_42 = ((c$by_w));
 
-  assign c$app_arg_8 = c$bv_5[5];
+  assign c$app_arg_32 = c$bv_42[5];
 
-  assign result_9 = (c$app_arg_8 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd5)) : 20'sd0;
+  assign result_29 = (c$app_arg_32 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd5)) : 20'sd0;
 
-  assign c$bv_6 = ((c$by_w));
+  assign c$bv_43 = ((c$by_w));
 
-  assign c$app_arg_9 = c$bv_6[4];
+  assign c$app_arg_33 = c$bv_43[4];
 
-  assign result_10 = (c$app_arg_9 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd4)) : 20'sd0;
+  assign result_30 = (c$app_arg_33 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd4)) : 20'sd0;
 
-  assign c$bv_7 = ((c$by_w));
+  assign c$bv_44 = ((c$by_w));
 
-  assign c$app_arg_10 = c$bv_7[3];
+  assign c$app_arg_34 = c$bv_44[3];
 
-  assign result_11 = (c$app_arg_10 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd3)) : 20'sd0;
+  assign result_31 = (c$app_arg_34 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd3)) : 20'sd0;
 
-  assign c$bv_8 = ((c$by_w));
+  assign c$bv_45 = ((c$by_w));
 
-  assign c$app_arg_11 = c$bv_8[2];
+  assign c$app_arg_35 = c$bv_45[2];
 
-  assign result_12 = (c$app_arg_11 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd2)) : 20'sd0;
+  assign result_32 = (c$app_arg_35 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd2)) : 20'sd0;
 
-  assign c$bv_9 = ((c$by_w));
+  assign c$bv_46 = ((c$by_w));
 
-  assign c$app_arg_12 = c$bv_9[1];
+  assign c$app_arg_36 = c$bv_46[1];
 
-  assign result_13 = (c$app_arg_12 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd1)) : 20'sd0;
+  assign result_33 = (c$app_arg_36 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd1)) : 20'sd0;
 
-  assign c$bv_10 = ((c$by_w));
+  assign c$bv_47 = ((c$by_w));
 
-  assign c$app_arg_13 = c$bv_10[0];
+  assign c$app_arg_37 = c$bv_47[0];
 
-  assign result_14 = (c$app_arg_13 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd0)) : 20'sd0;
+  assign result_34 = (c$app_arg_37 == (1'b1)) ? (($signed({{(20-12) {c$by_a[12-1]}},c$by_a})) <<< (64'sd0)) : 20'sd0;
 
   assign c$by_w = weights[7:0];
 
-  assign c$by_a = owners ? $signed(c$case_scrut[23:12]) : $signed(c$case_scrut[11:0]);
+  assign c$by_a = owners ? $signed(c$case_scrut_1[23:12]) : $signed(c$case_scrut_1[11:0]);
 
-  assign c$case_scrut = still[23:0];
+  assign c$case_scrut_1 = still[23:0];
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c_0_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c_6_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      c_0 <= 20'sd0;
+      c_6 <= 20'sd0;
     end else begin
-      c_0 <= (((result_22 + result_21) + (result_20 + result_19)) + ((result_18 + result_17) + (result_16 + result_15)));
+      c_6 <= (((result_42 + result_41) + (result_40 + result_39)) + ((result_38 + result_37) + (result_36 + result_35)));
     end
   end
   // register end
 
-  assign c$bv_11 = ((c$by_w_0));
+  assign c$bv_48 = ((c$by_w_0));
 
-  assign c$app_arg_14 = c$bv_11[7];
+  assign c$app_arg_38 = c$bv_48[7];
 
-  assign result_15 = (c$app_arg_14 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd7)) : 20'sd0;
+  assign result_35 = (c$app_arg_38 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd7)) : 20'sd0;
 
-  assign c$bv_12 = ((c$by_w_0));
+  assign c$bv_49 = ((c$by_w_0));
 
-  assign c$app_arg_15 = c$bv_12[6];
+  assign c$app_arg_39 = c$bv_49[6];
 
-  assign result_16 = (c$app_arg_15 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd6)) : 20'sd0;
+  assign result_36 = (c$app_arg_39 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd6)) : 20'sd0;
 
-  assign c$bv_13 = ((c$by_w_0));
+  assign c$bv_50 = ((c$by_w_0));
 
-  assign c$app_arg_16 = c$bv_13[5];
+  assign c$app_arg_40 = c$bv_50[5];
 
-  assign result_17 = (c$app_arg_16 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd5)) : 20'sd0;
+  assign result_37 = (c$app_arg_40 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd5)) : 20'sd0;
 
-  assign c$bv_14 = ((c$by_w_0));
+  assign c$bv_51 = ((c$by_w_0));
 
-  assign c$app_arg_17 = c$bv_14[4];
+  assign c$app_arg_41 = c$bv_51[4];
 
-  assign result_18 = (c$app_arg_17 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd4)) : 20'sd0;
+  assign result_38 = (c$app_arg_41 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd4)) : 20'sd0;
 
-  assign c$bv_15 = ((c$by_w_0));
+  assign c$bv_52 = ((c$by_w_0));
 
-  assign c$app_arg_18 = c$bv_15[3];
+  assign c$app_arg_42 = c$bv_52[3];
 
-  assign result_19 = (c$app_arg_18 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd3)) : 20'sd0;
+  assign result_39 = (c$app_arg_42 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd3)) : 20'sd0;
 
-  assign c$bv_16 = ((c$by_w_0));
+  assign c$bv_53 = ((c$by_w_0));
 
-  assign c$app_arg_19 = c$bv_16[2];
+  assign c$app_arg_43 = c$bv_53[2];
 
-  assign result_20 = (c$app_arg_19 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd2)) : 20'sd0;
+  assign result_40 = (c$app_arg_43 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd2)) : 20'sd0;
 
-  assign c$bv_17 = ((c$by_w_0));
+  assign c$bv_54 = ((c$by_w_0));
 
-  assign c$app_arg_20 = c$bv_17[1];
+  assign c$app_arg_44 = c$bv_54[1];
 
-  assign result_21 = (c$app_arg_20 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd1)) : 20'sd0;
+  assign result_41 = (c$app_arg_44 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd1)) : 20'sd0;
 
-  assign c$bv_18 = ((c$by_w_0));
+  assign c$bv_55 = ((c$by_w_0));
 
-  assign c$app_arg_21 = c$bv_18[0];
+  assign c$app_arg_45 = c$bv_55[0];
 
-  assign result_22 = (c$app_arg_21 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd0)) : 20'sd0;
+  assign result_42 = (c$app_arg_45 == (1'b1)) ? (($signed({{(20-12) {c$by_a_0[12-1]}},c$by_a_0})) <<< (64'sd0)) : 20'sd0;
 
   assign c$by_w_0 = weights[15:8];
 
-  assign c$by_a_0 = owners ? $signed(c$case_scrut_0[23:12]) : $signed(c$case_scrut_0[11:0]);
+  assign c$by_a_0 = owners ? $signed(c$case_scrut_2[23:12]) : $signed(c$case_scrut_2[11:0]);
 
-  assign c$case_scrut_0 = still[47:24];
+  assign c$case_scrut_2 = still[47:24];
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : b_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : b_6_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      b <= 20'sd0;
+      b_6 <= 20'sd0;
     end else begin
-      b <= (((result_30 + result_29) + (result_28 + result_27)) + ((result_26 + result_25) + (result_24 + result_23)));
+      b_6 <= (((result_50 + result_49) + (result_48 + result_47)) + ((result_46 + result_45) + (result_44 + result_43)));
     end
   end
   // register end
 
-  assign c$bv_19 = ((c$by_w_1));
+  assign c$bv_56 = ((c$by_w_1));
 
-  assign c$app_arg_22 = c$bv_19[7];
+  assign c$app_arg_46 = c$bv_56[7];
 
-  assign result_23 = (c$app_arg_22 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd7)) : 20'sd0;
+  assign result_43 = (c$app_arg_46 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd7)) : 20'sd0;
 
-  assign c$bv_20 = ((c$by_w_1));
+  assign c$bv_57 = ((c$by_w_1));
 
-  assign c$app_arg_23 = c$bv_20[6];
+  assign c$app_arg_47 = c$bv_57[6];
 
-  assign result_24 = (c$app_arg_23 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd6)) : 20'sd0;
+  assign result_44 = (c$app_arg_47 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd6)) : 20'sd0;
 
-  assign c$bv_21 = ((c$by_w_1));
+  assign c$bv_58 = ((c$by_w_1));
 
-  assign c$app_arg_24 = c$bv_21[5];
+  assign c$app_arg_48 = c$bv_58[5];
 
-  assign result_25 = (c$app_arg_24 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd5)) : 20'sd0;
+  assign result_45 = (c$app_arg_48 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd5)) : 20'sd0;
 
-  assign c$bv_22 = ((c$by_w_1));
+  assign c$bv_59 = ((c$by_w_1));
 
-  assign c$app_arg_25 = c$bv_22[4];
+  assign c$app_arg_49 = c$bv_59[4];
 
-  assign result_26 = (c$app_arg_25 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd4)) : 20'sd0;
+  assign result_46 = (c$app_arg_49 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd4)) : 20'sd0;
 
-  assign c$bv_23 = ((c$by_w_1));
+  assign c$bv_60 = ((c$by_w_1));
 
-  assign c$app_arg_26 = c$bv_23[3];
+  assign c$app_arg_50 = c$bv_60[3];
 
-  assign result_27 = (c$app_arg_26 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd3)) : 20'sd0;
+  assign result_47 = (c$app_arg_50 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd3)) : 20'sd0;
 
-  assign c$bv_24 = ((c$by_w_1));
+  assign c$bv_61 = ((c$by_w_1));
 
-  assign c$app_arg_27 = c$bv_24[2];
+  assign c$app_arg_51 = c$bv_61[2];
 
-  assign result_28 = (c$app_arg_27 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd2)) : 20'sd0;
+  assign result_48 = (c$app_arg_51 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd2)) : 20'sd0;
 
-  assign c$bv_25 = ((c$by_w_1));
+  assign c$bv_62 = ((c$by_w_1));
 
-  assign c$app_arg_28 = c$bv_25[1];
+  assign c$app_arg_52 = c$bv_62[1];
 
-  assign result_29 = (c$app_arg_28 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd1)) : 20'sd0;
+  assign result_49 = (c$app_arg_52 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd1)) : 20'sd0;
 
-  assign c$bv_26 = ((c$by_w_1));
+  assign c$bv_63 = ((c$by_w_1));
 
-  assign c$app_arg_29 = c$bv_26[0];
+  assign c$app_arg_53 = c$bv_63[0];
 
-  assign result_30 = (c$app_arg_29 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd0)) : 20'sd0;
+  assign result_50 = (c$app_arg_53 == (1'b1)) ? (($signed({{(20-12) {c$by_a_1[12-1]}},c$by_a_1})) <<< (64'sd0)) : 20'sd0;
 
   assign c$by_w_1 = weights[23:16];
 
-  assign c$by_a_1 = owners ? $signed(c$case_scrut_1[23:12]) : $signed(c$case_scrut_1[11:0]);
+  assign c$by_a_1 = owners ? $signed(c$case_scrut_3[23:12]) : $signed(c$case_scrut_3[11:0]);
 
-  assign c$case_scrut_1 = still[71:48];
+  assign c$case_scrut_3 = still[71:48];
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : a_0_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : a_5_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      a_0 <= 20'sd0;
+      a_5 <= 20'sd0;
     end else begin
-      a_0 <= (((result_38 + result_37) + (result_36 + result_35)) + ((result_34 + result_33) + (result_32 + result_31)));
+      a_5 <= (((result_58 + result_57) + (result_56 + result_55)) + ((result_54 + result_53) + (result_52 + result_51)));
     end
   end
   // register end
 
-  assign c$bv_27 = ((c$by_w_2));
+  assign c$bv_64 = ((c$by_w_2));
 
-  assign c$app_arg_30 = c$bv_27[7];
+  assign c$app_arg_54 = c$bv_64[7];
 
-  assign result_31 = (c$app_arg_30 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd7)) : 20'sd0;
+  assign result_51 = (c$app_arg_54 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd7)) : 20'sd0;
 
-  assign c$bv_28 = ((c$by_w_2));
+  assign c$bv_65 = ((c$by_w_2));
 
-  assign c$app_arg_31 = c$bv_28[6];
+  assign c$app_arg_55 = c$bv_65[6];
 
-  assign result_32 = (c$app_arg_31 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd6)) : 20'sd0;
+  assign result_52 = (c$app_arg_55 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd6)) : 20'sd0;
 
-  assign c$bv_29 = ((c$by_w_2));
+  assign c$bv_66 = ((c$by_w_2));
 
-  assign c$app_arg_32 = c$bv_29[5];
+  assign c$app_arg_56 = c$bv_66[5];
 
-  assign result_33 = (c$app_arg_32 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd5)) : 20'sd0;
+  assign result_53 = (c$app_arg_56 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd5)) : 20'sd0;
 
-  assign c$bv_30 = ((c$by_w_2));
+  assign c$bv_67 = ((c$by_w_2));
 
-  assign c$app_arg_33 = c$bv_30[4];
+  assign c$app_arg_57 = c$bv_67[4];
 
-  assign result_34 = (c$app_arg_33 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd4)) : 20'sd0;
+  assign result_54 = (c$app_arg_57 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd4)) : 20'sd0;
 
-  assign c$bv_31 = ((c$by_w_2));
+  assign c$bv_68 = ((c$by_w_2));
 
-  assign c$app_arg_34 = c$bv_31[3];
+  assign c$app_arg_58 = c$bv_68[3];
 
-  assign result_35 = (c$app_arg_34 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd3)) : 20'sd0;
+  assign result_55 = (c$app_arg_58 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd3)) : 20'sd0;
 
-  assign c$bv_32 = ((c$by_w_2));
+  assign c$bv_69 = ((c$by_w_2));
 
-  assign c$app_arg_35 = c$bv_32[2];
+  assign c$app_arg_59 = c$bv_69[2];
 
-  assign result_36 = (c$app_arg_35 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd2)) : 20'sd0;
+  assign result_56 = (c$app_arg_59 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd2)) : 20'sd0;
 
-  assign c$bv_33 = ((c$by_w_2));
+  assign c$bv_70 = ((c$by_w_2));
 
-  assign c$app_arg_36 = c$bv_33[1];
+  assign c$app_arg_60 = c$bv_70[1];
 
-  assign result_37 = (c$app_arg_36 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd1)) : 20'sd0;
+  assign result_57 = (c$app_arg_60 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd1)) : 20'sd0;
 
-  assign c$bv_34 = ((c$by_w_2));
+  assign c$bv_71 = ((c$by_w_2));
 
-  assign c$app_arg_37 = c$bv_34[0];
+  assign c$app_arg_61 = c$bv_71[0];
 
-  assign result_38 = (c$app_arg_37 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd0)) : 20'sd0;
+  assign result_58 = (c$app_arg_61 == (1'b1)) ? (($signed({{(20-12) {c$by_a_2[12-1]}},c$by_a_2})) <<< (64'sd0)) : 20'sd0;
 
   assign c$by_w_2 = weights[31:24];
 
-  assign c$by_a_2 = owners ? $signed(c$case_scrut_2[23:12]) : $signed(c$case_scrut_2[11:0]);
+  assign c$by_a_2 = owners ? $signed(c$case_scrut_4[23:12]) : $signed(c$case_scrut_4[11:0]);
 
-  assign c$case_scrut_2 = still[95:72];
+  assign c$case_scrut_4 = still[95:72];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : weights_register
@@ -1574,7 +4990,7 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign four_1 = ({four,result_39});
+  assign four_1 = ({four,result_59});
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : four_register
@@ -1587,48 +5003,48 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign result_fun_arg = (({(c$app_arg_48),((next))}));
+  assign result_fun_arg_1 = (({(c$app_arg_72),((next))}));
 
-  Core_topEntity_ram_8 Core_topEntity_ram_8_result_39
-    ( .result (result_39)
+  Core_topEntity_ram_15 Core_topEntity_ram_15_result_59
+    ( .result (result_59)
     , .c$four_bindCsr (c$rgb_seen_first1_showing_bindCsr)
     , .c$four_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
-    , .eta2 (result_fun_arg)
+    , .eta2 (result_fun_arg_1)
     , .eta3 (c$four_case_alt) );
 
-  assign c$s_2 = ((total + c$app_arg_38) >>> (64'sd8));
+  assign c$s_3 = ((total + c$app_arg_62) >>> (64'sd8));
 
-  assign c$four_case_alt = (r & (c$o_app_arg & f_1)) ? {1'b1,{(({(c$app_arg_39),((b1))})),
-                                                              {o_2,
-                                                               $signed(c$s_2[0+:12])}}} : {1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+  assign c$four_case_alt = (r_12 & (c$o_app_arg & f_2)) ? {1'b1,{(({(c$app_arg_63),((b1_5))})),
+                                                                 {o_6,
+                                                                  $signed(c$s_3[0+:12])}}} : {1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign r = walk4[8:8];
+  assign r_12 = walk4[8:8];
 
-  assign c$s_3 = ((total + 20'sd127) >>> (64'sd8));
+  assign c$s_4 = ((total + 20'sd127) >>> (64'sd8));
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : o_2_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : o_6_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      o_2 <= 12'sd0;
-    end else if (c$o_app_arg & (~ f_1)) begin
-      o_2 <= ($signed(c$s_3[0+:12]));
+      o_6 <= 12'sd0;
+    end else if (c$o_app_arg & (~ f_2)) begin
+      o_6 <= ($signed(c$s_4[0+:12]));
     end
   end
   // register end
 
-  assign c$app_arg_38 = (total < 20'sd0) ? 20'sd128 : 20'sd127;
+  assign c$app_arg_62 = (total < 20'sd0) ? 20'sd128 : 20'sd127;
 
-  assign x_0 = {~ \c$a#_app_arg ,   c_1};
+  assign x_6 = {~ \c$a#_app_arg ,   c_7};
 
-  assign a1 = x_0[5:5];
+  assign a1_6 = x_6[5:5];
 
-  assign b1 = x_0[4:0];
+  assign b1_5 = x_6[4:0];
 
-  assign c$app_arg_39 = a1 ? 1'b1 : 1'b0;
+  assign c$app_arg_63 = a1_6 ? 1'b1 : 1'b0;
 
-  assign c_1 = walk4[7:3];
+  assign c_7 = walk4[7:3];
 
-  assign f_1 = walk4[2:2];
+  assign f_2 = walk4[2:2];
 
   assign c$o_app_arg = j == 2'd3;
 
@@ -1661,7 +5077,7 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       p <= 20'sd0;
     end else begin
-      p <= (((result_47 + result_46) + (result_45 + result_44)) + ((result_43 + result_42) + (result_41 + result_40)));
+      p <= (((result_67 + result_66) + (result_65 + result_64)) + ((result_63 + result_62) + (result_61 + result_60)));
     end
   end
   // register end
@@ -1678,55 +5094,55 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign a_1 = result_48 >>> (64'sd2);
+  assign a_6 = result_68 >>> (64'sd2);
 
-  assign c$bv_35 = ((w_0));
+  assign c$bv_72 = ((w_0));
 
-  assign c$app_arg_40 = c$bv_35[7];
+  assign c$app_arg_64 = c$bv_72[7];
 
-  assign result_40 = (c$app_arg_40 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd7)) : 20'sd0;
+  assign result_60 = (c$app_arg_64 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd7)) : 20'sd0;
 
-  assign c$bv_36 = ((w_0));
+  assign c$bv_73 = ((w_0));
 
-  assign c$app_arg_41 = c$bv_36[6];
+  assign c$app_arg_65 = c$bv_73[6];
 
-  assign result_41 = (c$app_arg_41 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd6)) : 20'sd0;
+  assign result_61 = (c$app_arg_65 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd6)) : 20'sd0;
 
-  assign c$bv_37 = ((w_0));
+  assign c$bv_74 = ((w_0));
 
-  assign c$app_arg_42 = c$bv_37[5];
+  assign c$app_arg_66 = c$bv_74[5];
 
-  assign result_42 = (c$app_arg_42 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd5)) : 20'sd0;
+  assign result_62 = (c$app_arg_66 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd5)) : 20'sd0;
 
-  assign c$bv_38 = ((w_0));
+  assign c$bv_75 = ((w_0));
 
-  assign c$app_arg_43 = c$bv_38[4];
+  assign c$app_arg_67 = c$bv_75[4];
 
-  assign result_43 = (c$app_arg_43 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd4)) : 20'sd0;
+  assign result_63 = (c$app_arg_67 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd4)) : 20'sd0;
 
-  assign c$bv_39 = ((w_0));
+  assign c$bv_76 = ((w_0));
 
-  assign c$app_arg_44 = c$bv_39[3];
+  assign c$app_arg_68 = c$bv_76[3];
 
-  assign result_44 = (c$app_arg_44 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd3)) : 20'sd0;
+  assign result_64 = (c$app_arg_68 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd3)) : 20'sd0;
 
-  assign c$bv_40 = ((w_0));
+  assign c$bv_77 = ((w_0));
 
-  assign c$app_arg_45 = c$bv_40[2];
+  assign c$app_arg_69 = c$bv_77[2];
 
-  assign result_45 = (c$app_arg_45 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd2)) : 20'sd0;
+  assign result_65 = (c$app_arg_69 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd2)) : 20'sd0;
 
-  assign c$bv_41 = ((w_0));
+  assign c$bv_78 = ((w_0));
 
-  assign c$app_arg_46 = c$bv_41[1];
+  assign c$app_arg_70 = c$bv_78[1];
 
-  assign result_46 = (c$app_arg_46 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd1)) : 20'sd0;
+  assign result_66 = (c$app_arg_70 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd1)) : 20'sd0;
 
-  assign c$bv_42 = ((w_0));
+  assign c$bv_79 = ((w_0));
 
-  assign c$app_arg_47 = c$bv_42[0];
+  assign c$app_arg_71 = c$bv_79[0];
 
-  assign result_47 = (c$app_arg_47 == (1'b1)) ? (($signed({{(20-12) {a_1[12-1]}},a_1})) <<< (64'sd0)) : 20'sd0;
+  assign result_67 = (c$app_arg_71 == (1'b1)) ? (($signed({{(20-12) {a_6[12-1]}},a_6})) <<< (64'sd0)) : 20'sd0;
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : w_0_register
@@ -1738,17 +5154,17 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign result_48 = (f_2 & (c_2 < 12'sd0)) ? (c_2 + 12'sd3) : c_2;
+  assign result_68 = (f_3 & (c_8 < 12'sd0)) ? (c_8 + 12'sd3) : c_8;
 
-  assign c_2 = $signed(result_49[0+:12]);
+  assign c_8 = $signed(result_69[0+:12]);
 
-  assign c$case_True = (-13'sd2047 <= c$field_$j_arg2) ? c$field_$j_arg2 : -13'sd2047;
+  assign c$case_True_1 = (-13'sd2047 <= c$field_$j_arg2) ? c$field_$j_arg2 : -13'sd2047;
 
-  assign c$case_False_2 = (-13'sd2048 <= c$field_$j_arg2) ? c$field_$j_arg2 : -13'sd2048;
+  assign c$case_False_12 = (-13'sd2048 <= c$field_$j_arg2) ? c$field_$j_arg2 : -13'sd2048;
 
-  assign result_49 = f_2 ? c$case_True : c$case_False_2;
+  assign result_69 = f_3 ? c$case_True_1 : c$case_False_12;
 
-  assign f_2 = walk2[2:2];
+  assign f_3 = walk2[2:2];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : walk2_register
@@ -1771,21 +5187,21 @@ module Core_topEntity_theScreen
   // register end
 
   // index begin
-  wire [7:0] vecArray [0:4-1];
-  genvar i_10;
+  wire [7:0] vecArray_1 [0:4-1];
+  genvar i_73;
   generate
-  for (i_10=0; i_10 < 4; i_10=i_10+1) begin : mk_array
-    assign vecArray[(4-1)-i_10] = c$w_app_arg_0[i_10*8+:8];
+  for (i_73=0; i_73 < 4; i_73=i_73+1) begin : mk_array_4
+    assign vecArray_1[(4-1)-i_73] = c$w_app_arg_0[i_73*8+:8];
   end
   endgenerate
-  assign c$w_case_alt = vecArray[($unsigned({{(64-2) {1'b0}},j_1}))];
+  assign c$w_case_alt = vecArray_1[($unsigned({{(64-2) {1'b0}},j_1}))];
   // index end
 
   // asyncRom begin
-  wire [31:0] ROM [0:38-1];
+  wire [31:0] ROM_5 [0:38-1];
 
-  wire [1215:0] romflat;
-  assign romflat = {{8'd43,   8'd170,   8'd42,   8'd0},   {8'd39,   8'd170,   8'd46,   8'd0},
+  wire [1215:0] romflat_2;
+  assign romflat_2 = {{8'd43,   8'd170,   8'd42,   8'd0},   {8'd39,   8'd170,   8'd46,   8'd0},
    {8'd36,   8'd169,   8'd50,   8'd0},   {8'd33,   8'd169,   8'd53,   8'd0},
    {8'd31,   8'd167,   8'd57,   8'd0},   {8'd28,   8'd166,   8'd61,   8'd0},
    {8'd26,   8'd164,   8'd65,   8'd0},   {8'd23,   8'd162,   8'd70,   8'd0},
@@ -1804,17 +5220,17 @@ module Core_topEntity_theScreen
    {8'd0,   8'd65,   8'd164,   8'd26},   {8'd0,   8'd61,   8'd166,   8'd28},
    {8'd0,   8'd57,   8'd167,   8'd31},   {8'd0,   8'd53,   8'd169,   8'd33},
    {8'd0,   8'd50,   8'd169,   8'd36},   {8'd0,   8'd46,   8'd170,   8'd39}};
-  genvar i_11;
+  genvar i_74;
   generate
-  for (i_11=0; i_11 < 38; i_11=i_11+1) begin : mk_array_0
-    assign ROM[(38-1)-i_11] = romflat[i_11*32+:32];
+  for (i_74=0; i_74 < 38; i_74=i_74+1) begin : mk_array_5
+    assign ROM_5[(38-1)-i_74] = romflat_2[i_74*32+:32];
   end
   endgenerate
 
-  assign c$w_app_arg_0 = ROM[($unsigned({{(64-6) {1'b0}},y}))];
+  assign c$w_app_arg_0 = ROM_5[($unsigned({{(64-6) {1'b0}},y_6}))];
   // asyncRom end
 
-  assign y = c$y_case_scrut[5:0];
+  assign y_6 = c$y_case_scrut[5:0];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$walk2_app_arg_register
@@ -1826,32 +5242,32 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$app_arg_48 = a1_0 ? 1'b1 : 1'b0;
+  assign c$app_arg_72 = a1_7 ? 1'b1 : 1'b0;
 
-  assign a1_selection_res = (\a#  == \b# ) ? 64'sd1 : 64'sd0;
+  assign a1_selection_res = (\a#_0  == \b#_0 ) ? 64'sd1 : 64'sd0;
 
   always @(*) begin
     case(a1_selection_res)
-      64'sd1 : a1_0 = 1'b0;
-      default : a1_0 = 1'b1;
+      64'sd1 : a1_7 = 1'b0;
+      default : a1_7 = 1'b1;
     endcase
   end
 
-  assign c$dtt_rhs_1 = now_1[51:42] >= 10'd800;
+  assign c$dtt_rhs_11 = now_2[51:42] >= 10'd800;
 
-  assign \b#  = $unsigned({{63 {1'b0}},
-                           c$dtt_rhs_1});
+  assign \b#_0  = $unsigned({{63 {1'b0}},
+                             c$dtt_rhs_11});
 
-  assign \a#  = $unsigned({{63 {1'b0}},
-                           \c$a#_app_arg });
+  assign \a#_0  = $unsigned({{63 {1'b0}},
+                             \c$a#_app_arg });
 
   assign \c$a#_app_arg  = \c$a#_app_arg_0  == (1'b1);
 
-  assign c$bv_43 = ((now_1[41:32]));
+  assign c$bv_80 = ((now_2[41:32]));
 
-  assign \c$a#_app_arg_0  = c$bv_43[0];
+  assign \c$a#_app_arg_0  = c$bv_80[0];
 
-  assign y_0 = next + 5'd1;
+  assign y_7 = next + 5'd1;
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : next_register
@@ -1863,19 +5279,19 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$next_app_arg = (c$arg & (now_1[51:42] == 10'd800)) ? 5'd0 : c$next_case_False;
+  assign c$next_app_arg = (c$arg & (now_2[51:42] == 10'd800)) ? 5'd0 : c$next_case_False;
 
-  assign c$next_case_False = (fetch & ((now_1[51:42] != 10'd801) & (now_1[51:42] != 10'd802))) ? result_50 : next;
+  assign c$next_case_False = (fetch & ((now_2[51:42] != 10'd801) & (now_2[51:42] != 10'd802))) ? result_70 : next;
 
-  assign result_50 = (5'd18 <= y_0) ? 5'd18 : y_0;
+  assign result_70 = (5'd18 <= y_7) ? 5'd18 : y_7;
 
-  assign fetch = c$arg & (((now_1[51:42] >= 10'd801) & (now_1[51:42] <= 10'd804)) | ((now_1[51:42] >= 10'd39) & ((now_1[51:42] < 10'd800) & (i == 6'd18))));
+  assign fetch = c$arg & (((now_2[51:42] >= 10'd801) & (now_2[51:42] <= 10'd804)) | ((now_2[51:42] >= 10'd39) & ((now_2[51:42] < 10'd800) & (i_2 == 6'd18))));
 
   // asyncRom begin
-  wire [31:0] ROM_0 [0:38-1];
+  wire [31:0] ROM_6 [0:38-1];
 
-  wire [1215:0] romflat_0;
-  assign romflat_0 = {{8'd43,   8'd170,   8'd42,   8'd0},   {8'd39,   8'd170,   8'd46,   8'd0},
+  wire [1215:0] romflat_3;
+  assign romflat_3 = {{8'd43,   8'd170,   8'd42,   8'd0},   {8'd39,   8'd170,   8'd46,   8'd0},
    {8'd36,   8'd169,   8'd50,   8'd0},   {8'd33,   8'd169,   8'd53,   8'd0},
    {8'd31,   8'd167,   8'd57,   8'd0},   {8'd28,   8'd166,   8'd61,   8'd0},
    {8'd26,   8'd164,   8'd65,   8'd0},   {8'd23,   8'd162,   8'd70,   8'd0},
@@ -1894,33 +5310,33 @@ module Core_topEntity_theScreen
    {8'd0,   8'd65,   8'd164,   8'd26},   {8'd0,   8'd61,   8'd166,   8'd28},
    {8'd0,   8'd57,   8'd167,   8'd31},   {8'd0,   8'd53,   8'd169,   8'd33},
    {8'd0,   8'd50,   8'd169,   8'd36},   {8'd0,   8'd46,   8'd170,   8'd39}};
-  genvar i_12;
+  genvar i_75;
   generate
-  for (i_12=0; i_12 < 38; i_12=i_12+1) begin : mk_array_1
-    assign ROM_0[(38-1)-i_12] = romflat_0[i_12*32+:32];
+  for (i_75=0; i_75 < 38; i_75=i_75+1) begin : mk_array_6
+    assign ROM_6[(38-1)-i_75] = romflat_3[i_75*32+:32];
   end
   endgenerate
 
-  assign c$weights_case_alt = ROM_0[($unsigned({{(64-6) {1'b0}},y_1}))];
+  assign c$weights_case_alt = ROM_6[($unsigned({{(64-6) {1'b0}},y_8}))];
   // asyncRom end
 
-  assign y_1 = c$weights_case_scrut[5:0];
+  assign y_8 = c$weights_case_scrut[5:0];
 
-  assign c$weights_case_scrut = (i >= 6'd19) ? {1'b1,
-                                                i - 6'd19} : {1'b0,   i + 6'd19};
+  assign c$weights_case_scrut = (i_2 >= 6'd19) ? {1'b1,
+                                                  i_2 - 6'd19} : {1'b0,   i_2 + 6'd19};
 
-  assign i = across[5:0];
+  assign i_2 = across[5:0];
 
-  assign c$case_alt = ((c_3 == 5'd18) & c$app_arg_49) ? across : c$case_False_3;
+  assign c$case_alt = ((c_9 == 5'd18) & c$app_arg_73) ? across : c$case_False_13;
 
-  assign c$case_False_3 = c$app_arg_49 ? {c_3 + 5'd1,
-                                          6'd0} : {c_3,   i_0 + 6'd1};
+  assign c$case_False_13 = c$app_arg_73 ? {c_9 + 5'd1,
+                                           6'd0} : {c_9,   i_3 + 6'd1};
 
-  assign c$app_arg_49 = i_0 == 6'd37;
+  assign c$app_arg_73 = i_3 == 6'd37;
 
-  assign i_0 = across[5:0];
+  assign i_3 = across[5:0];
 
-  assign c_3 = across[10:6];
+  assign c_9 = across[10:6];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : across_register
@@ -1932,15 +5348,15 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$across_app_arg = ((now_1[51:42] < 10'd39) | (now_1[51:42] == 10'd839)) ? {5'd0,
+  assign c$across_app_arg = ((now_2[51:42] < 10'd39) | (now_2[51:42] == 10'd839)) ? {5'd0,
                                                                                      6'd0} : c$case_alt;
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$app_arg_50_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$app_arg_74_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      c$app_arg_50 <= 1'b0;
+      c$app_arg_74 <= 1'b0;
     end else begin
-      c$app_arg_50 <= summed;
+      c$app_arg_74 <= summed;
     end
   end
   // register end
@@ -1977,18 +5393,18 @@ module Core_topEntity_theScreen
 
   assign c$field_$j_arg2 = (13'sd2047 <= u) ? 13'sd2047 : u;
 
-  Core_topEntity_ram_10 Core_topEntity_ram_10_held
+  Core_topEntity_ram_17 Core_topEntity_ram_17_held
     ( .result (held)
     , .c$held_bindCsr (c$rgb_seen_first1_showing_bindCsr)
     , .c$held_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
-    , .eta2 (result_83)
+    , .eta2 (result_103)
     , .eta3 (c$held_case_alt) );
 
-  assign c$held_case_alt = (now_0[23:23] & c$held_case_Step) ? {1'b1,{t_0,
+  assign c$held_case_alt = (now_1[23:23] & c$held_case_Step) ? {1'b1,{t_5,
                                                                       c$held_app_arg}} : {1'b0,49'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
   assign c$held_app_arg = begun ? {u + ($signed({{(13-10) {\v' [10-1]}},\v' })),
-                                   \v' ,   a_2,   b_0} : {13'sd0,   10'sd0,
+                                   \v' ,   a_7,   b_7} : {13'sd0,   10'sd0,
                                                           8'sd0,   8'sd0};
 
   // register begin
@@ -1996,7 +5412,7 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       begun <= 1'b0;
     end else begin
-      begun <= (begun | (now_0[23:23] & (now_0[22:22] & ((now_0[21:13] == 9'd360) & c$held_case_Step))));
+      begun <= (begun | (now_1[23:23] & (now_1[22:22] & ((now_1[21:13] == 9'd360) & c$held_case_Step))));
     end
   end
   // register end
@@ -2006,18 +5422,18 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       \v'  <= 10'sd0;
     end else begin
-      \v'  <= ($signed(result_51[0+:10]));
+      \v'  <= ($signed(result_71[0+:10]));
     end
   end
   // register end
 
-  assign result_51 = (14'sd511 <= y_2) ? 14'sd511 : \c$v'_case_False ;
+  assign result_71 = (14'sd511 <= y_9) ? 14'sd511 : \c$v'_case_False ;
 
-  assign \c$v'_case_False  = (-14'sd511 <= y_2) ? y_2 : -14'sd511;
+  assign \c$v'_case_False  = (-14'sd511 <= y_9) ? y_9 : -14'sd511;
 
-  assign y_2 = (c$y_app_arg + p_0) - d_0;
+  assign y_9 = (c$y_app_arg + p_0) - d_9;
 
-  assign d_0 = $signed(p_d[13:0]);
+  assign d_9 = $signed(p_d[13:0]);
 
   assign p_0 = $signed(p_d[27:14]);
 
@@ -2026,56 +5442,56 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       p_d <= {14'sd0,   14'sd0};
     end else begin
-      p_d <= {result_55,   result_52};
+      p_d <= {result_75,   result_72};
     end
   end
   // register end
 
-  assign result_52 = (c$y_app_arg == 14'sd0) ? 14'sd0 : c$p_d_case_False;
+  assign result_72 = (c$y_app_arg == 14'sd0) ? 14'sd0 : c$p_d_case_False;
 
-  assign c$p_d_case_False = (c$y_app_arg < 14'sd0) ? (-result_53) : result_54;
+  assign c$p_d_case_False = (c$y_app_arg < 14'sd0) ? (-result_73) : result_74;
 
-  assign result_53 = (14'sd1 <= y_3) ? y_3 : 14'sd1;
+  assign result_73 = (14'sd1 <= y_10) ? y_10 : 14'sd1;
 
-  assign y_3 = ((s <<< (64'sd2)) + s) >>> (64'sd5);
+  assign y_10 = ((s_9 <<< (64'sd2)) + s_9) >>> (64'sd5);
 
-  assign s = -c$y_app_arg;
+  assign s_9 = -c$y_app_arg;
 
-  assign result_54 = (14'sd1 <= y_4) ? y_4 : 14'sd1;
+  assign result_74 = (14'sd1 <= y_11) ? y_11 : 14'sd1;
 
-  assign y_4 = ((c$y_app_arg <<< (64'sd2)) + c$y_app_arg) >>> (64'sd5);
+  assign y_11 = ((c$y_app_arg <<< (64'sd2)) + c$y_app_arg) >>> (64'sd5);
 
-  assign result_55 = (eta13 == 14'sd0) ? 14'sd0 : c$p_d_case_False_0;
+  assign result_75 = (eta13 == 14'sd0) ? 14'sd0 : c$p_d_case_False_0;
 
-  assign c$p_d_case_False_0 = (eta13 < 14'sd0) ? (-result_56) : result_57;
+  assign c$p_d_case_False_0 = (eta13 < 14'sd0) ? (-result_76) : result_77;
 
-  assign result_56 = (14'sd1 <= y_5) ? y_5 : 14'sd1;
+  assign result_76 = (14'sd1 <= y_12) ? y_12 : 14'sd1;
 
-  assign y_5 = (-eta13) >>> (64'sd5);
+  assign y_12 = (-eta13) >>> (64'sd5);
 
-  assign result_57 = (14'sd1 <= y_6) ? y_6 : 14'sd1;
+  assign result_77 = (14'sd1 <= y_13) ? y_13 : 14'sd1;
 
-  assign y_6 = eta13 >>> (64'sd5);
+  assign y_13 = eta13 >>> (64'sd5);
 
-  assign eta13 = ($signed({{(14-12) {g[12-1]}},g})) - ($signed({{(14-13) {u[13-1]}},u}));
+  assign eta13 = ($signed({{(14-12) {g_0[12-1]}},g_0})) - ($signed({{(14-13) {u[13-1]}},u}));
 
   assign u = $signed(held[38:26]);
 
-  assign c$s_4 = ((c$g_case_Step + c$app_arg_51) >>> (64'sd8));
+  assign c$s_5 = ((c$g_case_Step + c$app_arg_75) >>> (64'sd8));
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : g_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : g_0_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      g <= 12'sd0;
+      g_0 <= 12'sd0;
     end else begin
-      g <= ($signed(c$s_4[0+:12]));
+      g_0 <= ($signed(c$s_5[0+:12]));
     end
   end
   // register end
 
-  assign c$app_arg_51 = (now_0[22:22] & (c$g_case_Step < 20'sd0)) ? 20'sd128 : 20'sd127;
+  assign c$app_arg_75 = (now_1[22:22] & (c$g_case_Step < 20'sd0)) ? 20'sd128 : 20'sd127;
 
-  assign c$g_case_Step = now_0[22:22] ? p_1 : (p_1 + q);
+  assign c$g_case_Step = now_1[22:22] ? p_1 : (p_1 + q);
 
   assign q = $signed(p_q[19:0]);
 
@@ -2086,147 +5502,147 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       p_q <= {20'sd0,   20'sd0};
     end else begin
-      p_q <= {((result_73 + result_72) + (result_71 + result_70)) + ((result_69 + result_68) + (result_67 + result_66)),
-   ((result_65 + result_64) + (result_63 + result_62)) + ((result_61 + result_60) + (result_59 + result_58))};
+      p_q <= {((result_93 + result_92) + (result_91 + result_90)) + ((result_89 + result_88) + (result_87 + result_86)),
+   ((result_85 + result_84) + (result_83 + result_82)) + ((result_81 + result_80) + (result_79 + result_78))};
     end
   end
   // register end
 
   assign w_1 = ~ w_4;
 
-  assign c$bv_44 = ((w_1));
+  assign c$bv_81 = ((w_1));
 
-  assign c$app_arg_52 = c$bv_44[7];
-
-  assign c$s_5 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
-
-  assign result_58 = (c$app_arg_52 == (1'b1)) ? (($signed({{(20-12) {c$s_5[12-1]}},c$s_5})) <<< (64'sd7)) : 20'sd0;
-
-  assign c$bv_45 = ((w_1));
-
-  assign c$app_arg_53 = c$bv_45[6];
+  assign c$app_arg_76 = c$bv_81[7];
 
   assign c$s_6 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign result_59 = (c$app_arg_53 == (1'b1)) ? (($signed({{(20-12) {c$s_6[12-1]}},c$s_6})) <<< (64'sd6)) : 20'sd0;
+  assign result_78 = (c$app_arg_76 == (1'b1)) ? (($signed({{(20-12) {c$s_6[12-1]}},c$s_6})) <<< (64'sd7)) : 20'sd0;
 
-  assign c$bv_46 = ((w_1));
+  assign c$bv_82 = ((w_1));
 
-  assign c$app_arg_54 = c$bv_46[5];
+  assign c$app_arg_77 = c$bv_82[6];
 
   assign c$s_7 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign result_60 = (c$app_arg_54 == (1'b1)) ? (($signed({{(20-12) {c$s_7[12-1]}},c$s_7})) <<< (64'sd5)) : 20'sd0;
+  assign result_79 = (c$app_arg_77 == (1'b1)) ? (($signed({{(20-12) {c$s_7[12-1]}},c$s_7})) <<< (64'sd6)) : 20'sd0;
 
-  assign c$bv_47 = ((w_1));
+  assign c$bv_83 = ((w_1));
 
-  assign c$app_arg_55 = c$bv_47[4];
+  assign c$app_arg_78 = c$bv_83[5];
 
   assign c$s_8 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign result_61 = (c$app_arg_55 == (1'b1)) ? (($signed({{(20-12) {c$s_8[12-1]}},c$s_8})) <<< (64'sd4)) : 20'sd0;
+  assign result_80 = (c$app_arg_78 == (1'b1)) ? (($signed({{(20-12) {c$s_8[12-1]}},c$s_8})) <<< (64'sd5)) : 20'sd0;
 
-  assign c$bv_48 = ((w_1));
+  assign c$bv_84 = ((w_1));
 
-  assign c$app_arg_56 = c$bv_48[3];
+  assign c$app_arg_79 = c$bv_84[4];
 
   assign c$s_9 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign result_62 = (c$app_arg_56 == (1'b1)) ? (($signed({{(20-12) {c$s_9[12-1]}},c$s_9})) <<< (64'sd3)) : 20'sd0;
+  assign result_81 = (c$app_arg_79 == (1'b1)) ? (($signed({{(20-12) {c$s_9[12-1]}},c$s_9})) <<< (64'sd4)) : 20'sd0;
 
-  assign c$bv_49 = ((w_1));
+  assign c$bv_85 = ((w_1));
 
-  assign c$app_arg_57 = c$bv_49[2];
+  assign c$app_arg_80 = c$bv_85[3];
 
   assign c$s_10 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign result_63 = (c$app_arg_57 == (1'b1)) ? (($signed({{(20-12) {c$s_10[12-1]}},c$s_10})) <<< (64'sd2)) : 20'sd0;
+  assign result_82 = (c$app_arg_80 == (1'b1)) ? (($signed({{(20-12) {c$s_10[12-1]}},c$s_10})) <<< (64'sd3)) : 20'sd0;
 
-  assign c$bv_50 = ((w_1));
+  assign c$bv_86 = ((w_1));
 
-  assign c$app_arg_58 = c$bv_50[1];
+  assign c$app_arg_81 = c$bv_86[2];
 
   assign c$s_11 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign result_64 = (c$app_arg_58 == (1'b1)) ? (($signed({{(20-12) {c$s_11[12-1]}},c$s_11})) <<< (64'sd1)) : 20'sd0;
+  assign result_83 = (c$app_arg_81 == (1'b1)) ? (($signed({{(20-12) {c$s_11[12-1]}},c$s_11})) <<< (64'sd2)) : 20'sd0;
 
-  assign c$bv_51 = ((w_1));
+  assign c$bv_87 = ((w_1));
 
-  assign c$app_arg_59 = c$bv_51[0];
+  assign c$app_arg_82 = c$bv_87[1];
 
   assign c$s_12 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign result_65 = (c$app_arg_59 == (1'b1)) ? (($signed({{(20-12) {c$s_12[12-1]}},c$s_12})) <<< (64'sd0)) : 20'sd0;
+  assign result_84 = (c$app_arg_82 == (1'b1)) ? (($signed({{(20-12) {c$s_12[12-1]}},c$s_12})) <<< (64'sd1)) : 20'sd0;
 
-  assign c$p_q_app_arg = ($unsigned(b_0));
+  assign c$bv_88 = ((w_1));
 
-  assign b_0 = $signed(goals[7:0]);
+  assign c$app_arg_83 = c$bv_88[0];
 
-  assign c$bv_52 = ((c$p_q_case_Step[7:0]));
+  assign c$s_13 = ($signed(({c$p_q_app_arg,(c$p_q_app_arg[6 : 3])})));
 
-  assign c$app_arg_60 = c$bv_52[7];
+  assign result_85 = (c$app_arg_83 == (1'b1)) ? (($signed({{(20-12) {c$s_13[12-1]}},c$s_13})) <<< (64'sd0)) : 20'sd0;
 
-  assign c$s_13 = $signed(c$p_q_case_Step[19:8]);
+  assign c$p_q_app_arg = ($unsigned(b_7));
 
-  assign result_66 = (c$app_arg_60 == (1'b1)) ? (($signed({{(20-12) {c$s_13[12-1]}},c$s_13})) <<< (64'sd7)) : 20'sd0;
+  assign b_7 = $signed(goals[7:0]);
 
-  assign c$bv_53 = ((c$p_q_case_Step[7:0]));
+  assign c$bv_89 = ((c$p_q_case_Step[7:0]));
 
-  assign c$app_arg_61 = c$bv_53[6];
+  assign c$app_arg_84 = c$bv_89[7];
 
   assign c$s_14 = $signed(c$p_q_case_Step[19:8]);
 
-  assign result_67 = (c$app_arg_61 == (1'b1)) ? (($signed({{(20-12) {c$s_14[12-1]}},c$s_14})) <<< (64'sd6)) : 20'sd0;
+  assign result_86 = (c$app_arg_84 == (1'b1)) ? (($signed({{(20-12) {c$s_14[12-1]}},c$s_14})) <<< (64'sd7)) : 20'sd0;
 
-  assign c$bv_54 = ((c$p_q_case_Step[7:0]));
+  assign c$bv_90 = ((c$p_q_case_Step[7:0]));
 
-  assign c$app_arg_62 = c$bv_54[5];
+  assign c$app_arg_85 = c$bv_90[6];
 
   assign c$s_15 = $signed(c$p_q_case_Step[19:8]);
 
-  assign result_68 = (c$app_arg_62 == (1'b1)) ? (($signed({{(20-12) {c$s_15[12-1]}},c$s_15})) <<< (64'sd5)) : 20'sd0;
+  assign result_87 = (c$app_arg_85 == (1'b1)) ? (($signed({{(20-12) {c$s_15[12-1]}},c$s_15})) <<< (64'sd6)) : 20'sd0;
 
-  assign c$bv_55 = ((c$p_q_case_Step[7:0]));
+  assign c$bv_91 = ((c$p_q_case_Step[7:0]));
 
-  assign c$app_arg_63 = c$bv_55[4];
+  assign c$app_arg_86 = c$bv_91[5];
 
   assign c$s_16 = $signed(c$p_q_case_Step[19:8]);
 
-  assign result_69 = (c$app_arg_63 == (1'b1)) ? (($signed({{(20-12) {c$s_16[12-1]}},c$s_16})) <<< (64'sd4)) : 20'sd0;
+  assign result_88 = (c$app_arg_86 == (1'b1)) ? (($signed({{(20-12) {c$s_16[12-1]}},c$s_16})) <<< (64'sd5)) : 20'sd0;
 
-  assign c$bv_56 = ((c$p_q_case_Step[7:0]));
+  assign c$bv_92 = ((c$p_q_case_Step[7:0]));
 
-  assign c$app_arg_64 = c$bv_56[3];
+  assign c$app_arg_87 = c$bv_92[4];
 
   assign c$s_17 = $signed(c$p_q_case_Step[19:8]);
 
-  assign result_70 = (c$app_arg_64 == (1'b1)) ? (($signed({{(20-12) {c$s_17[12-1]}},c$s_17})) <<< (64'sd3)) : 20'sd0;
+  assign result_89 = (c$app_arg_87 == (1'b1)) ? (($signed({{(20-12) {c$s_17[12-1]}},c$s_17})) <<< (64'sd4)) : 20'sd0;
 
-  assign c$bv_57 = ((c$p_q_case_Step[7:0]));
+  assign c$bv_93 = ((c$p_q_case_Step[7:0]));
 
-  assign c$app_arg_65 = c$bv_57[2];
+  assign c$app_arg_88 = c$bv_93[3];
 
   assign c$s_18 = $signed(c$p_q_case_Step[19:8]);
 
-  assign result_71 = (c$app_arg_65 == (1'b1)) ? (($signed({{(20-12) {c$s_18[12-1]}},c$s_18})) <<< (64'sd2)) : 20'sd0;
+  assign result_90 = (c$app_arg_88 == (1'b1)) ? (($signed({{(20-12) {c$s_18[12-1]}},c$s_18})) <<< (64'sd3)) : 20'sd0;
 
-  assign c$bv_58 = ((c$p_q_case_Step[7:0]));
+  assign c$bv_94 = ((c$p_q_case_Step[7:0]));
 
-  assign c$app_arg_66 = c$bv_58[1];
+  assign c$app_arg_89 = c$bv_94[2];
 
   assign c$s_19 = $signed(c$p_q_case_Step[19:8]);
 
-  assign result_72 = (c$app_arg_66 == (1'b1)) ? (($signed({{(20-12) {c$s_19[12-1]}},c$s_19})) <<< (64'sd1)) : 20'sd0;
+  assign result_91 = (c$app_arg_89 == (1'b1)) ? (($signed({{(20-12) {c$s_19[12-1]}},c$s_19})) <<< (64'sd2)) : 20'sd0;
 
-  assign c$bv_59 = ((c$p_q_case_Step[7:0]));
+  assign c$bv_95 = ((c$p_q_case_Step[7:0]));
 
-  assign c$app_arg_67 = c$bv_59[0];
+  assign c$app_arg_90 = c$bv_95[1];
 
   assign c$s_20 = $signed(c$p_q_case_Step[19:8]);
 
-  assign result_73 = (c$app_arg_67 == (1'b1)) ? (($signed({{(20-12) {c$s_20[12-1]}},c$s_20})) <<< (64'sd0)) : 20'sd0;
+  assign result_92 = (c$app_arg_90 == (1'b1)) ? (($signed({{(20-12) {c$s_20[12-1]}},c$s_20})) <<< (64'sd1)) : 20'sd0;
 
-  assign c$p_q_case_Step = now_0[22:22] ? m_n : {$signed(({c$p_q_app_arg_0,(c$p_q_app_arg_0[6 : 3])})),
+  assign c$bv_96 = ((c$p_q_case_Step[7:0]));
+
+  assign c$app_arg_91 = c$bv_96[0];
+
+  assign c$s_21 = $signed(c$p_q_case_Step[19:8]);
+
+  assign result_93 = (c$app_arg_91 == (1'b1)) ? (($signed({{(20-12) {c$s_21[12-1]}},c$s_21})) <<< (64'sd0)) : 20'sd0;
+
+  assign c$p_q_case_Step = now_1[22:22] ? m_n : {$signed(({c$p_q_app_arg_0,(c$p_q_app_arg_0[6 : 3])})),
                                                  w_4};
 
   // register begin
@@ -2234,62 +5650,62 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       m_n <= {12'sd0,   8'd0};
     end else begin
-      m_n <= {result_75,   w_2 - (w_2 >> (64'sd4))};
+      m_n <= {result_95,   w_2 - (w_2 >> (64'sd4))};
     end
   end
   // register end
 
-  assign w_2 = result_74[0+:8];
+  assign w_2 = result_94[0+:8];
 
-  assign result_74 = (16'd255 <= y_7) ? 16'd255 : y_7;
+  assign result_94 = (16'd255 <= y_14) ? 16'd255 : y_14;
 
-  assign y_7 = m >> (64'sd6);
+  assign y_14 = m_1 >> (64'sd6);
 
-  assign result_75 = (p_2 < 16'sd0) ? (-s_0) : s_0;
+  assign result_95 = (p_2 < 16'sd0) ? (-s_10) : s_10;
 
-  assign s_0 = $signed(({1'b0,(((result_76[0+:11])))}));
+  assign s_10 = $signed(({1'b0,(((result_96[0+:11])))}));
 
-  assign result_76 = (16'd2047 <= y_8) ? 16'd2047 : y_8;
+  assign result_96 = (16'd2047 <= y_15) ? 16'd2047 : y_15;
 
-  assign y_8 = m >> (64'sd3);
+  assign y_15 = m_1 >> (64'sd3);
 
-  assign c$s_21 = ((p_2 < 16'sd0) ? -p_2 : p_2);
+  assign c$s_22 = ((p_2 < 16'sd0) ? -p_2 : p_2);
 
-  assign m = (($unsigned(($signed({c$s_21[16-1],c$s_21[0+:(16-1)]})))));
+  assign m_1 = (($unsigned(($signed({c$s_22[16-1],c$s_22[0+:(16-1)]})))));
 
   assign p_2 = $signed(\cell [15:0]);
 
-  assign comes = (here[25:19] == 7'd0) ? {b_4,
+  assign comes = (here[25:19] == 7'd0) ? {b_11,
                                           c$comes_case_alt} : \cell ;
 
-  Core_topEntity_ram_17 Core_topEntity_ram_17_cell
+  Core_topEntity_ram_20 Core_topEntity_ram_20_cell
     ( .result (\cell )
     , .c$cell_bindCsr (c$rgb_seen_first1_showing_bindCsr)
     , .c$cell_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
-    , .eta2 (result_79)
+    , .eta2 (result_99)
     , .eta3 (c$cell_case_alt) );
 
-  assign c$cell_case_alt = g_0[13:13] ? {1'b1,{q_0,
+  assign c$cell_case_alt = g_1[13:13] ? {1'b1,{q_0,
                                                {w_3,
                                                 c$cell_app_arg}}} : {1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign q_0 = a1_2[12:4];
+  assign q_0 = a1_9[12:4];
 
-  assign c$s_22 = (result_77 >>> (64'sd2));
+  assign c$s_23 = (result_97 >>> (64'sd2));
 
-  assign c$cell_app_arg = (c$cell_app_arg_1 | c$cell_app_arg_0) ? c$cell_case_True : ($signed(c$s_22[0+:16]));
+  assign c$cell_app_arg = (c$cell_app_arg_1 | c$cell_app_arg_0) ? c$cell_case_True : ($signed(c$s_23[0+:16]));
 
   assign c$cell_case_True = c$cell_app_arg_1 ? 16'sd16384 : c$cell_case_False;
 
   assign c$cell_case_False = c$cell_app_arg_0 ? -16'sd16384 : 16'sd0;
 
-  assign result_77 = (s_1 < 18'sd0) ? (s_1 + 18'sd3) : s_1;
+  assign result_97 = (s_11 < 18'sd0) ? (s_11 + 18'sd3) : s_11;
 
-  assign s_1 = ($signed({{(18-17) {v[17-1]}},v})) + ($signed({{(18-17) {h[17-1]}},h}));
+  assign s_11 = ($signed({{(18-17) {v_5[17-1]}},v_5})) + ($signed({{(18-17) {h_4[17-1]}},h_4}));
 
-  assign h = $signed(v_h[16:0]);
+  assign h_4 = $signed(v_h[16:0]);
 
-  assign v = $signed(v_h[33:17]);
+  assign v_5 = $signed(v_h[33:17]);
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : v_h_register
@@ -2301,9 +5717,9 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$v_h_app_arg = ((here[13:9] != 5'd19) & (r_1 == 1'b1)) ? ($signed({{(17-16) {r_0[16-1]}},r_0})) : c$v_h_case_False;
+  assign c$v_h_app_arg = ((here[13:9] != 5'd19) & (r_14 == 1'b1)) ? ($signed({{(17-16) {r_13[16-1]}},r_13})) : c$v_h_case_False;
 
-  assign r_0 = $signed(middle[15:0]);
+  assign r_13 = $signed(middle[15:0]);
 
   assign c$v_h_app_arg_0 = ((here[13:9] > 5'd1) & (rl == 1'b1)) ? ($signed({{(17-16) {l[16-1]}},l})) : c$v_h_case_False;
 
@@ -2316,34 +5732,34 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       rl_l <= {1'b0,   16'sd0};
     end else begin
-      rl_l <= {r_1,   c_4};
+      rl_l <= {r_14,   c_10};
     end
   end
   // register end
 
-  assign r_1 = b_2[1:1];
+  assign r_14 = b_9[1:1];
 
-  assign c$v_h_app_arg_1 = ((here[18:14] != 5'd19) & (dc == 1'b1)) ? ($signed({{(17-16) {d_1[16-1]}},d_1})) : c$v_h_case_False;
+  assign c$v_h_app_arg_1 = ((here[18:14] != 5'd19) & (dc == 1'b1)) ? ($signed({{(17-16) {d_10[16-1]}},d_10})) : c$v_h_case_False;
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : d_1_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : d_10_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      d_1 <= 16'sd0;
+      d_10 <= 16'sd0;
     end else begin
-      d_1 <= $signed(comes[15:0]);
+      d_10 <= $signed(comes[15:0]);
     end
   end
   // register end
 
-  assign dc = b_2[0:0];
+  assign dc = b_9[0:0];
 
   assign c$v_h_app_arg_2 = ((here[18:14] > 5'd1) & (du == 1'b1)) ? ($signed({{(17-16) {u_0[16-1]}},u_0})) : c$v_h_case_False;
 
   assign u_0 = $signed(du_u[15:0]);
 
-  assign c$v_h_case_False = $signed({{(17-16) {c_4[16-1]}},c_4});
+  assign c$v_h_case_False = $signed({{(17-16) {c_10[16-1]}},c_10});
 
-  assign c_4 = $signed(centre[15:0]);
+  assign c_10 = $signed(centre[15:0]);
 
   assign du = du_u[16:16];
 
@@ -2352,61 +5768,61 @@ module Core_topEntity_theScreen
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       du_u <= {1'b0,   16'sd0};
     end else begin
-      du_u <= result_78;
+      du_u <= result_98;
     end
   end
   // register end
 
-  assign c$i_613 = wr_din[21:17];
+  assign c$i_1514 = wr_din[21:17];
 
   // asyncRam begin
   reg [16:0] RAM [0:32-1];
   always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : Core_topEntity_theScreen_Ram
     if (c$du_u_app_arg  ) begin
-      RAM[($unsigned({{(64-5) {1'b0}},c$i_613}))] <= wr_din[16:0];
+      RAM[($unsigned({{(64-5) {1'b0}},c$i_1514}))] <= wr_din[16:0];
     end
   end
 
-  assign result_78 = RAM[c$middle_app_arg_0];
+  assign result_98 = RAM[c$middle_app_arg_0];
   // asyncRam end
 
-  assign wr_din = c$eta5_case_Pass[22:22] ? a1_1 : {{5 {1'bx}},
+  assign wr_din = c$eta5_case_Pass[22:22] ? a1_8 : {{5 {1'bx}},
                                                     {{1 {1'bx}},   {16 {1'bx}}}};
 
-  assign a1_1 = c$eta5_case_Pass[21:0];
+  assign a1_8 = c$eta5_case_Pass[21:0];
 
   assign c$du_u_app_arg = c$eta5_case_Pass[22:22] ? 1'b1 : 1'b0;
 
   assign c$eta5_case_Pass = here[26:26] ? {1'b1,{here[13:9],
-                                                 {d_2,
-                                                  c_5}}} : {1'b0,22'bxxxxxxxxxxxxxxxxxxxxxx};
+                                                 {d_11,
+                                                  c_11}}} : {1'b0,22'bxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign c_5 = $signed(middle[15:0]);
+  assign c_11 = $signed(middle[15:0]);
 
-  assign d_2 = middle[16:16];
+  assign d_11 = middle[16:16];
 
-  assign c$cell_app_arg_0 = b_1 == 2'd2;
+  assign c$cell_app_arg_0 = b_8 == 2'd2;
 
-  assign c$cell_app_arg_1 = b_1 == 2'd1;
+  assign c$cell_app_arg_1 = b_8 == 2'd1;
 
-  assign b_1 = w_3[3:2];
+  assign b_8 = w_3[3:2];
 
-  assign w_3 = a1_2[3:0];
+  assign w_3 = a1_9[3:0];
 
-  assign a1_2 = g_0[12:0];
+  assign a1_9 = g_1[12:0];
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : g_0_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : g_1_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      g_0 <= {1'b0,13'bxxxxxxxxxxxxx};
+      g_1 <= {1'b0,13'bxxxxxxxxxxxxx};
     end else begin
-      g_0 <= c$g_case_alt;
+      g_1 <= c$g_case_alt;
     end
   end
   // register end
 
   assign c$g_case_alt = (here[26:26] & ((here[18:14] != 5'd0) & c$g_case_Pass)) ? {1'b1,{out,
-                                                                                         b_2}} : {1'b0,13'bxxxxxxxxxxxxx};
+                                                                                         b_9}} : {1'b0,13'bxxxxxxxxxxxxx};
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : out_register
@@ -2422,7 +5838,7 @@ module Core_topEntity_theScreen
 
   assign c$out_case_Pass = c$g_case_Pass ? (out + 9'd1) : out;
 
-  assign b_2 = centre[19:16];
+  assign b_9 = centre[19:16];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : centre_register
@@ -2434,46 +5850,46 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$i_634 = wr_din_0[24:20];
+  assign c$i_1535 = wr_din_0[24:20];
 
   // asyncRam begin
   reg [19:0] RAM_0 [0:32-1];
   always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : Core_topEntity_theScreen_Ram_0
     if (c$middle_app_arg  ) begin
-      RAM_0[($unsigned({{(64-5) {1'b0}},c$i_634}))] <= wr_din_0[19:0];
+      RAM_0[($unsigned({{(64-5) {1'b0}},c$i_1535}))] <= wr_din_0[19:0];
     end
   end
 
   assign middle = RAM_0[c$middle_app_arg_0];
   // asyncRam end
 
-  assign wr_din_0 = c$eta2_case_Pass[25:25] ? a1_3 : {{5 {1'bx}},
-                                                      {{{2 {1'bx}},   {{1 {1'bx}},   {1 {1'bx}}}},
-                                                       {16 {1'bx}}}};
+  assign wr_din_0 = c$eta2_case_Pass[25:25] ? a1_10 : {{5 {1'bx}},
+                                                       {{{2 {1'bx}},   {{1 {1'bx}},   {1 {1'bx}}}},
+                                                        {16 {1'bx}}}};
 
-  assign a1_3 = c$eta2_case_Pass[24:0];
+  assign a1_10 = c$eta2_case_Pass[24:0];
 
   assign c$middle_app_arg = c$eta2_case_Pass[25:25] ? 1'b1 : 1'b0;
 
   assign c$eta2_case_Pass = here[26:26] ? {1'b1,{here[13:9],
                                                  comes}} : {1'b0,25'bxxxxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign c$i_635 = here[13:9];
+  assign c$i_1536 = here[13:9];
 
-  assign c$middle_app_arg_0 = $unsigned({{(64-5) {1'b0}},c$i_635});
+  assign c$middle_app_arg_0 = $unsigned({{(64-5) {1'b0}},c$i_1536});
 
   assign c$g_case_Pass = here[13:9] != 5'd0;
 
-  assign result_79 = b_3 ? now[8:0] : now_0[21:13];
+  assign result_99 = b_10 ? now_0[8:0] : now_1[21:13];
 
-  assign b_3 = now[26:26];
+  assign b_10 = now_0[26:26];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : here_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       here <= {1'b0,   7'd0,   5'd0,   5'd0,   9'd0};
     end else begin
-      here <= now;
+      here <= now_0;
     end
   end
   // register end
@@ -2482,42 +5898,43 @@ module Core_topEntity_theScreen
 
   assign c$comes_case_False = (x1_0 == 2'd2) ? -16'sd16384 : 16'sd0;
 
-  assign x1_0 = b_4[3:2];
+  assign x1_0 = b_11[3:2];
 
-  assign b_fun_arg = now[8:0];
+  assign b_fun_arg_0 = now_0[8:0];
 
-  Core_topEntity_ram_16 Core_topEntity_ram_16_b_4
-    ( .result (b_4)
+  Core_topEntity_ram_19 Core_topEntity_ram_19_b_11
+    ( .result (b_11)
     , .c$b_bindCsr (c$rgb_seen_first1_showing_bindCsr)
     , .c$b_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
-    , .eta2 (b_fun_arg)
-    , .eta3 (c$app_arg_73) );
+    , .eta2 (b_fun_arg_0)
+    , .eta3 (c$app_arg_97) );
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : now_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : now_0_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      now <= {1'b0,   7'd0,   5'd0,   5'd0,   9'd0};
+      now_0 <= {1'b0,   7'd0,   5'd0,   5'd0,   9'd0};
     end else begin
-      now <= result_80;
+      now_0 <= result_100;
     end
   end
   // register end
 
-  assign result_80 = b_5 ? {1'b1,   7'd0,   5'd0,
-                            5'd0,   9'd0} : c$now_case_False;
+  assign result_100 = b_12 ? {1'b1,   7'd0,
+                              5'd0,   5'd0,   9'd0} : c$now_case_False;
 
-  assign c$now_case_False = (~ now[26:26]) ? now : c$now_case_Pass;
+  assign c$now_case_False = (~ now_0[26:26]) ? now_0 : c$now_case_Pass;
 
-  assign c$now_case_Pass = (now[13:9] != 5'd19) ? {now[26:26],
-                                                   now[25:19],   now[18:14],   now[13:9] + 5'd1,
-                                                   now[8:0] + 9'd1} : c$now_case_False_0;
+  assign c$now_case_Pass = (now_0[13:9] != 5'd19) ? {now_0[26:26],
+                                                     now_0[25:19],   now_0[18:14],
+                                                     now_0[13:9] + 5'd1,
+                                                     now_0[8:0] + 9'd1} : c$now_case_False_0;
 
-  assign c$now_case_False_0 = (now[18:14] != 5'd19) ? {now[26:26],
-                                                       now[25:19],   now[18:14] + 5'd1,   5'd0,
-                                                       now[8:0]} : {now[25:19] != 7'd80,
-                                                                    now[25:19] + 7'd1,   5'd0,   5'd0,   9'd0};
+  assign c$now_case_False_0 = (now_0[18:14] != 5'd19) ? {now_0[26:26],
+                                                         now_0[25:19],   now_0[18:14] + 5'd1,   5'd0,
+                                                         now_0[8:0]} : {now_0[25:19] != 7'd80,
+                                                                        now_0[25:19] + 7'd1,   5'd0,   5'd0,   9'd0};
 
-  assign b_5 = (c$arg & ((now_1[51:42] == 10'd0) & (now_1[41:32] == 10'd1))) & whole;
+  assign b_12 = (c$arg & ((now_2[51:42] == 10'd0) & (now_2[41:32] == 10'd1))) & whole;
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : whole_register
@@ -2529,31 +5946,31 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$whole_app_arg = c$app_arg_73[13:13] ? (x1_1 == 9'd360) : 1'b0;
+  assign c$whole_app_arg = c$app_arg_97[13:13] ? (x1_1 == 9'd360) : 1'b0;
 
-  assign x1_1 = x_1[12:4];
+  assign x1_1 = x_7[12:4];
 
-  assign x_1 = c$app_arg_73[12:0];
+  assign x_7 = c$app_arg_97[12:0];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : w_4_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       w_4 <= 8'd0;
     end else begin
-      w_4 <= result_81;
+      w_4 <= result_101;
     end
   end
   // register end
 
-  assign result_81 = (c$w_app_arg_1 == (1'b1)) ? (~ s_2) : s_2;
+  assign result_101 = (c$w_app_arg_1 == (1'b1)) ? (~ s_12) : s_12;
 
-  assign s_2 = 8'd128 + ({{(8-7) {1'b0}},c$s_app_arg});
+  assign s_12 = 8'd128 + ({{(8-7) {1'b0}},c$s_app_arg_1});
 
   // asyncRom begin
-  wire [6:0] ROM_1 [0:64-1];
+  wire [6:0] ROM_7 [0:64-1];
 
-  wire [447:0] romflat_1;
-  assign romflat_1 = {7'd2,   7'd5,   7'd8,   7'd11,   7'd14,   7'd17,   7'd20,   7'd23,   7'd26,
+  wire [447:0] romflat_4;
+  assign romflat_4 = {7'd2,   7'd5,   7'd8,   7'd11,   7'd14,   7'd17,   7'd20,   7'd23,   7'd26,
    7'd29,   7'd32,   7'd35,   7'd38,   7'd41,   7'd44,   7'd47,   7'd50,   7'd53,
    7'd56,   7'd58,   7'd61,   7'd64,   7'd67,   7'd69,   7'd72,   7'd74,   7'd77,
    7'd79,   7'd82,   7'd84,   7'd86,   7'd89,   7'd91,   7'd93,   7'd95,   7'd97,
@@ -2561,23 +5978,23 @@ module Core_topEntity_theScreen
    7'd113,   7'd114,   7'd115,   7'd117,   7'd118,   7'd119,   7'd120,   7'd121,
    7'd122,   7'd123,   7'd124,   7'd124,   7'd125,   7'd125,   7'd126,   7'd126,
    7'd127,   7'd127,   7'd127,   7'd127};
-  genvar i_14;
+  genvar i_76;
   generate
-  for (i_14=0; i_14 < 64; i_14=i_14+1) begin : mk_array_2
-    assign ROM_1[(64-1)-i_14] = romflat_1[i_14*7+:7];
+  for (i_76=0; i_76 < 64; i_76=i_76+1) begin : mk_array_7
+    assign ROM_7[(64-1)-i_76] = romflat_4[i_76*7+:7];
   end
   endgenerate
 
-  assign c$s_app_arg = ROM_1[c$s_app_arg_0];
+  assign c$s_app_arg_1 = ROM_7[c$s_app_arg_2];
   // asyncRom end
 
-  assign c$i_743 = (~ c$s_app_arg_1);
+  assign c$i_1644 = (~ c$s_app_arg_3);
 
-  assign c$s_app_arg_0 = (c$s_app_arg_2 == (1'b1)) ? ($unsigned({{(64-6) {1'b0}},c$i_743})) : ($unsigned({{(64-6) {1'b0}},c$s_app_arg_1}));
+  assign c$s_app_arg_2 = (c$s_app_arg_4 == (1'b1)) ? ($unsigned({{(64-6) {1'b0}},c$i_1644})) : ($unsigned({{(64-6) {1'b0}},c$s_app_arg_3}));
 
-  assign c$s_app_arg_1 = beat[0+:6];
+  assign c$s_app_arg_3 = beat[0+:6];
 
-  assign c$s_app_arg_2 = c$w_app_arg_2[6];
+  assign c$s_app_arg_4 = c$w_app_arg_2[6];
 
   assign c$w_app_arg_1 = c$w_app_arg_2[7];
 
@@ -2597,9 +6014,9 @@ module Core_topEntity_theScreen
 
   assign c$beat_case_False = frame ? (beat + 8'd1) : beat;
 
-  assign c$p_q_app_arg_0 = ($unsigned(a_2));
+  assign c$p_q_app_arg_0 = ($unsigned(a_7));
 
-  assign a_2 = $signed(goals[15:8]);
+  assign a_7 = $signed(goals[15:8]);
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : goals_register
@@ -2611,67 +6028,67 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$goals_case_Step = now_0[22:22] ? {8'sd0,
+  assign c$goals_case_Step = now_1[22:22] ? {8'sd0,
                                              8'sd0} : c$goals_case_False;
 
-  assign c$goals_case_False = t ? n : {a_3,
-                                       b_6};
+  assign c$goals_case_False = t_4 ? n_3 : {a_8,
+                                           b_13};
 
-  assign c$bv_60 = (c$t_app_arg_0 + c$t_app_arg);
+  assign c$bv_97 = (c$t_app_arg_0 + c$t_app_arg);
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : t_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : t_4_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      t <= 1'b0;
+      t_4 <= 1'b0;
     end else begin
-      t <= ((age < 7'd64) & ((({{(14-10) {1'b0}},(c$t_app_arg_0 + c$t_app_arg)}) * 14'd3) <= reach));
+      t_4 <= ((age < 7'd64) & ((({{(14-10) {1'b0}},(c$t_app_arg_0 + c$t_app_arg)}) * 14'd3) <= reach));
     end
   end
   // register end
 
   // asyncRom begin
-  wire [9:0] ROM_2 [0:32-1];
+  wire [9:0] ROM_8 [0:32-1];
 
-  wire [319:0] romflat_2;
-  assign romflat_2 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
+  wire [319:0] romflat_5;
+  assign romflat_5 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
    10'd64,   10'd81,   10'd100,   10'd121,   10'd144,   10'd169,   10'd196,
    10'd225,   10'd256,   10'd289,   10'd324,   10'd361,   10'd400,   10'd441,
    10'd484,   10'd529,   10'd576,   10'd625,   10'd676,   10'd729,   10'd784,
    10'd841,   10'd900,   10'd961};
-  genvar i_15;
+  genvar i_77;
   generate
-  for (i_15=0; i_15 < 32; i_15=i_15+1) begin : mk_array_3
-    assign ROM_2[(32-1)-i_15] = romflat_2[i_15*10+:10];
+  for (i_77=0; i_77 < 32; i_77=i_77+1) begin : mk_array_8
+    assign ROM_8[(32-1)-i_77] = romflat_5[i_77*10+:10];
   end
   endgenerate
 
-  assign c$t_app_arg = ROM_2[($unsigned({{(64-5) {1'b0}},c$t_case_Step}))];
+  assign c$t_app_arg = ROM_8[($unsigned({{(64-5) {1'b0}},c$t_case_Step}))];
   // asyncRom end
 
-  assign c$t_case_Step = (now_0[7:3] > c_6) ? (now_0[7:3] - c_6) : (c_6 - now_0[7:3]);
+  assign c$t_case_Step = (now_1[7:3] > c_12) ? (now_1[7:3] - c_12) : (c_12 - now_1[7:3]);
 
-  assign c_6 = l_c[4:0];
+  assign c_12 = l_c[4:0];
 
   // asyncRom begin
-  wire [9:0] ROM_3 [0:32-1];
+  wire [9:0] ROM_9 [0:32-1];
 
-  wire [319:0] romflat_3;
-  assign romflat_3 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
+  wire [319:0] romflat_6;
+  assign romflat_6 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
    10'd64,   10'd81,   10'd100,   10'd121,   10'd144,   10'd169,   10'd196,
    10'd225,   10'd256,   10'd289,   10'd324,   10'd361,   10'd400,   10'd441,
    10'd484,   10'd529,   10'd576,   10'd625,   10'd676,   10'd729,   10'd784,
    10'd841,   10'd900,   10'd961};
-  genvar i_16;
+  genvar i_78;
   generate
-  for (i_16=0; i_16 < 32; i_16=i_16+1) begin : mk_array_4
-    assign ROM_3[(32-1)-i_16] = romflat_3[i_16*10+:10];
+  for (i_78=0; i_78 < 32; i_78=i_78+1) begin : mk_array_9
+    assign ROM_9[(32-1)-i_78] = romflat_6[i_78*10+:10];
   end
   endgenerate
 
-  assign c$t_app_arg_0 = ROM_3[($unsigned({{(64-5) {1'b0}},c$t_case_Step_0}))];
+  assign c$t_app_arg_0 = ROM_9[($unsigned({{(64-5) {1'b0}},c$t_case_Step_0}))];
   // asyncRom end
 
-  assign c$t_case_Step_0 = (now_0[12:8] > l_0) ? (now_0[12:8] - l_0) : (l_0 - now_0[12:8]);
+  assign c$t_case_Step_0 = (now_1[12:8] > l_0) ? (now_1[12:8] - l_0) : (l_0 - now_1[12:8]);
 
   assign l_0 = l_c[9:5];
 
@@ -2685,17 +6102,17 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$arg_heard = c$arg_1[12:2];
+  assign c$arg_heard = c$arg_1[67:57];
 
   assign c$l_c_app_arg = c$arg_heard[10:10] ? c$l_c_case_alt : {5'd9,
                                                                 5'd9};
 
   assign c$l_c_case_alt = (l_1 > 5'd18) ? {5'd9,
-                                           5'd9} : x_2;
+                                           5'd9} : x_8;
 
-  assign l_1 = x_2[9:5];
+  assign l_1 = x_8[9:5];
 
-  assign x_2 = c$arg_1[11:2];
+  assign x_8 = c$arg_1[66:57];
 
   assign age = age1_reach1[20:14];
 
@@ -2718,126 +6135,126 @@ module Core_topEntity_theScreen
 
   assign reach = age1_reach1[13:0];
 
-  assign b_6 = $signed(held[7:0]);
+  assign b_13 = $signed(held[7:0]);
 
-  assign a_3 = $signed(held[15:8]);
+  assign a_8 = $signed(held[15:8]);
 
-  assign n_fun_arg = (({(c$app_arg_69),((b1_0))}));
+  assign n_fun_arg = (({(c$app_arg_93),((b1_6))}));
 
-  Core_topEntity_ram_9 Core_topEntity_ram_9_n
-    ( .result (n)
+  Core_topEntity_ram_16 Core_topEntity_ram_16_n_3
+    ( .result (n_3)
     , .c$n_bindCsr (c$rgb_seen_first1_showing_bindCsr)
     , .c$n_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
     , .eta2 (n_fun_arg)
-    , .eta3 (c$n_app_arg) );
+    , .eta3 (c$n_app_arg_0) );
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$n_app_arg_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$n_app_arg_0_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      c$n_app_arg <= {1'b0,26'bxxxxxxxxxxxxxxxxxxxxxxxxxx};
+      c$n_app_arg_0 <= {1'b0,26'bxxxxxxxxxxxxxxxxxxxxxxxxxx};
     end else begin
-      c$n_app_arg <= c$n_app_arg_0;
+      c$n_app_arg_0 <= c$n_app_arg_1;
     end
   end
   // register end
 
-  assign c$arg_lands = c$arg_1[38:13];
+  assign c$arg_lands = c$arg_1[93:68];
 
-  assign c$n_app_arg_0 = c$arg_lands[25:25] ? {1'b1,{(({(c$app_arg_68),((p_3))})),
+  assign c$n_app_arg_1 = c$arg_lands[25:25] ? {1'b1,{(({(c$app_arg_92),((p_3))})),
                                                      l_2}} : {1'b0,26'bxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign l_2 = a1_4[15:0];
+  assign l_2 = a1_11[15:0];
 
-  assign c$app_arg_68 = half ? 1'b1 : 1'b0;
+  assign c$app_arg_92 = half ? 1'b1 : 1'b0;
 
-  assign p_3 = a1_4[24:16];
+  assign p_3 = a1_11[24:16];
 
-  assign a1_4 = c$arg_1[37:13];
+  assign a1_11 = c$arg_1[92:68];
 
-  assign x_3 = {~ half,   now_0[21:13]};
+  assign x_9 = {~ half,   now_1[21:13]};
 
-  assign a1_5 = x_3[9:9];
+  assign a1_12 = x_9[9:9];
 
-  assign b1_0 = x_3[8:0];
+  assign b1_6 = x_9[8:0];
 
-  assign c$app_arg_69 = a1_5 ? 1'b1 : 1'b0;
+  assign c$app_arg_93 = a1_12 ? 1'b1 : 1'b0;
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : half_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       half <= 1'b0;
     end else begin
-      half <= result_82;
+      half <= result_102;
     end
   end
   // register end
 
-  assign result_selection_res = (\a#_0  == \b#_0 ) ? 64'sd1 : 64'sd0;
+  assign result_selection_res_0 = (\a#_1  == \b#_1 ) ? 64'sd1 : 64'sd0;
 
   always @(*) begin
-    case(result_selection_res)
-      64'sd1 : result_82 = 1'b0;
-      default : result_82 = 1'b1;
+    case(result_selection_res_0)
+      64'sd1 : result_102 = 1'b0;
+      default : result_102 = 1'b1;
     endcase
   end
 
-  assign \b#_0  = $unsigned({{63 {1'b0}},
+  assign \b#_1  = $unsigned({{63 {1'b0}},
                              comes_0});
 
-  assign c$arg_heard_0 = c$arg_1[12:2];
+  assign c$arg_heard_0 = c$arg_1[67:57];
 
   assign comes_0 = c$arg_heard_0[10:10] ? 1'b1 : 1'b0;
 
-  assign \a#_0  = $unsigned({{63 {1'b0}},
+  assign \a#_1  = $unsigned({{63 {1'b0}},
                              half});
 
-  assign c$y_app_arg = $signed({{(14-10) {v_0[10-1]}},v_0});
+  assign c$y_app_arg = $signed({{(14-10) {v_6[10-1]}},v_6});
 
-  assign v_0 = $signed(held[25:16]);
+  assign v_6 = $signed(held[25:16]);
 
-  assign c$held_case_Step = now_0[2:0] == 3'd7;
+  assign c$held_case_Step = now_1[2:0] == 3'd7;
 
-  assign result_83 = b_7 ? t_0 : f1;
+  assign result_103 = b_14 ? t_5 : f1;
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : f1_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       f1 <= 10'd0;
     end else begin
-      f1 <= ((({(c$app_arg_70),((b1_1))})));
+      f1 <= ((({(c$app_arg_94),((b1_7))})));
     end
   end
   // register end
 
-  assign x_4 = {f_3,
-                (((r_2 << (64'sd4)) + (r_2 << (64'sd1))) + r_2) + ({{(9-5) {1'b0}},c_7})};
+  assign x_10 = {f_4,
+                 (((r_15 << (64'sd4)) + (r_15 << (64'sd1))) + r_15) + ({{(9-5) {1'b0}},c_13})};
 
-  assign a1_6 = x_4[9:9];
+  assign a1_13 = x_10[9:9];
 
-  assign b1_1 = x_4[8:0];
+  assign b1_7 = x_10[8:0];
 
-  assign c$app_arg_70 = a1_6 ? 1'b1 : 1'b0;
+  assign c$app_arg_94 = a1_13 ? 1'b1 : 1'b0;
 
-  assign c$bv_61 = ((result_84));
+  assign c$bv_98 = ((result_104));
 
-  assign r_2 = {{(9-7) {1'b0}},((result_84))};
+  assign r_15 = {{(9-7) {1'b0}},((result_104))};
 
-  assign result_84 = (7'sd18 <= y_9) ? 7'b0010010 : c$r_case_False;
+  assign result_104 = (7'sd18 <= y_16) ? 7'b0010010 : c$r_case_False;
 
-  assign c$r_case_False = (7'sd0 <= y_9) ? ($unsigned(y_9)) : 7'b0000000;
+  assign c$r_case_False = (7'sd0 <= y_16) ? ($unsigned(y_16)) : 7'b0000000;
 
-  assign c$s_23 = ($signed((({(2'b00),((l_3))}))));
+  assign c$s_24 = ($signed((({(2'b00),((l_3))}))));
 
-  assign y_9 = (($signed({c$s_23[7-1],c$s_23[0+:(7-1)]})) + ($signed((({(5'b00000),((j_1))}))))) - c$y_case_alt;
+  assign y_16 = (($signed({c$s_24[7-1],c$s_24[0+:(7-1)]})) + ($signed((({(5'b00000),((j_1))}))))) - c$y_case_alt;
 
   assign c$y_case_alt = x1_2 ? 7'sd1 : 7'sd2;
 
   assign x1_2 = c$y_case_scrut[6:6];
 
-  assign c$y_case_scrut = (i_1 >= 6'd19) ? {1'b1,
-                                            i_1 - 6'd19} : {1'b0,   i_1 + 6'd19};
+  assign c$y_case_scrut = (i_4 >= 6'd19) ? {1'b1,
+                                            i_4 - 6'd19} : {1'b0,   i_4 + 6'd19};
 
-  assign i_1 = below[5:0];
+  assign i_4 = below[5:0];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : walk_register
@@ -2852,26 +6269,26 @@ module Core_topEntity_theScreen
   assign c$walk_case_alt = prepares ? {1'b1,
                                        5'd0,   1'b0,   2'd0} : c$walk_case_False;
 
-  assign c$walk_case_False = (~ r_3) ? walk : c$walk_case_False_0;
+  assign c$walk_case_False = (~ r_16) ? walk : c$walk_case_False_0;
 
   assign c$walk_case_False_0 = (j_1 != 2'd3) ? {1'b1,
-                                                c_7,   f_3,
+                                                c_13,   f_4,
                                                 j_1 + 2'd1} : c$walk_case_False_1;
 
-  assign c$walk_case_False_1 = (~ f_3) ? {1'b1,
-                                          c_7,   1'b1,   2'd0} : c$walk_case_False_2;
+  assign c$walk_case_False_1 = (~ f_4) ? {1'b1,
+                                          c_13,   1'b1,   2'd0} : c$walk_case_False_2;
 
-  assign c$walk_case_False_2 = (c_7 == 5'd18) ? {1'b0,
-                                                 5'd0,   1'b0,   2'd0} : {1'b1,   c_7 + 5'd1,
-                                                                          1'b0,   2'd0};
+  assign c$walk_case_False_2 = (c_13 == 5'd18) ? {1'b0,
+                                                  5'd0,   1'b0,   2'd0} : {1'b1,   c_13 + 5'd1,
+                                                                           1'b0,   2'd0};
 
-  assign c_7 = walk[7:3];
+  assign c_13 = walk[7:3];
 
-  assign f_3 = walk[2:2];
+  assign f_4 = walk[2:2];
 
   assign j_1 = walk[1:0];
 
-  assign r_3 = walk[8:8];
+  assign r_16 = walk[8:8];
 
   assign l_3 = below[10:6];
 
@@ -2885,38 +6302,38 @@ module Core_topEntity_theScreen
   end
   // register end
 
-  assign c$below_app_arg = (now_1[41:32] == 10'd735) ? {5'd0,
+  assign c$below_app_arg = (now_2[41:32] == 10'd735) ? {5'd0,
                                                         6'd1} : c$case_alt_0;
 
-  assign c$case_alt_0 = ((c_8 == 5'd18) & c$app_arg_71) ? below : c$case_False_4;
+  assign c$case_alt_0 = ((c_14 == 5'd18) & c$app_arg_95) ? below : c$case_False_14;
 
-  assign c$case_False_4 = c$app_arg_71 ? {c_8 + 5'd1,
-                                          6'd0} : {c_8,   i_2 + 6'd1};
+  assign c$case_False_14 = c$app_arg_95 ? {c_14 + 5'd1,
+                                           6'd0} : {c_14,   i_5 + 6'd1};
 
-  assign c$app_arg_71 = i_2 == 6'd37;
+  assign c$app_arg_95 = i_5 == 6'd37;
 
-  assign i_2 = below[5:0];
+  assign i_5 = below[5:0];
 
-  assign c_8 = below[10:6];
+  assign c_14 = below[10:6];
 
-  assign prepares = c$arg & ((now_1[51:42] == 10'd0) & ((now_1[41:32] == 10'd735) | (now_1[41:32] < 10'd719)));
+  assign prepares = c$arg & ((now_2[51:42] == 10'd0) & ((now_2[41:32] == 10'd735) | (now_2[41:32] < 10'd719)));
 
-  assign t_0 = (({(c$app_arg_72),((b1_2))}));
+  assign t_5 = (({(c$app_arg_96),((b1_8))}));
 
-  assign a1_7 = now_0[22:22];
+  assign a1_14 = now_1[22:22];
 
-  assign b1_2 = now_0[21:13];
+  assign b1_8 = now_1[21:13];
 
-  assign c$app_arg_72 = a1_7 ? 1'b1 : 1'b0;
+  assign c$app_arg_96 = a1_14 ? 1'b1 : 1'b0;
 
-  assign b_7 = now_0[23:23];
+  assign b_14 = now_1[23:23];
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : now_0_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : now_1_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      now_0 <= {1'b0,   1'b0,   9'd0,   5'd0,   5'd0,   3'd0};
+      now_1 <= {1'b0,   1'b0,   9'd0,   5'd0,   5'd0,   3'd0};
     end else begin
-      now_0 <= c$now_app_arg;
+      now_1 <= c$now_app_arg;
     end
   end
   // register end
@@ -2925,399 +6342,1882 @@ module Core_topEntity_theScreen
                                   9'd0,   5'd0,   5'd0,
                                   3'd0} : c$now_case_False_1;
 
-  assign frame = c$arg & ((now_1[51:42] == 10'd0) & (now_1[41:32] == 10'd720));
+  assign frame = c$arg & ((now_2[51:42] == 10'd0) & (now_2[41:32] == 10'd720));
 
-  assign c$now_case_False_1 = (~ now_0[23:23]) ? now_0 : c$now_case_Step;
+  assign c$now_case_False_1 = (~ now_1[23:23]) ? now_1 : c$now_case_Step;
 
-  assign c$now_case_Step = (now_0[2:0] != 3'd7) ? {now_0[23:23],
-                                                   now_0[22:22],   now_0[21:13],   now_0[12:8],
-                                                   now_0[7:3],
-                                                   now_0[2:0] + 3'd1} : c$now_case_False_2;
+  assign c$now_case_Step = (now_1[2:0] != 3'd7) ? {now_1[23:23],
+                                                   now_1[22:22],   now_1[21:13],   now_1[12:8],
+                                                   now_1[7:3],
+                                                   now_1[2:0] + 3'd1} : c$now_case_False_2;
 
-  assign c$now_case_False_2 = (now_0[21:13] != 9'd360) ? {now_0[23:23],
-                                                          now_0[22:22],   now_0[21:13] + 9'd1,
+  assign c$now_case_False_2 = (now_1[21:13] != 9'd360) ? {now_1[23:23],
+                                                          now_1[22:22],   now_1[21:13] + 9'd1,
                                                           c$now_line,   c$now_column,
                                                           3'd0} : c$now_case_False_3;
 
-  assign c$now_column = c$now_case_scrut ? 5'd0 : (now_0[7:3] + 5'd1);
+  assign c$now_column = c$now_case_scrut ? 5'd0 : (now_1[7:3] + 5'd1);
 
-  assign c$now_line = c$now_case_scrut ? (now_0[12:8] + 5'd1) : now_0[12:8];
+  assign c$now_line = c$now_case_scrut ? (now_1[12:8] + 5'd1) : now_1[12:8];
 
-  assign c$now_case_scrut = now_0[7:3] == 5'd18;
+  assign c$now_case_scrut = now_1[7:3] == 5'd18;
 
-  assign c$now_case_False_3 = now_0[22:22] ? {1'b0,
-                                              1'b1,   now_0[21:13],   now_0[12:8],
-                                              now_0[7:3],   now_0[2:0]} : {1'b1,   1'b1,
+  assign c$now_case_False_3 = now_1[22:22] ? {1'b0,
+                                              1'b1,   now_1[21:13],   now_1[12:8],
+                                              now_1[7:3],   now_1[2:0]} : {1'b1,   1'b1,
                                                                            9'd0,   5'd0,   5'd0,   3'd0};
 
-  assign c$app_arg_73 = told[30:30] ? c$case_alt_1 : {1'b0,13'bxxxxxxxxxxxxx};
+  assign c$app_arg_97 = told[30:30] ? c$case_alt_1 : {1'b0,13'bxxxxxxxxxxxxx};
 
-  assign c$case_alt_1 = ((c_9 == 5'd0) | (c_9 == 5'd20)) ? {1'b0,13'bxxxxxxxxxxxxx} : {1'b1,{((c$x1_app_arg_0 * 9'd19) + c$x1_app_arg) - 9'd1,
-                                                                                             {c$app_arg_74,
-                                                                                              {(c$case_Place_0),
-                                                                                               (c$case_Place)}}}};
+  assign c$case_alt_1 = ((c_15 == 5'd0) | (c_15 == 5'd20)) ? {1'b0,13'bxxxxxxxxxxxxx} : {1'b1,{((c$x1_app_arg_1 * 9'd19) + c$x1_app_arg_0) - 9'd1,
+                                                                                               {c$app_arg_98,
+                                                                                                {(c$case_Place_0),
+                                                                                                 (c$case_Place)}}}};
 
-  assign c$case_Place = v_2[0:0] ? 1'b1 : 1'b0;
+  assign c$case_Place = v_7[0:0] ? 1'b1 : 1'b0;
 
-  assign c$case_Place_0 = v_2[2:2] ? 1'b1 : 1'b0;
+  assign c$case_Place_0 = v_7[2:2] ? 1'b1 : 1'b0;
 
-  assign c$app_arg_74 = ((v_2[15:14] == 2'd0) & (v_2[17:16] != 2'd3)) ? v_2[17:16] : 2'd0;
+  assign c$app_arg_98 = ((v_7[15:14] == 2'd0) & (v_7[17:16] != 2'd3)) ? v_7[17:16] : 2'd0;
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$app_arg_75_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$app_arg_99_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      c$app_arg_75 <= {{2'd0,   1'b0},   {2'b00,8'bxxxxxxxx}};
+      c$app_arg_99 <= {{2'd0,   1'b0},   {2'b00,8'bxxxxxxxx}};
     end else begin
-      c$app_arg_75 <= result_85;
+      c$app_arg_99 <= result_105;
     end
   end
   // register end
 
-  assign result_85 = c$tone_isWall ? c$case_Three : c$case_Three_0;
+  assign result_105 = s_13[8:8] ? {{2'd0,
+                                    1'b0},   {2'b01,x1_3}} : t_6;
 
-  assign c$case_Three = c$tone_t[0:0] ? {{2'd2,
-                                          1'b1},   {2'b00,8'bxxxxxxxx}} : {{2'd0,
-                                                                            c$tone_t[9:9]},   {2'b00,8'bxxxxxxxx}};
+  assign t_6 = (c$tone_isWall & c$app_arg_106) ? c$case_Three : c$case_Three_0;
 
-  assign c$case_Three_0 = c$tone_t[2:2] ? {{c$tone_t[29:28],
-                                            c$tone_t[9:9]},
-                                           {2'b01,c$app_arg_76}} : c$case_Place_1;
+  assign c$case_Three = s3_0[6:6] ? {{2'd2,
+                                      1'b1},   {2'b00,8'bxxxxxxxx}} : {{2'd0,
+                                                                        s3_0[13:13]},   {2'b00,8'bxxxxxxxx}};
 
-  assign c$app_arg_76 = c$tone_t[0:0] ? c$app_arg_78 : result_86;
+  assign c$case_Three_0 = s3_0[8:8] ? {{s3_0[33:32],
+                                        s3_0[13:13]},
+                                       {2'b01,c$app_arg_100}} : c$case_Place_1;
 
-  assign result_86 = w_5 ? -8'sd15 : 8'sd14;
+  assign c$app_arg_100 = s3_0[6:6] ? c$case_True_2 : result_106;
+
+  assign c$case_True_2 = scene[1:1] ? -8'sd15 : 8'sd14;
+
+  assign result_106 = w_5 ? -8'sd15 : 8'sd14;
 
   assign w_5 = ~ scene[1:1];
 
-  assign c$case_Place_1 = (c$tone_t[27:26] == 2'd3) ? {{c$tone_t[29:28],
-                                                        c$tone_t[9:9]},
-                                                       c$app_arg_77} : c$case_False_5;
+  assign c$case_Place_1 = (s3_0[31:30] == 2'd3) ? {{s3_0[33:32],
+                                                    s3_0[13:13]},   result_107} : c$case_False_15;
 
-  assign c$case_False_5 = ((c$tone_t[27:26] == 2'd0) | (~ c$tone_t[8:8])) ? {{c$tone_t[29:28],
-                                                                              c$tone_t[9:9]},
-                                                                             {2'b00,8'bxxxxxxxx}} : c$case_False_6;
+  assign c$case_False_15 = ((s3_0[31:30] == 2'd0) | (~ s3_0[12:12])) ? {{s3_0[33:32],
+                                                                         s3_0[13:13]},
+                                                                        c$app_arg_102} : c$case_False_18;
 
-  assign c$app_arg_77 = c$tone_t[4:4] ? c$case_True_0 : {2'b00,8'bxxxxxxxx};
+  assign c$case_False_16 = (c$tone_$j_arg2 == 2'd1) ? {2'b10,1'b1,scene[1:1],6'bxxxxxx} : c$case_False_17;
 
-  assign c$case_True_0 = (c$tone_t[25:24] == 2'd0) ? {2'b01,c$app_arg_78} : {2'b10,c$faint,scene[1:1],6'bxxxxxx};
+  assign c$case_False_17 = (c$tone_$j_arg2 == 2'd2) ? {2'b10,s3_0[29:28] == 2'd2,scene[1:1],6'bxxxxxx} : {2'b01,c$app_arg_101};
 
-  assign c$app_arg_78 = scene[1:1] ? -8'sd15 : 8'sd14;
+  assign c$app_arg_101 = scene[1:1] ? -8'sd15 : 8'sd14;
 
-  assign c$case_False_6 = (c$tone_t[3:3] | (c$tone_t[5:5] & ((c$tone_t[23:20] != 4'd0) | (c$tone_t[19:16] != 4'd0)))) ? {{c$tone_t[29:28],
-                                                                                                                          c$tone_t[9:9]},
-                                                                                                                         {2'b01,result_87}} : c$case_False_7;
+  assign result_107 = (c$tone_$j_arg2 == 2'd0) ? {2'b00,8'bxxxxxxxx} : c$case_False_16;
 
-  assign c$case_False_7 = (c$tone_t[25:24] != 2'd0) ? {{c$tone_t[29:28],
-                                                        c$tone_t[9:9]},
-                                                       c$app_arg_79} : {{c$tone_t[29:28],
-                                                                         c$tone_t[9:9]},   {2'b01,result_89}};
+  assign c$case_False_18 = s3_0[9:9] ? {{s3_0[33:32],
+                                         s3_0[13:13]},
+                                        {2'b01,result_108}} : c$case_False_21;
 
-  assign result_87 = w_6 ? -8'sd15 : 8'sd14;
+  assign c$app_arg_102 = c$app_arg_106 ? {2'b00,8'bxxxxxxxx} : c$case_False_19;
 
-  assign w_6 = ~ c$case_scrut_3;
+  assign c$case_False_19 = s3_0[5:5] ? {2'b01,c$app_arg_103} : c$case_False_20;
 
-  assign c$app_arg_79 = c$tone_t[1:1] ? {2'b01,result_88} : {2'b10,c$faint,c$case_scrut_3,6'bxxxxxx};
+  assign c$case_False_20 = s3_0[4:4] ? {2'b01,c$app_arg_104} : {2'b00,8'bxxxxxxxx};
 
-  assign result_88 = c$case_scrut_3 ? -8'sd15 : 8'sd14;
+  assign c$app_arg_103 = scene[1:1] ? 8'sd82 : -8'sd83;
 
-  assign c$faint = c$tone_t[25:24] == 2'd2;
+  assign c$app_arg_104 = scene[1:1] ? -8'sd61 : 8'sd60;
 
-  assign result_89 = c$case_scrut_3 ? (~ l_4) : l_4;
+  assign c$case_False_21 = (s3_0[3:2] != 2'd0) ? {{s3_0[33:32],
+                                                   s3_0[13:13]},
+                                                  {2'b01,result_109}} : c$case_False_22;
 
-  assign l_4 = c$tone_t[7:7] ? 8'sd127 : c$l_case_False;
+  assign result_108 = w_6 ? -8'sd15 : 8'sd14;
 
-  assign c$case_scrut_3 = c$tone_t[27:26] == 2'd2;
+  assign w_6 = ~ c$case_scrut_5;
 
-  assign c$l_case_False = c$tone_t[6:6] ? 8'sd84 : 8'sd14;
+  assign c$case_False_22 = (s3_0[29:28] != 2'd0) ? {{s3_0[33:32],
+                                                     s3_0[13:13]},
+                                                    c$app_arg_105} : {{s3_0[33:32],
+                                                                       s3_0[13:13]},   {2'b01,result_111}};
 
-  // delay begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$tone_t_delay
-    c$tone_t <= {s2[74:55],
-   (((s2[58:58] & (a_4 <= 6'sd0)) | (s2[57:57] & (a_4 >= 6'sd0))) & ((b_8 == 6'sd0) | (s2[60:60] & ((b_8 == 6'sd1) | (b_8 == -6'sd1))))) | ((((s2[56:56] & (b_8 <= 6'sd0)) | (s2[55:55] & (b_8 >= 6'sd0))) & ((a_4 == 6'sd0) | (s2[59:59] & ((a_4 == 6'sd1) | (a_4 == -6'sd1))))) | ((s2[72:71] == 2'd0) & ((s2[68:65] == 4'd0) & ((c$outer_inner_case_scrut & (d_3 <= 10'd17)) | (c$outer_inner_case_scrut_0 & (d_3 <= 10'd2)))))),
-   d_3 <= outer,   d_3 > 10'd282,   (d_3 <= 10'd196) & (s2[32:23] > 10'd240),
-   (s2[68:65] < 4'd10) & ((s2[16:12] != 5'd31) & (c$app_arg_83 == (1'b1))),
-   (s2[5:0] != 6'd63) & (c$app_arg_81 == (1'b1)),
-   (s2[68:65] == 4'd11) & ((d_3 > 10'd42) & (d_3 <= 10'd90)),
-   s2[21:21] & ((\a'  <= 6'sd18) & ((\b'  <= 6'sd18) & (((\a'  >= 6'sd14) | (\b'  >= 6'sd14)) & ((\a'  >= 6'sd9) & (\b'  >= 6'sd9))))),
-   d_3 > inner,
-   (s2[22:22] & (~ c$app_arg_80)) | (s2[21:21] & ((\a'  <= 6'sd17) & ((\b'  <= 6'sd17) & (((\a'  >= 6'sd15) | (\b'  >= 6'sd15)) & ((\a'  >= 6'sd10) & (\b'  >= 6'sd10))))))};
-  end
-  // delay end
+  assign result_109 = c$case_scrut_5 ? (~ l_4) : l_4;
 
-  assign c$app_arg_80 = (a_4 < 6'sd0) ? s2[58:58] : s2[57:57];
+  assign l_4 = (s3_0[3:2] == 2'd1) ? 8'sd90 : c$l_case_False;
 
-  assign inner = c$outer_inner_case_Place[9:0];
+  assign c$l_case_False = (s3_0[3:2] == 2'd2) ? -8'sd91 : -8'sd15;
 
-  assign \b'  = (b_8 < 6'sd0) ? -b_8 : b_8;
+  assign c$app_arg_105 = s3_0[7:7] ? {2'b01,result_110} : {2'b10,s3_0[29:28] == 2'd2,c$case_scrut_5,6'bxxxxxx};
 
-  assign \a'  = (a_4 < 6'sd0) ? -a_4 : a_4;
+  assign result_110 = c$case_scrut_5 ? -8'sd15 : 8'sd14;
 
-  assign c$app_arg_81 = c$app_arg_82[(ds12)];
+  assign result_111 = c$case_scrut_5 ? (~ l_5) : l_5;
 
-  assign ds12 = $signed(c$ds12_app_arg);
+  assign l_5 = s3_0[11:11] ? 8'sd127 : c$l_case_False_0;
 
-  assign c$i_987 = s2[5:0];
+  assign c$case_scrut_5 = s3_0[31:30] == 2'd2;
 
-  assign c$ds12_app_arg = $unsigned({{(64-6) {1'b0}},c$i_987});
+  assign c$l_case_False_0 = s3_0[10:10] ? 8'sd84 : 8'sd14;
 
-  assign c$i_1052 = s2[11:6];
+  assign c$app_arg_106 = ~ s3_0[19:19];
 
-  // asyncRom begin
-  wire [34:0] ROM_4 [0:64-1];
+  assign c$tone_$j_arg2 = ((s3_0[29:28] == 2'd0) | (s3_0[1:0] == 2'd0)) ? s3_0[1:0] : (s3_0[1:0] - 2'd1);
 
-  wire [2239:0] romflat_4;
-  assign romflat_4 = {35'b01110100011001110101110011000101110,
-   35'b01110001000010000100001000011000100,
-   35'b11111000100010001000100001000101110,
-   35'b01110100011000001000001000100011111,
-   35'b01000010001111101001010100110001000,
-   35'b01110100011000010000011110000111111,
-   35'b01110100011000101111000010001001100,
-   35'b00010000100001000100010001000011111,
-   35'b01110100011000101110100011000101110,
-   35'b00110010001000011110100011000101110,
-   35'b10001100011000111111100011000101110,
-   35'b01111100011000101111100011000101111,
-   35'b01110100010000100001000011000101110,
-   35'b01111100011000110001100011000101111,
-   35'b11111000010000101111000010000111111,
-   35'b00001000010000101111000010000111111,
-   35'b11110100011000111101000011000101110,
-   35'b10001100011000111111100011000110001,
-   35'b01110001000010000100001000010001110,
-   35'b00110010010100001000010000100011100,
-   35'b10001010010010100011001010100110001,
-   35'b11111000010000100001000010000100001,
-   35'b10001100011000110101101011101110001,
-   35'b10001100011000111001101011001110001,
-   35'b01110100011000110001100011000101110,
-   35'b00001000010000101111100011000101111,
-   35'b10110010011010110001100011000101110,
-   35'b10001010010010101111100011000101111,
-   35'b01111100001000001110000010000111110,
-   35'b00100001000010000100001000010011111,
-   35'b01110100011000110001100011000110001,
-   35'b00100010101000110001100011000110001,
-   35'b01010101011010110101100011000110001,
-   35'b10001100010101000100010101000110001,
-   35'b00100001000010000100010101000110001,
-   35'b11111000010001000100010001000011111,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000,
-   35'b00000000000000000000000000000000000};
-  genvar i_17;
-  generate
-  for (i_17=0; i_17 < 64; i_17=i_17+1) begin : mk_array_5
-    assign ROM_4[(64-1)-i_17] = romflat_4[i_17*35+:35];
-  end
-  endgenerate
-
-  assign c$app_arg_82 = ROM_4[($unsigned({{(64-6) {1'b0}},c$i_1052}))];
-  // asyncRom end
-
-  assign c$app_arg_83 = c$app_arg_84[(ds12_0)];
-
-  assign ds12_0 = $signed(c$ds12_app_arg_0);
-
-  assign c$i_1053 = s2[16:12];
-
-  assign c$ds12_app_arg_0 = $unsigned({{(64-5) {1'b0}},c$i_1053});
-
-  assign c$i_1070 = s2[20:17];
-
-  // asyncRom begin
-  wire [27:0] ROM_5 [0:16-1];
-
-  wire [447:0] romflat_5;
-  assign romflat_5 = {28'b0110100110011001100110010110,   28'b1110010001000100010001100100,
-   28'b1111000100100100100010010110,   28'b0111100010000110100010000111,
-   28'b1000100010001111100110011001,   28'b0110100110001000011100011111,
-   28'b0110100110010111000100010110,   28'b0010001000100100010010001111,
-   28'b0110100110010110100110010110,   28'b0110100010001110100110010110,
-   28'b0000000000000000000000000000,   28'b0000000000000000000000000000,
-   28'b0000000000000000000000000000,   28'b0000000000000000000000000000,
-   28'b0000000000000000000000000000,   28'b0000000000000000000000000000};
-  genvar i_18;
-  generate
-  for (i_18=0; i_18 < 16; i_18=i_18+1) begin : mk_array_6
-    assign ROM_5[(16-1)-i_18] = romflat_5[i_18*28+:28];
-  end
-  endgenerate
-
-  assign c$app_arg_84 = ROM_5[($unsigned({{(64-4) {1'b0}},c$i_1070}))];
-  // asyncRom end
-
-  assign outer = c$outer_inner_case_Place[19:10];
-
-  assign d_3 = s2[42:33];
-
-  assign b_8 = $signed(s2[48:43]);
-
-  assign a_4 = $signed(s2[54:49]);
-
-  assign c$outer_inner_case_Place = (s2[68:65] != 4'd10) ? {10'd331,
-                                                            10'd256} : c$outer_inner_case_False;
-
-  assign c$outer_inner_case_False = (s2[64:61] == 4'd0) ? {10'd331,
-                                                           10'd256} : c$outer_inner_case_False_0;
-
-  assign c$outer_inner_case_False_0 = c$outer_inner_case_scrut ? {10'd231,
-                                                                  10'd169} : c$outer_inner_case_False_1;
-
-  assign c$outer_inner_case_False_1 = c$outer_inner_case_scrut_0 ? {10'd148,
-                                                                    10'd100} : c$outer_inner_case_False_2;
-
-  assign c$outer_inner_case_scrut = s2[64:61] == 4'd1;
-
-  assign c$outer_inner_case_False_2 = (s2[64:61] == 4'd3) ? {10'd84,
-                                                             10'd49} : {10'd38,   10'd16};
-
-  assign c$outer_inner_case_scrut_0 = s2[64:61] == 4'd2;
+  assign x1_3 = $signed(s_13[7:0]);
 
   // delay begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$tone_isWall_delay
-    c$tone_isWall <= s2[22:22];
+    c$tone_isWall <= s2_0[10:10];
   end
   // delay end
 
-  assign c$bv_62 = ((({((c$two_o[67:64])),((c$two_o[63:60]))})));
+  assign a_fun_arg = (({((a1_18)),(({((a1_19)),((b1_12))}))}));
+
+  Core_topEntity_ram_18 Core_topEntity_ram_18_a_9
+    ( .result (a_9)
+    , .c$bindCsr (c$rgb_seen_first1_showing_bindCsr)
+    , .c$bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
+    , .eta2 (a_fun_arg)
+    , .eta3 (c$app_arg_107) );
+
+  assign c$arg_cut = c$arg_1[54:41];
+
+  assign c$app_arg_107 = c$arg_cut[13:13] ? {1'b1,{(({((a1_16)),(({((a1_17)),((b1_10))}))})),
+                                                   a_10}} : {1'b0,14'bxxxxxxxxxxxxxx};
+
+  assign a1_15 = c$arg_1[53:41];
+
+  assign w_7 = a1_15[12:2];
+
+  assign a_10 = a1_15[1:0];
+
+  assign x_11 = {~ page,   w_7};
+
+  assign a1_16 = x_11[11:11];
+
+  assign b1_9 = x_11[10:0];
+
+  assign a1_17 = b1_9[10:10];
+
+  assign b1_10 = b1_9[9:0];
+
+  assign x_12 = now_2[51:42];
+
+  assign y_17 = now_2[41:32];
+
+  assign x_13 = {page,   {(c$x_app_arg_3),
+                          y_17}};
+
+  assign a1_18 = x_13[11:11];
+
+  assign b1_11 = x_13[10:0];
+
+  assign a1_19 = b1_11[10:10];
+
+  assign b1_12 = b1_11[9:0];
+
+  assign c$x_app_arg_3 = (x_12 >= 10'd400) ? 1'b1 : 1'b0;
+
+  wire [2:0] iterateI_ho1_0_arg0_3;
+  wire [2:0] iterateI_ho1_0_res_13;
+  wire [2:0] iterateI_ho1_1_res_13;
+  wire [2:0] iterateI_ho1_2_res_11;
+  assign iterateI_ho1_0_arg0_3 = {now_2[9:9] | ((now_2[26:22] == 5'd0) | (now_2[26:22] == 5'd20)),
+                                  now_2[51:42] >= 10'd400,   now_2[9:9]};
+
+  reg [2:0] c$bb_res_res_11 = {1'b0,   1'b0,   1'b0};
+  // register begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$bb_res_res_11_register
+    if ( c$rgb_seen_first1_showing_bindCsr_0) begin
+      c$bb_res_res_11 <= {1'b0,   1'b0,   1'b0};
+    end else begin
+      c$bb_res_res_11 <= iterateI_ho1_0_arg0_3;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_0_res_13 = c$bb_res_res_11;
+
+
+
+  reg [2:0] c$bb_res_res_12 = {1'b0,   1'b0,   1'b0};
+  // register begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$bb_res_res_12_register
+    if ( c$rgb_seen_first1_showing_bindCsr_0) begin
+      c$bb_res_res_12 <= {1'b0,   1'b0,   1'b0};
+    end else begin
+      c$bb_res_res_12 <= iterateI_ho1_0_res_13;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_1_res_13 = c$bb_res_res_12;
+
+
+
+  reg [2:0] c$bb_res_res_13 = {1'b0,   1'b0,   1'b0};
+  // register begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : c$bb_res_res_13_register
+    if ( c$rgb_seen_first1_showing_bindCsr_0) begin
+      c$bb_res_res_13 <= {1'b0,   1'b0,   1'b0};
+    end else begin
+      c$bb_res_res_13 <= iterateI_ho1_1_res_13;
+    end
+  end
+  // register end
+
+  assign iterateI_ho1_2_res_11 = c$bb_res_res_13;
+
+
+
+  assign c$app_arg_108 = {{now_2[9:9] | ((now_2[26:22] == 5'd0) | (now_2[26:22] == 5'd20)),
+                           now_2[51:42] >= 10'd400,   now_2[9:9]},
+                          iterateI_ho1_0_res_13,
+                          iterateI_ho1_1_res_13,
+                          iterateI_ho1_2_res_11};
+
+
+
+  assign result_112 = c$app_arg_108[3-1:0];
+
+  assign s_13 = ((~ \on' ) | (a_9 == 2'd0)) ? {1'b0,8'bxxxxxxxx} : {1'b1,result_113};
+
+  assign result_selection_res_1 = (\a#_2  == \b#_2 ) ? 64'sd1 : 64'sd0;
+
+  always @(*) begin
+    case(result_selection_res_1)
+      64'sd1 : result_113 = tone;
+      default : result_113 = ~ tone;
+    endcase
+  end
+
+  assign tone = e ? c$tone_case_True : c$tone_case_False;
+
+  assign e = result_112[0:0];
+
+  assign \b#_2  = $unsigned({{63 {1'b0}},
+                             r_17});
+
+  assign c$dtt_rhs_14 = scene[1:1];
+
+  assign \a#_2  = $unsigned({{63 {1'b0}},
+                             c$dtt_rhs_14});
+
+  assign c$tone_case_True = (breath & r_17) ? 8'sd99 : 8'sd14;
+
+  assign c$tone_case_False = (ink != 2'd0) ? c$tone_case_True_0 : c$tone_case_False_0;
+
+  assign r_17 = result_112[1:1];
+
+  assign c$tone_case_True_0 = pale_0 ? c$tone_case_True_1 : c$tone_case_False_1;
+
+  assign pale_0 = s3_0[29:28] != 2'd0;
+
+  assign c$tone_case_False_0 = (a_9 == 2'd2) ? -8'sd15 : c$tone_case_False_4;
+
+  assign c$tone_case_True_1 = c$tone_case_scrut ? 8'sd42 : c$tone_case_False_2;
+
+  assign c$tone_case_False_1 = c$tone_case_scrut ? 8'sd90 : c$tone_case_False_3;
+
+  assign c$tone_case_False_2 = c$tone_case_scrut_0 ? 8'sd71 : 8'sd99;
+
+  assign c$tone_case_False_3 = c$tone_case_scrut_0 ? -8'sd91 : -8'sd15;
+
+  assign c$tone_case_scrut = ink == 2'd1;
+
+  assign c$tone_case_scrut_0 = ink == 2'd2;
+
+  assign ink = s3_0[3:2];
+
+  assign c$tone_case_False_4 = (a_9 == 2'd3) ? 8'sd99 : 8'sd14;
+
+  assign \on'  = result_112[2:2];
 
   // delay begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s2_delay
-    s2 <= {c$two_o[73:54],   $signed(c$two_o[53:48]),   $signed(c$two_o[47:42]),
-   c$two_o[41:32] + c$two_o[31:22],   c$two_o[21:12] + c$two_o[11:2],
-   c$two_o[1:1],   c$two_o[0:0],   c$digit,   result_91,   c$bv_62[0+:6],
-   result_90};
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s3_0_delay
+    s3_0 <= {s2_0[62:43],
+   (((c$toLeft_toRight_toUp_toDown_case_Place[3:3] & (a_11 <= 6'sd0)) | (c$toLeft_toRight_toUp_toDown_case_Place[2:2] & (a_11 >= 6'sd0))) & ((b_15 == 6'sd0) | (s2_0[48:48] & ((b_15 == 6'sd1) | (b_15 == -6'sd1))))) | ((((c$toLeft_toRight_toUp_toDown_case_Place[1:1] & (b_15 <= 6'sd0)) | (c$toLeft_toRight_toUp_toDown_case_Place[0:0] & (b_15 >= 6'sd0))) & ((a_11 == 6'sd0) | (s2_0[48:48] & ((a_11 == 6'sd1) | (a_11 == -6'sd1))))) | ((~ s2_0[48:48]) & (c$toLeft_toRight_toUp_toDown_case_scrut & (c$case_Place_2 & (c$outer_inner_case_scrut_0 & (d_12 <= 10'd17)))))),
+   d_12 <= outer,   d_12 > 10'd282,
+   (d_12 <= 10'd196) & (s2_0[20:11] > 10'd240),
+   (s2_0[56:53] == 4'd11) & ((d_12 > 10'd42) & (d_12 <= 10'd90)),
+   s2_0[9:9] & ((\a'  <= 6'sd18) & ((\b'  <= 6'sd18) & (((\a'  >= 6'sd14) | (\b'  >= 6'sd14)) & ((\a'  >= 6'sd9) & (\b'  >= 6'sd9))))),
+   d_12 > inner,
+   (s2_0[10:10] & (~ c$app_arg_109)) | (s2_0[9:9] & ((\a'  <= 6'sd17) & ((\b'  <= 6'sd17) & (((\a'  >= 6'sd15) | (\b'  >= 6'sd15)) & ((\a'  >= 6'sd10) & (\b'  >= 6'sd10)))))),
+   ~ (s2_0[46:46] | (s2_0[45:45] | (s2_0[44:44] | s2_0[43:43]))),
+   (l_6 & (~ s2_0[46:46])) | ((r_18 & (~ s2_0[45:45])) | ((u_1 & (~ s2_0[44:44])) | ((w_8 & (~ s2_0[43:43])) | ((l_6 | r_18) & (u_1 | w_8))))),
+   c$written,   result_114};
   end
   // delay end
 
-  assign c$bv_63 = ((($unsigned((s_3 >>> (64'sd2))))));
+  assign result_114 = (({{(6-5) {1'b0}},eta1}) < 6'd20) ? c$case_True_3 : 2'd0;
 
-  assign c$bv_64 = (c$bv_63[0+:3]);
-
-  assign result_90 = (((s_3 >= 6'sd0) & (s_3 < 6'sd20)) & ((t_1 >= 6'sd0) & (t_1 < 6'sd28))) ? (((r_4 << (64'sd2)) + r_4) + ({{(6-3) {1'b0}},(c$bv_63[0+:3])})) : 6'd63;
-
-  assign c$bv_65 = ((($unsigned((t_1 >>> (64'sd2))))));
-
-  assign c$bv_66 = (c$bv_65[0+:3]);
-
-  assign r_4 = {{(6-3) {1'b0}},(c$bv_65[0+:3])};
-
-  assign t_1 = $signed(c$two_o[47:42]) + 6'sd14;
-
-  assign s_3 = $signed(c$two_o[53:48]) + 6'sd10;
-
-  assign result_91 = (((u_1 >= 6'sd0) & (u_1 < 6'sd12)) & ((v_1 >= 6'sd0) & (v_1 < 6'sd21))) ? ((c$app_arg_86 << (64'sd2)) + c$app_arg_85) : 5'd31;
-
-  assign c$bv_67 = ((($unsigned(u_1))));
-
-  assign c$i_1132 = (c$bv_67[0+:5]);
-
-  // asyncRom begin
-  wire [4:0] ROM_6 [0:32-1];
-
-  wire [159:0] romflat_6;
-  assign romflat_6 = {5'd0,   5'd0,   5'd0,   5'd1,   5'd1,   5'd1,   5'd2,   5'd2,   5'd2,   5'd3,
-   5'd3,   5'd3,   5'd4,   5'd4,   5'd4,   5'd5,   5'd5,   5'd5,   5'd6,   5'd6,
-   5'd6,   5'd7,   5'd7,   5'd7,   5'd8,   5'd8,   5'd8,   5'd9,   5'd9,   5'd9,
-   5'd10,   5'd10};
-  genvar i_19;
+  // index begin
+  wire [1:0] vecArray_2 [0:20-1];
+  genvar i_79;
   generate
-  for (i_19=0; i_19 < 32; i_19=i_19+1) begin : mk_array_7
-    assign ROM_6[(32-1)-i_19] = romflat_6[i_19*5+:5];
+  for (i_79=0; i_79 < 20; i_79=i_79+1) begin : mk_array_10
+    assign vecArray_2[(20-1)-i_79] = eta_2[i_79*2+:2];
   end
   endgenerate
+  assign c$case_True_3 = vecArray_2[($unsigned({{(64-5) {1'b0}},eta1}))];
+  // index end
 
-  assign c$app_arg_85 = ROM_6[($unsigned({{(64-5) {1'b0}},c$i_1132}))];
-  // asyncRom end
+  assign c$vec_28 = (c$three_letter);
 
-  assign c$bv_68 = ((($unsigned(v_1))));
-
-  assign c$i_1165 = (c$bv_68[0+:5]);
-
-  // asyncRom begin
-  wire [4:0] ROM_7 [0:32-1];
-
-  wire [159:0] romflat_7;
-  assign romflat_7 = {5'd0,   5'd0,   5'd0,   5'd1,   5'd1,   5'd1,   5'd2,   5'd2,   5'd2,   5'd3,
-   5'd3,   5'd3,   5'd4,   5'd4,   5'd4,   5'd5,   5'd5,   5'd5,   5'd6,   5'd6,
-   5'd6,   5'd7,   5'd7,   5'd7,   5'd8,   5'd8,   5'd8,   5'd9,   5'd9,   5'd9,
-   5'd10,   5'd10};
-  genvar i_20;
+  // map begin
+  genvar i_80;
   generate
-  for (i_20=0; i_20 < 32; i_20=i_20+1) begin : mk_array_8
-    assign ROM_7[(32-1)-i_20] = romflat_7[i_20*5+:5];
+  for (i_80=0; i_80 < 20; i_80 = i_80 + 1) begin : map_26
+    localparam vec_index_49 = 19 - i_80;
+    wire [1:0] map_in_30;
+    assign map_in_30 = c$vec_28[vec_index_49*2+:2];
+    wire [1:0] map_out_30;
+    assign map_out_30 = map_in_30;
+
+
+    assign eta_2[vec_index_49*2+:2] = map_out_30;
   end
   endgenerate
+  // map end
 
-  assign c$app_arg_86 = ROM_7[($unsigned({{(64-5) {1'b0}},c$i_1165}))];
-  // asyncRom end
+  assign eta1 = 5'd19 - s2_0[4:0];
 
-  assign v_1 = $signed(c$two_o[47:42]) + 6'sd10;
+  assign c$written = ((s2_0[56:53] >= 4'd10) | (c$case_Place_2 & c$outer_inner_case_scrut)) ? 2'd0 : result_115;
 
-  assign u_1 = $signed(c$two_o[53:48]) + c$u_app_arg;
+  assign result_115 = (({{(6-4) {1'b0}},eta1_0}) < 6'd10) ? c$case_True_4 : 2'd0;
 
-  assign c$u_app_arg = \left'  ? 6'sd13 : c$u_case_False;
+  // index begin
+  wire [1:0] vecArray_3 [0:10-1];
+  genvar i_81;
+  generate
+  for (i_81=0; i_81 < 10; i_81=i_81+1) begin : mk_array_11
+    assign vecArray_3[(10-1)-i_81] = eta_3[i_81*2+:2];
+  end
+  endgenerate
+  assign c$case_True_4 = vecArray_3[($unsigned({{(64-4) {1'b0}},eta1_0}))];
+  // index end
 
-  assign c$u_case_False = double ? -6'sd2 : 6'sd6;
+  assign c$vec_29 = (c$three_digit);
 
-  assign c$digit = \left'  ? c$two_o[67:64] : c$two_o[63:60];
+  // map begin
+  genvar i_82;
+  generate
+  for (i_82=0; i_82 < 10; i_82 = i_82 + 1) begin : map_27
+    localparam vec_index_50 = 9 - i_82;
+    wire [1:0] map_in_31;
+    assign map_in_31 = c$vec_29[vec_index_50*2+:2];
+    wire [1:0] map_out_31;
+    assign map_out_31 = map_in_31;
 
-  assign \left'  = double & ($signed(c$two_o[53:48]) < 6'sd0);
 
-  assign double = c$two_o[67:64] != 4'd0;
+    assign eta_3[vec_index_50*2+:2] = map_out_31;
+  end
+  endgenerate
+  // map end
+
+  assign eta1_0 = 4'd9 - s2_0[8:5];
+
+  assign w_8 = b_15 > 6'sd15;
+
+  assign u_1 = b_15 < -6'sd16;
+
+  assign r_18 = a_11 > 6'sd15;
+
+  assign l_6 = a_11 < -6'sd16;
+
+  assign c$app_arg_109 = (a_11 < 6'sd0) ? s2_0[46:46] : s2_0[45:45];
+
+  assign inner = c$outer_inner_case_Place[9:0];
+
+  assign \b'  = (b_15 < 6'sd0) ? -b_15 : b_15;
+
+  assign \a'  = (a_11 < 6'sd0) ? -a_11 : a_11;
+
+  assign outer = c$outer_inner_case_Place[19:10];
+
+  assign d_12 = s2_0[30:21];
+
+  assign c$case_Place_2 = s2_0[56:53] == 4'd0;
+
+  assign b_15 = $signed(s2_0[36:31]);
+
+  assign a_11 = $signed(s2_0[42:37]);
+
+  assign c$toLeft_toRight_toUp_toDown_case_Place = s2_0[48:48] ? c$toLeft_toRight_toUp_toDown_case_True : {s2_0[46:46],
+                                                                                                           s2_0[45:45],
+                                                                                                           s2_0[44:44],
+                                                                                                           s2_0[43:43]};
+
+  assign c$toLeft_toRight_toUp_toDown_case_True = c$toLeft_toRight_toUp_toDown_case_scrut ? {a4 == 1'b1,
+                                                                                             a3 == 1'b1,
+                                                                                             a1_20 == 1'b1,
+                                                                                             b1_13 == 1'b1} : {1'b0,
+                                                                                                               1'b0,
+                                                                                                               1'b0,
+                                                                                                               1'b0};
+
+  assign c$toLeft_toRight_toUp_toDown_case_scrut = s2_0[60:59] == 2'd0;
+
+  assign b1_13 = c$a1_b1_case_alt[0:0];
+
+  assign a1_20 = c$a1_b1_case_alt[1:1];
+
+  assign a3 = c$a3_b1_case_alt[2:2];
+
+  assign a4 = a4_b1[3:3];
+
+  assign c$a1_b1_case_alt = b1_14;
+
+  assign b1_14 = c$a3_b1_case_alt[1:0];
+
+  assign c$a3_b1_case_alt = b1_15;
+
+  assign b1_15 = a4_b1[2:0];
+
+  assign a4_b1 = ((s2_0[56:53]));
+
+  assign c$outer_inner_case_Place = (s2_0[56:53] != 4'd10) ? {10'd331,
+                                                              10'd256} : c$outer_inner_case_False;
+
+  assign c$outer_inner_case_False = c$outer_inner_case_scrut ? {10'd331,
+                                                                10'd256} : c$outer_inner_case_False_0;
+
+  assign c$outer_inner_case_False_0 = c$outer_inner_case_scrut_0 ? {10'd231,
+                                                                    10'd169} : c$outer_inner_case_False_1;
+
+  assign c$outer_inner_case_scrut = s2_0[52:49] == 4'd0;
+
+  assign c$outer_inner_case_False_1 = (s2_0[52:49] == 4'd2) ? {10'd148,
+                                                               10'd100} : c$outer_inner_case_False_2;
+
+  assign c$outer_inner_case_scrut_0 = s2_0[52:49] == 4'd1;
+
+  assign c$outer_inner_case_False_2 = (s2_0[52:49] == 4'd3) ? {10'd84,
+                                                               10'd49} : {10'd38,   10'd16};
 
   // delay begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : c$two_o_delay
-    c$two_o <= {c$p1,   $signed(now_1[21:16]),   $signed(now_1[15:10]),   c$ii,   c$jj,
-   result_93,   result_92,   now_1[9:9],
-   (~ now_1[9:9]) & (c$case_Beam_0 | c$case_Beam)};
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s2_0_delay
+    s2_0 <= {s1_0[73:54],   $signed(s1_0[53:48]),   $signed(s1_0[47:42]),
+   s1_0[41:32] + s1_0[31:22],   s1_0[21:12] + s1_0[11:2],   s1_0[1:1],
+   s1_0[0:0],   result_117,   result_116};
   end
   // delay end
 
-  assign breath = scene[0:0] & (c$eta8_app_arg == (1'b1));
+  assign c$i_1958 = ((({(a1_21),((b1_16))})));
 
-  assign c$case_Beam = (a1_8 == now_1[31:27]) ? (a2 == now_1[26:22]) : 1'b0;
+  // romBlob begin
+  reg [39:0] ROM_10 [0:1024-1];
+
+  reg [40959:0] rom_init_2;
+  integer i_83;
+  initial begin
+    rom_init_2 = {40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000110111111111101000000000000,
+   40'b0000000000101111111111111111100000000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000001011111111100101101111111110000000,
+   40'b0000101111111101000000000111111111100000,
+   40'b0000111111110100000000000001111111110000,
+   40'b0010111111100000000000000000101111111000,
+   40'b0011111111000000000000000000001111111100,
+   40'b0111111110000000000000000000001011111101,
+   40'b1011111101000000000000000000000111111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111000000000000000000000000010111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011111000000000000000000000000010111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111101000000000000000000000111111110,
+   40'b0111111110000000000000000000001011111101,
+   40'b0011111111000000000000000000001111111100,
+   40'b0010111111100000000000000000101111111000,
+   40'b0000111111110100000000000001111111110000,
+   40'b0000101111111101000000000111111111100000,
+   40'b0000001011111111100101101111111110000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000000000101111111111111111100000000000,
+   40'b0000000000000110111111111101000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000100000000000000000000,
+   40'b0000000000000001111110000000000000000000,
+   40'b0000000000000010111111110100000000000000,
+   40'b0000000000000010111111111110000000000000,
+   40'b0000000000000010111111111111110100000000,
+   40'b0000000000000010111111111111111110000000,
+   40'b0000000000000010111111011111111111110000,
+   40'b0000000000000010111111000010111111110100,
+   40'b0000000000000010111111000000011111110000,
+   40'b0000000000000010111111000000000001000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000010111111000000000000000000,
+   40'b0000000000000001111110000000000000000000,
+   40'b0000000000000000000100000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000011011111111111110010000000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000001011111111111111111111111110000000,
+   40'b0000101111111111100101101111111111100000,
+   40'b0001111111110100000000000001111111110100,
+   40'b0011111111010000000000000000011111111100,
+   40'b0111111110000000000000000000001011111101,
+   40'b0111111101000000000000000000000111111100,
+   40'b1011111100000000000000000000000001100100,
+   40'b1011111101000000000000000000000000000000,
+   40'b0111111101000000000000000000000000000000,
+   40'b0011111111000000000000000000000000000000,
+   40'b0010111111100000000000000000000000000000,
+   40'b0000111111111000000000000000000000000000,
+   40'b0000011111111110000000000000000000000000,
+   40'b0000000111111111110100000000000000000000,
+   40'b0000000001111111111101000000000000000000,
+   40'b0000000000011111111111010000000000000000,
+   40'b0000000000000111111111110100000000000000,
+   40'b0000000000000000101111111101000000000000,
+   40'b0000000000000000001011111111010000000000,
+   40'b0000000000000000000010111111110100000000,
+   40'b0000000000000000000000101111111110000000,
+   40'b0000000000000000000000001011111111100000,
+   40'b0001010101010101010101010110111111111000,
+   40'b1011111111111111111111111111111111111110,
+   40'b1111111111111111111111111111111111111111,
+   40'b1011111111111111111111111111111111111110,
+   40'b0001010101010101010101010101010101010100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000101010000000000000000,
+   40'b0000000000000110111111111111100000000000,
+   40'b0000000001101111111111111111111101000000,
+   40'b0000000111111111111111111111111111100000,
+   40'b0000001111111111100101011011111111110100,
+   40'b0000101111111000000000000000101111111000,
+   40'b0000111111110000000000000000001011111000,
+   40'b0001111111010000000000000000000001010000,
+   40'b0010111111000000000000000000000000000000,
+   40'b0010111111000000000000000000000000000000,
+   40'b0001111111010000000000000000000000000000,
+   40'b0000111111110000000000000000000000000000,
+   40'b0000101111111000000000000000000000000000,
+   40'b0000001111111111111111100000000000000000,
+   40'b0000000111111111111111110100000000000000,
+   40'b0000001011111111111111111000000000000000,
+   40'b0000101111111111111111110000000000000000,
+   40'b0010111111111000000101000000000000000000,
+   40'b0011111111010000000000000000000000000000,
+   40'b0111111101000000000000000000000000000000,
+   40'b1011111100000000000000000000000000000000,
+   40'b1011111100000000000000000000000000000000,
+   40'b1011111101000000000000000000000000010100,
+   40'b0111111111000000000000000000000010111110,
+   40'b0010111111110100000000000000001011111110,
+   40'b0000111111111111100101011010111111111101,
+   40'b0000011111111111111111111111111111110100,
+   40'b0000000010111111111111111111111111010000,
+   40'b0000000000011011111111111111100100000000,
+   40'b0000000000000000000101010100000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000100000000000000000000000000,
+   40'b0000000000101111010000000000000000000000,
+   40'b0000000000111111110000000000000000000000,
+   40'b0000000000111111111000000000000000000000,
+   40'b0000000000111111111101000000000000000000,
+   40'b0000000000111111111110000000000000000000,
+   40'b0000000000111111111111100000000000000000,
+   40'b0000000000111111111111110100000000000000,
+   40'b0000000000111111111111111000000000000000,
+   40'b0000000000111111101011111110000000000000,
+   40'b0000000000111111100111111111000000000000,
+   40'b0000000000111111100010111111100000000000,
+   40'b0000000000111111100000111111110100000000,
+   40'b0000000000111111100000011111111100000000,
+   40'b0000000000111111100000001011111110000000,
+   40'b0000000000111111100000000011111111010000,
+   40'b0000000000111111100000000001111111110000,
+   40'b0000000000111111100000000000101111111000,
+   40'b0110101010111111111010101010101111111101,
+   40'b1111111111111111111111111111111111111111,
+   40'b1111111111111111111111111111111111111111,
+   40'b0110101010111111111010101010101010101001,
+   40'b0000000000111111100000000000000000000000,
+   40'b0000000000111111100000000000000000000000,
+   40'b0000000000111111100000000000000000000000,
+   40'b0000000000111111100000000000000000000000,
+   40'b0000000000111111100000000000000000000000,
+   40'b0000000000111111100000000000000000000000,
+   40'b0000000000101111010000000000000000000000,
+   40'b0000000000000100000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000010101010101010101010101010101000000,
+   40'b0001111111111111111111111111111111010000,
+   40'b0010111111111111111111111111111111100000,
+   40'b0001111111111111111111111111111111100000,
+   40'b0000010101010101010101010101101111110000,
+   40'b0000000000000000000000000000101111110000,
+   40'b0000000000000000000000000000101111110000,
+   40'b0000000000000000000000000000101111110100,
+   40'b0000000000000000000000000000011111110100,
+   40'b0000000000000001101010101001011111110100,
+   40'b0000000000011111111111111111111111110100,
+   40'b0000000010111111111111111111111111111000,
+   40'b0000001011111111111110111111111111111000,
+   40'b0000101111111110000000000001111111111000,
+   40'b0001111111110100000000000000001111111000,
+   40'b0011111111010000000000000000000110100000,
+   40'b0111111110000000000000000000000000000000,
+   40'b1011111101000000000000000000000000000000,
+   40'b1011111100000000000000000000000000000000,
+   40'b1011111100000000000000000000000000000000,
+   40'b1011111100000000000000000000000000000000,
+   40'b0111111101000000000000000000000000010100,
+   40'b0011111111000000000000000000000010111110,
+   40'b0010111111100000000000000000000111111110,
+   40'b0000111111111000000000000000101111111101,
+   40'b0000011111111111100101011011111111111000,
+   40'b0000000111111111111111111111111111100000,
+   40'b0000000001111111111111111111111110000000,
+   40'b0000000000000110111111111111100000000000,
+   40'b0000000000000000000101010000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000010000000000000000000000000000,
+   40'b0000000010111110010000000000000000000000,
+   40'b0000000111111111111110000000000000000000,
+   40'b0000000011111111111111110100000000000000,
+   40'b0000000000101011111111111101000000000000,
+   40'b0000000000000000101111111111010000000000,
+   40'b0000000000000000000010111111110100000000,
+   40'b0000000000000000000000101111111100000000,
+   40'b0000000000000000000000001011111110000000,
+   40'b0000000000000000010101010011111111010000,
+   40'b0000000000001011111111111111111111100000,
+   40'b0000000010111111111111111111111111110000,
+   40'b0000001011111111111111111111111111111000,
+   40'b0000101111111111100101101111111111111100,
+   40'b0001111111110100000000000010111111111100,
+   40'b0010111111010000000000000000011111111101,
+   40'b0111111110000000000000000000001011111110,
+   40'b0111111101000000000000000000000111111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b0111111101000000000000000000000111111110,
+   40'b0111111110000000000000000000001011111101,
+   40'b0010111111010000000000000000011111111100,
+   40'b0001111111110100000000000010111111110100,
+   40'b0000101111111111100101101111111111100000,
+   40'b0000001011111111111111111111111110000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000000000001011111111111110000000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001010101010101010101010101010101010100,
+   40'b1011111111111111111111111111111111111110,
+   40'b1111111111111111111111111111111111111111,
+   40'b1011111111111111111111111111111111111110,
+   40'b0111111110010101010101010101010101010100,
+   40'b0011111111000000000000000000000000000000,
+   40'b0010111111010000000000000000000000000000,
+   40'b0000111111110000000000000000000000000000,
+   40'b0000101111110100000000000000000000000000,
+   40'b0000011111111000000000000000000000000000,
+   40'b0000001011111100000000000000000000000000,
+   40'b0000000111111110000000000000000000000000,
+   40'b0000000011111111000000000000000000000000,
+   40'b0000000010111111010000000000000000000000,
+   40'b0000000000111111100000000000000000000000,
+   40'b0000000000101111110100000000000000000000,
+   40'b0000000000011111111000000000000000000000,
+   40'b0000000000001111111100000000000000000000,
+   40'b0000000000000111111110000000000000000000,
+   40'b0000000000000011111111000000000000000000,
+   40'b0000000000000010111111010000000000000000,
+   40'b0000000000000000111111100000000000000000,
+   40'b0000000000000000101111110000000000000000,
+   40'b0000000000000000011111111000000000000000,
+   40'b0000000000000000001111111100000000000000,
+   40'b0000000000000000001011111101000000000000,
+   40'b0000000000000000000011111111000000000000,
+   40'b0000000000000000000010111111000000000000,
+   40'b0000000000000000000001111110000000000000,
+   40'b0000000000000000000000000100000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000001011111111111110000000000000,
+   40'b0000000001111111111111111111110100000000,
+   40'b0000001011111111111111111111111110000000,
+   40'b0000011111111111100101101111111111010000,
+   40'b0000111111111000000000000010111111110000,
+   40'b0001111111100000000000000000101111110100,
+   40'b0010111111000000000000000000001111111000,
+   40'b0010111111000000000000000000001111111000,
+   40'b0010111111000000000000000000001111111000,
+   40'b0001111111010000000000000000011111110100,
+   40'b0000111111110100000000000001111111110000,
+   40'b0000101111111101000000000111111111100000,
+   40'b0000001111111111111111111111111111000000,
+   40'b0000000111111111111111111111111101000000,
+   40'b0000011111111111111111111111111111010000,
+   40'b0001111111111111101010101111111111110100,
+   40'b0011111111110100000000000001111111111100,
+   40'b0111111110000000000000000000001011111101,
+   40'b1011111100000000000000000000000011111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111100000000000000000000000011111110,
+   40'b1011111110000000000000000000001011111110,
+   40'b0011111111100000000000000000101111111100,
+   40'b0001111111111110100101101011111111110100,
+   40'b0000101111111111111111111111111111100000,
+   40'b0000000111111111111111111111111101000000,
+   40'b0000000000011011111111111110010000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000001011111111111110000000000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000001011111111111111111111111110000000,
+   40'b0000101111111111100101101111111111100000,
+   40'b0001111111110100000000000010111111110100,
+   40'b0010111111010000000000000000011111111100,
+   40'b0111111110000000000000000000001011111101,
+   40'b0111111101000000000000000000000111111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111101000000000000000000000111111110,
+   40'b1011111110000000000000000000001011111101,
+   40'b0111111111010000000000000000011111111100,
+   40'b0011111111110100000000000010111111110100,
+   40'b0011111111111111100101101111111111100000,
+   40'b0010111111111111111111111111111110000000,
+   40'b0000111111111111111111111111111000000000,
+   40'b0000101111111111111111111110000000000000,
+   40'b0000011111111100010101010000000000000000,
+   40'b0000001011111110000000000000000000000000,
+   40'b0000000011111111100000000000000000000000,
+   40'b0000000001111111111000000000000000000000,
+   40'b0000000000011111111111100000000000000000,
+   40'b0000000000000111111111111110100000000000,
+   40'b0000000000000001111111111111111100000000,
+   40'b0000000000000000001011111111111101000000,
+   40'b0000000000000000000000011011111000000000,
+   40'b0000000000000000000000000000010000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000111111110000000000000000,
+   40'b0000000000000001111111110100000000000000,
+   40'b0000000000000010111111111000000000000000,
+   40'b0000000000000011111111111100000000000000,
+   40'b0000000000000111111111111101000000000000,
+   40'b0000000000001011111111111110000000000000,
+   40'b0000000000001111111111111111000000000000,
+   40'b0000000000011111111010111111010000000000,
+   40'b0000000000101111110101111111100000000000,
+   40'b0000000000111111110000111111110000000000,
+   40'b0000000001111111100000101111110100000000,
+   40'b0000000010111111010000011111111000000000,
+   40'b0000000010111111000000001111111000000000,
+   40'b0000000011111110000000001011111100000000,
+   40'b0000000111111101000000000111111101000000,
+   40'b0000001011111101010101010111111110000000,
+   40'b0000001111111111111111111111111111000000,
+   40'b0000011111111111111111111111111111010000,
+   40'b0000101111111111111111111111111111100000,
+   40'b0000111111100101010101010101101111110000,
+   40'b0001111111010000000000000000011111110100,
+   40'b0010111111000000000000000000001111111000,
+   40'b0011111110000000000000000000001011111100,
+   40'b0111111101000000000000000000000111111101,
+   40'b1011111100000000000000000000000011111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011110100000000000000000000000001111110,
+   40'b0001000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101010101010101010100,
+   40'b0000000000001011111111111111111111111110,
+   40'b0000000001111111111111111111111111111111,
+   40'b0000000111111111111111111111111111111111,
+   40'b0000011111111111100101010101010110111111,
+   40'b0000101111111000000000000000000010111111,
+   40'b0000111111100000000000000000000010111111,
+   40'b0001111111010000000000000000000010111111,
+   40'b0001111111010000000000000000000010111111,
+   40'b0001111111010000000000000000000010111111,
+   40'b0000111111100000000000000000000010111111,
+   40'b0000101111111000000000000000000010111111,
+   40'b0000011111111111100101010101010110111111,
+   40'b0000000111111111111111111111111111111111,
+   40'b0000000111111111111111111111111111111111,
+   40'b0000011111111111111111111111111111111111,
+   40'b0001111111111110010101010101010110111111,
+   40'b0011111111100000000000000000000010111111,
+   40'b0111111110000000000000000000000010111111,
+   40'b1011111101000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b1011111101000000000000000000000010111111,
+   40'b0111111110000000000000000000000010111111,
+   40'b0011111111100000000000000000000010111111,
+   40'b0001111111111110010101010101010110111111,
+   40'b0000011111111111111111111111111111111111,
+   40'b0000000111111111111111111111111111111111,
+   40'b0000000000101111111111111111111111111110,
+   40'b0000000000000000010101010101010101010100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101000000000000000000,
+   40'b0000000000011011111111111001000000000000,
+   40'b0000000010111111111111111111100000000000,
+   40'b0000001011111111111111111111111000000000,
+   40'b0000101111111110010101101111111110000000,
+   40'b0000111111110100000000000111111111010000,
+   40'b0000111111010000000000000001111111110000,
+   40'b0000001001000000000000000000101111110100,
+   40'b0000000000000000000000000000001111111100,
+   40'b0000000000000000000000000000001011111101,
+   40'b0000000000000000000000000000000111111101,
+   40'b0000000000000000000000000000000011111110,
+   40'b0000000000000000000000000000000010111110,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111110,
+   40'b0000000000000000000000000000000011111110,
+   40'b0000000000000000000000000000000111111101,
+   40'b0000000000000000000000000000001011111101,
+   40'b0000000000000000000000000000001111111100,
+   40'b0000001001000000000000000000101111110100,
+   40'b0000111111010000000000000001111111110000,
+   40'b0000111111110100000000000111111111010000,
+   40'b0000101111111110010101101111111110000000,
+   40'b0000001011111111111111111111111000000000,
+   40'b0000000010111111111111111111100000000000,
+   40'b0000000000011011111111111001000000000000,
+   40'b0000000000000000010101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000001010101010101010100,
+   40'b0000000000000001101111111111111111111110,
+   40'b0000000000011011111111111111111111111111,
+   40'b0000000001111111111111111111111111111111,
+   40'b0000000111111111111001010101010110111111,
+   40'b0000001111111110010000000000000010111111,
+   40'b0000101111111000000000000000000010111111,
+   40'b0000111111110000000000000000000010111111,
+   40'b0001111111100000000000000000000010111111,
+   40'b0010111111000000000000000000000010111111,
+   40'b0011111110000000000000000000000010111111,
+   40'b0111111101000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b1011111100000000000000000000000010111111,
+   40'b0111111101000000000000000000000010111111,
+   40'b0011111110000000000000000000000010111111,
+   40'b0010111111000000000000000000000010111111,
+   40'b0001111111100000000000000000000010111111,
+   40'b0000111111110000000000000000000010111111,
+   40'b0000101111111000000000000000000010111111,
+   40'b0000001111111110010000000000000010111111,
+   40'b0000000111111111111001010101010110111111,
+   40'b0000000001111111111111111111111111111111,
+   40'b0000000000011011111111111111111111111111,
+   40'b0000000000000001101111111111111111111110,
+   40'b0000000000000000000001010101010101010100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000101010101010101010101010101010100,
+   40'b0000111111111111111111111111111111111110,
+   40'b0001111111111111111111111111111111111111,
+   40'b0000111111111111111111111111111111111111,
+   40'b0000000101010101010101010101010110111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000010101010101010101010110111111,
+   40'b0000000011111111111111111111111111111111,
+   40'b0000000111111111111111111111111111111111,
+   40'b0000000011111111111111111111111111111111,
+   40'b0000000000010101010101010101010110111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000101010101010101010101010110111111,
+   40'b0000111111111111111111111111111111111111,
+   40'b0001111111111111111111111111111111111111,
+   40'b0000111111111111111111111111111111111110,
+   40'b0000000101010101010101010101010101010100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101000000000000000000,
+   40'b0000000000011011111111111001000000000000,
+   40'b0000000010111111111111111111100000000000,
+   40'b0000001011111111111111111111111000000000,
+   40'b0000101111111110100101101111111110000000,
+   40'b0000111111110100000000000111111111010000,
+   40'b0000111111010000000000000001111111110000,
+   40'b0000001001000000000000000000101111110100,
+   40'b0000000000000000000000000000001111111100,
+   40'b0000000000000000000000000000001011111101,
+   40'b0000000000000000000000000000000111111101,
+   40'b0000000000000000000000000000000011111110,
+   40'b0000000000000000000000000000000010111110,
+   40'b1010101010101010100100000000000010111111,
+   40'b1111111111111111111100000000000010111111,
+   40'b1111111111111111111100000000000010111111,
+   40'b1111111010101010100100000000000010111111,
+   40'b1111100000000000000000000000000010111110,
+   40'b1111110000000000000000000000000011111110,
+   40'b1111110100000000000000000000000111111101,
+   40'b1111111000000000000000000000001011111101,
+   40'b1011111100000000000000000000001111111100,
+   40'b0111111110000000000000000000101111110100,
+   40'b0011111111010000000000000001111111110000,
+   40'b0001111111110100000000000111111111010000,
+   40'b0000101111111110100101101111111110000000,
+   40'b0000001011111111111111111111111000000000,
+   40'b0000000010111111111111111111100000000000,
+   40'b0000000000011011111111111001000000000000,
+   40'b0000000000000000010101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001000000000000000000000000000000000100,
+   40'b1011110100000000000000000000000001111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111001010101010101010101010110111111,
+   40'b1111111111111111111111111111111111111111,
+   40'b1111111111111111111111111111111111111111,
+   40'b1111111111111111111111111111111111111111,
+   40'b1111111001010101010101010101010110111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011110100000000000000000000000001111110,
+   40'b0001000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000010000000000000000000000000000000100,
+   40'b0010111101000000000000000000000001111110,
+   40'b0111111111010000000000000000000010111111,
+   40'b0010111111110100000000000000000010111111,
+   40'b0000101111111101000000000000000010111111,
+   40'b0000001011111111010000000000000010111111,
+   40'b0000000010111111110100000000000010111111,
+   40'b0000000000101111111101000000000010111111,
+   40'b0000000000001011111111010000000010111111,
+   40'b0000000000000010111111110100000010111111,
+   40'b0000000000000000101111111101000010111111,
+   40'b0000000000000000001011111111010010111111,
+   40'b0000000000000000000010111111110110111111,
+   40'b0000000000000000000001111111111110111111,
+   40'b0000000000000000000011111111111111111111,
+   40'b0000000000000000001011111111111111111111,
+   40'b0000000000000000101111111100101111111111,
+   40'b0000000000000001111111110100001011111111,
+   40'b0000000000000111111111010000000010111111,
+   40'b0000000000001111111110000000000010111111,
+   40'b0000000000101111111000000000000010111111,
+   40'b0000000010111111110000000000000010111111,
+   40'b0000001011111111010000000000000010111111,
+   40'b0000011111111101000000000000000010111111,
+   40'b0001111111111000000000000000000010111111,
+   40'b0010111111100000000000000000000010111111,
+   40'b1011111110000000000000000000000010111111,
+   40'b1111111101000000000000000000000010111111,
+   40'b1011110100000000000000000000000001111110,
+   40'b0001000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000001111110,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000101010101010101010101010110111111,
+   40'b0000101111111111111111111111111111111111,
+   40'b0000111111111111111111111111111111111111,
+   40'b0000101111111111111111111111111111111110,
+   40'b0000000101010101010101010101010101010100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001000000000000000000000000000000000100,
+   40'b1011110100000000000000000000000001111110,
+   40'b1111111100000000000000000000000011111111,
+   40'b1111111101000000000000000000000111111111,
+   40'b1111111111000000000000000000001111111111,
+   40'b1111111111010000000000000000011111111111,
+   40'b1111111111110000000000000000111111111111,
+   40'b1111111111111000000000000010111111111111,
+   40'b1111111111111100000000000011111111111111,
+   40'b1111111111111110000000001011111111111111,
+   40'b1111111011111111000000001111111110111111,
+   40'b1111111010111111100000101111111010111111,
+   40'b1111111000111111110000111111110010111111,
+   40'b1111111000011111111010111111010010111111,
+   40'b1111111000001111111111111111000010111111,
+   40'b1111111000000111111111111101000010111111,
+   40'b1111111000000011111111111100000010111111,
+   40'b1111111000000001111111110100000010111111,
+   40'b1111111000000000101111100000000010111111,
+   40'b1111111000000000011010010000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011110100000000000000000000000001111110,
+   40'b0001000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001000000000000000000000000000000000100,
+   40'b1011110100000000000000000000000001111110,
+   40'b1111111000000000000000000000000011111111,
+   40'b1111111000000000000000000000001011111111,
+   40'b1111111000000000000000000000011111111111,
+   40'b1111111000000000000000000000111111111111,
+   40'b1111111000000000000000000010111111111111,
+   40'b1111111000000000000000000111111111111111,
+   40'b1111111000000000000000001111111111111111,
+   40'b1111111000000000000000101111111010111111,
+   40'b1111111000000000000001111111110010111111,
+   40'b1111111000000000000010111111010010111111,
+   40'b1111111000000000001011111110000010111111,
+   40'b1111111000000000011111111101000010111111,
+   40'b1111111000000000101111111000000010111111,
+   40'b1111111000000010111111100000000010111111,
+   40'b1111111000000111111111010000000010111111,
+   40'b1111111000001011111110000000000010111111,
+   40'b1111111000011111111000000000000010111111,
+   40'b1111111000111111110100000000000010111111,
+   40'b1111111010111111100000000000000010111111,
+   40'b1111111111111111000000000000000010111111,
+   40'b1111111111111101000000000000000010111111,
+   40'b1111111111111000000000000000000010111111,
+   40'b1111111111110000000000000000000010111111,
+   40'b1111111111010000000000000000000010111111,
+   40'b1111111110000000000000000000000010111111,
+   40'b1111111100000000000000000000000010111111,
+   40'b1011110100000000000000000000000001111110,
+   40'b0001000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000110111111111101000000000000,
+   40'b0000000000101111111111111111100000000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000001011111111100101101111111110000000,
+   40'b0000101111111101000000000111111111100000,
+   40'b0000111111110100000000000001111111110000,
+   40'b0010111111100000000000000000101111111000,
+   40'b0011111111000000000000000000001111111100,
+   40'b0111111110000000000000000000001011111101,
+   40'b1011111101000000000000000000000111111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111000000000000000000000000010111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011111000000000000000000000000010111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111101000000000000000000000111111110,
+   40'b0111111110000000000000000000001011111101,
+   40'b0011111111000000000000000000001111111100,
+   40'b0010111111100000000000000000101111111000,
+   40'b0000111111110100000000000001111111110000,
+   40'b0000101111111101000000000111111111100000,
+   40'b0000001011111111100101101111111110000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000000000101111111111111111100000000000,
+   40'b0000000000000110111111111101000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101010101010101010100,
+   40'b0000000000011011111111111111111111111110,
+   40'b0000000010111111111111111111111111111111,
+   40'b0000001111111111111111111111111111111111,
+   40'b0000101111111110010101010101010110111111,
+   40'b0001111111110100000000000000000010111111,
+   40'b0011111111010000000000000000000010111111,
+   40'b0011111110000000000000000000000010111111,
+   40'b0111111101000000000000000000000010111111,
+   40'b0111111101000000000000000000000010111111,
+   40'b0111111101000000000000000000000010111111,
+   40'b0011111111000000000000000000000010111111,
+   40'b0010111111100000000000000000000010111111,
+   40'b0000111111111001000000000000000010111111,
+   40'b0000011111111111111010101010101011111111,
+   40'b0000000111111111111111111111111111111111,
+   40'b0000000001111111111111111111111111111111,
+   40'b0000000000000110101010101010101011111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000010111111,
+   40'b0000000000000000000000000000000001111110,
+   40'b0000000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101010101010101010100,
+   40'b0000000000011011111111111111111111111110,
+   40'b0000000010111111111111111111111111111111,
+   40'b0000011111111111111111111111111111111111,
+   40'b0000101111111110010101010101010110111111,
+   40'b0010111111110100000000000000000010111111,
+   40'b0011111111010000000000000000000010111111,
+   40'b0111111110000000000000000000000010111111,
+   40'b0111111101000000000000000000000010111111,
+   40'b0111111101000000000000000000000010111111,
+   40'b0111111110000000000000000000000010111111,
+   40'b0011111111010000000000000000000010111111,
+   40'b0010111111110100000000000000000010111111,
+   40'b0000101111111110010101010101010110111111,
+   40'b0000011111111111111111111111111111111111,
+   40'b0000000010111111111111111111111111111111,
+   40'b0000000000011011111111111111111111111111,
+   40'b0000000000001011111110010101010110111111,
+   40'b0000000000011111111101000000000010111111,
+   40'b0000000000111111110100000000000010111111,
+   40'b0000000010111111100000000000000010111111,
+   40'b0000000111111111000000000000000010111111,
+   40'b0000001111111101000000000000000010111111,
+   40'b0000101111111000000000000000000010111111,
+   40'b0001111111110000000000000000000010111111,
+   40'b0011111111010000000000000000000010111111,
+   40'b1011111110000000000000000000000010111111,
+   40'b1111111100000000000000000000000010111111,
+   40'b1011110100000000000000000000000001111110,
+   40'b0001000000000000000000000000000000000100,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000011011111111111110010000000000,
+   40'b0000000010111111111111111111111000000000,
+   40'b0000001011111111111111111111111110000000,
+   40'b0000101111111111100101101111111111100000,
+   40'b0000101111110100000000000001111111110100,
+   40'b0000011111010000000000000000011111111000,
+   40'b0000000000000000000000000000001111111100,
+   40'b0000000000000000000000000000001011111100,
+   40'b0000000000000000000000000000001011111100,
+   40'b0000000000000000000000000000001111111000,
+   40'b0000000000000000000000000000101111111000,
+   40'b0000000000000000000000000010111111110000,
+   40'b0000000000000001101010101111111111010000,
+   40'b0000000000101111111111111111111110000000,
+   40'b0000001011111111111111111111110100000000,
+   40'b0000101111111111111111111001000000000000,
+   40'b0001111111111101010000000000000000000000,
+   40'b0011111111100000000000000000000000000000,
+   40'b0111111110000000000000000000000000000000,
+   40'b1011111100000000000000000000000000000000,
+   40'b1011111100000000000000000000000000000000,
+   40'b1011111100000000000000000000000001000000,
+   40'b0111111110000000000000000000001011110000,
+   40'b0011111111100000000000000000101111111000,
+   40'b0001111111111110100101101011111111110100,
+   40'b0000011111111111111111111111111111010000,
+   40'b0000000111111111111111111111111101000000,
+   40'b0000000000011011111111111110010000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001010101010101010101010101010101010100,
+   40'b1011111111111111111111111111111111111110,
+   40'b1111111111111111111111111111111111111111,
+   40'b1011111111111111111111111111111111111110,
+   40'b0001010101010101101111100101010101010100,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001000000000000000000000000000000000100,
+   40'b1011110100000000000000000000000001111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111101000000000000000000000111111110,
+   40'b0011111110000000000000000000001011111100,
+   40'b0010111111100000000000000000101111111000,
+   40'b0001111111111000000000000010111111110100,
+   40'b0000101111111111100101101111111111100000,
+   40'b0000001011111111111111111111111110000000,
+   40'b0000000001111111111111111111110100000000,
+   40'b0000000000001011111111111110000000000000,
+   40'b0000000000000000010101010000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001000000000000000000000000000000000100,
+   40'b1011110100000000000000000000000001111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011111100000000000000000000000011111110,
+   40'b0111111101000000000000000000000111111101,
+   40'b0011111110000000000000000000001011111100,
+   40'b0010111111000000000000000000001111111000,
+   40'b0001111111010000000000000000011111110100,
+   40'b0000111111100000000000000000101111110000,
+   40'b0000101111110000000000000000111111100000,
+   40'b0000011111110100000000000001111111010000,
+   40'b0000001111111000000000000010111111000000,
+   40'b0000001011111100000000000011111110000000,
+   40'b0000000111111101000000000111111101000000,
+   40'b0000000011111110000000001011111100000000,
+   40'b0000000010111111000000001111111000000000,
+   40'b0000000010111111010000011111111000000000,
+   40'b0000000001111111100000101111110100000000,
+   40'b0000000000111111110000111111110000000000,
+   40'b0000000000101111110101111111100000000000,
+   40'b0000000000011111111010111111010000000000,
+   40'b0000000000001111111111111111000000000000,
+   40'b0000000000001011111111111110000000000000,
+   40'b0000000000000111111111111101000000000000,
+   40'b0000000000000011111111111100000000000000,
+   40'b0000000000000010111111111000000000000000,
+   40'b0000000000000001111111110100000000000000,
+   40'b0000000000000000111111110000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001000000000000000000000000000000000100,
+   40'b1011110100000000000000000000000001111110,
+   40'b1111111000000000000000000000000010111111,
+   40'b1111111000000000000000000000000010111111,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111100000000000000000000000011111110,
+   40'b1011111101000000000000000000000111111110,
+   40'b0111111101000000000000000000000111111101,
+   40'b0111111110000000011010010000001011111101,
+   40'b0011111110000000101111100000001011111100,
+   40'b0011111110000000111111110000001011111100,
+   40'b0010111111000001111111110100001111111000,
+   40'b0010111111000010111111111000001111111000,
+   40'b0010111111010010111111111000011111111000,
+   40'b0001111111010011111111111100011111110100,
+   40'b0000111111100111111111111101101111110000,
+   40'b0000111111101011111111111110101111110000,
+   40'b0000101111101011111111111110101111100000,
+   40'b0000101111111111111010111111111111100000,
+   40'b0000101111111111110101111111111111100000,
+   40'b0000011111111111110000111111111111010000,
+   40'b0000011111111111110000111111111111010000,
+   40'b0000001111111111100000101111111111000000,
+   40'b0000001111111111010000011111111111000000,
+   40'b0000001011111111000000001111111110000000,
+   40'b0000001011111110000000001011111110000000,
+   40'b0000001011111110000000001011111110000000,
+   40'b0000000111111101000000000111111101000000,
+   40'b0000000011111000000000000010111100000000,
+   40'b0000000000010000000000000000010000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0001000000000000000000000000000000000100,
+   40'b1011110100000000000000000000000001111110,
+   40'b1111111100000000000000000000000011111111,
+   40'b1011111110000000000000000000001011111110,
+   40'b0011111111010000000000000000011111111100,
+   40'b0001111111110000000000000000111111110100,
+   40'b0000101111111000000000000010111111100000,
+   40'b0000001111111101000000000111111111000000,
+   40'b0000000111111111000000001111111101000000,
+   40'b0000000010111111100000101111111000000000,
+   40'b0000000000111111110101111111110000000000,
+   40'b0000000000011111111010111111010000000000,
+   40'b0000000000001011111111111110000000000000,
+   40'b0000000000000111111111111101000000000000,
+   40'b0000000000000010111111111000000000000000,
+   40'b0000000000000000111111110000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000101111100000000000000000,
+   40'b0000000000000000000101000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000,
+   40'b0000000000000000000000000000000000000000};
+    for (i_83=0; i_83 < 1024; i_83 = i_83 + 1) begin
+      ROM_10[1024-1-i_83] = rom_init_2[i_83*40+:40];
+    end
+  end
+
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : Core_topEntity_theScreen_rom_2
+    c$three_letter <= ROM_10[($unsigned({{(64-10) {1'b0}},c$i_1958}))];
+  end
+  // romBlob end
+
+  assign b1_16 = x1_4[4:0];
+
+  assign a1_21 = x1_4[9:5];
+
+  assign c$bv_99 = (({((s1_0[67:64])),((s1_0[63:60]))}));
+
+  assign c$bv_100 = ((($unsigned(($signed(s1_0[47:42]) + 6'sd16)))));
+
+  assign x1_4 = {c$bv_99[0+:5],   c$bv_100[0+:5]};
+
+  assign c$i_1960 = ((({((a1_22)),((b1_17))})));
+
+  // romBlob begin
+  reg [19:0] ROM_11 [0:512-1];
+
+  reg [10239:0] rom_init_3;
+  integer i_84;
+  initial begin
+    rom_init_3 = {20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000010111110000000,
+   20'b00001011111111100000,   20'b00101111101011111000,
+   20'b00111110000010111100,   20'b01111101000001111101,
+   20'b10111100000000111110,   20'b10111000000000101110,
+   20'b11111000000000101111,   20'b11111000000000101111,
+   20'b11111000000000101111,   20'b11111000000000101111,
+   20'b10111000000000101110,   20'b10111100000000111110,
+   20'b01111101000001111101,   20'b00111110000010111100,
+   20'b00101111101011111000,   20'b00001011111111100000,
+   20'b00000010111110000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000001111000000000,
+   20'b00000010111110000000,   20'b00000010111111100000,
+   20'b00000010111111111000,   20'b00000010111110111101,
+   20'b00000010111100010100,   20'b00000010111100000000,
+   20'b00000010111100000000,   20'b00000010111100000000,
+   20'b00000010111100000000,   20'b00000010111100000000,
+   20'b00000010111100000000,   20'b00000010111100000000,
+   20'b00000010111100000000,   20'b00000010111100000000,
+   20'b00000010111100000000,   20'b00000010111100000000,
+   20'b00000001111000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000110111110010000,
+   20'b00011111111111110100,   20'b00111111101011111100,
+   20'b01111101000001111101,   20'b10111100000000111110,
+   20'b10111000000000011001,   20'b10111000000000000000,
+   20'b10111100000000000000,   20'b01111110000000000000,
+   20'b00101111100000000000,   20'b00001011110100000000,
+   20'b00000011111101000000,   20'b00000001111111000000,
+   20'b00000000011111100000,   20'b00000000001011111000,
+   20'b01101010101011111101,   20'b11111111111111111111,
+   20'b10111111111111111110,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000010111110010000,
+   20'b00001011111111111000,   20'b00101111101011111101,
+   20'b00111110000000111101,   20'b01111101000000010100,
+   20'b01111101000000000000,   20'b01111101000000000000,
+   20'b00111111010100000000,   20'b00011111111101000000,
+   20'b00101111111110000000,   20'b01111110101000000000,
+   20'b10111100000000000000,   20'b10111000000000000000,
+   20'b10111000000000000101,   20'b10111101000000101111,
+   20'b00111111101010111110,   20'b00011111111111111000,
+   20'b00000110111111100000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000111010000000000,
+   20'b00001011110000000000,   20'b00001011111000000000,
+   20'b00001011111100000000,   20'b00001011111110000000,
+   20'b00001011111111000000,   20'b00001011111111010000,
+   20'b00001011101111110000,   20'b00001011100111110100,
+   20'b00001011100011111100,   20'b00011011100110111101,
+   20'b10111111111111111111,   20'b11111111111111111111,
+   20'b00011011100101010100,   20'b00001011100000000000,
+   20'b00001011100000000000,   20'b00001011100000000000,
+   20'b00000111010000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00111111111111111000,
+   20'b01111111111111111100,   20'b00011010101010111100,
+   20'b00000000000010111100,   20'b00000000000001111101,
+   20'b00000001101010111101,   20'b00001011111111111101,
+   20'b00101111111011111101,   20'b00111110000001111101,
+   20'b10111100000000011000,   20'b10111000000000000000,
+   20'b10111000000000000000,   20'b10111000000000000000,
+   20'b10111100000000011110,   20'b01111110000000111111,
+   20'b00101111101011111101,   20'b00001111111111111000,
+   20'b00000010111110010000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00001010010000000000,
+   20'b00011111111000000000,   20'b00000111111110000000,
+   20'b00000000101111100000,   20'b00000000001011110100,
+   20'b00000000011011111000,   20'b00001011111111111100,
+   20'b00101111111111111101,   20'b00111110010110111110,
+   20'b10111101000001111110,   20'b10111000000000101110,
+   20'b10111000000000101110,   20'b10111000000000101110,
+   20'b10111100000000111110,   20'b01111101000001111101,
+   20'b00111111101011111100,   20'b00011111111111110100,
+   20'b00000110111110000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b10111111111111111110,
+   20'b11111111111111111111,   20'b10111110101010101001,
+   20'b01111101000000000000,   20'b00111110000000000000,
+   20'b00101111000000000000,   20'b00011111010000000000,
+   20'b00001111100000000000,   20'b00001011100000000000,
+   20'b00001011110000000000,   20'b00000111110100000000,
+   20'b00000011111000000000,   20'b00000010111100000000,
+   20'b00000001111101000000,   20'b00000000111110000000,
+   20'b00000000101111000000,   20'b00000000011111010000,
+   20'b00000000001011000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000010111110000000,
+   20'b00011111111111110100,   20'b00101111101011111000,
+   20'b01111110000010111101,   20'b01111101000001111101,
+   20'b01111100000000111101,   20'b01111101000001111101,
+   20'b00111111101011111100,   20'b00011111111111110100,
+   20'b00101111111111111000,   20'b10111110010110111110,
+   20'b10111100000000111110,   20'b11111000000000101111,
+   20'b11111000000000101111,   20'b10111101000001111110,
+   20'b01111111101011111101,   20'b00011111111111110100,
+   20'b00000110111110010000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000110111110000000,
+   20'b00011111111111110100,   20'b00111111101011111100,
+   20'b01111101000001111101,   20'b10111100000000111110,
+   20'b10111000000000101110,   20'b10111000000000101110,
+   20'b10111000000000101110,   20'b10111101000001111101,
+   20'b10111110010110111100,   20'b01111111111111111000,
+   20'b00111111111111100000,   20'b00101111100100000000,
+   20'b00011111100000000000,   20'b00001011111000000000,
+   20'b00000010111111010000,   20'b00000000101111110100,
+   20'b00000000000110100000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000,
+   20'b00000000000000000000,   20'b00000000000000000000};
+    for (i_84=0; i_84 < 512; i_84 = i_84 + 1) begin
+      ROM_11[512-1-i_84] = rom_init_3[i_84*20+:20];
+    end
+  end
+
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : Core_topEntity_theScreen_rom_3
+    c$three_digit <= ROM_11[($unsigned({{(64-9) {1'b0}},c$i_1960}))];
+  end
+  // romBlob end
+
+  assign b1_17 = x1_5[4:0];
+
+  assign a1_22 = x1_5[8:5];
+
+  assign c$bv_101 = ((($unsigned(($signed(s1_0[47:42]) + 6'sd16)))));
+
+  assign x1_5 = {c$x1_app_arg,   c$bv_101[0+:5]};
+
+  assign c$x1_app_arg = ((s1_0[67:64] != 4'd0) & ($signed(s1_0[53:48]) < 6'sd0)) ? s1_0[67:64] : s1_0[63:60];
+
+  assign c$bv_102 = ((($unsigned(s_14))));
+
+  assign result_116 = (((s_14 >= 6'sd0) & (s_14 < 6'sd20)) & (($signed(s1_0[47:42]) >= -6'sd16) & (($signed(s1_0[47:42]) < 6'sd16) & (~ s1_0[1:1])))) ? (c$bv_102[0+:5]) : 5'd31;
+
+  assign s_14 = $signed(s1_0[53:48]) + 6'sd10;
+
+  assign c$bv_103 = ((($unsigned(u_2))));
+
+  assign result_117 = ((u_2 >= 6'sd0) & (u_2 < 6'sd10)) ? (c$bv_103[0+:4]) : 4'd15;
+
+  assign u_2 = $signed(s1_0[53:48]) + c$u_app_arg;
+
+  assign c$u_app_arg = (~ (s1_0[67:64] != 4'd0)) ? 6'sd5 : c$u_case_One;
+
+  assign c$u_case_One = ($signed(s1_0[53:48]) < 6'sd0) ? 6'sd11 : -6'sd1;
+
+  // delay begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr) begin : s1_0_delay
+    s1_0 <= {c$p1,   $signed(now_2[21:16]),   $signed(now_2[15:10]),   c$ii,   c$jj,
+   result_119,   result_118,   now_2[9:9],
+   (~ now_2[9:9]) & (c$case_Beam_0 | c$case_Beam)};
+  end
+  // delay end
+
+  assign c$case_Beam = (a1_23 == now_2[31:27]) ? (a2 == now_2[26:22]) : 1'b0;
 
   assign a2 = scene[6:2];
 
-  assign a1_8 = scene[11:7];
+  assign a1_23 = scene[11:7];
 
-  assign c$case_Beam_0 = (a1_9 == now_1[31:27]) ? (a2_0 == now_1[26:22]) : 1'b0;
+  assign c$case_Beam_0 = (a1_24 == now_2[31:27]) ? (a2_0 == now_2[26:22]) : 1'b0;
 
   assign a2_0 = scene[16:12];
 
-  assign a1_9 = scene[21:17];
+  assign a1_24 = scene[21:17];
 
-  assign c$i_1236 = ((($unsigned(x1_3))));
+  assign c$i_2042 = ((($unsigned(x1_6))));
 
   // asyncRom begin
-  wire [9:0] ROM_8 [0:64-1];
+  wire [9:0] ROM_12 [0:64-1];
+
+  wire [639:0] romflat_7;
+  assign romflat_7 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
+   10'd64,   10'd81,   10'd100,   10'd121,   10'd144,   10'd169,   10'd196,
+   10'd225,   10'd256,   10'd289,   10'd324,   10'd361,   10'd400,   10'd441,
+   10'd484,   10'd529,   10'd576,   10'd625,   10'd676,   10'd729,   10'd784,
+   10'd841,   10'd900,   10'd961,   10'd0,   10'd961,   10'd900,   10'd841,
+   10'd784,   10'd729,   10'd676,   10'd625,   10'd576,   10'd529,   10'd484,
+   10'd441,   10'd400,   10'd361,   10'd324,   10'd289,   10'd256,   10'd225,
+   10'd196,   10'd169,   10'd144,   10'd121,   10'd100,   10'd81,   10'd64,
+   10'd49,   10'd36,   10'd25,   10'd16,   10'd9,   10'd4,   10'd1};
+  genvar i_85;
+  generate
+  for (i_85=0; i_85 < 64; i_85=i_85+1) begin : mk_array_12
+    assign ROM_12[(64-1)-i_85] = romflat_7[i_85*10+:10];
+  end
+  endgenerate
+
+  assign result_118 = ROM_12[($unsigned({{(64-6) {1'b0}},c$i_2042}))];
+  // asyncRom end
+
+  assign x1_6 = $signed(now_2[15:10]) + tilt;
+
+  assign c$i_2107 = ((($unsigned(x1_7))));
+
+  // asyncRom begin
+  wire [9:0] ROM_13 [0:64-1];
 
   wire [639:0] romflat_8;
   assign romflat_8 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
@@ -3329,22 +8229,22 @@ module Core_topEntity_theScreen
    10'd441,   10'd400,   10'd361,   10'd324,   10'd289,   10'd256,   10'd225,
    10'd196,   10'd169,   10'd144,   10'd121,   10'd100,   10'd81,   10'd64,
    10'd49,   10'd36,   10'd25,   10'd16,   10'd9,   10'd4,   10'd1};
-  genvar i_21;
+  genvar i_86;
   generate
-  for (i_21=0; i_21 < 64; i_21=i_21+1) begin : mk_array_9
-    assign ROM_8[(64-1)-i_21] = romflat_8[i_21*10+:10];
+  for (i_86=0; i_86 < 64; i_86=i_86+1) begin : mk_array_13
+    assign ROM_13[(64-1)-i_86] = romflat_8[i_86*10+:10];
   end
   endgenerate
 
-  assign result_92 = ROM_8[($unsigned({{(64-6) {1'b0}},c$i_1236}))];
+  assign result_119 = ROM_13[($unsigned({{(64-6) {1'b0}},c$i_2107}))];
   // asyncRom end
 
-  assign x1_3 = $signed(now_1[15:10]) + tilt;
+  assign x1_7 = $signed(now_2[21:16]) + tilt;
 
-  assign c$i_1301 = ((($unsigned(x1_4))));
+  assign c$i_2172 = ((($unsigned($signed(now_2[15:10])))));
 
   // asyncRom begin
-  wire [9:0] ROM_9 [0:64-1];
+  wire [9:0] ROM_14 [0:64-1];
 
   wire [639:0] romflat_9;
   assign romflat_9 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
@@ -3356,22 +8256,20 @@ module Core_topEntity_theScreen
    10'd441,   10'd400,   10'd361,   10'd324,   10'd289,   10'd256,   10'd225,
    10'd196,   10'd169,   10'd144,   10'd121,   10'd100,   10'd81,   10'd64,
    10'd49,   10'd36,   10'd25,   10'd16,   10'd9,   10'd4,   10'd1};
-  genvar i_22;
+  genvar i_87;
   generate
-  for (i_22=0; i_22 < 64; i_22=i_22+1) begin : mk_array_10
-    assign ROM_9[(64-1)-i_22] = romflat_9[i_22*10+:10];
+  for (i_87=0; i_87 < 64; i_87=i_87+1) begin : mk_array_14
+    assign ROM_14[(64-1)-i_87] = romflat_9[i_87*10+:10];
   end
   endgenerate
 
-  assign result_93 = ROM_9[($unsigned({{(64-6) {1'b0}},c$i_1301}))];
+  assign c$jj = ROM_14[($unsigned({{(64-6) {1'b0}},c$i_2172}))];
   // asyncRom end
 
-  assign x1_4 = $signed(now_1[21:16]) + tilt;
-
-  assign c$i_1366 = ((($unsigned($signed(now_1[15:10])))));
+  assign c$i_2237 = ((($unsigned($signed(now_2[21:16])))));
 
   // asyncRom begin
-  wire [9:0] ROM_10 [0:64-1];
+  wire [9:0] ROM_15 [0:64-1];
 
   wire [639:0] romflat_10;
   assign romflat_10 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
@@ -3383,44 +8281,19 @@ module Core_topEntity_theScreen
    10'd441,   10'd400,   10'd361,   10'd324,   10'd289,   10'd256,   10'd225,
    10'd196,   10'd169,   10'd144,   10'd121,   10'd100,   10'd81,   10'd64,
    10'd49,   10'd36,   10'd25,   10'd16,   10'd9,   10'd4,   10'd1};
-  genvar i_23;
+  genvar i_88;
   generate
-  for (i_23=0; i_23 < 64; i_23=i_23+1) begin : mk_array_11
-    assign ROM_10[(64-1)-i_23] = romflat_10[i_23*10+:10];
+  for (i_88=0; i_88 < 64; i_88=i_88+1) begin : mk_array_15
+    assign ROM_15[(64-1)-i_88] = romflat_10[i_88*10+:10];
   end
   endgenerate
 
-  assign c$jj = ROM_10[($unsigned({{(64-6) {1'b0}},c$i_1366}))];
+  assign c$ii = ROM_15[($unsigned({{(64-6) {1'b0}},c$i_2237}))];
   // asyncRom end
 
-  assign c$i_1431 = ((($unsigned($signed(now_1[21:16])))));
-
-  // asyncRom begin
-  wire [9:0] ROM_11 [0:64-1];
-
-  wire [639:0] romflat_11;
-  assign romflat_11 = {10'd0,   10'd1,   10'd4,   10'd9,   10'd16,   10'd25,   10'd36,   10'd49,
-   10'd64,   10'd81,   10'd100,   10'd121,   10'd144,   10'd169,   10'd196,
-   10'd225,   10'd256,   10'd289,   10'd324,   10'd361,   10'd400,   10'd441,
-   10'd484,   10'd529,   10'd576,   10'd625,   10'd676,   10'd729,   10'd784,
-   10'd841,   10'd900,   10'd961,   10'd0,   10'd961,   10'd900,   10'd841,
-   10'd784,   10'd729,   10'd676,   10'd625,   10'd576,   10'd529,   10'd484,
-   10'd441,   10'd400,   10'd361,   10'd324,   10'd289,   10'd256,   10'd225,
-   10'd196,   10'd169,   10'd144,   10'd121,   10'd100,   10'd81,   10'd64,
-   10'd49,   10'd36,   10'd25,   10'd16,   10'd9,   10'd4,   10'd1};
-  genvar i_24;
-  generate
-  for (i_24=0; i_24 < 64; i_24=i_24+1) begin : mk_array_12
-    assign ROM_11[(64-1)-i_24] = romflat_11[i_24*10+:10];
-  end
-  endgenerate
-
-  assign c$ii = ROM_11[($unsigned({{(64-6) {1'b0}},c$i_1431}))];
-  // asyncRom end
-
-  assign c$p1 = (breath & ((now_1[26:22] == 5'd20) & (p_4[15:14] == 2'd1))) ? {\on'1 ,
+  assign c$p1 = (breath & ((now_2[26:22] == 5'd20) & (p_4[15:14] == 2'd1))) ? {\on'1 ,
                                                                                p_4[17:16],   2'd2,   tens1,   ones1,
-                                                                               across1,   along1,   left1,   right1,
+                                                                               room1,   \free'1 ,   left1,   right1,
                                                                                up1,   down1} : p_4;
 
   assign down1 = p_4[0:0];
@@ -3431,9 +8304,9 @@ module Core_topEntity_theScreen
 
   assign left1 = p_4[3:3];
 
-  assign along1 = p_4[4:4];
+  assign \free'1  = p_4[4:4];
 
-  assign across1 = p_4[5:5];
+  assign room1 = p_4[5:5];
 
   assign ones1 = p_4[9:6];
 
@@ -3443,63 +8316,65 @@ module Core_topEntity_theScreen
 
   assign tilt = (p_4[17:16] == 2'd2) ? 6'sd3 : -6'sd3;
 
-  assign front_back = b_9;
+  assign breath = scene[0:0] & (c$breath_app_arg == (1'b1));
 
-  assign p_4 = {front_5,   back_2,   front_4,
-                front_3,   back_1,   front_2 == 1'b1,
-                front_1 == 1'b1,   back_0 == 1'b1,
+  assign front_back = b_16;
+
+  assign p_4 = {front_5,   back_10,   front_4,
+                front_3,   back_9,   front_2 == 1'b1,
+                front_1 == 1'b1,   back_8 == 1'b1,
                 front_0 == 1'b1,   front == 1'b1,
-                back == 1'b1};
+                back_7 == 1'b1};
 
-  assign back = c$front_back_case_alt[0:0];
+  assign back_7 = c$front_back_case_alt[0:0];
 
   assign front = c$front_back_case_alt[1:1];
 
   assign front_0 = c$front_back_case_alt_0[2:2];
 
-  assign back_0 = c$front_back_case_alt_1[0:0];
+  assign back_8 = c$front_back_case_alt_1[0:0];
 
   assign front_1 = c$front_back_case_alt_1[1:1];
 
   assign front_2 = c$front_back_case_alt_2[2:2];
 
-  assign back_1 = c$front_back_case_alt_4[3:0];
+  assign back_9 = c$front_back_case_alt_4[3:0];
 
   assign front_3 = c$front_back_case_alt_4[7:4];
 
   assign front_4 = c$front_back_case_alt_5[9:8];
 
-  assign back_2 = c$front_back_case_alt_6[1:0];
+  assign back_10 = c$front_back_case_alt_6[1:0];
 
   assign front_5 = c$front_back_case_alt_6[3:2];
 
-  assign back_3 = c$front_back_case_alt_0[1:0];
+  assign back_11 = c$front_back_case_alt_0[1:0];
 
-  assign c$front_back_case_alt = back_3;
+  assign c$front_back_case_alt = back_11;
 
-  assign back_4 = c$front_back_case_alt_3[2:0];
+  assign back_12 = c$front_back_case_alt_3[2:0];
 
-  assign c$front_back_case_alt_0 = back_4;
+  assign c$front_back_case_alt_0 = back_12;
 
-  assign back_5 = c$front_back_case_alt_2[1:0];
+  assign back_13 = c$front_back_case_alt_2[1:0];
 
-  assign c$front_back_case_alt_1 = back_5;
+  assign c$front_back_case_alt_1 = back_13;
 
   assign front_6 = c$front_back_case_alt_3[5:3];
 
   assign c$front_back_case_alt_2 = front_6;
 
-  assign back_6 = front_back[5:0];
+  assign back_14 = front_back[5:0];
 
-  assign c$front_back_case_alt_3 = back_6;
+  assign c$front_back_case_alt_3 = back_14;
 
-  assign back_7 = c$front_back_case_alt_5[7:0];
+  assign back_15 = c$front_back_case_alt_5[7:0];
 
-  assign c$front_back_case_alt_4 = back_7;
+  assign c$front_back_case_alt_4 = back_15;
 
-  assign back_8 = c$front_back_case_alt_7[9:0];
+  assign back_16 = c$front_back_case_alt_7[9:0];
 
-  assign c$front_back_case_alt_5 = back_8;
+  assign c$front_back_case_alt_5 = back_16;
 
   assign front_7 = c$front_back_case_alt_7[13:10];
 
@@ -3509,106 +8384,90 @@ module Core_topEntity_theScreen
 
   assign c$front_back_case_alt_7 = front_8;
 
-  assign b_fun_arg_0 = (({((a1_12)),((b1_4))}));
+  assign b_fun_arg_1 = (({((a1_27)),((b1_19))}));
 
-  Core_topEntity_ram_7 Core_topEntity_ram_7_b_9
-    ( .result (b_9)
+  Core_topEntity_ram_9 Core_topEntity_ram_9_b_16
+    ( .result (b_16)
     , .c$eta10_bindCsr (c$rgb_seen_first1_showing_bindCsr)
     , .c$eta10_bindCsr_0 (c$rgb_seen_first1_showing_bindCsr_0)
-    , .eta2 (b_fun_arg_0)
+    , .eta2 (b_fun_arg_1)
     , .eta3 (c$eta10_app_arg) );
 
-  assign c$eta10_app_arg = told[30:30] ? {1'b1,{(({((a1_10)),((b1_3))})),
-                                                (packedFields)}} : {1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+  assign c$eta10_app_arg = told[30:30] ? {1'b1,{(({((a1_25)),((b1_18))})),
+                                                (packedFields_0)}} : {1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
-  assign packedFields = ({(({(({((g1)),((g2))})),(({((g3)),(({((g4)),((g5))}))}))})),(({(({(c$packedFields_app_arg_4),(({(c$packedFields_app_arg_3),(c$packedFields_app_arg_2)}))})),(({(c$packedFields_app_arg_1),(({(c$packedFields_app_arg_0),(c$packedFields_app_arg)}))}))}))});
+  assign packedFields_0 = ({(({(({((g1_0)),((g2_0))})),(({((g3_0)),(({((g4_0)),((g5_0))}))}))})),(({(({(c$packedFields_app_arg_9),(({(c$packedFields_app_arg_8),(c$packedFields_app_arg_7)}))})),(({(c$packedFields_app_arg_6),(({(c$packedFields_app_arg_5),(c$packedFields_app_arg_4)}))}))}))});
 
-  assign g1 = v_2[19:18];
+  assign g1_0 = v_7[19:18];
 
-  assign g2 = v_2[17:16];
+  assign g2_0 = v_7[17:16];
 
-  assign g3 = v_2[15:14];
+  assign g3_0 = v_7[15:14];
 
-  assign g4 = v_2[13:10];
+  assign g4_0 = v_7[13:10];
 
-  assign g5 = v_2[9:6];
+  assign g5_0 = v_7[9:6];
 
-  assign g6 = v_2[5:5];
+  assign g6_0 = v_7[5:5];
 
-  assign g7 = v_2[4:4];
+  assign g7_0 = v_7[4:4];
 
-  assign g8 = v_2[3:3];
+  assign g8_0 = v_7[3:3];
 
-  assign g9 = v_2[2:2];
+  assign g9_0 = v_7[2:2];
 
-  assign g10 = v_2[1:1];
+  assign g10 = v_7[1:1];
 
-  assign g11 = v_2[0:0];
+  assign g11 = v_7[0:0];
 
-  assign c$packedFields_app_arg = g11 ? 1'b1 : 1'b0;
+  assign c$packedFields_app_arg_4 = g11 ? 1'b1 : 1'b0;
 
-  assign c$packedFields_app_arg_0 = g10 ? 1'b1 : 1'b0;
+  assign c$packedFields_app_arg_5 = g10 ? 1'b1 : 1'b0;
 
-  assign c$packedFields_app_arg_1 = g9 ? 1'b1 : 1'b0;
+  assign c$packedFields_app_arg_6 = g9_0 ? 1'b1 : 1'b0;
 
-  assign c$packedFields_app_arg_2 = g8 ? 1'b1 : 1'b0;
+  assign c$packedFields_app_arg_7 = g8_0 ? 1'b1 : 1'b0;
 
-  assign c$packedFields_app_arg_3 = g7 ? 1'b1 : 1'b0;
+  assign c$packedFields_app_arg_8 = g7_0 ? 1'b1 : 1'b0;
 
-  assign c$packedFields_app_arg_4 = g6 ? 1'b1 : 1'b0;
+  assign c$packedFields_app_arg_9 = g6_0 ? 1'b1 : 1'b0;
 
-  assign v_2 = a1_11[19:0];
+  assign v_7 = a1_26[19:0];
 
-  assign b1_3 = x1_5[8:0];
+  assign b1_18 = x1_8[8:0];
 
-  assign a1_10 = x1_5[9:9];
+  assign a1_25 = x1_8[9:9];
 
-  assign x1_5 = {t_2,
-                 (c$x1_app_arg_0 * 9'd21) + c$x1_app_arg};
+  assign x1_8 = {t_7,
+                 (c$x1_app_arg_1 * 9'd21) + c$x1_app_arg_0};
 
-  assign c$x1_app_arg = {{(9-5) {1'b0}},c_9};
+  assign c$x1_app_arg_0 = {{(9-5) {1'b0}},c_15};
 
-  assign c_9 = a1_11[24:20];
+  assign c_15 = a1_26[24:20];
 
-  assign c$x1_app_arg_0 = {{(9-5) {1'b0}},r_5};
+  assign c$x1_app_arg_1 = {{(9-5) {1'b0}},r_19};
 
-  assign r_5 = a1_11[29:25];
+  assign r_19 = a1_26[29:25];
 
-  assign a1_11 = told[29:0];
+  assign a1_26 = told[29:0];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : told_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       told <= {1'b0,30'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
     end else begin
-      told <= c$arg_1[69:39];
+      told <= c$arg_1[124:94];
     end
   end
   // register end
 
-  assign c$bv_69 = next_0[26:22];
+  assign c$bv_104 = next_0[26:22];
 
-  assign b1_4 = next_0[8:0] + ({{(9-5) {1'b0}},next_0[26:22]});
+  assign b1_19 = next_0[8:0] + ({{(9-5) {1'b0}},next_0[26:22]});
 
-  assign a1_12 = turns ? t_2 : page;
+  assign c$bv_105 = ((tick));
 
-  assign turns = \over'  & c$waits_app_arg;
-
-  assign t_2 = ~ page;
-
-  // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : page_register
-    if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      page <= 1'b0;
-    end else begin
-      page <= a1_12;
-    end
-  end
-  // register end
-
-  assign c$bv_70 = ((tick));
-
-  assign c$eta8_app_arg = c$bv_70[4];
+  assign c$breath_app_arg = c$bv_105[4];
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : tick_register
@@ -3622,137 +8481,155 @@ module Core_topEntity_theScreen
 
   assign c$tick_app_arg = (c$arg & c$tick_app_arg_0) ? (tick + 5'd1) : tick;
 
-  assign c$tick_app_arg_0 = (now_1[51:42] == 10'd0) & (now_1[41:32] == 10'd0);
+  assign c$tick_app_arg_0 = (now_2[51:42] == 10'd0) & (now_2[41:32] == 10'd0);
 
   // register begin
   always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : scene_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
       scene <= {{5'd31,   5'd0},   {5'd31,   5'd0},   1'b0,   1'b0};
-    end else if (\over'  & c$scene_app_arg) begin
-      scene <= c$arg_0;
+    end else if (takes) begin
+      scene <= c$arg_0[52:31];
     end
   end
   // register end
 
-  assign c$scene_app_arg = waits[1:1] ? 1'b1 : c$scene_case_Nothing;
+  assign takes = \over'  & waits;
 
-  assign c$scene_case_Nothing = waits[1:1] ? ({1 {1'bx}}) : 1'b0;
+  assign waits = waits_0[1:1] ? 1'b1 : c$takes_case_Nothing;
+
+  assign c$takes_case_Nothing = waits_0[1:1] ? ({1 {1'bx}}) : 1'b0;
+
+  assign a1_27 = turns ? t_7 : page;
+
+  assign turns = \over'  & c$waits_app_arg;
+
+  assign t_7 = ~ page;
+
+  // register begin
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : page_register
+    if ( c$rgb_seen_first1_showing_bindCsr_0) begin
+      page <= 1'b0;
+    end else begin
+      page <= a1_27;
+    end
+  end
+  // register end
 
   assign c$waits_case_Just = a2_1 ? 1'b1 : 1'b0;
 
-  assign a2_1 = waits[0:0];
+  assign a2_1 = waits_0[0:0];
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : waits_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : waits_0_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      waits <= {1'b0,1'bx};
+      waits_0 <= {1'b0,1'bx};
     end else begin
-      waits <= result_94;
+      waits_0 <= result_120;
     end
   end
   // register end
 
-  assign result_94 = t_3[1:1] ? {1'b1,p_5 | c$waits_app_arg} : c$waits_case_Nothing;
+  assign result_120 = t_8[1:1] ? {1'b1,p_5 | c$waits_app_arg} : c$waits_case_Nothing;
 
-  assign p_5 = t_3[0:0];
+  assign p_5 = t_8[0:0];
 
-  assign t_3 = c$arg_1[1:0];
+  assign t_8 = c$arg_1[56:55];
 
-  assign c$waits_app_arg = waits[1:1] ? c$waits_case_Just_0 : 1'b0;
+  assign c$waits_app_arg = waits_0[1:1] ? c$waits_case_Just_0 : 1'b0;
 
-  assign c$waits_case_Just_0 = waits[1:1] ? c$waits_case_Just : 1'b1;
+  assign c$waits_case_Just_0 = waits_0[1:1] ? c$waits_case_Just : 1'b1;
 
-  assign c$waits_case_Nothing = \over'  ? {1'b0,1'bx} : waits;
+  assign c$waits_case_Nothing = \over'  ? {1'b0,1'bx} : waits_0;
 
-  assign \over'  = c$arg & ((now_1[51:42] == 10'd839) & (now_1[41:32] == 10'd735));
+  assign \over'  = c$arg & ((now_2[51:42] == 10'd839) & (now_2[41:32] == 10'd720));
 
-  assign c$case_Beam_1 = (now_1[51:42] == 10'd839) ? c$case_True_1 : c$case_False_8;
+  assign c$case_Beam_1 = (now_2[51:42] == 10'd839) ? c$case_True_5 : c$case_False_23;
 
-  assign c$case_True_1 = (now_1[41:32] == 10'd735) ? {10'd0,
+  assign c$case_True_5 = (now_2[41:32] == 10'd735) ? {10'd0,
                                                       10'd0,   5'd0,   5'd0,   -6'sd18,   -6'sd18,
-                                                      1'b0,   9'd0} : c$case_False_9;
+                                                      1'b0,   9'd0} : c$case_False_24;
 
-  assign c$case_False_8 = (now_1[51:42] == 10'd36) ? {c$x,
-                                                      now_1[41:32],   now_1[31:27],   5'd1,
-                                                      -6'sd21,   $signed(now_1[15:10]),   1'b1,
-                                                      now_1[8:0]} : c$case_False_10;
+  assign c$case_False_23 = (now_2[51:42] == 10'd36) ? {c$x,
+                                                       now_2[41:32],   now_2[31:27],   5'd1,
+                                                       -6'sd21,   $signed(now_2[15:10]),   1'b1,
+                                                       now_2[8:0]} : c$case_False_25;
 
-  assign c$case_False_9 = ($signed(now_1[15:10]) == 6'sd18) ? {10'd0,
-                                                               c$y,   result_95,   5'd0,   -6'sd18,
-                                                               -6'sd19,   1'b0,
-                                                               now_1[8:0] + 9'd21} : {10'd0,   c$y,
-                                                                                      now_1[31:27],   5'd0,   -6'sd18,
-                                                                                      $signed(now_1[15:10]) + 6'sd1,
-                                                                                      1'b0,   now_1[8:0]};
+  assign c$case_False_24 = ($signed(now_2[15:10]) == 6'sd18) ? {10'd0,
+                                                                c$y,   result_121,   5'd0,   -6'sd18,
+                                                                -6'sd19,   1'b0,
+                                                                now_2[8:0] + 9'd21} : {10'd0,   c$y,
+                                                                                       now_2[31:27],   5'd0,   -6'sd18,
+                                                                                       $signed(now_2[15:10]) + 6'sd1,
+                                                                                       1'b0,   now_2[8:0]};
 
-  assign r_6 = now_1[31:27] + 5'd1;
+  assign r_20 = now_2[31:27] + 5'd1;
 
-  assign c$bv_71 = ((r_6));
+  assign c$bv_106 = ((r_20));
 
-  assign result_95 = (( c$bv_71[6-1] ) == 1'b0) ? (r_6[0+:5]) : 5'd31;
+  assign result_121 = (( c$bv_106[6-1] ) == 1'b0) ? (r_20[0+:5]) : 5'd31;
 
-  assign c$y = now_1[41:32] + 10'd1;
+  assign c$y = now_2[41:32] + 10'd1;
 
-  assign c$case_False_10 = (now_1[51:42] == 10'd38) ? {c$x,
-                                                       now_1[41:32],   now_1[31:27],   now_1[26:22],
-                                                       -6'sd19,   $signed(now_1[15:10]),   1'b0,
-                                                       now_1[8:0]} : c$case_False_11;
+  assign c$case_False_25 = (now_2[51:42] == 10'd38) ? {c$x,
+                                                       now_2[41:32],   now_2[31:27],   now_2[26:22],
+                                                       -6'sd19,   $signed(now_2[15:10]),   1'b0,
+                                                       now_2[8:0]} : c$case_False_26;
 
-  assign c$case_False_11 = (now_1[51:42] == 10'd760) ? {c$x,
-                                                        now_1[41:32],   now_1[31:27],   now_1[26:22],
-                                                        6'sd19,   $signed(now_1[15:10]),   1'b1,
-                                                        now_1[8:0]} : c$case_False_12;
+  assign c$case_False_26 = (now_2[51:42] == 10'd760) ? {c$x,
+                                                        now_2[41:32],   now_2[31:27],   now_2[26:22],
+                                                        6'sd19,   $signed(now_2[15:10]),   1'b1,
+                                                        now_2[8:0]} : c$case_False_27;
 
-  assign c$case_False_12 = (now_1[51:42] == 10'd762) ? {c$x,
-                                                        now_1[41:32],   now_1[31:27],   5'd20,
-                                                        -6'sd18,   $signed(now_1[15:10]),   1'b0,
-                                                        now_1[8:0]} : c$case_False_13;
+  assign c$case_False_27 = (now_2[51:42] == 10'd762) ? {c$x,
+                                                        now_2[41:32],   now_2[31:27],   5'd20,
+                                                        -6'sd18,   $signed(now_2[15:10]),   1'b0,
+                                                        now_2[8:0]} : c$case_False_28;
 
-  assign c$case_False_13 = (($signed(now_1[21:16]) == 6'sd18) & (now_1[26:22] != 5'd20)) ? {c$x,
-                                                                                            now_1[41:32],
-                                                                                            now_1[31:27],
-                                                                                            now_1[26:22] + 5'd1,
+  assign c$case_False_28 = (($signed(now_2[21:16]) == 6'sd18) & (now_2[26:22] != 5'd20)) ? {c$x,
+                                                                                            now_2[41:32],
+                                                                                            now_2[31:27],
+                                                                                            now_2[26:22] + 5'd1,
                                                                                             -6'sd19,
-                                                                                            $signed(now_1[15:10]),
-                                                                                            now_1[9:9],
-                                                                                            now_1[8:0]} : {c$x,
-                                                                                                           now_1[41:32],
-                                                                                                           now_1[31:27],
-                                                                                                           now_1[26:22],
-                                                                                                           result_96,
-                                                                                                           $signed(now_1[15:10]),
-                                                                                                           now_1[9:9],
-                                                                                                           now_1[8:0]};
+                                                                                            $signed(now_2[15:10]),
+                                                                                            now_2[9:9],
+                                                                                            now_2[8:0]} : {c$x,
+                                                                                                           now_2[41:32],
+                                                                                                           now_2[31:27],
+                                                                                                           now_2[26:22],
+                                                                                                           result_122,
+                                                                                                           $signed(now_2[15:10]),
+                                                                                                           now_2[9:9],
+                                                                                                           now_2[8:0]};
 
-  assign c$bv_72 = (\r' );
+  assign c$bv_107 = (\r' );
 
-  assign result_96 = ((( \c$r'_app_arg [7-1] ) ^ ( c$bv_72[6-1] )) == 1'b0) ? ($signed(\r' )) : c$case_False_14;
+  assign result_122 = ((( \c$r'_app_arg [7-1] ) ^ ( c$bv_107[6-1] )) == 1'b0) ? ($signed(\r' )) : c$case_False_29;
 
-  assign c$bv_73 = (($unsigned($signed(now_1[21:16]))));
+  assign c$bv_108 = (($unsigned($signed(now_2[21:16]))));
 
-  assign c$case_False_14 = (({(( c$bv_73[6-1] )),1'b1}) == 2'b10) ? -6'sd32 : 6'sd31;
+  assign c$case_False_29 = (({(( c$bv_108[6-1] )),1'b1}) == 2'b10) ? -6'sd32 : 6'sd31;
 
   assign \r'_projection  = \c$r'_app_arg ;
 
   assign \r'  = \r'_projection [5:0];
 
-  assign \c$r'_app_arg  = ($unsigned(r_7));
+  assign \c$r'_app_arg  = ($unsigned(r_21));
 
-  assign r_7 =  $signed(now_1[21:16]) - -6'sd1;
+  assign r_21 =  $signed(now_2[21:16]) - -6'sd1;
 
-  assign c$x = now_1[51:42] + 10'd1;
+  assign c$x = now_2[51:42] + 10'd1;
 
   // register begin
-  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : now_1_register
+  always @(posedge c$rgb_seen_first1_showing_bindCsr or  posedge  c$rgb_seen_first1_showing_bindCsr_0) begin : now_2_register
     if ( c$rgb_seen_first1_showing_bindCsr_0) begin
-      now_1 <= {10'd0,   10'd0,   5'd0,   5'd0,   -6'sd18,   -6'sd18,   1'b0,   9'd0};
+      now_2 <= {10'd0,   10'd0,   5'd0,   5'd0,   -6'sd18,   -6'sd18,   1'b0,   9'd0};
     end else begin
-      now_1 <= next_0;
+      now_2 <= next_0;
     end
   end
   // register end
 
-  assign next_0 = c$arg ? c$case_Beam_1 : now_1;
+  assign next_0 = c$arg ? c$case_Beam_1 : now_2;
 
 
 endmodule
